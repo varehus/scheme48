@@ -1,3 +1,4 @@
+/* No Copyright. */
 
 /*
  * A simple test file for dynamic loading, dynamic name lookup, and

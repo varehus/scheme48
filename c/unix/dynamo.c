@@ -1,3 +1,5 @@
+/* No Copyright. */
+
 /*
  * Lookup external names in the running scheme virtual machine and, on
  * machines which support it, do dynamic loading.
