@@ -6,7 +6,11 @@ Recent changes to Scheme 48.
          Additions:
           The LU-DECOMPOSITIONS structure was added for good.
           The CONDVAR structure now exports CONDVAR?.
-          SRFI 22 is fully supported.
+          SRFI 22 ("Running Scheme Scripts on Unix") is fully
+           supported.
+          Scheme 48 now builds from a directory other than the source
+           directory.  This enables builds for multiple platforms
+           from a single source directory.
          Changes:
           Scheme 48 uses floating-point arithmetic by default
            now---as if FLOATNUMS were loaded in a previous release.  To
@@ -25,14 +29,15 @@ Recent changes to Scheme 48.
           The assembler works again, at least rudimentarily.
           The SPATIAL structure loads and works again.
           Most of the code in scheme/misc (ANNOTATIONS, DOODL, SICP,
-           INTEGER-LENGTHS).
+           INTEGER-LENGTHS) works again.
 	  SPAWN now returns the created thread, and the THREADS
 	   structure exports CURRENT-THREAD.  (As the 1.1 documentation
 	   already claimed.)
           Floating-point numbers are now printed correctly.  (See
            above.)
           "make install" now installs scheme48write-barrier.h.
-          Two subtle GC bugs related to threads were fixed.
+          Two subtle GC bugs related to threads were fixed
+           (reported by Jorgen Schaefer).
 
 05/07/04 (version 1.1)
 	 Additions
