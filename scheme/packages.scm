@@ -196,6 +196,8 @@
 				compiler-structures))
   (files ;; more-interfaces, when not flatloading
          env-packages
+	 ;; (sort interfaces), when not flatloading
+	 (sort packages)
 	 more-packages))
 
 
@@ -442,7 +444,17 @@
 	    reduce
 	    search-trees
 	    sockets
+
+	    delete-neighbor-duplicates
+	    binary-searches
+	    sorted
+	    list-merge-sort
+	    vector-merge-sort
+	    vector-heap-sort
+	    vector-insertion-sort
+	    sorting
 	    sort
+
 	    sparse-vectors
 	    spatial
 	    strong
