@@ -2,6 +2,38 @@
 
 Recent changes to Scheme 48.
 
+10/20/04 (version 1.2)
+         Additions:
+          The LU-DECOMPOSITIONS structure was added for good.
+          The CONDVAR structure now exports CONDVAR?.
+          SRFI 22 is fully supported.
+         Changes:
+          Scheme 48 uses floating-point arithmetic by default
+           now---as if FLOATNUMS were loaded in a previous release.  To
+           that end, Scheme 48 now uses Bob Burger's lightning-fast
+           free-format floating-point printer.
+          "make install" now creates the installation directories.
+         Bug fixes:
+          The PreScheme compiler works again for the VM---in
+           1.1, there was a bug in the type inferencer related to
+           exactness.
+          A number of bugs in the REGEXPS structure were fixed
+           (many noted by James B Crigler).
+          The closed compilator for ERROR was buggy
+           (reported by Taylor Campbell).
+          A number of documentation bugs were fixed.
+          The assembler works again, at least rudimentarily.
+          The SPATIAL structure loads and works again.
+          Most of the code in scheme/misc (ANNOTATIONS, DOODL, SICP,
+           INTEGER-LENGTHS).
+	  SPAWN now returns the created thread, and the THREADS
+	   structure exports CURRENT-THREAD.  (As the 1.1 documentation
+	   already claimed.)
+          Floating-point numbers are now printed correctly.  (See
+           above.)
+          "make install" now installs scheme48write-barrier.h.
+          Two subtle GC bugs related to threads were fixed.
+
 05/07/04 (version 1.1)
 	 Additions
 	  Added Enum-sets (which are in big/enum-set.scm along with their struct).
