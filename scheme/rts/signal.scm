@@ -23,8 +23,8 @@
 
 ; Syntax errors
 
-(define (syntax-error . rest)  ; Must return a valid expression.
-  (signal-condition (make-condition 'syntax-error rest))
+(define (syntax-error message . rest)  ; Must return a valid expression.
+  (signal-condition (make-condition 'syntax-error (cons message rest)))
   ''syntax-error)
 
 
