@@ -77,19 +77,21 @@
 (define-structure srfi-7 (export)      ; defines a command
   (open scheme
 
-       ; for parsing programs
-       receiving
-       nondeterminism
-       (subset signals (error))
-
-       (subset package-commands-internal       (config-package))
-       ensures-loaded
-       (subset packages                        (note-structure-name!))
-
-       ; for defining the command
-       (subset command-processor               (define-user-command-syntax
-                                                user-command-environment))
-       (subset environments                    (environment-define!)))
+        ; for parsing programs
+	receiving
+	nondeterminism
+	(subset signals (error))
+	
+	(subset evaluation			(eval-from-file))
+	
+	(subset package-commands-internal	(config-package))
+	ensures-loaded
+	(subset packages			(note-structure-name!))
+	
+        ; for defining the command
+	(subset command-processor               (define-user-command-syntax
+						 user-command-environment))
+	(subset environments                    (environment-define!)))
 
   (begin
     (define available-srfis
