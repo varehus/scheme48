@@ -159,7 +159,8 @@
 			(if (vm-string? name)
 			    (write-string (extract-string name) out)
 			    (write-string "<invalid name>" out))
-			(write-char #\newline out))))
+			(write-char #\newline out)
+			(unspecific))))
 		*imported-bindings*)))))
 
 ;----------------
