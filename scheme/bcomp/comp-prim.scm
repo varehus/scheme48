@@ -635,9 +635,9 @@
 				       0              ; (high-byte 1) 
 				       1              ; (low-byte 1)
 				       #b10)
-			  (instruction (enum op stack-ref) 1)       ; irritants
+			  (instruction (enum op stack-ref) 2)       ; irritants
 			  (instruction (enum op push))
-			  (instruction (enum op stack-ref) 3)       ; message
+			  (instruction (enum op stack-ref) 2)       ; message
 			  cons-instruction
 			  (instruction (enum op push))
 			  ; (message . irritants) template irritants message
