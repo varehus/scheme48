@@ -2,7 +2,7 @@
 
 Recent changes to Scheme 48.
 
-10/20/04 (version 1.2)
+11/21/04 (version 1.2)
          Additions:
           The LU-DECOMPOSITIONS structure was added for good.
           The CONDVAR structure now exports CONDVAR?.
@@ -38,6 +38,13 @@ Recent changes to Scheme 48.
           "make install" now installs scheme48write-barrier.h.
           Two subtle GC bugs related to threads were fixed
            (reported by Jorgen Schaefer).
+	  Some arithmetic bugs were fixed (reported by Aubrey Jaffer).
+          A number of bugs related to the handling of I/O error were
+           fixed.
+	  The debugger now prints more information about the context
+	   of a VM exception.
+          A GC bug related to POSIX signals was fixed.
+          The POSIX-PROCESSES structure now exports SIGNAL? and SIGNAL=?.
 
 05/07/04 (version 1.1)
 	 Additions
