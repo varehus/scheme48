@@ -121,7 +121,6 @@
 	 (call-with-values (lambda () expression)
 			   (lambda formals body ...)))))))
 
-
 ; Defining Record Types
 ; SRFI-9 is a slight modification of DEFINE-RECORD-TYPE.
 
@@ -353,6 +352,8 @@
 	 (letrec ( (NAME (lambda VARIABLES . BODY)) ) NAME))
 	((rec NAME EXPRESSION)
 	 (letrec ( (NAME EXPRESSION) ) NAME))))))
+
+; args-fold: a program argument processor
 
 (define-interface srfi-37-interface
   (export args-fold
