@@ -414,6 +414,7 @@
 	    dump/restore
 	    dynamic-externals
 	    enum-case
+	    enum-sets
 	    extended-numbers
 	    extended-ports
 	    externals
