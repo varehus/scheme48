@@ -441,7 +441,6 @@
 	    receiving
 	    reduce
 	    search-trees
-	    sicp
 	    sockets
 	    sort
 	    sparse-vectors
