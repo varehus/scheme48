@@ -124,15 +124,11 @@ s48_extended_vm (long key, s48_value value)
     set_float_arg(value, 1, atof(str));
     EXT_RETURN(S48_UNSPECIFIC);}
   FLOP2(8) {			/* float->string */
-    size_t len;
+    extern size_t s48_double_to_string(char *buf, double v);
     char *str = get_string_arg(value,1);
+    size_t len;
     get_float_arg(value, 0, x);
-    sprintf(str, "%g", x);
-    len = strlen(str);
-    if (len > (size_t) S48_UNSAFE_STRING_LENGTH(get_arg(value,1)))
-      /* unlikely but catastrophic */
-      fprintf(stderr, "printing float: output too long: %s\n",
-	      str);
+    len = s48_double_to_string(str, x);
     EXT_RETURN(S48_UNSAFE_ENTER_FIXNUM(len));}
 
     /* exp log sin cos tan asin acos atan1 atan2 sqrt */
