@@ -72,8 +72,8 @@
 
 (define (find-and-call-interrupt-handler)
   (let* ((pending-interrupt (get-highest-priority-interrupt!))
-	 (arg-count (push-interrupt-args pending-interrupt))
-	 (handlers (shared-ref *interrupt-handlers*)))
+	 (handlers (shared-ref *interrupt-handlers*))
+	 (arg-count (push-interrupt-args pending-interrupt)))
     (if (not (vm-vector? handlers))
 	(error "interrupt handler is not a vector"))
     (set! *val* (vm-vector-ref handlers pending-interrupt))
@@ -88,6 +88,7 @@
 ;  for use by code profilers.
 ; For gc interrupts we push the list of things to be finalized.
 ; For i/o-completion we push the channel and its status.
+; For i/o-error we push the channel and the error code.
 
 (define (push-interrupt-args pending-interrupt)
   (cond ((eq? pending-interrupt (enum interrupt alarm))
@@ -101,13 +102,15 @@
 	 (push (enter-fixnum *enabled-interrupts*))
 	 2)
 	((eq? pending-interrupt (enum interrupt i/o-completion))
+	 ;; we don't know which one it is for each individual channel
 	 (let ((channel (dequeue-channel!)))
 	   (if (not (channel-queue-empty?))
 	       (note-interrupt! (enum interrupt i/o-completion)))
 	   (push channel)
+	   (push (channel-error? channel))
 	   (push (channel-os-status channel))
 	   (push (enter-fixnum *enabled-interrupts*))
-	   3))
+	   4))
 	((eq? pending-interrupt (enum interrupt os-signal))
 	 (push (enter-fixnum (os-signal-ring-remove!)))
 	 (if (os-signal-ring-ready?)
@@ -350,7 +353,10 @@
 	((eq? event (enum events keyboard-interrupt-event))
 	 (interrupt-bit (enum interrupt keyboard)))
 	((eq? event (enum events io-completion-event))
-	 (enqueue-channel! channel status)
+	 (enqueue-channel! channel status false)
+	 (interrupt-bit (enum interrupt i/o-completion)))
+	((eq? event (enum events io-error-event))
+	 (enqueue-channel! channel status true)
 	 (interrupt-bit (enum interrupt i/o-completion)))
 	((eq? event (enum events os-signal-event))
 	 (interrupt-bit (enum interrupt os-signal)))

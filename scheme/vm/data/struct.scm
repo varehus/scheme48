@@ -38,7 +38,13 @@
    (channel-close-silently? set-channel-close-silently?!))
   ;; none of these are visible to the RTS
   (channel-next      set-channel-next!)
-  (channel-os-status set-channel-os-status!))
+  ;; this is
+  ;; false - if there's nothing going on
+  ;; true - if there's an operation pending
+  ;; the number of bytes transferred - if error? (below) is false
+  ;; the error code - if error? (below) is true
+  (channel-os-status set-channel-os-status!)
+  (channel-error?    set-channel-error?!))
 
 ; Vectors and so on
 

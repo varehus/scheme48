@@ -81,6 +81,7 @@
 	  make-template
 	  make-weak-pointer
 	  memory-status			;interrupts
+	  os-error-message
 	  record
 	  record-length
 	  record-ref
@@ -555,9 +556,11 @@
 	  channel-maybe-commit-and-close
 	  channel-write
 
+	  i/o-error-status? i/o-error-status-condition
+
 	  initialize-channel-i/o!       ;scheduler
 	  waiting-for-i/o?              ;scheduler
-	  abort-unwanted-i/o!		;scheduler
+	  abort-unwanted-reads!		;scheduler
 
 	  ; call this with interrupts disabled
 	  wait-for-channel))		;big/socket.scm
@@ -606,6 +609,7 @@
 	  maybe-commit-and-block
 	  maybe-commit-and-block-on-queue
 	  maybe-commit-and-make-ready
+	  maybe-commit-no-interrupts
 	  spawn-on-scheduler spawn-on-root
 	  wait
 	  upcall propogate-upcall

@@ -127,7 +127,9 @@
 			       (get-error-string status key))
 	      (goto return
 		    (cond (eof? eof-object)
-			  (pending? false)
+			  (pending?
+			   (set-channel-os-status! channel true)
+			   false)
 			  (else
 			   (enter-fixnum got))))))
 	(raise-exception wrong-type-argument 0
@@ -162,7 +164,9 @@
 			       (get-error-string status key))
 	      (goto return
 		    (if pending?
-			false
+			(begin
+			  (set-channel-os-status! channel true)
+			  false)
 			(enter-fixnum got)))))
 	(raise-exception wrong-type-argument 0
 			 channel
@@ -197,7 +201,7 @@
 
 ; Copying error strings into the heap.
 
-(define max-error-string-length 256)
+(define max-error-string-length 512)
 
 (define error-string-size (vm-string-size max-error-string-length))
 
@@ -302,6 +306,11 @@
 		(else
 		 (loop (vm-cdr env)))))
 	(error "current thread is not a record"))))
+
+(define-consing-primitive os-error-message (fixnum->)
+  (lambda (ignore) error-string-size)
+  (lambda (status key)
+    (goto return (get-error-string status key))))
 
 ;----------------
 ; A poor man's WRITE for use in debugging.
