@@ -46,7 +46,7 @@
 
 (define-c-generator string-length #t
   (lambda (call port indent)
-    (format port "strlen(")
+    (format port "strlen((char *) ")
     (c-value (call-arg call 0) port)
     (format port ")")))
 
@@ -77,7 +77,8 @@
 			   port)))
 
 (define (generate-c-record-ref record type field port)
-  (let ((field (get-record-type-field (literal-value type) (literal-value field))))
+  (let ((field (get-record-type-field (literal-value type)
+				      (literal-value field))))
     (c-value record port)
     (display "->" port)
     (write-c-identifier (record-field-name field) port)))

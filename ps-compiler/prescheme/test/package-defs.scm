@@ -47,8 +47,8 @@
   (open prescheme)
   (files hoist))
 
-(define-structures ((record (export port->stream stream-read-char)))
-  (open prescheme)
+(define-structures ((record (export init cons member? reverse!)))
+  (open prescheme ps-record-types)
   (files record))
 
 (define-structures ((buffer (export port->stream stream-read-char)))

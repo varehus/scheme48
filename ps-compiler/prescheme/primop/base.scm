@@ -130,6 +130,10 @@
   (lambda (call) type/boolean)
   default-simplifier)
 
+(define-scheme-primop null-pointer #f
+  (lambda (call) type/boolean)
+  default-simplifier)
+
 (define-scheme-primop eq? #f
   (lambda (call) type/boolean)
   default-simplifier) ; should have a simplifier

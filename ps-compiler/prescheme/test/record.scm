@@ -1,38 +1,36 @@
 
 
-(define-record-type stream make-stream
-  (port   port  stream-port   set-stream-port!)
-  (buffer int32 stream-buffer set-stream-buffer!)
-  (size   int32 stream-size   set-stream-size!)
-  (loc    int32 stream-loc    set-stream-loc!)
-  (limit  int32 stream-limit  set-stream-limit!))
+(define-record-type pair :pair
+  (cons car cdr)
+  (car int32 car)
+  (cdr pair cdr set-cdr!))
 
-(define buffer-size 1024)
+(define null (unspecific))
 
-(define (port->stream port)
-  (let ((buffer (allocate-memory buffer-size))
-	(stream (make-stream)))
-    (set-stream-port!   stream port)
-    (set-stream-buffer! stream buffer)
-    (set-stream-size!   stream buffer-size)
-    (set-stream-loc!    stream buffer)
-    (set-stream-limit!  stream buffer)
-    buffer))
+(define (null? x)
+  (eq? x null))
 
-(define (stream-read-char stream)
-  (let ((loc (stream-loc stream)))
-    (cond ((< loc (stream-limit stream))
-	   (let ((ch (unsigned-byte-ref loc)))
-	     (set-stream-loc! stream (+ 1 (stream-loc stream)))
-	     ch))
+(define (init)
+  (set! null (cons 0 null)))
+
+(define (member? list x)
+  (let loop ((list list))
+    (cond ((null? list)
+	   #f)
+	  ((= x (car list))
+	   #t)
 	  (else
-	   (let* ((buffer (stream-buffer stream))
-		  (count (read-block (stream-port stream)
-				     buffer
-				     (stream-size stream))))
-	     (cond ((= count 0)   ; EOF
-		    0)
-		   (else
-		    (set-stream-loc! stream (+ buffer 1))
-		    (set-stream-limit! stream (+ buffer count))
-		    (unsigned-byte-ref buffer))))))))
+	   (loop (cdr list))))))
+
+(define (reverse! list)
+  (if (or (null? list)
+	  (null? (cdr list)))
+      list
+      (let loop ((list list) (prev null))
+	(let ((next (cdr list)))
+	  (set-cdr! list prev)
+	  (if (null? next)
+	      list
+	      (loop next list))))))
+
+
