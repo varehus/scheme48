@@ -8,13 +8,27 @@
 ; The placement of INITIALIZE-RECORDS! is questionable.  Important parts
 ; of the system are not in place when it is run.
 
-(define (usual-resumer entry-point)
+(define (make-usual-resumer warn-about-undefined-imported-bindings? entry-point)
   (lambda (resume-arg in out error records)
     (initialize-rts in out error
      (lambda ()
+       (run-initialization-thunks)
        (initialize-records! records)
+       (if warn-about-undefined-imported-bindings?
+	   (warn-about-undefined-imported-bindings))
        (entry-point (vector->list resume-arg))))))
-       
+
+(define (usual-resumer entry-point)
+  (make-usual-resumer #t entry-point))
+
+(define (warn-about-undefined-imported-bindings)
+  (let ((undefined-bindings (find-undefined-imported-bindings)))
+    (do ((size (vector-length undefined-bindings))
+	 (i 0 (+ 1 i)))
+	((= i size))
+      (debug-message "undefined imported binding "
+		     (shared-binding-name (vector-ref undefined-bindings i))))))
+
 (define (initialize-rts in out error thunk)
   (initialize-session-data!)
   (initialize-dynamic-state!)
@@ -32,6 +46,22 @@
 		  (root-scheduler thunk
 				  200           ; thread quantum, in msec
 				  300)))))))))) ; port-flushing quantum
+
+; This is primarily for LOAD-DYNAMIC-EXTERNALS; we don't want to
+; refer to it directly here, because that would increase the size of
+; the image by 100k.
+
+; Use this with care: no efforts are being made to remove duplicates.
+
+(define *initialization-thunks* '())
+
+(define (add-initialization-thunk! thunk)
+  (set! *initialization-thunks*
+	(cons thunk *initialization-thunks*)))
+
+(define (run-initialization-thunks)
+  (for-each (lambda (thunk) (thunk))
+	    *initialization-thunks*))
 
 ; Add the full/empty buffer handlers.
 

@@ -4,7 +4,7 @@
   (export adjoin-bits low-bits high-bits unsigned-high-bits
 	  assert
 	  vector+length-fill!
-	  natural-for-each
+	  natural-for-each natural-for-each-while
 
 	  error?
 	  write-error-string write-error-integer write-error-newline
@@ -78,6 +78,8 @@
   (export s48-available
 	  s48-heap-size
 
+	  s48-gather-objects
+
 	  s48-find-all
 	  s48-find-all-records
 
@@ -143,7 +145,6 @@
 	  s48-resetup-external-exception
 
 	  ; called on startup
-	  s48-warn-about-undefined-imported-bindings
 	  install-shared-bindings!+gc
 	  
 	  ; for writing images
@@ -203,7 +204,7 @@
 	  table-adder
 	  table-searcher
 	  table-remover
-	  table-walker
+	  table-walker table-while-walker
 	  table-tracer
 	  table-cleaner
 	  table-relocator
@@ -446,7 +447,6 @@
 	  s48-resetup-external-exception
 
 	  ; called on startup
-	  s48-warn-about-undefined-imported-bindings
 	  install-shared-bindings!+gc
 	  
 	  ; for writing images
@@ -611,9 +611,6 @@
 	  s48-channel-count
 	  s48-imported-bindings
 	  s48-exported-bindings
-
-	  ; called when resuming an image
-	  s48-warn-about-undefined-imported-bindings
 
 	  ; for C code that wants to manipulate channels
 	  s48-close-channel

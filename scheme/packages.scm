@@ -429,6 +429,7 @@
 	    inspector
 	    inspector-internal
 	    list-interfaces
+	    load-dynamic-externals
 	    locks
 	    lu-decompositions
 	    masks
@@ -441,6 +442,7 @@
 	    pp
 	    ;profile
 	    queues
+	    shared-objects
 	    time
 	    random
 	    receiving

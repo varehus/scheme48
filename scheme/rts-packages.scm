@@ -373,7 +373,9 @@
   (optimize auto-integrate)
   (files (rts condvar)))
 
-(define-structure usual-resumer (export usual-resumer)
+(define-structure usual-resumer (export usual-resumer
+					make-usual-resumer
+					add-initialization-thunk!)
   (open scheme-level-1
 	i/o		 ;initialize-i/o, etc.
 	channel-i/o      ;initialize-channel-i/o
@@ -383,6 +385,8 @@
 	exceptions	 ;initialize-exceptions!
 	interrupts	 ;initialize-interrupts!
 	records-internal ;initialize-records!
+	shared-bindings	 ;find-undefined-imported-bindings
+	debug-messages	 ;warn about undefined bindings 
 	threads-internal ;start threads
 	root-scheduler)  ;start a scheduler
   (files (rts init)))
