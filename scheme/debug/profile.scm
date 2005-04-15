@@ -10,8 +10,8 @@
 
 '
 (define-structure profiler (export profile)
-  (open scheme-level-2 handle exception ;interrupts
-	architecture continuation signals condition template
+  (open scheme-level-2 handle vm-exception ;interrupts
+	architecture continuation simple-signals condition template
 	table structure-refs debug-data sort
 	clock) ;schedule-interrupt
   (files (misc profile)))

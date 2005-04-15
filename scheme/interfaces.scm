@@ -427,8 +427,8 @@
 	  same-type?	 &same-type?
 	  add-method!	 &add-method!
 	  set-final-method!
-	  make-method-table         ;rts/exception.scm
-	  method-table-get-perform  ;rts/exception.scm
+	  make-method-table
+	  method-table-get-perform
 	  make-simple-type
 	  ;; Hooks for DOODL or other future extension
 	  :simple-type :method-info :method-table :singleton
@@ -478,19 +478,20 @@
 (define-interface handle-interface
   (export ignore-errors report-errors-as-warnings with-handler))
 
-(define-interface conditions-interface
+(define-interface simple-conditions-interface
   (export define-condition-type
 	  condition-predicate
-	  condition-stuff condition-type
+	  decode-condition condition-stuff condition-type
+	  define-condition-decoder
 	  error? warning? note? syntax-error? call-error? read-error?
 	  interrupt?
 
 	  ;; Do these belong here?... not really.
-	  exception-arguments
-	  exception-reason
-	  exception-opcode
-	  exception?
-	  make-exception
+	  vm-exception-arguments
+	  vm-exception-reason
+	  vm-exception-opcode
+	  vm-exception?
+	  make-vm-exception
 
 	  i/o-error?
 	  i/o-error-status
@@ -649,11 +650,19 @@
 	  delete-from-queue! on-queue?))
 
 (define-interface exceptions-interface
-  (export define-exception-handler
-	  initialize-exceptions!
+  (export with-exception-handler
+	  raise
+	  (guard :syntax)))
+
+(define-interface exceptions-internal-interface
+  (export initialize-exceptions!
+	  really-signal-condition))
+
+(define-interface vm-exceptions-interface
+  (export define-vm-exception-handler
+	  initialize-vm-exceptions!
 	  extend-opcode!
-	  signal-exception
-	  continuation-preview))	;env/debug.scm
+	  signal-vm-exception))
 
 (define-interface interrupts-interface
   (export initialize-interrupts!	;init.scm
@@ -726,8 +735,10 @@
 	  continuation?
 	  :continuation
 
-	  exception-continuation?
-	  exception-continuation-exception))
+	  vm-exception-continuation?
+	  vm-exception-continuation-exception
+
+	  continuation-preview)) ; env/debug.scm
 
 (define-interface templates-interface
   (export make-template

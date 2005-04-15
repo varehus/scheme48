@@ -41,10 +41,10 @@
 			     (features features-interface)
 			     (records records-interface)
 			     (record-types record-types-interface)
-			     (signals signals-interface))
+			     (simple-signals signals-interface))
 	   ;; Assumes use of FLATLOAD.  The implementations of these
 	   ;; structures will become available via some miracle, e.g.
-	   ;; a command ",open signals ... code-vectors" or an
+	   ;; a command ",open simple-signals ... code-vectors" or an
 	   ;; explicit LOAD of something.  Cf. the rule for
 	   ;; link/linker.image in the Makefile.
 	   )))
@@ -228,7 +228,7 @@
 	    code-vectors
 	    features
 	    records
-	    signals)
+	    simple-signals)
 	   :structure)))
 
 (define-interface low-structures-interface
@@ -240,7 +240,7 @@
 	    code-vectors
 	    features
 	    records
-	    signals
+	    simple-signals
 	    cells
 	    channels
 	    closures
@@ -285,11 +285,12 @@
 
 (define-interface run-time-internals-structures-interface
   (export ((channel-ports
-	    conditions
+	    simple-conditions
 	    continuations
 	    display-conditions
 	    ;; escapes
 	    exceptions
+	    exceptions-internal
 	    fluids-internal
 	    handle
 	    i/o
@@ -306,6 +307,7 @@
 	    root-scheduler
 	    session-data
 	    threads-internal
+	    vm-exceptions
 	    usual-resumer
 	    ;; silly
 	    ;; structure-refs
@@ -408,6 +410,7 @@
 	    callback
 	    command-levels
 	    command-processor
+	    conditions
 	    c-system-function
 	    debugging
 	    define-record-types
@@ -426,6 +429,7 @@
 	    finite-types
 	    floatnums
 	    formats
+	    i/o-conditions
 	    inspector
 	    inspector-internal
 	    list-interfaces
@@ -448,6 +452,7 @@
 	    receiving
 	    reduce
 	    search-trees
+	    signals
 	    sockets
 
 	    delete-neighbor-duplicates
@@ -507,7 +512,7 @@
 	    srfi-1 srfi-2 srfi-5 srfi-6 srfi-7 srfi-8 srfi-9
 	    srfi-11 srfi-13 srfi-14 srfi-16 srfi-17
 	    srfi-23 srfi-25 srfi-26 srfi-27 srfi-28
-	    srfi-31 srfi-37
+	    srfi-31 srfi-34 srfi-35 srfi-36 srfi-37
 	    srfi-42 srfi-45
 	    )
 	   :structure)

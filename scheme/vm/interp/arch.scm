@@ -5,7 +5,7 @@
 
 ;;;; Architecture description
 
-(define architecture-version "Vanilla 26")
+(define architecture-version "Vanilla 27")
 
 ; Things that the VM and the runtime system both need to know.
 

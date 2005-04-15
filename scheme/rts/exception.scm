@@ -1,84 +1,42 @@
 ; -*- Mode: Scheme; Syntax: Scheme; Package: Scheme; -*-
 ; Copyright (c) 1993-2004 by Richard Kelsey and Jonathan Rees. See file COPYING.
 
+;;;; Raising and handling of exceptions
 
-;;;; Raising and handling conditions
-
-; An exception is an unusual situation detected by the virtual machine.
-; A condition is a run-time system structure describing unusual situations,
-; including exceptions.
-
-; Usual exception handler vector.
-
-(define (define-exception-handler opcode proc)
-  (vector-set! exception-handlers opcode proc))
-
-(define (signal-exception opcode reason . args)
-  (really-signal-condition (make-exception opcode
-					   (if reason
-					       (enumerand->name reason exception)
-					       #f)
-					   args)))
-
-(define exception-handlers
-  (make-vector op-count signal-exception))
-
-; TRAP is the same as SIGNAL-CONDITION.
-
-(define-exception-handler (enum op trap)
-  (lambda (opcode reason arg)
-    (really-signal-condition arg)))
-
-; The time opcode sometimes needs a little help.
-
-(define-exception-handler (enum op time)
-  (lambda (opcode reason option arg0 . maybe-arg1)
-    (if (= reason (enum exception arithmetic-overflow))
-	(+ (* arg0 1000)		; seconds
-	   (car maybe-arg1))		; milliseconds
-	(apply signal-exception opcode reason option arg0 maybe-arg1))))
-
-; This is for generic arithmetic, mostly
-
-(define (extend-opcode! opcode make-handler)
-  (let* ((except (lambda args
-		   (apply signal-exception
-			  opcode
-			  #f   ; lost our reason
-			  args)))
-	 (handler (make-handler except)))
-    (define-exception-handler opcode
-      (lambda (opcode reason . args)
-	(apply handler args)))))
+; A condition is a run-time system structure describing an unusual situation.
 
 ; Raising and handling conditions.
-; (fluid $condition-handlers) is a cell containing a list of handler procedures.
+; (fluid $exception-handlers) is a cell containing a list of handler procedures.
 ; Each handler takes two arguments: the condition to be handled, and
 ; a thunk that can be called if the handler decides to decline handling
 ; the condition.  The continuation to a call to a handler is that
 ; of the call to signal-condition.
 
 (define (really-signal-condition condition)
-  (let loop ((hs (fluid-cell-ref $condition-handlers)))
-    ((car hs) condition (lambda () (loop (cdr hs))))))
+  (let loop ((hs (fluid-cell-ref $exception-handlers))
+	     (condition condition))
+    ((car hs) condition
+     (lambda maybe-condition
+       (if (null? maybe-condition)
+	   (loop (cdr hs) condition)
+	   (loop (cdr hs) (car maybe-condition)))))))
 
 (define (with-handler h thunk)
-  (let-fluid $condition-handlers
-      (make-cell (cons h (fluid-cell-ref $condition-handlers)))
+  (let-fluid $exception-handlers
+      (make-cell (cons h (fluid-cell-ref $exception-handlers)))
     thunk))
 
-(define $condition-handlers
+(define $exception-handlers
   (make-fluid (make-cell #f)))
 
 (define (initialize-exceptions! thunk)
   (call-with-current-continuation
     (lambda (k)
-      (fluid-cell-set! $condition-handlers
-		       (list (last-resort-condition-handler k)))
-      (set-exception-handlers! exception-handlers)
+      (fluid-cell-set! $exception-handlers
+		       (list (last-resort-exception-handler k)))
       (thunk))))
 
-(define (last-resort-condition-handler halt)
+(define (last-resort-exception-handler halt)
   (let ((interrupt/keyboard (enum interrupt keyboard))
 	(losing? #f))
     (lambda (condition punt)
@@ -99,12 +57,12 @@
 ; initial.debug to get some idea of what was going on.
 
 (define (report-utter-lossage condition c)
-  (cond ((exception? condition)
+  (cond ((vm-exception? condition)
 	 (debug-message "VM exception `"
-			(exception-reason condition)
+			(vm-exception-reason condition)
 			"' with no handler in place")
 	 (debug-message "opcode is: "
-			(enumerand->name (exception-opcode condition)
+			(enumerand->name (vm-exception-opcode condition)
 					 op)))
 	(else
 	 (apply debug-message
@@ -119,22 +77,6 @@
 				   " <- ")
 		    " <- "))
 	      (continuation-preview c))))
-
-(define (continuation-preview c)
-  (if (continuation? c)
-      (cons (cons (let ((template (continuation-template c)))
-		    (if template
-			(template-info template)
-			'?))
-		  (continuation-pc c))
-	    (continuation-preview (continuation-cont c)))
-      '()))
-
-; ERROR is a compiler primitive, but if it weren't, it could be
-; defined as follows:
-
-;(define (error message . irritants)
-;  (signal-condition (make-condition 'error (cons message irritants))))
 
 ; Run THUNK, returning either the value returned by THUNK or any error
 ; that occurs.
@@ -171,3 +113,79 @@
   (list 'location (location-id obj)))
 
 ; (put 'with-handler 'scheme-indent-hook 1)
+
+;; SRFI 34
+
+(define (with-exception-handler handler thunk)
+  (with-handler
+   (lambda (condition punt)
+     (handler condition))
+   thunk))
+
+;; no tail recursive call to the handler here
+(define (raise obj)
+  (let ((cell (make-cell (fluid-cell-ref $exception-handlers))))
+    (let-fluid
+     $exception-handlers cell
+     (lambda ()
+       (let loop ((handlers (fluid-cell-ref $exception-handlers))
+		  (obj obj))
+	 (cell-set! cell (cdr handlers))
+	 ((car handlers) obj
+	  (lambda maybe-obj
+	    (if (null? maybe-obj)
+		(loop (cdr handlers) obj)
+		(loop (cdr handlers) (car maybe-obj)))))
+	 (error "exception handler returned" (car handlers) obj))))))
+
+(define-syntax guard
+  (syntax-rules ()
+    ((guard (var clause ...) e1 e2 ...)
+     ((call-with-current-continuation
+       (lambda (guard-k)
+         (with-exception-handler
+          (lambda (condition)
+            ((call-with-current-continuation
+               (lambda (handler-k)
+                 (guard-k
+                  (lambda ()
+                    (let ((var condition))      ; clauses may SET! var
+                      (guard-aux (handler-k (lambda ()
+                                              (raise condition)))
+                                 clause ...))))))))
+          (lambda ()
+            (call-with-values
+             (lambda () e1 e2 ...)
+             (lambda args
+               (guard-k (lambda ()
+                          (apply values args)))))))))))))
+
+(define-syntax guard-aux
+  (syntax-rules (else =>)
+    ((guard-aux reraise (else result1 result2 ...))
+     (begin result1 result2 ...))
+    ((guard-aux reraise (test => result))
+     (let ((temp test))
+       (if temp 
+           (result temp)
+           reraise)))
+    ((guard-aux reraise (test => result) clause1 clause2 ...)
+     (let ((temp test))
+       (if temp
+           (result temp)
+           (guard-aux reraise clause1 clause2 ...))))
+    ((guard-aux reraise (test))
+     test)
+    ((guard-aux reraise (test) clause1 clause2 ...)
+     (let ((temp test))
+       (if temp
+           temp
+           (guard-aux reraise clause1 clause2 ...))))
+    ((guard-aux reraise (test result1 result2 ...))
+     (if test
+         (begin result1 result2 ...)
+         reraise))
+    ((guard-aux reraise (test result1 result2 ...) clause1 clause2 ...)
+     (if test
+         (begin result1 result2 ...)
+         (guard-aux reraise clause1 clause2 ...)))))
