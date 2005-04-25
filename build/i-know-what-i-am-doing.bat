@@ -1,6 +1,6 @@
 @echo off
 
-set runnable=%~1
+set runnable="%~1"
 
 cd ps-compiler
 echo ,batch > i-know-what-i-am-doing.input
