@@ -51,6 +51,10 @@ Recent changes to Scheme 48.
             the empty string corretly was fixed.
           A bug in the implementation of STRING-CONTAINS from SRFI-13
             was fixed.
+          A bug in the implementation of :WHILE in SRFI-42 was fixed
+            (submitted by Sebastian Egner).
+          Bugs in the implementations of ANGLE and MAGNITUDE were
+            fixed.
           An obscure bug in the implementation of APPLY (which was
             triggered by certain instances of (apply apply ...) )
             was fixed.
