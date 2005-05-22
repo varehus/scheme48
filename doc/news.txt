@@ -44,20 +44,23 @@ Recent changes to Scheme 48.
 	   non-constant shift widths.
 	  Logical right shifts in PreScheme work now
            (reported by Taylor Campbell).
-          A bug in TERMINATE-THREAD! was fixed.
+          A bug in TERMINATE-THREAD! was fixed
            (reported by Taylor Campbell).
           A bug in the implementation of ,exit-when-done was fixed.
           A bug in the regexp-matching code that prevented matching
-            the empty string corretly was fixed.
+           the empty string corretly was fixed.
           A bug in the implementation of STRING-CONTAINS from SRFI-13
-            was fixed.
+           was fixed.
           A bug in the implementation of :WHILE in SRFI-42 was fixed
-            (submitted by Sebastian Egner).
+           (submitted by Sebastian Egner).
           Bugs in the implementations of ANGLE and MAGNITUDE were
-            fixed.
+           fixed.
           An obscure bug in the implementation of APPLY (which was
-            triggered by certain instances of (apply apply ...) )
-            was fixed.
+           triggered by certain instances of (apply apply ...) )
+           was fixed.
+	  For a degenerate case of ITERATE, the code was made to
+	   conform the documentation
+	   (reported by Taylor Campbell).
           Various miscellaneous fixes.
 
 12/05/04 (version 1.2)
