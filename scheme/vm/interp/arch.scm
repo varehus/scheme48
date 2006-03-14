@@ -5,7 +5,7 @@
 
 ;;;; Architecture description
 
-(define architecture-version "Vanilla 27")
+(define architecture-version "Vanilla 28")
 
 ; Things that the VM and the runtime system both need to know.
 
@@ -179,6 +179,8 @@
   ; If the byte = 0 then do not log in the current proposal
   (stored-object-indexed-ref  stob byte 2)	; vector + offset
   (stored-object-indexed-set! stob byte 3)	; vector + offset + value
+
+  (make-double)
 
   (make-byte-vector 2)
   (byte-vector-length 1)
