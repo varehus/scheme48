@@ -5,7 +5,7 @@
 
 ;;;; Architecture description
 
-(define architecture-version "Vanilla 28")
+(define architecture-version "Vanilla 29")
 
 ; Things that the VM and the runtime system both need to know.
 
@@ -482,7 +482,6 @@
    weak-pointer
    shared-binding
    unused-d-header1
-   unused-d-header2
 
    ;; B-vector types (not traced by GC)
    string        ; = least b-vector type
