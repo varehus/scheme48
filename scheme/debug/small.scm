@@ -47,7 +47,7 @@
 	     channel
 	     #f		; lock
 	     #f #f	; input stuff
-	     (make-code-vector buffer-size 0)
+	     (make-byte-vector buffer-size 0)
 	     0))
 
 (define (input-channel->port channel)
@@ -58,7 +58,7 @@
 						    open-for-input)))
 	     channel
 	     #f		; lock
-	     (make-code-vector buffer-size 0)
+	     (make-byte-vector buffer-size 0)
 	     0
 	     0
 	     #f #f))  ; output stuff
@@ -138,7 +138,7 @@
 (define (fill-buffer port)
   (let ((got (channel-read (port-in-buffer port)
 			   0
-			   (code-vector-length (port-in-buffer port))
+			   (byte-vector-length (port-in-buffer port))
 			   (port-data port))))
     (cond ((= got 0)
 	   (fill-buffer port))
