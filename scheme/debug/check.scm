@@ -51,6 +51,7 @@
 (define-structure foo (export)
   (open scheme testing
 	;assembler
+	byte-vectors
 	ports
 	queues
 	random
