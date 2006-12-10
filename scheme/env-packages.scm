@@ -317,23 +317,55 @@
         architecture)   ;(enum op global)
   (files (env shadow)))     ;Exception handler to support package system
 
+(define-interface parse-bytecode-interface
+  (export parse-template
+          parse-template-code
+          parse-instruction
+          parse-protocol
+          with-template
+          make-attribution
+          make-opcode-table
+          opcode-table-set!
+          protocol-protocol protocol-nargs n-ary-protocol? 
+          protocol-cwv-tailcall? call-with-values-protocol-target
+          env-data? env-data-total-count env-data-frame-offsets
+          env-data-maybe-template-index env-data-closure-offsets 
+          env-data-env-offsets
+          cont-data? cont-data-length cont-data-mask-bytes cont-data-pc
+          cont-data-gc-mask-size cont-data-depth))
+          
+(define-structure parse-bytecode parse-bytecode-interface
+  (open scheme
+        templates
+        code-vectors byte-vectors
+        architecture
+        enumerated
+        signals
+        fluids
+        closures
+        debug-data
+        (subset disclosers (template-debug-data))
+        continuations
+        define-record-types)
+  (files (env parse-bytecode)))
 
 ; Disassembler
 
 (define-structures ((disassembler
 		       (export disassemble write-instruction))
 		    (disassemble-commands disassemble-commands-interface))
-  (open scheme-level-2
+    (open scheme-level-2
         command-processor       ; define-command
 	command-state		; focus-object
 	disclosers              ; template-name
         enumerated              ; enumerand->name
         disclosers              ; location-name
+        parse-bytecode
 	evaluation		; eval
         templates
         continuations
         locations
-        code-vectors
+        define-record-types
 	bitwise
         closures
         architecture
