@@ -200,11 +200,12 @@
 	      (let ((var (bound-to-variable proc)))
 		(if (not var)
 		    (bug "known procedure has no variable ~S" proc))
-		(format #t "Removing unused procedure: ~S~%"
-			(variable-name var)) ; would LAMBDA-NAME be better?
-		(mark-changed (node-parent proc))
-		(detach-bound-value var proc)
-		(erase proc)))
+		(format #t "Removing unused procedure: ~S_~S~%"
+			(variable-name var) (variable-id var))
+		(let ((parent (node-parent proc)))
+		  (mark-changed proc)
+		  (detach-bound-value var proc)
+		  (erase proc))))
 	    procs))
 
 ;----------------
