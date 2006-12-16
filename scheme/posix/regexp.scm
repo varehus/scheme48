@@ -116,18 +116,25 @@
 ; of SUBMATCHES?.
 
 (define (regexp-match regexp string start submatches? starts-line? ends-line?)
-  (if (and (regexp? regexp)
-	   (string? string))
-      (call-imported-binding posix-regexp-match
-			     (regexp-compiled regexp)
-			     string
-			     start
-			     submatches?
-			     starts-line?
-			     ends-line?)
+  (cond
+   ((not (and (regexp? regexp)
+	      (string? string)))
       (call-error "invalid argument"
 		  regexp-match
-		  regexp string start starts-line? ends-line?)))
+		  regexp string start starts-line? ends-line?))
+   ((and submatches?
+	 (not (regexp-submatches? regexp)))
+    (call-error "regexp not compiled for submatches"
+		regexp-match
+		  regexp string start starts-line? ends-line?))
+   (else
+    (call-imported-binding posix-regexp-match
+			   (regexp-compiled regexp)
+			   string
+			   start
+			   submatches?
+			   starts-line?
+			   ends-line?))))
   
 ; These are made by the C code.  The SUBMATCHES field is not used by us,
 ; but is used by the functional interface.
