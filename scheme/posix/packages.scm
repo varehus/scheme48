@@ -92,7 +92,8 @@
 	signals			;call-error
 	posix-file-options
 	channel-i/o
-	channel-ports)
+	channel-ports
+	os-strings)
   (for-syntax (open scheme bitwise))
   (files dir))
 
@@ -116,8 +117,8 @@
 	  get-groups
 	  get-login-name
 
-	  lookup-environment-variable
-	  environment-alist
+	  lookup-environment-variable  lookup-environment-variable->string
+	  environment-alist environment-alist-as-strings
 	  ))
 
 (define-interface posix-platform-names-interface
@@ -127,6 +128,7 @@
 (define-structures ((posix-process-data posix-process-data-interface)
 		    (posix-platform-names posix-platform-names-interface))
   (open scheme define-record-types external-calls
+	os-strings
 	interrupts
 	posix-processes posix-users posix-time) ; we need these to be loaded
   (files proc-env))
@@ -187,7 +189,8 @@
 	root-scheduler		;scheme-exit-now
 	channel-ports		;force-channel-output-ports!
 	interrupts		;set-interrupt-handler!
-	architecture)		;interrupts enum
+	architecture		;interrupts enum
+	os-strings)
   (files proc
 	 signal))
 
@@ -224,6 +227,7 @@
 	util
 	posix-file-options
 	ports			;port?
+	os-strings
 	architecture
 	enum-case)
   (files io))
@@ -244,7 +248,8 @@
 		    (posix-regexps-internal (export make-match)))
   (open scheme define-record-types finite-types external-calls
 	(subset big-util (string->immutable-string))
-	signals)
+	signals
+	os-strings text-codecs)
   (files regexp))
 
 (define-interface regexps-interface
@@ -289,7 +294,7 @@
 
 (define-structures ((regexps regexps-interface)
 		    (regexps-internal regexps-internal-interface))
-  (open scheme define-record-types mvlet ascii signals
+  (open scheme define-record-types mvlet ascii unicode signals
 	bitwise bigbit
 	reduce
 	(modify posix-regexps (rename (make-regexp make-posix-regexp)))

@@ -63,24 +63,32 @@ include $(srcdir)/build/filenames.make
 # or Pseudoscheme.  (It has also been made to run in Scheme->C.)  It
 # doesn't matter a whole lot which Scheme you use as long as it's not
 # broken or unavailable.  The two best choices are:
+#
 # 1. As below.
 #    These settings requires you to already have a $(RUNNABLE)
 #    command.  This is desirable if you are making changes to the
 #    system that might break scheme48vm and/or scheme48.image.  But it
 #    requires you to have squirreled away a previous working version
-#    of scheme48.
+#    of scheme48.  The settings assume a pre-Unicode version; if you
+#    want to use an installed Unicode-capable Scheme 48 (1.4 or later),
+#    you need to use this setting:
+#    LINKER_WRITEBYTE = ,open (subset i/o (write-byte))
+#
 # 2. LINKER_VM = ./$(VM) $(BIG_HEAP)
 #    LINKER_RUNNABLE = $(LINKER_VM) -i $(IMAGE)
+#    LINKER_WRITEBYTE = ,open (subset i/o (write-byte))
 #    This builds the linker on the scheme48vm and scheme48.image
 #    that are in the current directory.
 
-BIG_HEAP = -h 6000000
+BIG_HEAP = -h 8000000
 LINKER_VM = $(RUNNABLE) $(BIG_HEAP)
 LINKER_RUNNABLE = $(LINKER_VM)
+LINKER_WRITEBYTE = ,load scheme/link/write-byte.scm
 START_LINKER = echo ',batch';					\
 	       echo ',bench on';				\
 	       echo ',open signals handle features';		\
 	       echo ',open bitwise ascii code-vectors';		\
+	       echo '$(LINKER_WRITEBYTE)';			\
 	       echo ',open cells record-types';			\
 	       echo ',load $(linker-files)';			\
 	       echo ',load scheme/alt/init-defpackage.scm'
@@ -518,7 +526,7 @@ link/linker-in-lucid: build/lucid-script.lisp $(linker-files) \
 # Scheme, the byte-code compiler, and a minimal command processor, but
 # no debugging environment to speak of.
 
-$(INITIAL): $(CONFIG_FILES) build/initial.scm $(initial-files)
+$(INITIAL): $(CONFIG_FILES) build/initial.scm $(initial-files) $(linker-files)
 	cd $(srcdir) &&							\
 	($(START_LINKER);						\
 		echo '(load-configuration "scheme/interfaces.scm")';	\
@@ -536,6 +544,7 @@ LOAD_DEBUG = \
 	 $(START_LINKER); \
 	 echo \(load-configuration \"scheme/interfaces.scm\"\); \
 	 echo \(load-configuration \"scheme/packages.scm\"\); \
+	 echo \(load-configuration \"scheme/vm/shared-interfaces.scm\"\); \
 	 echo \(flatload debug-structures\)
 
 scheme/debug/tiny.image: scheme/debug/tiny-packages.scm \
@@ -557,7 +566,7 @@ scheme/debug/low-test.image: scheme/debug/low-test-packages.scm \
 scheme/debug/little.image: $(CONFIG_FILES) scheme/debug-packages.scm
 	cd $(srcdir) &&					\
 	($(LOAD_DEBUG); echo \(link-little-system\))	\
-	| time $(LINKER_RUNNABLE)
+	| $(LINKER_RUNNABLE)
 
 scheme/debug/mini.image: $(CONFIG_FILES)
 	cd $(srcdir) &&					\
@@ -593,6 +602,25 @@ scheme/debug/mini1.image: $(VM) scheme/debug/mini.image
 			   \"foo\")" \
 	| ./$(VM) -i scheme/debug/mini.image -a batch
 
+
+# --------------------
+# Generate unicode-info.scm, srfi-14-base-char-set.scm, and unicode-normalization-info
+# from UnicodeData.txt
+# Get fresh UnicodeData.txt from http://www.unicode.org.
+
+scheme/rts/syntax-info.scm: build/UnicodeData.txt			\
+	build/PropList.txt						\
+	build/SpecialCasing.txt						\
+	build/CaseFolding.txt						\
+	build/CompositionExclusions.txt					\
+	scheme/link/unicode-data.scm 					\
+	scheme/env/unicode-category.scm					\
+	scheme/big/compact-table.scm
+	cd $(srcdir) &&							\
+		(echo ',batch';							\
+		echo ',config ,load scheme/link/unicode-data-packages.scm';	\
+		echo ",in unicode-data (create-unicode-tables \"build/UnicodeData.txt\" \"build/PropList.txt\" \"build/SpecialCasing.txt\" \"build/CaseFolding.txt\" \"build/CompositionExclusions.txt\" \"scheme/env/unicode-info.scm\" \"scheme/rts/syntax-info.scm\" \"scheme/big/unicode-normalization-info.scm\" \"scheme/srfi/srfi-14-base-char-sets.scm\")"		\
+	) | $(RUNNABLE) -h 6000000
 
 # --------------------
 # Generate scheme48.h from VM sources

@@ -35,7 +35,6 @@
 	  vector? make-vector vector-length vector-ref vector-set!
 
 	  ;; Unnecessarily primitive
-	  read-char peek-char write-char
 	  string=?
 	  vector
 	  assq
@@ -55,7 +54,7 @@
 (define-interface primitives-interface
   (export add-finalizer!
 	  call-external-value
-	  channel-buffer-size
+	  channel-parameter
 	  checked-record-ref
 	  checked-record-set!
 	  collect			;,collect command
@@ -64,6 +63,7 @@
 	  continuation-set!
 	  continuation?
 	  copy-bytes!
+	  copy-string-chars!
 	  current-thread		;fluids threads
 	  double?
 	  eof-object                    ;i/o-internal re-exports this
@@ -83,6 +83,10 @@
 	  make-weak-pointer
 	  memory-status			;interrupts
 	  os-error-message
+	  peek-byte
+	  peek-char
+	  read-byte
+	  read-char
 	  record
 	  record-length
 	  record-ref
@@ -97,6 +101,7 @@
 	  set-interrupt-handlers!	;interrupts
 	  set-session-data!		;channels
 	  string-hash
+	  system-parameter
 	  template-length
 	  template-ref
 	  template-set!
@@ -106,7 +111,11 @@
 	  vm-extension
 	  wait
 	  weak-pointer-ref
-	  weak-pointer?))
+	  weak-pointer?
+	  write-byte
+	  write-char
+	  encode-char
+	  decode-char))
 
 (define-interface bitwise-interface
   (export arithmetic-shift
@@ -176,7 +185,6 @@
 	  channel-ready?
 	  channel-maybe-read
 	  channel-maybe-write
-	  channel-buffer-size
 	  channel-abort
 
 	  open-channels-list))
@@ -185,6 +193,8 @@
   (export port?
 	  make-port
 	  port-handler
+	  port-text-codec-spec set-port-text-codec-spec!
+	  port-crlf?        set-port-crlf?!
 	  port-buffer       
 
 	  port-lock         set-port-lock!
@@ -192,12 +202,15 @@
 	  port-data         set-port-data!
 	  port-index        set-port-index!
 	  port-limit        set-port-limit!
+	  port-pending-cr?  set-port-pending-cr?!
 	  port-pending-eof? set-port-pending-eof?!
 
 	  provisional-port-status provisional-set-port-status!
 	  provisional-port-index  provisional-set-port-index!
 	  provisional-port-limit  provisional-set-port-limit!
 	  provisional-port-lock   provisional-set-port-lock!
+	  provisional-port-pending-cr?
+	  provisional-set-port-pending-cr?!
 	  provisional-port-pending-eof?
 	  provisional-set-port-pending-eof?!))
 
@@ -307,6 +320,11 @@
 	  char->ascii
 	  ascii-limit
 	  ascii-whitespaces))
+
+(define-interface unicode-interface
+  (export scalar-value->char
+	  char->scalar-value
+	  scalar-value?))
 
 ; Level 1: The rest of Scheme except for I/O.
 
@@ -500,7 +518,14 @@
 	  i/o-error-message
 	  i/o-error-operation
 	  i/o-error-arguments
-	  make-i/o-error))
+	  make-i/o-error
+
+	  decoding-error?
+	  decoding-error-encoding-name
+	  decoding-error-message
+	  decoding-error-bytes
+	  decoding-error-start
+	  make-decoding-error))
 
 (define-interface wind-interface
   (export call-with-current-continuation
@@ -510,7 +535,10 @@
   (export current-input-port current-output-port
 	  close-output-port close-input-port
 
+	  read-byte peek-byte write-byte byte-ready?
+	  read-char peek-char
 	  char-ready?
+	  write-char
 	  read-block write-block
 	  newline
 	  write-string			;write.scm
@@ -518,11 +546,61 @@
 	  current-error-port
 	  current-noise-port
 	  force-output			;xport.scm
+	  port-text-codec set-port-text-codec!
 	  output-port-ready?
 	  input-port?
 	  output-port?
 	  silently
 	  make-null-output-port))
+
+(define-interface text-codecs-interface
+  (export spec->text-codec text-codec->spec
+	  text-codec? make-text-codec
+	  text-codec-names
+	  text-codec-decode-char-proc
+	  text-codec-encode-char-proc
+
+	  (define-text-codec :syntax)
+	  find-text-codec
+
+	  null-text-codec
+	  us-ascii-codec
+	  latin-1-codec
+	  utf-8-codec
+	  utf-16le-codec utf-16be-codec
+	  utf-32le-codec utf-32be-codec))
+
+(define-interface encodings-interface
+  (export char-encoding-length
+	  string-encoding-length
+	  encode-char
+	  encode-string
+	  string->bytes-n
+	  string->bytes
+	  bytes-string-size
+	  decode-char
+	  decode-string
+	  bytes->string bytes->string-n
+	  
+	  char-encoding-length/utf-8
+	  string-encoding-length/utf-8
+	  encode-char/utf-8
+	  encode-string/utf-8
+	  string->utf-8-n
+	  string->utf-8
+	  bytes-string-size/utf-8
+	  decode-char/utf-8
+	  decode-string/utf-8
+	  utf-8->string utf-8->string-n
+
+	  (encoding-status :enumeration)
+	  (decoding-status :enumeration)))
+
+(define-interface os-strings-interface
+  (export os-string?
+	  string->os-string byte-vector->os-string x->os-string
+	  os-string->string os-string->byte-vector
+	  call-with-os-string-text-codec))
 
 (define-interface i/o-internal-interface
   (export input-port-option		;read.scm
@@ -533,12 +611,17 @@
 
 	  disclose-port
 
-	  make-buffered-input-port  make-unbuffered-input-port
+	  make-buffered-input-port
 	  make-buffered-output-port make-unbuffered-output-port
 
 	  make-port-handler
+	  port-handler-discloser port-handler-close
+	  port-handler-byte port-handler-char port-handler-block
+	  port-handler-ready? port-handler-force
+
 	  make-buffered-input-port-handler
 	  make-buffered-output-port-handler
+	  make-unbuffered-output-port-handler
 	 
 	  ;port-handler-buffer-proc     ; extended-ports
 	  default-buffer-size
@@ -568,7 +651,6 @@
   (export channel-maybe-commit-and-read
 	  channel-maybe-commit-and-write
 	  channel-maybe-commit-and-close
-	  channel-buffer-size
 	  channel-write
 
 	  initialize-channel-i/o!       ;scheduler
@@ -715,6 +797,7 @@
 	  open-input-file open-output-file
 	  with-input-from-file with-output-to-file
 	  number->string string->number
+	  read-char peek-char write-char
 	  newline display write
 	  read))
 

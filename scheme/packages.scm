@@ -258,6 +258,7 @@
 	    source-file-names
 	    structure-refs
 	    debug-messages
+	    unicode
 	    vm-exposure
 	    write-images)
 	   :structure)))
@@ -267,16 +268,20 @@
 	    channel-i/o
 	    condvars
 	    define-record-types
+	    encodings
 	    enum-case
 	    enumerated
 	    fluids
+	    os-strings
 	    proposals
 	    queues
 	    record-types
 	    scheduler
 	    scheme-level-1
 	    scheme-level-2
+	    set-text-procedures
 	    templates
+	    text-codecs
 	    threads
 	    util
 	    vm-data
@@ -409,6 +414,7 @@
 	    callback
 	    command-levels
 	    command-processor
+	    compact-tables
 	    conditions
 	    c-system-function
 	    debugging
@@ -432,6 +438,7 @@
 	    i/o-conditions
 	    inspector
 	    inspector-internal
+	    inversion-lists
 	    list-interfaces
 	    load-dynamic-externals
 	    locks
@@ -455,6 +462,7 @@
 	    search-trees
 	    signals
 	    sockets
+	    unicode-char-maps
 
 	    delete-neighbor-duplicates
 	    binary-searches
@@ -470,8 +478,11 @@
 	    reinitializers
 	    spatial
 	    strong
+	    text-codec-utils
 	    traverse
 	    udp-sockets
+	    unicode-normalizations
+	    r6rs-unicode
 	    value-pipes
 	    variable-argument-lists
 

@@ -82,6 +82,7 @@
 	      #t)
 	  (enum prescheme:errors no-errors)))
 
+(define (channel-crlf?) #f)
 ;----------------
 ; Non-blocking I/O (implemented using CHAR-READY?)
 ;
@@ -105,6 +106,8 @@
   (values count #f (write-block (channel->port channel) start count)))
 
 (define (channel-buffer-size) 4096)
+
+(define (channel-console-encoding channel) "ISO8859-1")
 
 (define (channel-abort channel)
   (set! *pending-channels* (delq channel *pending-channels*))

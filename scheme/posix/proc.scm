@@ -27,14 +27,24 @@
 ; because the first argument may or may not be the name of the program or file).
 ;
 ; (EXEC-WITH-ALIAS program lookup? environment arguments)
-;   program: string, name of file or program
+;   program: byte vector, name of file or program
 ;   lookup?: should the program be looked up in PATH?
 ;   environment: either #f, which uses the parent's environment in the child,
-;            or a list of strings of the form "name=value".
-;   arguments: a list of strings
+;            or a list of byte vectors, representing text of the form "name=value".
+;   arguments: a list of byte vectors
 
-(import-lambda-definition exec-with-alias (program lookup? environment arguments)
+(import-lambda-definition external-exec-with-alias (program lookup? environment arguments)
 			  "posix_exec")
+
+(define (thing->exec-arg-byte-string thing)
+  (os-string->byte-vector (x->os-string thing)))
+
+(define (exec-with-alias program lookup? environment arguments)
+  (external-exec-with-alias (thing->exec-arg-byte-string program)
+			    lookup?
+			    (and environment
+				 (thing->exec-arg-byte-string environment))
+			    (map thing->exec-arg-byte-string arguments)))
 
 ; Four versions of exec():
 ;  - program looked up, use default environment

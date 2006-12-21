@@ -32,7 +32,9 @@
 (define (open-shared-object name complete-name?)
   (let ((shared-object (make-shared-object name
 					   complete-name?
-					   (external-dlopen name complete-name?))))
+					   (external-dlopen (os-string->byte-vector
+							     (x->os-string name))
+							    complete-name?))))
     (add-finalizer! shared-object close-shared-object)
     shared-object))
 
@@ -64,7 +66,11 @@
   (make-shared-object-address shared-object
 			      name
 			      (external-dlsym (shared-object-c-handle shared-object)
-					      name)))
+					      (os-string->byte-vector
+					       (call-with-os-string-text-codec
+						utf-8-codec
+						(lambda ()
+						  (x->os-string name)))))))
 
 ;; This simply calls a C function with no parameters and no return
 ;; value.  It's typically for calling the initialization function; we

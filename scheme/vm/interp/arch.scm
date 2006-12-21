@@ -5,7 +5,7 @@
 
 ;;;; Architecture description
 
-(define architecture-version "Vanilla 30")
+(define architecture-version "Vanilla 32")
 
 ; Things that the VM and the runtime system both need to know.
 
@@ -175,7 +175,7 @@
   (arithmetic-shift 2)
   (char? 1)
   ((char=? char<?) 2)
-  ((char->ascii ascii->char) 1)
+  ((char->scalar-value scalar-value->char scalar-value?) 1)
   (eof-object? 1)
 
   ;; Data manipulation
@@ -204,6 +204,7 @@
   (string-length 1)
   (string-ref 2)
   (string-set! 3)
+  (copy-string-chars! 5)
 
   (intern 1)
                      
@@ -212,11 +213,11 @@
   ((immutable? make-immutable!) 1)
 
   ;; channels (unbuffered, non-blocking I/O)
-  (open-channel 3)
+  (open-channel 4)
   (close-channel 1)
   (channel-maybe-read 5)
   (channel-maybe-write 4)
-  (channel-buffer-size)
+  (channel-parameter 1)
   (channel-ready? 1)
   (channel-abort 1)             ; stop channel operation
   (open-channels-list)		; return a list of the open channels
@@ -261,6 +262,7 @@
   (undefine-shared-binding 2)
   (find-undefined-imported-bindings)
   (time 2)
+  (system-parameter 1)
   (vm-extension 2)		; access to extensions of the virtual machine
   (return-from-callback 2)	; return from an callback
 
@@ -273,12 +275,21 @@
   (checked-record-ref index 3)
   (checked-record-set! index 4)
 
+  (encode-char 5)
+  (encode-char! 5)
+
+  (decode-char 4)
+  (decode-char! 4)
+
   ;; ports (buffered I/O) - these are all unnecessary
   ;; byte = 0 -> port is supplied
   ;;      = 1 -> get port from dynamic environment
+  ((read-byte peek-byte) byte 1 0)
+  (write-byte byte 2 1)
+
   ((read-char peek-char) byte 1 0)
   (write-char byte 2 1)
-  
+
   (os-error-message 1)
 
   ;; For writing informative messages when debugging
@@ -327,7 +338,7 @@
    illegal-exception-return
    ))
 
-; Used by (READ-CHAR) and (WRITE-CHAR) to get the appropriate ports from
+; Used by (READ-BYTE) and (WRITE-BYTE) to get the appropriate ports from
 ; the fluid environment.
 
 (define-enumeration current-port-marker
@@ -487,6 +498,25 @@
    open-for-output
    ))
 
+; Parameters that configure a channel
+
+(define-enumeration channel-parameter-option
+  (buffer-size crlf?))
+
+; Built-in text encodings
+
+(define-enumeration text-encoding-option
+  (us-ascii
+   latin-1
+   utf-8
+   utf-16le utf-16be
+   utf-32le utf-32be))
+
+; Options for op/system-parameter
+
+(define-enumeration system-parameter-option
+  (os-string-encoding))
+
 (define-enumeration stob
   (;; D-vector types (traced by GC)
    pair
@@ -540,12 +570,19 @@
       (shared-binding-ref shared-binding-set!))
     (port port? make-port
       (port-handler)
+      ;; either an integer from the TEXT-ENCODING-OPTION for encodings
+      ;; handled by the VM, or a :TEXT-CODEC object for things handled
+      ;; purely by the RTS
+      (port-text-codec-spec set-port-text-codec-spec!)
+      (port-crlf?   set-port-crlf?!)
       (port-status  set-port-status!)
       (port-lock    set-port-lock!)		; used for buffer timestamps
       (port-data    set-port-data!)
       (port-buffer  set-port-buffer!)
       (port-index   set-port-index!)
       (port-limit   set-port-limit!)
+      ;; for CR/LF handling
+      (port-pending-cr?  set-port-pending-cr?!)
       (port-pending-eof? set-port-pending-eof?!))
     (channel channel? #f
       (channel-status)

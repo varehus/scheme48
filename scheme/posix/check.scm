@@ -17,7 +17,8 @@
 	posix-users
 	posix-i/o
 	posix-process-data
-	posix-processes)
+	posix-processes
+	os-strings)
   (begin
 
 (define-syntax xtest
@@ -138,7 +139,7 @@
 (test "set-working-directory!" string=? directory-name
       (begin
 	(set-working-directory! directory-name)
-	(working-directory)))
+	(os-string->string (working-directory))))
 
 (test "i/o-flags" equal? '(#f #f #t #f #f #f #f #t)
       (let* ((out (open-file "file0"
@@ -203,10 +204,10 @@
 		(loop (cons next names))
 		(begin
 		  (close-directory-stream directory)
-		  (sort-list names string<=?)))))))
+		  (sort-list (map os-string->string names) string<=?)))))))
  
 (test "listings1" equal? '("file1" "link-to-file0")
-      (sort-list (list-directory ".") string<=?))
+      (sort-list (map os-string->string (list-directory ".")) string<=?))
 
 (test "unlink" = 1
       (begin
@@ -245,20 +246,20 @@
 			      (group-info-id my-group))
 		  (group-id=? (file-info-group root-info)
 			      (group-info-id my-group))
-		  (user-info-name root-user))))))
+		  (os-string->string (user-info-name root-user)))))))
 
 (test "environment" equal? '(#t #t #f)
       (let ((env (reverse (environment-alist))))
 	(list (if (null? env)
 		  #t
-		  (string=? (cdar env)
-			    (lookup-environment-variable (caar env))))
+		  (string=? (os-string->string (cdar env))
+			    (lookup-environment-variable->string (caar env))))
 	      (every (lambda (x)
 		       (and (pair? x)
-			    (string? (car x))
-			    (string? (cdr x))))
+			    (os-string? (car x))
+			    (os-string? (cdr x))))
 		     env)
-	      (lookup-environment-variable "="))))
+	      (lookup-environment-variable->string "="))))
 
 ; This should be last, because it removes the directory.
 

@@ -50,6 +50,8 @@ static char	*_HHallocate_temp;
 #define SHARED_REF(x)		(x)
 #define SHARED_SETB(x, v)	((x) = (v))
 
+char *s48_get_os_string_encoding(void);
+
 /*
  * We rename these to avoid name clashes.
  */

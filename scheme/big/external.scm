@@ -66,7 +66,11 @@
 	 (let* ((value (make-code-vector 4 0))
 		(new (make-external name value)))
 	   (table-set! *the-external-table* name new)
-	   (if (not (external-lookup name value))
+	   (if (not (external-lookup (os-string->byte-vector
+				      (call-with-os-string-text-codec
+				       utf-8-codec
+				       (lambda () (x->os-string name))))
+				     value))
 	       (warn "External not found" name))
 	   new))))
 
@@ -129,4 +133,7 @@
 
 ;----------------
 
-(import-lambda-definition dynamic-load (filename) "s48_dynamic_load")
+(define (dynamic-load name)
+  (external-dynamic-load (os-string->byte-vector (x->os-string name))))
+
+(import-lambda-definition external-dynamic-load (filename) "s48_dynamic_load")

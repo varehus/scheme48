@@ -9,8 +9,6 @@ considered experimental.
 
 Specifically, the following caveats apply to the Windows port:
 
-o I/O is always binary; the I/O system doesn't perform any kind of
-  automatic CR/LF conversion.
 o UDP sockets don't work.  (But TCP sockets do.)
 o The "old-style" interface to loading external code dynamically
   doesn't work.  (But the new interface works---see doc\news.txt and
@@ -88,6 +86,11 @@ build\build-initial-image.bat
   "C:\Program Files\Scheme 48\Scheme 48 1.3\scheme48" -a batch < build\filenames.scm
 
   build\build-initial-image.bat "C:\Program Files\Scheme 48\Scheme 48 1.3\scheme48"
+
+build\generate-unicode-info.bat
+  This builds the Unicode tables from source.
+
+  build\generate-unicode-info.bat "C:\Program Files\Scheme 48\Scheme 48 1.3\scheme48"
 
 build\i-know-what-i-am-doing.bat
   This builds the VM C sources from Scheme.

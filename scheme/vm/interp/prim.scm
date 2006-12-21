@@ -8,14 +8,99 @@
 (define-primitive char?       (any->) vm-char? return-boolean)
 (define-primitive char=?      (vm-char-> vm-char->) vm-char=? return-boolean)
 (define-primitive char<?      (vm-char-> vm-char->) vm-char<? return-boolean)
-(define-primitive char->ascii (char->) char->ascii return-fixnum)
 
-(define-primitive ascii->char
+(define-primitive char->scalar-value (char-scalar-value->) (lambda (c) c) return-fixnum)
+
+; Unicode surrogates are not scalar values
+
+(define (scalar-value? x)
+  (and (>= x 0)
+       (or (<= x #xd7ff)
+	   (and (>= x #xe000) (<= x #x10ffff)))))
+
+(define-primitive scalar-value->char
   (fixnum->)
   (lambda (x)
-    (if (or (> x 255) (< x 0))
-        (raise-exception wrong-type-argument 0 (enter-fixnum x))
-	(goto return (enter-char (ascii->char x))))))
+    (if (scalar-value? x)
+	(goto return (scalar-value->char x))
+	(raise-exception wrong-type-argument 0 (enter-fixnum x)))))
+
+(define-primitive scalar-value?
+  (fixnum->)
+  scalar-value?
+  return-boolean)
+
+(define-syntax define-encode-char
+  (syntax-rules ()
+    ((define-encode-char ?name ?cont)
+     (define-primitive ?name (fixnum-> char-scalar-value-> code-vector-> fixnum-> fixnum->)
+       (lambda (encoding value buffer start count)
+	 (if (or (immutable? buffer)
+		 (> 0 start)
+		 (> 0 count)
+		 (> (+ start count) (code-vector-length buffer)))
+	     (raise-exception wrong-type-argument 0
+			      (enter-fixnum encoding)
+			      (scalar-value->char value)
+			      buffer (enter-fixnum start) (enter-fixnum count))
+	     (call-with-values
+		 (lambda () 
+		   (encode-scalar-value encoding value 
+					(address+ (address-after-header buffer) start)
+					count))
+	       (lambda (encoding-ok? ok? out-of-space? count)
+		 (if encoding-ok?
+		     (call-with-values
+			 (lambda () (values ok? out-of-space? count))
+		       ?cont)
+		     (raise-exception bad-option 0
+				      (enter-fixnum encoding)))))))))))
+
+(define-encode-char encode-char
+  (lambda (ok? out-of-space? count)
+    (push (enter-boolean (and ok? (not out-of-space?))))
+    (push (if ok? (enter-fixnum count) false))
+    (goto return-values 2 null 0)))
+
+(define-encode-char encode-char!
+  (lambda (ok? out-of-space? count)
+    (goto return unspecific-value)))
+
+(define-syntax define-decode-char
+  (syntax-rules ()
+    ((define-decode-char ?name ?cont)
+     (define-primitive ?name (fixnum-> code-vector-> fixnum-> fixnum->)
+       (lambda (encoding buffer start count)
+	 (if (or (> 0 start)
+		 (> 0 count)
+		 (> (+ start count) (code-vector-length buffer)))
+	     (raise-exception wrong-type-argument 0
+			      (enter-fixnum encoding) buffer (enter-fixnum start) (enter-fixnum count))
+	     (call-with-values
+		 (lambda () 
+		   (decode-scalar-value encoding 
+					(address+ (address-after-header buffer) start)
+					count))
+	       (lambda (encoding-ok? ok? incomplete? value count)
+		 (if (not encoding-ok?)
+		     (raise-exception bad-option 0
+				      (enter-fixnum encoding))
+		     (call-with-values
+			 (lambda () (values ok? incomplete? value count))
+		       ?cont))))))))))
+
+(define-decode-char decode-char
+  (lambda (ok? incomplete? value count)
+    (push (if (and ok? (not incomplete?))
+	      (scalar-value->char value)
+	      false))
+    (push (if ok? (enter-fixnum count) false))
+    (goto return-values 2 null 0)))
+
+; this makes limited sense: we only get the exception side effect
+(define-decode-char decode-char!
+  (lambda (ok? incomplete? value count)
+    (goto return unspecific-value)))
 
 (define-primitive eof-object?
   (any->)
@@ -169,7 +254,7 @@
 	(goto returner (ref vector index))
 	(raise-exception index-out-of-range 0 vector (enter-fixnum index)))))
 
-(let ((proc (make-byte-ref vm-string-ref vm-string-length return-char)))
+(let ((proc (make-byte-ref vm-string-ref vm-string-length return-scalar-value-char)))
   (define-primitive string-ref (string-> fixnum->) proc))
 
 (let ((proc (make-byte-ref code-vector-ref code-vector-length return-fixnum)))
@@ -187,13 +272,13 @@
 	   (raise-exception index-out-of-range 0
 			    vector (enter-fixnum index) (enter-elt char))))))
 
-(let ((proc (make-byte-setter vm-string-set! vm-string-length enter-char)))
-  (define-primitive string-set! (string-> fixnum-> char->) proc))
+(let ((proc (make-byte-setter vm-string-set! vm-string-length scalar-value->char)))
+  (define-primitive string-set! (string-> fixnum-> char-scalar-value->) proc))
 
 (let ((proc (make-byte-setter code-vector-set! code-vector-length enter-fixnum)))
   (define-primitive byte-vector-set! (code-vector-> fixnum-> fixnum->) proc))
 
-(define (byte-vector-maker size type extra initialize setter enter-elt)
+(define (byte-vector-maker size bytes type initialize setter enter-elt)
   (lambda (len init)
     (let ((size (size len)))
       (if (or (< len 0)
@@ -202,7 +287,7 @@
 			   0
 			   (enter-fixnum len)
 			   (enter-elt init))
-	  (let ((vector (maybe-make-b-vector+gc type (+ len extra))))
+	  (let ((vector (maybe-make-b-vector+gc type (bytes len))))
 	    (if (false? vector)
 		(raise-exception heap-overflow
 				 0
@@ -216,21 +301,40 @@
 		  (goto return vector))))))))
 
 (let ((proc (byte-vector-maker vm-string-size
+			       scalar-value-units->bytes
 			       (enum stob string)
-			       1
 			       (lambda (string length)
-				 (b-vector-set! string length 0))
+				 0)
 			       vm-string-set!
-			       enter-char)))
-  (define-primitive make-string (fixnum-> char->) proc))
+			       scalar-value->char)))
+  (define-primitive make-string (fixnum-> char-scalar-value->) proc))
   
 (let ((proc (byte-vector-maker code-vector-size
+			       (lambda (len) len)
 			       (enum stob byte-vector)
-			       0
 			       (lambda (byte-vector length) 0)
 			       code-vector-set!
 			       enter-fixnum)))
   (define-primitive make-byte-vector (fixnum-> fixnum->) proc))
+
+(define-primitive copy-string-chars! (string-> fixnum-> string-> fixnum-> fixnum->)
+  (lambda (from from-index to to-index count)
+    (cond ((not (and (okay-copy-string? from from-index count)
+		     (okay-copy-string? to   to-index   count)
+		     (not (immutable? to))
+		     (<= 0 count)))
+	   (raise-exception wrong-type-argument 0
+			    from (enter-fixnum from-index)
+			    to (enter-fixnum to-index)
+			    (enter-fixnum count)))
+	  (else
+	   (copy-vm-string-chars! from from-index to to-index count)
+	   (goto continue-with-value unspecific-value 0)))))
+
+(define (okay-copy-string? s index count)
+  (and (<= 0 index)
+       (<= (+ index count)
+	   (vm-string-length s))))
 
 ; Locations & mutability
 
@@ -381,6 +485,14 @@
 ;          (else
 ;           (* mantissa (expt 10 (- exponent system)))))))
 
+(define-primitive system-parameter (fixnum->)
+  (lambda (key)
+    (enum-case system-parameter-option key
+      ((os-string-encoding)
+       (goto return (enter-string+gc (get-os-string-encoding))))
+      (else
+       (raise-exception bad-option 0 (enter-fixnum key))))))
+
 (define-enumeration vm-extension-status
   (okay
    exception
@@ -450,7 +562,7 @@
                (i (- n 1) (- i 1)))
               ((< i 0)
 	       (goto return obj))
-            (vm-string-set! obj i (extract-char (vm-car l))))))))
+            (vm-string-set! obj i (char->scalar-value (vm-car l))))))))
 
 (define-primitive string-hash (string->) vm-string-hash return-fixnum)
 

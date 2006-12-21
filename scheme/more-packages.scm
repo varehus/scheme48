@@ -21,7 +21,9 @@
 	;; pp
 	;; The following is listed because this structure is used to
 	;; generate a dependency list used by the Makefile...
-	usual-commands))
+	usual-commands
+	unicode-char-maps
+	))
 
 ; Large integers and rational and complex numbers.
 
@@ -71,6 +73,18 @@
   (files (rts floatnum))
   (optimize auto-integrate))
 
+(define-structure unicode-char-maps unicode-char-maps-interface
+  (open scheme
+	set-text-procedures
+	unicode
+	finite-types
+	define-record-types
+	tables
+	bitwise)
+  (files (env unicode-category)
+	 (env unicode-info)
+	 (env unicode-charmap)))
+
 (define-structure time time-interface
   (open scheme-level-1 primitives architecture enumerated)
   (begin
@@ -96,6 +110,42 @@
 	proposals)
   (optimize auto-integrate)
   (files (big lock)))
+
+;--------
+; Unicode
+
+(define-structure text-codec-utils text-codec-utils-interface
+  (open scheme-level-2
+	ports
+	i/o
+	text-codecs)
+  (files (big text-codec-util)))
+
+(define-structure unicode-normalizations unicode-normalizations-interface
+  (open scheme
+	unicode
+	bitwise)
+  (files (big unicode-normalization-info)
+	 (big unicode-normalization)))
+
+(define-structure r6rs-unicode r6rs-unicode-interface
+  (open scheme
+	unicode-normalizations
+	(subset unicode-char-maps (char-titlecase
+				   char-title-case?
+				   char-foldcase
+				   string-upcase string-downcase
+				   string-foldcase
+				   string-titlecase
+
+				   general-category-symbol))
+	(modify unicode-char-maps
+		(rename (char-general-category s48:char-general-category))
+		(expose char-general-category)))
+  (begin
+    ;; R6RS uses a symbol instead of an enumeration
+    (define (char-general-category c)
+      (general-category-symbol (s48:char-general-category c)))))
 
 ;----------------
 ; Big Scheme
@@ -132,9 +182,14 @@
 	ports
 	i/o i/o-internal
 	proposals
-	util			; unspecific
+	util				; unspecific
 	signals
-	(subset primitives	(copy-bytes!)))
+	(subset primitives      (copy-bytes! write-byte encode-char decode-char))
+	(subset architecture    (text-encoding-option))
+	enumerated
+	encodings
+	(subset text-codecs
+		(set-port-text-codec! utf-8-codec define-text-codec)))
   (files (big more-port)))
 
 (define-structure destructuring (export (destructure :syntax))
@@ -167,6 +222,17 @@
 (define-structure lu-decompositions lu-decompositions-interface
   (open scheme receiving arrays floatnums signals)
   (files (big lu-decomp)))
+
+(define-structure compact-tables compact-tables-interface
+  (open scheme)
+  (files (big compact-table)))
+
+(define-structure inversion-lists inversion-lists-interface
+  (open scheme
+	bitwise
+	define-record-types
+	signals)
+  (files (big inversion-list)))
 
 (define-structure receiving (export (receive :syntax))
   (open scheme-level-2)
@@ -256,13 +322,15 @@
 	primitives		;find-all-records
 	i/o			;current-error-port
         code-vectors
+	os-strings text-codecs
 	external-calls)
   (files (big external)))
 
 (define-structure shared-objects shared-objects-interface
   (open scheme-level-2
 	define-record-types
-	external-calls)
+	external-calls
+	os-strings text-codecs)
   (files (big shared-object)))
 
 (define-structure load-dynamic-externals load-dynamic-externals-interface
@@ -275,17 +343,16 @@
   (files (big dynamic-external)))
 
 (define-structure c-system-function (export have-system? system)
-  (open scheme-level-2 external-calls signals)
+  (open scheme-level-2 byte-vectors os-strings external-calls signals)
   (begin
     (import-lambda-definition s48-system (string))
 
     (define (have-system?)
       (not (= 0 (s48-system #f))))
 
-    (define (system string)
-      (if (string? string)
-	  (s48-system string)
-	  (call-error "not a string" system string)))))
+    ;; Kludge
+    (define (system cmd-line)
+      (s48-system (x->os-string (os-string->byte-vector cmd-line))))))
     
 ; Rudimentary object dump and restore
 
@@ -348,7 +415,8 @@
 	interrupts		; enable-interrupts! disable-interrupts!
 	channel-ports		; {in|out}put-channel->port
 	channel-i/o		; wait-for-channel
-	condvars)		; for wait-for-channel
+	condvars		; for wait-for-channel
+	byte-vectors)
   (files (big socket)))
 
 ; Heap traverser

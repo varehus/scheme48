@@ -12,6 +12,11 @@
 #include <errno.h>              /* for errno, (POSIX?/ANSI) */
 #include "scheme48vm.h"
 #include "event.h"
+#include "fd-io.h"
+
+extern int s48_utf_8of16_to_utf_16(const unsigned char* utf_8of16,
+				   LPWSTR utf_16,
+				   int* errorp);
 
 enum stream_descriptor_type {
   STREAM_FILE_REGULAR, /* overlapped I/O works */
@@ -267,19 +272,22 @@ ps_open_fd(char *filename, psbool is_input, long *status)
   HANDLE handle;
   char filename_temp[FILE_NAME_SIZE];
   char *expanded;
+  WCHAR filename_utf16[FILE_NAME_SIZE];
   extern char *s48_expand_file_name(char *, char *, int);
 
   expanded = s48_expand_file_name(filename, filename_temp, FILE_NAME_SIZE);
   if (expanded == NULL)
     return -1;
 
-  handle = CreateFile(expanded,
-		      is_input ? GENERIC_READ : GENERIC_WRITE,
-		      is_input ? FILE_SHARE_READ : FILE_SHARE_WRITE,
-		      NULL,
-		      is_input ? OPEN_EXISTING : CREATE_ALWAYS,
-		      FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OVERLAPPED,
-		      NULL);
+  s48_utf_8of16_to_utf_16(expanded, filename_utf16, NULL);
+
+  handle = CreateFileW(filename_utf16,
+		       is_input ? GENERIC_READ : GENERIC_WRITE,
+		       is_input ? FILE_SHARE_READ : FILE_SHARE_WRITE,
+		       NULL,
+		       is_input ? OPEN_EXISTING : CREATE_ALWAYS,
+		       FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OVERLAPPED,
+		       NULL);
   
   if (handle == INVALID_HANDLE_VALUE)
     {
@@ -313,6 +321,14 @@ ps_open_fd(char *filename, psbool is_input, long *status)
  * is registered.
  */
 
+/*
+ * This controls the text encoding used.
+ */
+
+static BOOL is_STD_INPUT_console,
+  is_STD_OUTPUT_console,
+  is_STD_ERROR_console;
+
 HANDLE s48_main_thread;
 
 DWORD WINAPI
@@ -321,9 +337,12 @@ reader_thread_proc(LPVOID lpParameter)
   DWORD n_read;
 
   stream_descriptor_t* stream_descriptor = (stream_descriptor_t*)lpParameter;
+  callback_data_t* callback_data = &(stream_descriptor->callback_data);
+  long fd = callback_data->fd;
   file_thread_data_t* thread_data
     = &(stream_descriptor->file_special_data.thread_data);
   DWORD file_type = GetFileType(thread_data->file_handle);
+  BOOL is_console = ((fd == STDIN_FD()) && is_STD_INPUT_console);
 
   while ((!thread_data->eof) && (!thread_data->error))
     {
@@ -337,11 +356,17 @@ reader_thread_proc(LPVOID lpParameter)
 
       /* printf("[reader_thread_proc:want %ld bytes\n", (long) thread_data->requested); */
       
-      if (ReadFile(thread_data->file_handle, thread_data->buffer,
-		   thread_data->requested, &n_read, NULL))
+      if (is_console ?
+	  ReadConsoleW(thread_data->file_handle, thread_data->buffer,
+		       thread_data->requested / 2, &n_read, NULL)
+	  : ReadFile(thread_data->file_handle, thread_data->buffer,
+		     thread_data->requested, &n_read, NULL))
 	{
 	  thread_data->error = PSFALSE;
-	  thread_data->available = n_read;
+	  /*
+	   * Windows reports in terms of characters, not bytes.
+	   */
+	  thread_data->available = (is_console ? (n_read * 2) : n_read);
 	  /* kludge: pressing Ctrl-C looks like EOF on stdin */
 	  if ((n_read == 0)  && (file_type != FILE_TYPE_CHAR))
 	    thread_data->eof = PSTRUE;
@@ -387,8 +412,13 @@ writer_thread_proc(LPVOID lpParameter)
   DWORD n_written;
 
   stream_descriptor_t* stream_descriptor = (stream_descriptor_t*)lpParameter;
+  callback_data_t* callback_data = &(stream_descriptor->callback_data);
+  long fd = callback_data->fd;
   file_thread_data_t* thread_data
     = &(stream_descriptor->file_special_data.thread_data);
+
+  BOOL is_console = (((fd == STDOUT_FD()) && is_STD_OUTPUT_console)
+		     || ((fd == STDERR_FD()) && is_STD_ERROR_console));
 
   while (!thread_data->error)
     {
@@ -402,11 +432,17 @@ writer_thread_proc(LPVOID lpParameter)
 
       /* printf("[writer_thread_proc:want %ld bytes\n", (long) thread_data->requested); */
       
-      if (WriteFile(thread_data->file_handle, thread_data->buffer,
-		    thread_data->requested, &n_written, NULL))
+      if (is_console ?
+	  WriteConsoleW(thread_data->file_handle, thread_data->buffer,
+			thread_data->requested / 2, &n_written, NULL)
+	  : WriteFile(thread_data->file_handle, thread_data->buffer,
+		      thread_data->requested, &n_written, NULL))
 	{
 	  thread_data->error = PSFALSE;
-	  thread_data->available = n_written;
+	  /*
+	   * Windows reports in terms of characters, not bytes.
+	   */
+	  thread_data->available = (is_console ? (n_written * 2) : n_written);
 	}
       else
 	{
@@ -414,7 +450,7 @@ writer_thread_proc(LPVOID lpParameter)
 	  thread_data->error_code = GetLastError();
 	}
       
-      /* printf("[writer_thread_proc:got %ld bytes]\n", (long) n_read); */
+      /* printf("[writer_thread_proc:got %ld bytes]\n", (long) n_written); */
       
 
       /* notify */
@@ -497,7 +533,8 @@ start_reader_slash_writer_thread(HANDLE file_handle,
 
 
 static void
-open_special_fd(HANDLE handle, size_t fd, psbool is_input)
+open_special_fd(HANDLE handle, size_t fd,
+		psbool is_input, BOOL is_redirected)
 {
   stream_descriptor_t* stream_descriptor;
 
@@ -1099,6 +1136,25 @@ ps_io_buffer_size(void)
   return 4096;
 }
 
+psbool
+ps_io_crlf_p(void)
+{
+  return PSTRUE;
+}
+
+char *
+ps_console_encoding(long fd_as_long)
+{
+  if (fd_as_long == STDIN_FD())
+    return is_STD_INPUT_console ? "UTF-16LE" : "ISO8859-1";
+  else if (fd_as_long == STDOUT_FD())
+    return is_STD_OUTPUT_console ? "UTF-16LE" : "ISO8859-1";
+  else if (fd_as_long == STDERR_FD())
+    return is_STD_ERROR_console ? "UTF-16LE" : "ISO8859-1";
+  else
+    return NULL;
+}
+
 long
 ps_abort_fd_op(long fd_as_long)
 {
@@ -1128,6 +1184,10 @@ s48_add_channel(s48_value mode, s48_value id, long fd)
 void
 s48_fd_io_init()
 {
+  DWORD numberOfEventsRead; /* dummy, actually */
+  CONSOLE_CURSOR_INFO consoleCursorInfo; /* dummy, too */
+  HANDLE handle;
+
   initialize_stream_descriptors();
 
   /* Yes, this is the official hoopla to get at an absolute handle for
@@ -1143,9 +1203,23 @@ s48_fd_io_init()
     }
 
   /* these Unix-style indices are hard-wired into the VM */
-  open_special_fd(GetStdHandle(STD_INPUT_HANDLE),  0, PSTRUE);
-  open_special_fd(GetStdHandle(STD_OUTPUT_HANDLE), 1, PSFALSE);
-  open_special_fd(GetStdHandle(STD_ERROR_HANDLE),  2, PSFALSE);
+  handle = GetStdHandle(STD_INPUT_HANDLE);
+  /*
+   * PeekConsoleInput returns non-zero if we're indeed looking at a
+   * console, zero if a handle has been redirected.  We need this info
+   * to decide whether to use the console I/O functions and Unicode.
+   */
+  is_STD_INPUT_console = PeekConsoleInput(handle, NULL, 0, &numberOfEventsRead);
+  open_special_fd(handle, 0, PSTRUE, is_STD_INPUT_console);
+  handle = GetStdHandle(STD_OUTPUT_HANDLE);
+  /*
+   * Similarly for GetConsoleCursorInfo.
+   */
+  is_STD_OUTPUT_console = GetConsoleCursorInfo(handle, &consoleCursorInfo);
+  open_special_fd(handle, 1, PSFALSE, is_STD_OUTPUT_console);
+  handle = GetStdHandle(STD_ERROR_HANDLE);
+  is_STD_ERROR_console = GetConsoleCursorInfo(handle, &consoleCursorInfo);
+  open_special_fd(handle, 2, PSFALSE, is_STD_ERROR_console);
 }
 
 /*
@@ -1214,22 +1288,36 @@ s48_init_socket(void)
 static void
 raise_windows_error(DWORD id)
 {
-  char buf[512];
+#define ERROR_BUFFER_SIZE 512
+  WCHAR buf[ERROR_BUFFER_SIZE + 1];
 
   for (;;)
     {
-      if (FormatMessage(FORMAT_MESSAGE_FROM_SYSTEM,
-			NULL, /* lpSource */
-			id,
-			MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
-			buf, sizeof(buf)-1,
-			NULL)) /* arguments ... */
-	s48_raise_string_os_error(buf);
+      if (FormatMessageW(FORMAT_MESSAGE_FROM_SYSTEM,
+			 NULL, /* lpSource */
+			 id,
+			 MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
+			 buf, ERROR_BUFFER_SIZE,
+			 NULL)) /* arguments ... */
+	{
+	  char buf_utf8[ERROR_BUFFER_SIZE * 3 + 1];
+	  WideCharToMultiByte(CP_UTF8,
+			      0, /* dwFlags */
+			      buf,
+			      -1,
+			      buf_utf8, 
+			      ERROR_BUFFER_SIZE * 3, 
+			      NULL, /* lpDefaultChar */
+			      NULL /* lpUsedDefaultChar */
+			      );
+	  s48_raise_string_os_error(buf_utf8);
+	}
       else
 	/* risky, but we assume some amount of sanity on the side of
 	   the Windows implementors---haha */
 	id = GetLastError();
     }
+#undef ERROR_BUFFER_SIZE
 }
 
 /*
@@ -1266,7 +1354,7 @@ s48_socket(s48_value udp_p, s48_value input_p)
   stream_descriptor = &(stream_descriptors[fd]);
   stream_descriptor->socket_data.socket = socket;
 
-  channel = s48_add_channel(mode, s48_enter_string("socket"), fd);
+  channel = s48_add_channel(mode, s48_enter_string_latin_1("socket"), fd);
 
   if (!S48_CHANNEL_P(channel))
     {
@@ -1517,7 +1605,7 @@ s48_accept(s48_value channel, s48_value retry_p)
 	raise_windows_error(WSAGetLastError());
 
       input_channel = s48_add_channel(S48_CHANNEL_STATUS_INPUT,
-				      s48_enter_string("socket connection"),
+				      s48_enter_string_latin_1("socket connection"),
 				      accept_socket_fd);
 
       if (!S48_CHANNEL_P(input_channel))
@@ -1598,8 +1686,7 @@ s48_connect(s48_value channel,
   callback_data = &(stream_descriptor->callback_data);
   socket = stream_descriptor->socket_data.socket;
 
-  S48_CHECK_STRING(machine);
-  machine_name = S48_UNSAFE_EXTRACT_STRING(machine);
+  machine_name = s48_extract_byte_vector(machine);
   
   S48_CHECK_FIXNUM(port);
   port_number = (unsigned short)S48_UNSAFE_EXTRACT_FIXNUM(port);
@@ -1620,6 +1707,11 @@ s48_connect(s48_value channel,
       hints.ai_canonname = NULL;
       hints.ai_addr = NULL;
       hints.ai_next = NULL;
+      /* ####
+       * Unicode note: GetAddrInfoW exists, but Mike doesn't know
+       * if just passing in IDNA (which we'll need to do eventually
+       * anyway) works aas well.
+       */
       status = getaddrinfo(machine_name,
 			   NULL, /* servname */
 			   &hints,
@@ -1755,7 +1847,7 @@ dup_socket_channel(long socket_fd)
   output_stream_descriptor->socket_data.socket = output_socket;
 
   output_channel = s48_add_channel(S48_CHANNEL_STATUS_OUTPUT,
-				   s48_enter_string("socket connection"),
+				   s48_enter_string_latin_1("socket connection"),
 				   output_fd);
   
   if (!S48_CHANNEL_P(output_channel))
@@ -1807,8 +1899,9 @@ s48_get_host_name(void)
 {
   char	mbuff[4096]; /* we don't have MAXHOSTNAMELEN on Windows */
 
+  /* #### Unicode? IDNA? */
   if (gethostname(mbuff, sizeof(mbuff)) == SOCKET_ERROR)
     raise_windows_error(WSAGetLastError());
 
-  return s48_enter_string(mbuff);
+  return s48_enter_string_latin_1(mbuff);
 }

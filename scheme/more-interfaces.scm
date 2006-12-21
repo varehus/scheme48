@@ -311,6 +311,25 @@
   (export real-time
 	  run-time))
 
+(define-interface unicode-char-maps-interface
+  (export (primary-category :syntax)
+	  primary-category?
+
+	  (general-category :syntax)
+	  general-category?
+	  general-category-id
+	  general-category-symbol
+	  general-category-primary-category
+
+	  char-general-category
+	  char-titlecase
+	  char-title-case?
+	  char-foldcase
+
+	  string-upcase string-downcase
+	  string-foldcase
+	  string-titlecase))
+
 (define-interface conditions-interface
   (export make-condition-type
 	  condition-type?
@@ -340,6 +359,8 @@
 	  &syntax-error syntax-error?
 	  &interrupt interrupt?
 	  interrupt-type
+	  &decoding-error decoding-error?
+	  decoding-error-encoding-name
 	  &simple-condition simple-condition?
 	  simple-condition-type simple-condition-stuff))
 
@@ -374,6 +395,29 @@
 (define-interface defrecord-interface  ;RK's
   (export (define-record-type :syntax)
 	  define-record-discloser))
+
+; Unicode
+; -------
+
+(define-interface text-codec-utils-interface
+  (export guess-port-text-codec-according-to-bom
+	  set-port-text-codec-according-to-bom!))
+
+(define-interface unicode-normalizations-interface
+  (export string-normalize-nfd
+	  string-normalize-nfkd
+	  string-normalize-nfc
+	  string-normalize-nfkc))
+
+(define-interface r6rs-unicode-interface
+  (compound-interface unicode-normalizations-interface
+		      (export char-titlecase
+			      char-title-case?
+			      char-foldcase
+			      string-upcase string-downcase
+			      string-foldcase
+			      string-titlecase)
+		      (export char-general-category)))
 
 ; --------------------
 ; Big Scheme
@@ -415,12 +459,12 @@
 	  $restore-index))
 
 (define-interface extended-ports-interface
-  (export char-source->input-port
-	  char-sink->output-port
+  (export byte-source->input-port
+	  byte-sink->output-port
 	  make-tracking-input-port make-tracking-output-port
-	  make-string-input-port
-	  make-string-output-port
-	  string-output-port-output
+	  make-byte-vector-input-port make-string-input-port
+	  make-byte-vector-output-port make-string-output-port
+	  byte-vector-output-port-output string-output-port-output
 	  limit-output
 	  current-row current-column fresh-line
 
@@ -441,6 +485,28 @@
 
 (define-interface lu-decompositions-interface
   (export lu-decomposition))
+
+(define-interface compact-tables-interface
+  (export compute-compact-table))
+
+(define-interface inversion-lists-interface
+  (export make-empty-inversion-list
+	  inversion-list?
+	  inversion-list-member?
+	  inversion-list-complement
+	  inversion-list-union inversion-list-intersection
+	  inversion-list-difference
+	  number->inversion-list numbers->inversion-list
+	  range->inversion-list ranges->inversion-list
+	  inversion-list-adjoin inversion-list-remove
+	  inversion-list-size
+	  inversion-list-copy
+	  inversion-list=?
+	  inversion-list-hash
+	  inversion-list-fold/done?
+	  inversion-list-cursor?
+	  inversion-list-cursor inversion-list-cursor-at-end?
+	  inversion-list-cursor-next inversion-list-cursor-ref))
 
 (define-interface mask-types-interface
   (export make-mask-type

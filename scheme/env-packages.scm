@@ -117,7 +117,8 @@
         evaluation              ; package-for-load, eval
 	environments		; with-interaction-environment
 	i/o			; current-error-port
-        write-images)
+        write-images
+ 	os-strings)
   (files (env build)))
 
 ; Package commands.
@@ -143,6 +144,7 @@
 	i/o			; force-output, current-error-port, silently
         signals
 	util			; every
+	os-strings
         fluids)
   (files (env pacman)))
 
@@ -428,3 +430,4 @@
 	exceptions-internal
 	(with-prefix simple-conditions sc:))
   (files (env signal)))
+

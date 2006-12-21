@@ -54,12 +54,13 @@
 	  (channel (channel-cell-ref cell)))
       (cond ((not (channel-cell-in-use? cell))
 	     (set-channel-cell-in-use?! cell #t)
-	     (channel-maybe-commit-and-read channel
-					    buffer
-					    0
-					    (byte-vector-length buffer)
-					    condvar
-					    wait?)
+	     (let ((limit (provisional-port-limit port)))
+	       (channel-maybe-commit-and-read channel
+					      buffer
+					      limit
+					      (- (byte-vector-length buffer) limit)
+					      condvar
+					      wait?))
 	     #f)	; caller should retry as results may now be available
 	    ((condvar-has-value? condvar)
 	     (let ((result (condvar-value condvar)))
@@ -74,8 +75,8 @@
 		     (signal-condition result)
 		     #f))
 		(else
-		 (provisional-set-port-index! port 0)
-		 (provisional-set-port-limit! port result)))
+		 (provisional-set-port-limit! port
+					      (+ (provisional-port-limit port) result))))
 	       (maybe-commit)))
 	    (wait?
 	     (maybe-commit-and-wait-for-condvar condvar))
@@ -112,11 +113,14 @@
     (if (>= 0 buffer-size)
 	(call-error "invalid buffer size"
 		    input-channel->port channel buffer-size)
-	(make-buffered-input-port input-channel-handler
-				  (make-channel-cell channel closer)
-				  (make-byte-vector buffer-size 0)
-				  0
-				  0))))
+	(let ((port
+	       (make-buffered-input-port input-channel-handler
+					 (make-channel-cell channel closer)
+					 (make-byte-vector buffer-size 0)
+					 0
+					 0)))
+	  (set-port-crlf?! port (channel-crlf?))
+	  port))))
 
 ;----------------
 ; Output ports
@@ -170,7 +174,7 @@
 	  (else
 	   (maybe-commit)))))
 
-; Try writing the rest of PORT's buffer. SENT characters have already been
+; Try writing the rest of PORT's buffer. SENT bytes have already been
 ; written out.
 
 (define (send-some port sent wait?)
@@ -194,11 +198,14 @@
      channel-port-ready?))
 
 (define (output-channel->port channel . maybe-buffer-size)
-  (if (and (not (null? maybe-buffer-size))
-	   (eq? 0 (car maybe-buffer-size)))
-      (make-unbuffered-output-port unbuffered-output-handler
-				   (make-channel-cell channel close-channel))
-      (real-output-channel->port channel maybe-buffer-size close-channel)))
+  (let ((port
+	 (if (and (not (null? maybe-buffer-size))
+		  (eq? 0 (car maybe-buffer-size)))
+	     (make-unbuffered-output-port unbuffered-output-handler
+					  (make-channel-cell channel close-channel))
+	     (real-output-channel->port channel maybe-buffer-size close-channel))))
+    (set-port-crlf?! port (channel-crlf?))
+    port))
 
 ; This is for sockets, which have their own closing mechanism.
 
@@ -233,7 +240,7 @@
 
 ; First a generic procedure to do the work.
 
-(define (maybe-open-file op filename option close-silently? coercion)
+(define (maybe-open-file op file-name option close-silently? coercion)
   (let ((thing
 	 (with-handler
 	  (lambda (c punt)
@@ -249,11 +256,12 @@
 	      (make-i/o-error
 	       (car (reverse (vm-exception-arguments c)))
 	       op
-	       (list filename)))
+	       (list file-name)))
 	     (else
 	      (punt))))
 	  (lambda ()
-	    (open-channel filename
+	    (open-channel (os-string->byte-vector (x->os-string file-name))
+			  file-name
 			  option close-silently?)))))
     (if (channel? thing)
 	(coercion thing (channel-buffer-size))
@@ -316,38 +324,25 @@
 	    (periodically-flushed-ports)))
 
 ;----------------
-; Unbuffered output ports.
+; Unbuffered output channel ports.
 ; This is used for the initial current-error-port.
 
-(define (one-char-handler port char)
-  (let ((channel (channel-cell-ref (port-data port)))
-	(buffer (make-byte-vector 1 0)))
-    (byte-vector-set! buffer 0 (char->ascii char))
-    (let loop ()
-      (if (= 0 (channel-write channel buffer 0 1))
-	  (loop)))))
-
-(define (write-block-handler port buffer start count)
-  (let ((channel (channel-cell-ref (port-data port))))
-    (let loop ((sent 0))
-      (let ((sent (+ sent
-		     (channel-write channel
-				    buffer
-				    (+ start sent)
-				    (- count sent)))))
-	(if (< sent count)
-	    (loop sent))))))
-
 (define unbuffered-output-handler
-  (make-port-handler (lambda (port)
-		       (list 'output-port
-			     (channel-cell-ref (port-data port))))
-		     (lambda (port)
-		       (port-channel-closer (port-data port)))
-		     one-char-handler
-		     write-block-handler
-		     (lambda (port)			; ready
-		       (channel-ready? (channel-cell-ref (port-data port))))
-		     (lambda (port error-if-closed?)	; output forcer
-		       (unspecific))))
+  (make-unbuffered-output-port-handler (lambda (port)
+					 (list 'output-port
+					       (channel-cell-ref (port-data port))))
+				       (lambda (port)
+					 (port-channel-closer (port-data port)))
+				       (lambda (port buffer start count)
+					 (channel-write (channel-cell-ref (port-data port))
+							buffer start count))
+				       (lambda (port)			; ready
+					 (channel-ready? (channel-cell-ref (port-data port))))))
 
+; Utilities
+
+(define (channel-buffer-size)
+  (channel-parameter (enum channel-parameter-option buffer-size)))
+
+(define (channel-crlf?)
+  (channel-parameter (enum channel-parameter-option crlf?)))

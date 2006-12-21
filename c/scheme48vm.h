@@ -40,6 +40,10 @@ extern void		s48_push(s48_value value);
 extern s48_value	s48_stack_ref(long offset);
 extern void		s48_stack_setB(long offset, s48_value value);
 
+/* strings */
+
+S48_EXTERN s48_value	s48_allocate_string(long l);
+
 /* called when writing an image */
 extern s48_value	s48_symbol_table(void);
 extern s48_value	*s48_channels(void);

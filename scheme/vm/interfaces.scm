@@ -212,6 +212,11 @@
 	  value->link
 	  link->value))
 
+(define-interface text-encodings-interface
+  (export encode-scalar-value
+	  decode-scalar-value
+	  (text-encoding-option :syntax )))
+
 (define-interface struct-interface
   (export vm-pair? vm-pair-size vm-cons vm-car vm-set-car! vm-cdr vm-set-cdr!
 	  vm-symbol? vm-symbol-size vm-make-symbol vm-symbol->string
@@ -242,7 +247,10 @@
 	  port-buffer set-port-buffer!
 	  port-index set-port-index!
 	  port-limit set-port-limit!
+	  port-text-codec-spec set-port-text-codec-spec!
+	  port-crlf? set-port-crlf?!
 	  port-lock
+	  port-pending-cr?  set-port-pending-cr?!
 	  port-pending-eof? set-port-pending-eof?!
    
 	  vm-vector? vm-vector-size vm-make-vector vm-vector-length
@@ -275,10 +283,15 @@
 	  template-ref template-set!
 	  template-code template-byte-code template-name
 
-	  vm-string? vm-string-size vm-make-string vm-string-length
+	  vm-make-string vm-make-string+gc
+	  vm-string? vm-string-size vm-string-length
 	  vm-string-ref vm-string-set!
-	  enter-string enter-string+gc extract-string
+	  enter-string enter-string+gc enter-string+gc-n extract-low-string
 	  vm-string=? vm-string-hash
+	  copy-vm-string-chars!
+	  write-vm-string
+	  copy-string-to-vm-string/latin-1!
+	  copy-vm-string-to-string/latin-1!
 
 	  ratnum?
 
@@ -382,6 +395,8 @@
 	  cheap-time
 	  schedule-interrupt
 
+	  get-os-string-encoding
+
  	  external-bignum-make-cached-constants
  	  external-bignum-add
  	  external-bignum-subtract
@@ -438,6 +453,8 @@
 	  channel-read-block
 	  channel-write-block
 	  channel-buffer-size
+	  channel-crlf?
+	  channel-console-encoding
 	  channel-abort
 	  ))
 
@@ -525,7 +542,7 @@
 	  raise
 	  push-exception-setup!
 
-	  any-> string-> boolean-> fixnum-> vm-integer-> char->
+	  any-> string-> boolean-> fixnum-> vm-integer-> char-> char-scalar-value->
 	  vector-> code-vector-> 
 	  input-type no-coercion
 	  
@@ -655,4 +672,21 @@
 	  s48-integer-bitwise-and
 	  s48-integer-bitwise-ior
 	  s48-integer-bitwise-xor
+
+	  s48-string-set
+	  s48-string-ref
+	  s48-string-length
+	  s48-allocate-string
+	  s48-enter-string-latin-1
+	  s48-enter-string-latin-1-n
+	  s48-copy-latin-1-to-string-n
+	  s48-copy-latin-1-to-string
+	  s48-copy-string-to-latin-1
+	  s48-copy-string-to-latin-1-n
+	  s48-string-utf-8-length
+	  s48-string-utf-8-length-n
+	  s48-enter-string-utf-8
+	  s48-enter-string-utf-8-n
+	  s48-copy-string-to-utf-8
+	  s48-copy-string-to-utf-8-n
 	  ))

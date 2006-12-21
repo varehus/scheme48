@@ -2,11 +2,14 @@
 
 
 (define-structures ((scheme-level-1 scheme-level-1-interface)
-		    (util util-interface))
+		    (util util-interface)
+		    (set-text-procedures (export set-char-map-procedures!
+						 set-string-ci-procedures!)))
   (open scheme-level-0 ascii simple-signals
 	code-quote)			; needed by SYNTAX-RULES
   (usual-transforms case quasiquote syntax-rules)
-  (files (rts base)
+  (files (rts charmap)
+	 (rts base)
 	 (rts util)
 	 (rts number)
 	 (rts lize))	  ; Rationalize
@@ -76,18 +79,60 @@
   (files (rts session))
   (optimize auto-integrate))
 
+(define-structure text-codecs text-codecs-interface
+  (open scheme-level-1
+	define-record-types
+	bitwise
+	unicode
+	byte-vectors
+	(subset primitives (encode-char decode-char))
+	(subset architecture (text-encoding-option))
+	enumerated enum-case)
+  (files (rts text-codec))
+  (optimize auto-integrate))
+
+(define-structure encodings encodings-interface
+  (open scheme-level-2
+	unicode
+	byte-vectors
+	(modify primitives 
+		(prefix primitive-)
+		(expose encode-char decode-char))
+	(subset architecture (text-encoding-option))
+	text-codecs
+	enumerated
+	simple-conditions simple-signals
+	proposals
+	(subset silly (reverse-list->string)))
+  (optimize auto-integrate)
+  (files (rts encoding)))
+
+(define-structure os-strings os-strings-interface
+  (open scheme-level-1
+	define-record-types
+	byte-vectors
+	(subset primitives (system-parameter make-immutable! copy-bytes!))
+	(subset architecture (system-parameter-option))
+	text-codecs encodings
+	enumerated
+	fluids)
+  (files (rts os-string)))
+
 (define-structures ((i/o i/o-interface)
 		    (i/o-internal i/o-internal-interface))
   (open scheme-level-1 simple-signals fluids
 	architecture
 	primitives
+	ascii unicode
 	ports byte-vectors bitwise
-	define-record-types ascii
+	define-record-types
 	proposals
+	(subset threads-internal (maybe-commit-no-interrupts))
 	session-data
 	debug-messages	; for error messages
 	methods         ; &disclose :input-port :output-port
 	number-i/o      ; number->string for debugging
+	text-codecs
 	handle		; report-errors-as-warnings
 	vm-exceptions)     ; wrong-number-of-args stuff
   (files (rts port)
@@ -112,12 +157,14 @@
 (define-structure channel-ports channel-ports-interface
   (open scheme-level-1 byte-vectors define-record-types ascii
 	ports
-	i/o i/o-internal
+	i/o i/o-internal text-codecs
 	channels channel-i/o
+	os-strings
 	proposals
 	condvars
 	simple-signals simple-conditions
 	architecture		; channel-opening options
+	(subset primitives      (channel-parameter))
 	handle
 	debug-messages		; for error messages
 	(subset util		(unspecific))
@@ -131,6 +178,7 @@
 
 (define-structure writing writing-interface
   (open scheme-level-1
+	unicode
 	number-i/o
 	(subset i/o             (write-char write-string))
 	(subset i/o-internal    (output-port-option))
@@ -146,11 +194,13 @@
 	number-i/o
 	(subset i/o-internal (input-port-option))
 	ascii		;for dispatch table
+	unicode
 	simple-signals	;warn, signal-condition, make-condition
 	simple-conditions	;define-condition-type
 	primitives	;make-immutable!
 	silly)		;reverse-list->string
-  (files (rts read))
+  (files (rts read)
+	 (rts syntax-info))
   (optimize auto-integrate))
 
 (define-structure scheme-level-2 scheme-level-2-interface
@@ -389,9 +439,12 @@
 					make-usual-resumer
 					add-initialization-thunk!)
   (open scheme-level-1
+	os-strings
 	(subset i/o-internal (initialize-i/o initialize-i/o-handlers!))
+	(subset i/o (set-port-text-codec!))
 	channel-i/o      ;initialize-channel-i/o
 	channel-ports    ;{in,out}put-channel->port
+	(subset text-codecs (find-text-codec))
 	session-data     ;initialize-session-data!
 	fluids-internal	 ;initialize-dynamic-state!
 	exceptions-internal

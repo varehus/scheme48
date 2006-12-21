@@ -52,6 +52,7 @@
   (open scheme testing
 	;assembler
 	byte-vectors
+	byte-vectors
 	ports
 	queues
 	random
@@ -68,7 +69,8 @@
 	masks
 	finite-types
 	sockets
-	(subset i/o-internal (open-input-port?))
+	(subset i/o (read-byte))
+	(subset i/o-internal (open-input-port? eof-object))
 	sicp)
   (begin
 
@@ -148,10 +150,10 @@
 
 (define (identity x) x)		; handy for preventing inlining
 
-(let ((port (make-port #f -1 0 0 (make-byte-vector 1024 25) 0 1023 #f)))
+(let ((port (make-port #f #f #f -1 0 0 (make-byte-vector 1024 25) 0 1023 #f #f)))
   (set-port-index! port 0)
-  (test "read-char0" = 25 (char->ascii (read-char port)))
-  (test "read-char1" = 25 (char->ascii ((identity read-char) port))))
+  (test "read-char0" = 25 (read-byte port))
+  (test "read-char1" = 25 ((identity read-byte) port)))
 
 (test "apply" equal? '(1 2 3 4) (apply list 1 2 '(3 4)))
 
@@ -182,6 +184,33 @@
 
 (test "bigbit" = (expt 2 100) (arithmetic-shift 1 100))
 
+(test "CR/LF conversion"
+      equal?
+      #t
+      (let ((port (make-byte-vector-output-port)))
+	(set-port-crlf?! port #t)
+	(let loop ((i 0))
+	  (if (< i 10000)
+	      (begin
+		(display "a" port)
+		(newline port)
+		(loop (+ 1 i)))))
+	(let ((b (byte-vector-output-port-output port)))
+	  (if (not (= (byte-vector-length b) 30000))
+	      (byte-vector-length b)
+	      (let ((port
+		     (make-byte-vector-input-port b)))
+		(set-port-crlf?! port #t)
+		(let loop ((i 0))
+		  (if (= i 10000)
+		      #t
+		      (let* ((c1 (read-char port))
+			     (c2 (read-char port)))
+			(if (and (equal? c1 #\a)
+				 (equal? c2 #\newline))
+			    (loop (+ 1 i))
+			    (list i c1 c2))))))))))
+
 (test "format" string=? "x(1 2)" (format #f "x~s" '(1 2)))
 
 (test "fancy input ports" equal? '(#f 3 5)
@@ -193,6 +222,39 @@
 	(let ((res (list (current-row p1) (current-column p1))))
 	  (close-input-port p1)
 	  (cons (open-input-port? p1) res))))
+
+(let ()
+  (define (list-from-to n)
+    (let loop ((i 0)
+	       (r '()))
+	     
+      (if (>= i n)
+	  (reverse r)
+	  (loop (+ 1 i) (cons (modulo i 256) r)))))
+
+  (define (bytes->byte-source bytes)
+    (lambda ()
+      (if (null? bytes)
+	  (eof-object)
+	  (let ((byte (car bytes)))
+	    (set! bytes (cdr bytes))
+	    byte))))
+
+
+
+  (define (port->byte-list port)
+    (let loop ((r '()))
+      (let ((thing (read-byte port)))
+	(if (eof-object? thing)
+	    (reverse r)
+	    (loop (cons thing r))))))
+
+  (let* ((l (list-from-to 9000))
+	 (byte-source (bytes->byte-source l)))
+    (test "byte-sink input ports"
+	  equal?
+	  l
+	  (port->byte-list (byte-source->input-port byte-source)))))
 
 (test "fancy output ports" equal? '(1 4 "8
    9")

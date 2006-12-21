@@ -7,7 +7,8 @@
 	bignum-low
 	integer-arithmetic
 	flonum-arithmetic
-	data struct
+	data struct stob
+	text-encodings
 	interpreter interpreter-internal
 	stack gc interpreter-gc gc-util
 	vmio
@@ -18,76 +19,10 @@
 	external-gc-roots
 	proposal-opcodes
 	read-image
-	return-codes)
-  (files (interp resume))
-  (begin
-    (define (s48-disable-interrupts!)
-      (disable-interrupts!))
-
-    (define (s48-enable-interrupts!)
-      (enable-interrupts!))
-
-    ; used for raising exceptions in external code
-    (define (s48-push x)
-      (push x))
-    
-    (define (s48-stack-ref i)
-      (stack-ref i))
-    
-    (define (s48-stack-set! x v)
-      (stack-set! x v))
-    
-    (define (s48-enter-integer x)
-      (enter-integer x (ensure-space long-as-integer-size)))
-    
-    ; arguments must either both be intergers or both floanums
-    (define (s48-integer-or-floanum-add x y)
-      (if (double? x)
-	  (flonum-add x y)
-	  (integer-add x y)))
-    (define (s48-integer-or-floanum-sub x y)
-      (if (double? x)
-	  (flonum-subtract x y)
-	  (integer-subtract x y)))
-
-    (define (s48-integer-or-floanum-mul x y)
-      (if (double? x)
-	  (flonum-multiply x y)
-	  (integer-multiply x y)))
-    
-    (define (s48-integer-remainder x y)
-      (integer-remainder x y))
-
-    (define (s48-integer-quotient x y)
-      (integer-quotient x y))
-
-    (define-syntax define-integer-or-floanum-comparison
-      (syntax-rules ()
-	((define-integer-or-floanum-comparison 
-	   s48-integer-or-floanum-proc integer-op flonum-op)
-	 (define (s48-integer-or-floanum-proc x y)
-	   (enter-boolean
-	    (if (double? x)
-		(flonum-op x y)
-		(integer-op x y)))))))
-
-    (define-integer-or-floanum-comparison s48-integer-or-floanum-= integer= flonum=)
-    (define-integer-or-floanum-comparison s48-integer-or-floanum-< integer< flonum<)
-    (define-integer-or-floanum-comparison s48-integer-or-floanum-> integer> flonum>)
-    (define-integer-or-floanum-comparison s48-integer-or-floanum-<= integer<= flonum<=)
-    (define-integer-or-floanum-comparison s48-integer-or-floanum->= integer>= flonum>=)
-
-    (define (s48-integer-bitwise-not x)
-      (integer-bitwise-not x))
-    (define (s48-integer-bit-count x)
-      (integer-bit-count x))
-    (define (s48-integer-bitwise-and x y)
-      (integer-bitwise-and x y))
-    (define (s48-integer-bitwise-ior x y)
-      (integer-bitwise-ior x y))
-    (define (s48-integer-bitwise-xor x y)
-      (integer-bitwise-xor x y))
-    ))
+	return-codes
+	memory)
+  (files (interp resume)
+	 (interp vm-external)))
 
 ; Byte code architecture.
 
@@ -104,6 +39,7 @@
 	events
 	pending-interrupts
 	memory data stob struct allocation vmio
+	text-encodings
 	return-codes
 	gc-roots gc gc-util
 	heap stack external)
@@ -112,7 +48,8 @@
 	 (interp call)
 	 (interp define-primitive)
 	 (interp prim)
-	 (interp interrupt))
+	 (interp interrupt)
+	 )
   ;(optimize auto-integrate)
   )
 
@@ -173,7 +110,7 @@
   (files (interp external-call)))
 
 (define-structure io-opcodes (export)
-  (open prescheme vm-utilities vm-architecture ps-receive
+  (open prescheme vm-utilities vm-architecture ps-receive enum-case
 	interpreter-internal
 	channel-io vmio
 	memory data struct
@@ -181,7 +118,8 @@
 	gc-roots
 	symbols external-opcodes
 	stack			;pop
-	stob)			;immutable
+	stob			;immutable
+	text-encodings)
   (files (interp prim-io)))
 
 (define-structure proposal-opcodes (export initialize-proposals!+gc)
@@ -393,6 +331,11 @@
 	gc gc-roots)
   (files (data symbol)))
 
+(define-structure text-encodings text-encodings-interface
+  (open prescheme ps-memory enum-case
+	(subset vm-architecture (text-encoding-option)))
+  (files (data text-encoding)))
+
 ;----------------------------------------------------------------
 ; Memory management
 
@@ -463,7 +406,6 @@
 	(store! thing (make-header type length-in-bytes))
 	(address->stob-descriptor (address+ thing
 					    (cells->bytes stob-overhead)))))
-
   ))
 
 ;----------------------------------------------------------------

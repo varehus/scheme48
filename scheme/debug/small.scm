@@ -6,6 +6,7 @@
   (set! *error-channel* error-channel)
   (set-exception-handlers! exception-handlers)
   (let* ((ch (open-channel "small-test.image"
+			   "small-test.image"
 			   (enum open-channel-option input-file)
 			   #f))
 	 (out (output-channel->port out-channel))
@@ -40,28 +41,31 @@
 
 (define (output-channel->port channel)
   (make-port #f
+	     'text-codec
+	     #f
 	     (bitwise-ior (arithmetic-shift 1 (enum port-status-options
 						    output))
 			  (arithmetic-shift 1 (enum port-status-options
 						    open-for-output)))
-	     channel
 	     #f		; lock
-	     #f #f	; input stuff
+	     channel
 	     (make-byte-vector buffer-size 0)
-	     0))
+	     0 buffer-size
+	     #f #f))
 
 (define (input-channel->port channel)
   (make-port #f
+	     'text-codec
+	     #f
 	     (bitwise-ior (arithmetic-shift 1 (enum port-status-options
 						    input))
 			  (arithmetic-shift 1 (enum port-status-options
 						    open-for-input)))
-	     channel
 	     #f		; lock
+	     channel
 	     (make-byte-vector buffer-size 0)
-	     0
-	     0
-	     #f #f))  ; output stuff
+	     0 buffer-size
+	     #f #f))
 
 (define *error-channel* #f)
 

@@ -2,7 +2,7 @@
 
 ; Current input, output, error, and noise ports.
 
-; These two ports are needed by the VM for the READ-CHAR and WRITE-CHAR
+; These two ports are needed by the VM for the READ-BYTE and WRITE-BYTE
 ; opcodes.
 (define $current-input-port  (enum current-port-marker current-input-port))
 (define $current-output-port (enum current-port-marker current-output-port))
@@ -47,9 +47,16 @@
 ;----------------
 ; Procedures with default port arguments.
 
+; We probably lose a lot of speed here as compared with the
+; specialized VM instructions.
+
 (define (newline . port-option)
   (write-char #\newline (output-port-option port-option)))
 
+(define (byte-ready? . port-option)
+  (real-byte-ready? (input-port-option port-option)))
+
+; CHAR-READY? sucks
 (define (char-ready? . port-option)
   (real-char-ready? (input-port-option port-option)))
 
