@@ -432,6 +432,10 @@
 				</FileConfiguration>
 			</File>
 			<File
+				RelativePath=".\c\init.c"
+				>
+			</File>
+			<File
 				RelativePath="c\win32\io.c"
 				>
 				<FileConfiguration
@@ -454,26 +458,8 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="c\main.c"
+				RelativePath=".\c\win32\main_win32.c"
 				>
-				<FileConfiguration
-					Name="Release|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-					/>
-				</FileConfiguration>
-				<FileConfiguration
-					Name="Debug|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-					/>
-				</FileConfiguration>
 			</File>
 			<File
 				RelativePath="c\win32\misc.c"
@@ -606,6 +592,10 @@
 						PreprocessorDefinitions=""
 					/>
 				</FileConfiguration>
+			</File>
+			<File
+				RelativePath=".\c\win32\utf-8of16.c"
+				>
 			</File>
 		</Filter>
 		<Filter

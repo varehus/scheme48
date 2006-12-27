@@ -36,7 +36,7 @@ extern void	s48_initialize_external_modules(void);
 char *s48_object_file;   /* specified via a command line argument */
 
 int
-main(int argc, char *argv[])
+s48_main(int argc, char *argv[])
 {
   char *image_name = DEFAULT_IMAGE_NAME;
   long heap_size = DEFAULT_HEAP_SIZE;    /* in numbers of cells */
