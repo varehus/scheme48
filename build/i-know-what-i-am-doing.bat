@@ -11,7 +11,7 @@ echo ,exec ,load compile-vm-no-gc.scm >> i-know-what-i-am-doing.input
 echo ,exec ,load compile-gc.scm>> i-know-what-i-am-doing.input
 echo ,exit >> i-know-what-i-am-doing.input
 
-%runnable% -h 12000000 < i-know-what-i-am-doing.input
+call %runnable% -h 16000000 < i-know-what-i-am-doing.input
 cd ..
 move /Y scheme\vm\scheme48vm.c c
 move /Y scheme\vm\scheme48heap.c c
