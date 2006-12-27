@@ -17,15 +17,15 @@
    -->
        
   <Product 
-    Id="5dc91c36-df2e-11d9-817f-00111175eb9e"
-    Name="Scheme 48 1.4"
-    Version="1.4"
+    Id="CB5FCF2E-DE53-459F-A7A7-83DA92F28790"
+    Name="Scheme 48 1.5"
+    Version="1.5"
     Manufacturer="The Scheme 48 Maintainers, s48-info@s48.org"
     Codepage="1252"
     Language="1033">
 
     <Package 
-      Id="6deda509-df2e-11d9-817f-00111175eb9e"
+      Id="9A0981B8-10BC-446D-BA73-FF2926E9E977"
       Description="Scheme 48"
       Comments="Scheme 48 Development System"
       Manufacturer="The Scheme 48 Maintainers"
@@ -43,9 +43,9 @@
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="ProgramFilesFolder" Name="PFiles">
         <Directory Id="Scheme48" Name="Scheme48" LongName="Scheme 48">
-          <Directory Id="INSTALLDIR" Name="s48_1-4" LongName="Scheme 48 1.4">
+          <Directory Id="INSTALLDIR" Name="s48_1-4" LongName="Scheme 48 1.5">
 
-            <Component Id="Main" Guid="74a1362f-df2e-11d9-817f-00111175eb9e">
+            <Component Id="Main" Guid="D0D71B3B-1EEF-46E1-ADB5-77A4A00AFD2E">
 
               <File Id="Scheme48VM" Name="S48VM.EXE" LongName="scheme48vm.exe" DiskId="1"
                 src="scheme48vm.exe" Vital="yes" />
@@ -56,7 +56,7 @@
               <Shortcut Id="start_menu_entry" Directory="ProgramMenuDir"
                 Description="Scheme 48 Console"
                 Name="s48_1-4" 
-                LongName="Scheme 48 1.4"
+                LongName="Scheme 48 1.5"
                 Target="[INSTALLDIR]scheme48"
                 WorkingDirectory="INSTALLDIR"
                 Icon="scheme48.ico" IconIndex="0"
@@ -65,14 +65,14 @@
               <Shortcut Id="doc_html_menu_entry" Directory="ProgramMenuDir"
                 Description="Scheme 48 HTML Documentation"
                 Name="s48h_1-4" 
-                LongName="Scheme 48 1.4 HTML Documentation"
+                LongName="Scheme 48 1.5 HTML Documentation"
                 Target="[#doc_html_manual.html]"
                 Show="normal" />
 
               <Shortcut Id="doc_pdf_menu_entry" Directory="ProgramMenuDir"
                 Description="Scheme 48 PDF Documentation"
                 Name="s48p_1-4" 
-                LongName="Scheme 48 1.4 PDF Documentation"
+                LongName="Scheme 48 1.5 PDF Documentation"
                 Target="[#doc_manual.pdf]"
                 Show="normal" />
 
@@ -94,7 +94,7 @@
             <?include scheme48-files.wxi ?>
 
             <Directory Id="include" Name="INCLUDE" LongName="include" >
-              <Component Id="include_component" Guid="78c33182-df2e-11d9-817f-00111175eb9e">
+              <Component Id="include_component" Guid="BD87832B-49F3-40A6-911E-1031CA48A253">
                 <File Id="include_scheme48.h"
                       Name="SCHEME48.H" LongName="scheme48.h"
                       src="c/scheme48.h"
@@ -108,7 +108,7 @@
             </Directory>
 
             <Directory Id="build" Name="BUILD" LongName="build" >
-              <Component Id="build_component" Guid="7d78a564-df2e-11d9-817f-00111175eb9e">
+              <Component Id="build_component" Guid="96938FA9-4AD5-485D-9371-AAEE2BEF4D07">
 
                 <File Id="build_initial.image" Name="INITIAL.IMA" LongName="initial.image" DiskId="1"
                       src="build/initial.image" Vital="yes" />
@@ -163,8 +163,8 @@
     <Icon Id="scheme48.ico" src="build/scheme48.ico" />
 
     <Feature Id="Complete" Level="1"
-             Title="Scheme 48 1.4"
-             Description="Scheme 48 1.4 main installation"
+             Title="Scheme 48 1.5"
+             Description="Scheme 48 1.5 main installation"
              ConfigurableDirectory="INSTALLDIR">
       <ComponentRef Id="Main" />
       <ComponentRef Id="include_component" />
