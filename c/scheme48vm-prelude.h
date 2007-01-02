@@ -52,6 +52,9 @@ static char	*_HHallocate_temp;
 
 char *s48_get_os_string_encoding(void);
 
+extern void s48_raise_argument_type_error(s48_value);
+extern void s48_raise_range_error(s48_value, s48_value, s48_value);
+
 /*
  * We rename these to avoid name clashes.
  */
