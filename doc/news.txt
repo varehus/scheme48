@@ -2,6 +2,26 @@
 
 Recent changes to Scheme 48.
 
+01/12/07 (version 1.5)
+	 Additions:
+	  Comprehensive Unicode support was added.  See the manual for
+	   details.
+	  An implementation of SRFI 19 was added.  (thanks to Emilio
+	   Lopes)
+	  SYNTAX-RULES now supports vector patterns and templates.
+	  The ,bound command now produces more output.	(thanks to
+	   Taylor Campbell)
+	 Changes:
+	  Many of the POSIX procedures that accepted or returned
+	   strings previously now accept or return OS strings.	See
+	   the manual for details.
+	  The ,build command now accepts a procedure that will be
+	   called with a list of OS strings rather than regular
+	   strings.
+	 Bug fixes:
+	  A bug with package mutation was fixed.  (reported by Taylor
+	   Campbell)
+
 12/23/06 (version 1.4)
 	 Additions:
 	  REGEXP? is now exported from the REXEXPS structure.
