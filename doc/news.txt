@@ -9,7 +9,7 @@ Recent changes to Scheme 48.
 	  An implementation of SRFI 19 was added.  (thanks to Emilio
 	   Lopes)
 	  SYNTAX-RULES now supports vector patterns and templates.
-	  The ,bound command now produces more output.	(thanks to
+	  The ,bound? command now produces more output.	(thanks to
 	   Taylor Campbell)
 	 Changes:
 	  Many of the POSIX procedures that accepted or returned
