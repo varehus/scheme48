@@ -18,6 +18,9 @@ Recent changes to Scheme 48.
 	  The ,build command now accepts a procedure that will be
 	   called with a list of OS strings rather than regular
 	   strings.
+	  The ASCII->CHAR and CHAR->ASCII procedures from the ASCII
+	   structure covers only ASCII (codes 0-127) now.
+	   (Previously, the range included 128-255 as well.)
 	 Bug fixes:
 	  A bug with package mutation was fixed.  (reported by Taylor
 	   Campbell)
