@@ -530,6 +530,7 @@
 	    srfi-39 srfi-40 srfi-42 srfi-43 srfi-45
             srfi-60 srfi-61 srfi-63 srfi-66 srfi-67
 	    srfi-71 srfi-74 srfi-78
+	    test-suites
 	    )
 	   :structure)
 	  ((define-signature define-package) :syntax)))
