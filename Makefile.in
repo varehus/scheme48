@@ -677,7 +677,7 @@ i-know-what-i-am-doing:
 		echo ',exec ,load compile-vm-no-gc.scm';		     \
 		echo ',exec ,load compile-gc.scm';			     \
 		echo ',exit'						     \
-	) | $(RUNNABLE) -h 8000000 &&					     \
+	) | $(RUNNABLE) -h 12000000 &&					     \
 		mv ../scheme/vm/scheme48vm.c ../scheme/vm/scheme48heap.c     \
 		   ../scheme/vm/scheme48write-image.c			     \
 		   ../scheme/vm/scheme48read-image.c ../c
