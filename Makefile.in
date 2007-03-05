@@ -109,7 +109,7 @@ OBJS =	c/scheme48vm.o c/scheme48heap.o \
 	c/external.o c/external-lib.o c/bignum.o c/init.o
 
 FAKEHS	= c/fake/dlfcn.h c/fake/sigact.h c/fake/strerror.h \
-		c/fake/sys-select.h
+		c/fake/sys-select.h c/fake/langinfo.h
 
 # Sources:
 
@@ -276,6 +276,7 @@ c/script-interpreter.o: c/sysdep.h $(FAKEHS) c/script-interpreter.c
 c/fake/libdl1.o: c/fake/dlfcn.h
 c/fake/libdl2.o: c/fake/dlfcn.h
 c/fake/strerror.o: c/fake/strerror.h
+c/fake/langinfo.o: c/fake/langinfo.h
 
 # --------------------
 # Make scheme48.image from initial.image and library .scm files.
