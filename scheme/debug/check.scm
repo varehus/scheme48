@@ -66,8 +66,7 @@
 	masks
 	finite-types
 	sockets
-	(subset i/o-internal (open-input-port?))
-	sicp)
+	(subset i/o-internal (open-input-port?)))
   (begin
 
 (test "1000 args"
@@ -253,11 +252,6 @@
     (obtain-lock l1)
     (obtain-lock l2)
     (test "placeholders" = r 23)))
-
-(test "explode" equal? 'ab3 (implode (explode 'ab3)))
-
-(test "get/put" equal? 'a (begin (put 'foo 'prop 'a)
-				 (get 'foo 'prop)))
 
 (test "search-trees" eq? 'a
       (let ((t (make-search-tree = <)))
