@@ -1,0 +1,119 @@
+<!doctype html public "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!--
+
+Generated from manual.tex by tex2page, v 20050501
+(running on MzScheme 369.1, unix), 
+(c) Dorai Sitaram, 
+http://www.ccs.neu.edu/~dorai/tex2page/tex2page-doc.html
+
+-->
+<head>
+<title>
+The Incomplete Scheme 48 Reference Manual for release 1.4
+</title>
+<link rel="stylesheet" type="text/css" href="manual-Z-S.css" title=default>
+<meta name=robots content="noindex,follow">
+</head>
+<body>
+<div id=content>
+<div align=right class=navigation><i>[Go to <span><a href="manual.html">first</a>, <a href="manual-Z-H-10.html">previous</a></span><span>, <a href="manual-Z-H-12.html">next</a></span> page<span>; &nbsp;&nbsp;</span><span><a href="manual-Z-H-2.html#node_toc_start">contents</a></span><span><span>; &nbsp;&nbsp;</span><a href="manual-Z-H-13.html#node_index_start">index</a></span>]</i></div>
+<p></p>
+<a name="node_chap_A"></a>
+<h1 class=chapter>
+<div class=chapterheading><a href="manual-Z-H-2.html#node_toc_node_chap_A">Appendix A</a></div><br>
+<a href="manual-Z-H-2.html#node_toc_node_chap_A">ASCII character encoding</a></h1>
+<p></p>
+<p>
+</p>
+<p>
+``ASCII'' stands for ``American Standard Code for Information Interchange''.
+The ASCII standard is a seven-bit code published by the United States of
+America Standards Institute (USASI) in 1968.
+The ASCII encoding forms the first half of ISO-8859-1 (Latin1) which in
+turn forms the first page of ISO 10646 (Unicode).</p>
+<p>
+The Scheme&nbsp;48 procedures
+<tt>char-&gt;ascii</tt>
+and
+<tt>ascii-&gt;char</tt> (section <a href="manual-Z-H-7.html#node_sec_5.3">5.3</a>)
+give access to the ASCII encoding.</p>
+<p>
+</p>
+<p>
+</p>
+<table border=0><tr><td valign=top >n<sub>10</sub> </td><td valign=top >n<sub>16</sub> </td><td valign=top ></td><td valign=top >Unicode name </td><td valign=top >n<sub>10</sub> </td><td valign=top >n<sub>16</sub> </td><td valign=top ></td><td valign=top >Unicode name </td></tr>
+<tr><td valign=top >n<sub>10</sub> </td><td valign=top >n<sub>16</sub> </td><td valign=top ></td><td valign=top >Unicode name </td><td valign=top >n<sub>10</sub> </td><td valign=top >n<sub>16</sub> </td><td valign=top ></td><td valign=top >Unicode name </td></tr>
+<tr><td valign=top ><tt>0</tt> </td><td valign=top ><tt>0</tt> </td><td valign=top >NUL </td><td valign=top >null </td><td valign=top ><tt>64</tt> </td><td valign=top ><tt>40</tt> </td><td valign=top ><code class=verbatim>@</code> </td><td valign=top >commercial at </td></tr>
+<tr><td valign=top ><tt>1</tt> </td><td valign=top ><tt>1</tt> </td><td valign=top >SOH </td><td valign=top >start of heading </td><td valign=top ><tt>65</tt> </td><td valign=top ><tt>41</tt> </td><td valign=top ><code class=verbatim>A</code> </td><td valign=top >latin capital letter a </td></tr>
+<tr><td valign=top ><tt>2</tt> </td><td valign=top ><tt>2</tt> </td><td valign=top >STX </td><td valign=top >start of text </td><td valign=top ><tt>66</tt> </td><td valign=top ><tt>42</tt> </td><td valign=top ><code class=verbatim>B</code> </td><td valign=top >latin capital letter b </td></tr>
+<tr><td valign=top ><tt>3</tt> </td><td valign=top ><tt>3</tt> </td><td valign=top >ETX </td><td valign=top >end of text </td><td valign=top ><tt>67</tt> </td><td valign=top ><tt>43</tt> </td><td valign=top ><code class=verbatim>C</code> </td><td valign=top >latin capital letter c </td></tr>
+<tr><td valign=top ><tt>4</tt> </td><td valign=top ><tt>4</tt> </td><td valign=top >EOT </td><td valign=top >end of transmission </td><td valign=top ><tt>68</tt> </td><td valign=top ><tt>44</tt> </td><td valign=top ><code class=verbatim>D</code> </td><td valign=top >latin capital letter d </td></tr>
+<tr><td valign=top ><tt>5</tt> </td><td valign=top ><tt>5</tt> </td><td valign=top >ENQ </td><td valign=top >enquiry </td><td valign=top ><tt>69</tt> </td><td valign=top ><tt>45</tt> </td><td valign=top ><code class=verbatim>E</code> </td><td valign=top >latin capital letter e </td></tr>
+<tr><td valign=top ><tt>6</tt> </td><td valign=top ><tt>6</tt> </td><td valign=top >ACK </td><td valign=top >acknowledge </td><td valign=top ><tt>70</tt> </td><td valign=top ><tt>46</tt> </td><td valign=top ><code class=verbatim>F</code> </td><td valign=top >latin capital letter f </td></tr>
+<tr><td valign=top ><tt>7</tt> </td><td valign=top ><tt>7</tt> </td><td valign=top >BEL </td><td valign=top >bell </td><td valign=top ><tt>71</tt> </td><td valign=top ><tt>47</tt> </td><td valign=top ><code class=verbatim>G</code> </td><td valign=top >latin capital letter g </td></tr>
+<tr><td valign=top ><tt>8</tt> </td><td valign=top ><tt>8</tt> </td><td valign=top >BS </td><td valign=top >backspace </td><td valign=top ><tt>72</tt> </td><td valign=top ><tt>48</tt> </td><td valign=top ><code class=verbatim>H</code> </td><td valign=top >latin capital letter h </td></tr>
+<tr><td valign=top ><tt>9</tt> </td><td valign=top ><tt>9</tt> </td><td valign=top >HT </td><td valign=top >horizontal tabulation </td><td valign=top ><tt>73</tt> </td><td valign=top ><tt>49</tt> </td><td valign=top ><code class=verbatim>I</code> </td><td valign=top >latin capital letter i </td></tr>
+<tr><td valign=top ><tt>10</tt> </td><td valign=top ><tt>A</tt> </td><td valign=top >LF </td><td valign=top >line feed </td><td valign=top ><tt>74</tt> </td><td valign=top ><tt>4A</tt> </td><td valign=top ><code class=verbatim>J</code> </td><td valign=top >latin capital letter j </td></tr>
+<tr><td valign=top ><tt>11</tt> </td><td valign=top ><tt>B</tt> </td><td valign=top >VT </td><td valign=top >vertical tabulation </td><td valign=top ><tt>75</tt> </td><td valign=top ><tt>4B</tt> </td><td valign=top ><code class=verbatim>K</code> </td><td valign=top >latin capital letter k </td></tr>
+<tr><td valign=top ><tt>12</tt> </td><td valign=top ><tt>C</tt> </td><td valign=top >FF </td><td valign=top >form feed </td><td valign=top ><tt>76</tt> </td><td valign=top ><tt>4C</tt> </td><td valign=top ><code class=verbatim>L</code> </td><td valign=top >latin capital letter l </td></tr>
+<tr><td valign=top ><tt>13</tt> </td><td valign=top ><tt>D</tt> </td><td valign=top >CR </td><td valign=top >carriage return </td><td valign=top ><tt>77</tt> </td><td valign=top ><tt>4D</tt> </td><td valign=top ><code class=verbatim>M</code> </td><td valign=top >latin capital letter m </td></tr>
+<tr><td valign=top ><tt>14</tt> </td><td valign=top ><tt>E</tt> </td><td valign=top >SO </td><td valign=top >shift out </td><td valign=top ><tt>78</tt> </td><td valign=top ><tt>4E</tt> </td><td valign=top ><code class=verbatim>N</code> </td><td valign=top >latin capital letter n </td></tr>
+<tr><td valign=top ><tt>15</tt> </td><td valign=top ><tt>F</tt> </td><td valign=top >SI </td><td valign=top >shift in </td><td valign=top ><tt>79</tt> </td><td valign=top ><tt>4F</tt> </td><td valign=top ><code class=verbatim>O</code> </td><td valign=top >latin capital letter o </td></tr>
+<tr><td valign=top ><tt>16</tt> </td><td valign=top ><tt>10</tt> </td><td valign=top >DLE </td><td valign=top >data link escape </td><td valign=top ><tt>80</tt> </td><td valign=top ><tt>50</tt> </td><td valign=top ><code class=verbatim>P</code> </td><td valign=top >latin capital letter p </td></tr>
+<tr><td valign=top ><tt>17</tt> </td><td valign=top ><tt>11</tt> </td><td valign=top >DC1 </td><td valign=top >device control one </td><td valign=top ><tt>81</tt> </td><td valign=top ><tt>51</tt> </td><td valign=top ><code class=verbatim>Q</code> </td><td valign=top >latin capital letter q </td></tr>
+<tr><td valign=top ><tt>18</tt> </td><td valign=top ><tt>12</tt> </td><td valign=top >DC2 </td><td valign=top >device control two </td><td valign=top ><tt>82</tt> </td><td valign=top ><tt>52</tt> </td><td valign=top ><code class=verbatim>R</code> </td><td valign=top >latin capital letter r </td></tr>
+<tr><td valign=top ><tt>19</tt> </td><td valign=top ><tt>13</tt> </td><td valign=top >DC3 </td><td valign=top >device control three </td><td valign=top ><tt>83</tt> </td><td valign=top ><tt>53</tt> </td><td valign=top ><code class=verbatim>S</code> </td><td valign=top >latin capital letter s </td></tr>
+<tr><td valign=top ><tt>20</tt> </td><td valign=top ><tt>14</tt> </td><td valign=top >DC4 </td><td valign=top >device control four </td><td valign=top ><tt>84</tt> </td><td valign=top ><tt>54</tt> </td><td valign=top ><code class=verbatim>T</code> </td><td valign=top >latin capital letter t </td></tr>
+<tr><td valign=top ><tt>21</tt> </td><td valign=top ><tt>15</tt> </td><td valign=top >NAK </td><td valign=top >negative acknowledge </td><td valign=top ><tt>85</tt> </td><td valign=top ><tt>55</tt> </td><td valign=top ><code class=verbatim>U</code> </td><td valign=top >latin capital letter u </td></tr>
+<tr><td valign=top ><tt>22</tt> </td><td valign=top ><tt>16</tt> </td><td valign=top >SYN </td><td valign=top >synchronous idle </td><td valign=top ><tt>86</tt> </td><td valign=top ><tt>56</tt> </td><td valign=top ><code class=verbatim>V</code> </td><td valign=top >latin capital letter v </td></tr>
+<tr><td valign=top ><tt>23</tt> </td><td valign=top ><tt>17</tt> </td><td valign=top >ETB </td><td valign=top >end of transmission block </td><td valign=top ><tt>87</tt> </td><td valign=top ><tt>57</tt> </td><td valign=top ><code class=verbatim>W</code> </td><td valign=top >latin capital letter w </td></tr>
+<tr><td valign=top ><tt>24</tt> </td><td valign=top ><tt>18</tt> </td><td valign=top >CAN </td><td valign=top >cancel </td><td valign=top ><tt>88</tt> </td><td valign=top ><tt>58</tt> </td><td valign=top ><code class=verbatim>X</code> </td><td valign=top >latin capital letter x </td></tr>
+<tr><td valign=top ><tt>25</tt> </td><td valign=top ><tt>19</tt> </td><td valign=top >EM </td><td valign=top >end of medium </td><td valign=top ><tt>89</tt> </td><td valign=top ><tt>59</tt> </td><td valign=top ><code class=verbatim>Y</code> </td><td valign=top >latin capital letter y </td></tr>
+<tr><td valign=top ><tt>26</tt> </td><td valign=top ><tt>1A</tt> </td><td valign=top >SUB </td><td valign=top >substitute </td><td valign=top ><tt>90</tt> </td><td valign=top ><tt>5A</tt> </td><td valign=top ><code class=verbatim>Z</code> </td><td valign=top >latin capital letter z </td></tr>
+<tr><td valign=top ><tt>27</tt> </td><td valign=top ><tt>1B</tt> </td><td valign=top >ESC </td><td valign=top >escape </td><td valign=top ><tt>91</tt> </td><td valign=top ><tt>5B</tt> </td><td valign=top ><code class=verbatim>[</code> </td><td valign=top >left square bracket </td></tr>
+<tr><td valign=top ><tt>28</tt> </td><td valign=top ><tt>1C</tt> </td><td valign=top >FS </td><td valign=top >file separator </td><td valign=top ><tt>92</tt> </td><td valign=top ><tt>5C</tt> </td><td valign=top ><code class=verbatim>\</code> </td><td valign=top >reverse solidus </td></tr>
+<tr><td valign=top ><tt>29</tt> </td><td valign=top ><tt>1D</tt> </td><td valign=top >GS </td><td valign=top >group separator </td><td valign=top ><tt>93</tt> </td><td valign=top ><tt>5D</tt> </td><td valign=top ><code class=verbatim>]</code> </td><td valign=top >right square bracket </td></tr>
+<tr><td valign=top ><tt>30</tt> </td><td valign=top ><tt>1E</tt> </td><td valign=top >RS </td><td valign=top >record separator </td><td valign=top ><tt>94</tt> </td><td valign=top ><tt>5E</tt> </td><td valign=top ><code class=verbatim>^</code> </td><td valign=top >circumflex accent </td></tr>
+<tr><td valign=top ><tt>31</tt> </td><td valign=top ><tt>1F</tt> </td><td valign=top >US </td><td valign=top >unit separator </td><td valign=top ><tt>95</tt> </td><td valign=top ><tt>5F</tt> </td><td valign=top ><code class=verbatim>_</code> </td><td valign=top >low line </td></tr>
+<tr><td valign=top ><tt>32</tt> </td><td valign=top ><tt>20</tt> </td><td valign=top >SPACE </td><td valign=top >space </td><td valign=top ><tt>96</tt> </td><td valign=top ><tt>60</tt> </td><td valign=top ><code class=verbatim>`</code> </td><td valign=top >grave accent </td></tr>
+<tr><td valign=top ><tt>33</tt> </td><td valign=top ><tt>21</tt> </td><td valign=top ><code class=verbatim>!</code> </td><td valign=top >exclamation mark </td><td valign=top ><tt>97</tt> </td><td valign=top ><tt>61</tt> </td><td valign=top ><code class=verbatim>a</code> </td><td valign=top >latin small letter a </td></tr>
+<tr><td valign=top ><tt>34</tt> </td><td valign=top ><tt>22</tt> </td><td valign=top ><code class=verbatim>&quot;</code> </td><td valign=top >quotation mark </td><td valign=top ><tt>98</tt> </td><td valign=top ><tt>62</tt> </td><td valign=top ><code class=verbatim>b</code> </td><td valign=top >latin small letter b </td></tr>
+<tr><td valign=top ><tt>35</tt> </td><td valign=top ><tt>23</tt> </td><td valign=top ><code class=verbatim>#</code> </td><td valign=top >number sign </td><td valign=top ><tt>99</tt> </td><td valign=top ><tt>63</tt> </td><td valign=top ><code class=verbatim>c</code> </td><td valign=top >latin small letter c </td></tr>
+<tr><td valign=top ><tt>36</tt> </td><td valign=top ><tt>24</tt> </td><td valign=top ><code class=verbatim>$</code> </td><td valign=top >dollar sign </td><td valign=top ><tt>100</tt> </td><td valign=top ><tt>64</tt> </td><td valign=top ><code class=verbatim>d</code> </td><td valign=top >latin small letter d </td></tr>
+<tr><td valign=top ><tt>37</tt> </td><td valign=top ><tt>25</tt> </td><td valign=top ><code class=verbatim>%</code> </td><td valign=top >percent sign </td><td valign=top ><tt>101</tt> </td><td valign=top ><tt>65</tt> </td><td valign=top ><code class=verbatim>e</code> </td><td valign=top >latin small letter e </td></tr>
+<tr><td valign=top ><tt>38</tt> </td><td valign=top ><tt>26</tt> </td><td valign=top ><code class=verbatim>&amp;</code> </td><td valign=top >ampersand </td><td valign=top ><tt>102</tt> </td><td valign=top ><tt>66</tt> </td><td valign=top ><code class=verbatim>f</code> </td><td valign=top >latin small letter f </td></tr>
+<tr><td valign=top ><tt>39</tt> </td><td valign=top ><tt>27</tt> </td><td valign=top ><code class=verbatim>'</code> </td><td valign=top >apostrophe </td><td valign=top ><tt>103</tt> </td><td valign=top ><tt>67</tt> </td><td valign=top ><code class=verbatim>g</code> </td><td valign=top >latin small letter g </td></tr>
+<tr><td valign=top ><tt>40</tt> </td><td valign=top ><tt>28</tt> </td><td valign=top ><code class=verbatim>(</code> </td><td valign=top >left parenthesis </td><td valign=top ><tt>104</tt> </td><td valign=top ><tt>68</tt> </td><td valign=top ><code class=verbatim>h</code> </td><td valign=top >latin small letter h </td></tr>
+<tr><td valign=top ><tt>41</tt> </td><td valign=top ><tt>29</tt> </td><td valign=top ><code class=verbatim>)</code> </td><td valign=top >right parenthesis </td><td valign=top ><tt>105</tt> </td><td valign=top ><tt>69</tt> </td><td valign=top ><code class=verbatim>i</code> </td><td valign=top >latin small letter i </td></tr>
+<tr><td valign=top ><tt>42</tt> </td><td valign=top ><tt>2A</tt> </td><td valign=top ><code class=verbatim>*</code> </td><td valign=top >asterisk </td><td valign=top ><tt>106</tt> </td><td valign=top ><tt>6A</tt> </td><td valign=top ><code class=verbatim>j</code> </td><td valign=top >latin small letter j </td></tr>
+<tr><td valign=top ><tt>43</tt> </td><td valign=top ><tt>2B</tt> </td><td valign=top ><code class=verbatim>+</code> </td><td valign=top >plus sign </td><td valign=top ><tt>107</tt> </td><td valign=top ><tt>6B</tt> </td><td valign=top ><code class=verbatim>k</code> </td><td valign=top >latin small letter k </td></tr>
+<tr><td valign=top ><tt>44</tt> </td><td valign=top ><tt>2C</tt> </td><td valign=top ><code class=verbatim>,</code> </td><td valign=top >comma </td><td valign=top ><tt>108</tt> </td><td valign=top ><tt>6C</tt> </td><td valign=top ><code class=verbatim>l</code> </td><td valign=top >latin small letter l </td></tr>
+<tr><td valign=top ><tt>45</tt> </td><td valign=top ><tt>2D</tt> </td><td valign=top ><code class=verbatim>-</code> </td><td valign=top >hyphen-minus </td><td valign=top ><tt>109</tt> </td><td valign=top ><tt>6D</tt> </td><td valign=top ><code class=verbatim>m</code> </td><td valign=top >latin small letter m </td></tr>
+<tr><td valign=top ><tt>46</tt> </td><td valign=top ><tt>2E</tt> </td><td valign=top ><code class=verbatim>.</code> </td><td valign=top >full stop </td><td valign=top ><tt>110</tt> </td><td valign=top ><tt>6E</tt> </td><td valign=top ><code class=verbatim>n</code> </td><td valign=top >latin small letter n </td></tr>
+<tr><td valign=top ><tt>47</tt> </td><td valign=top ><tt>2F</tt> </td><td valign=top ><code class=verbatim>/</code> </td><td valign=top >solidus </td><td valign=top ><tt>111</tt> </td><td valign=top ><tt>6F</tt> </td><td valign=top ><code class=verbatim>o</code> </td><td valign=top >latin small letter o </td></tr>
+<tr><td valign=top ><tt>48</tt> </td><td valign=top ><tt>30</tt> </td><td valign=top ><code class=verbatim>0</code> </td><td valign=top >digit zero </td><td valign=top ><tt>112</tt> </td><td valign=top ><tt>70</tt> </td><td valign=top ><code class=verbatim>p</code> </td><td valign=top >latin small letter p </td></tr>
+<tr><td valign=top ><tt>49</tt> </td><td valign=top ><tt>31</tt> </td><td valign=top ><code class=verbatim>1</code> </td><td valign=top >digit one </td><td valign=top ><tt>113</tt> </td><td valign=top ><tt>71</tt> </td><td valign=top ><code class=verbatim>q</code> </td><td valign=top >latin small letter q </td></tr>
+<tr><td valign=top ><tt>50</tt> </td><td valign=top ><tt>32</tt> </td><td valign=top ><code class=verbatim>2</code> </td><td valign=top >digit two </td><td valign=top ><tt>114</tt> </td><td valign=top ><tt>72</tt> </td><td valign=top ><code class=verbatim>r</code> </td><td valign=top >latin small letter r </td></tr>
+<tr><td valign=top ><tt>51</tt> </td><td valign=top ><tt>33</tt> </td><td valign=top ><code class=verbatim>3</code> </td><td valign=top >digit three </td><td valign=top ><tt>115</tt> </td><td valign=top ><tt>73</tt> </td><td valign=top ><code class=verbatim>s</code> </td><td valign=top >latin small letter s </td></tr>
+<tr><td valign=top ><tt>52</tt> </td><td valign=top ><tt>34</tt> </td><td valign=top ><code class=verbatim>4</code> </td><td valign=top >digit four </td><td valign=top ><tt>116</tt> </td><td valign=top ><tt>74</tt> </td><td valign=top ><code class=verbatim>t</code> </td><td valign=top >latin small letter t </td></tr>
+<tr><td valign=top ><tt>53</tt> </td><td valign=top ><tt>35</tt> </td><td valign=top ><code class=verbatim>5</code> </td><td valign=top >digit five </td><td valign=top ><tt>117</tt> </td><td valign=top ><tt>75</tt> </td><td valign=top ><code class=verbatim>u</code> </td><td valign=top >latin small letter u </td></tr>
+<tr><td valign=top ><tt>54</tt> </td><td valign=top ><tt>36</tt> </td><td valign=top ><code class=verbatim>6</code> </td><td valign=top >digit six </td><td valign=top ><tt>118</tt> </td><td valign=top ><tt>76</tt> </td><td valign=top ><code class=verbatim>v</code> </td><td valign=top >latin small letter v </td></tr>
+<tr><td valign=top ><tt>55</tt> </td><td valign=top ><tt>37</tt> </td><td valign=top ><code class=verbatim>7</code> </td><td valign=top >digit seven </td><td valign=top ><tt>119</tt> </td><td valign=top ><tt>77</tt> </td><td valign=top ><code class=verbatim>w</code> </td><td valign=top >latin small letter w </td></tr>
+<tr><td valign=top ><tt>56</tt> </td><td valign=top ><tt>38</tt> </td><td valign=top ><code class=verbatim>8</code> </td><td valign=top >digit eight </td><td valign=top ><tt>120</tt> </td><td valign=top ><tt>78</tt> </td><td valign=top ><code class=verbatim>x</code> </td><td valign=top >latin small letter x </td></tr>
+<tr><td valign=top ><tt>57</tt> </td><td valign=top ><tt>39</tt> </td><td valign=top ><code class=verbatim>9</code> </td><td valign=top >digit nine </td><td valign=top ><tt>121</tt> </td><td valign=top ><tt>79</tt> </td><td valign=top ><code class=verbatim>y</code> </td><td valign=top >latin small letter y </td></tr>
+<tr><td valign=top ><tt>58</tt> </td><td valign=top ><tt>3A</tt> </td><td valign=top ><code class=verbatim>:</code> </td><td valign=top >colon </td><td valign=top ><tt>122</tt> </td><td valign=top ><tt>7A</tt> </td><td valign=top ><code class=verbatim>z</code> </td><td valign=top >latin small letter z </td></tr>
+<tr><td valign=top ><tt>59</tt> </td><td valign=top ><tt>3B</tt> </td><td valign=top ><code class=verbatim>;</code> </td><td valign=top >semicolon </td><td valign=top ><tt>123</tt> </td><td valign=top ><tt>7B</tt> </td><td valign=top ><code class=verbatim>{</code> </td><td valign=top >left curly bracket </td></tr>
+<tr><td valign=top ><tt>60</tt> </td><td valign=top ><tt>3C</tt> </td><td valign=top ><code class=verbatim>&lt;</code> </td><td valign=top >less-than sign </td><td valign=top ><tt>124</tt> </td><td valign=top ><tt>7C</tt> </td><td valign=top ><code class=verbatim>|</code> </td><td valign=top >vertical line </td></tr>
+<tr><td valign=top ><tt>61</tt> </td><td valign=top ><tt>3D</tt> </td><td valign=top ><code class=verbatim>=</code> </td><td valign=top >equals sign </td><td valign=top ><tt>125</tt> </td><td valign=top ><tt>7D</tt> </td><td valign=top ><code class=verbatim>}</code> </td><td valign=top >right curly bracket </td></tr>
+<tr><td valign=top ><tt>62</tt> </td><td valign=top ><tt>3E</tt> </td><td valign=top ><code class=verbatim>&gt;</code> </td><td valign=top >greater-than sign </td><td valign=top ><tt>126</tt> </td><td valign=top ><tt>7E</tt> </td><td valign=top ><code class=verbatim>~</code> </td><td valign=top >tilde </td></tr>
+<tr><td valign=top ><tt>63</tt> </td><td valign=top ><tt>3F</tt> </td><td valign=top ><code class=verbatim>?</code> </td><td valign=top >question mark </td><td valign=top ><tt>127</tt> </td><td valign=top ><tt>7F</tt> </td><td valign=top >DEL </td><td valign=top >delete </td></tr>
+<tr><td valign=top ></td></tr></table><p>
+
+
+</p>
+<div align=right class=navigation><i>[Go to <span><a href="manual.html">first</a>, <a href="manual-Z-H-10.html">previous</a></span><span>, <a href="manual-Z-H-12.html">next</a></span> page<span>; &nbsp;&nbsp;</span><span><a href="manual-Z-H-2.html#node_toc_start">contents</a></span><span><span>; &nbsp;&nbsp;</span><a href="manual-Z-H-13.html#node_index_start">index</a></span>]</i></div>
+<p></p>
+</div>
+</body>
+</html>

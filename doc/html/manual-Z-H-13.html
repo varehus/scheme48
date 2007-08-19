@@ -1,0 +1,554 @@
+<!doctype html public "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!--
+
+Generated from manual.tex by tex2page, v 20050501
+(running on MzScheme 369.1, unix), 
+(c) Dorai Sitaram, 
+http://www.ccs.neu.edu/~dorai/tex2page/tex2page-doc.html
+
+-->
+<head>
+<title>
+The Incomplete Scheme 48 Reference Manual for release 1.4
+</title>
+<link rel="stylesheet" type="text/css" href="manual-Z-S.css" title=default>
+<meta name=robots content="noindex,follow">
+</head>
+<body>
+<div id=content>
+<div align=right class=navigation><i>[Go to <span><a href="manual.html">first</a>, <a href="manual-Z-H-12.html">previous</a></span><span class=disable>, next</span> page<span>; &nbsp;&nbsp;</span><span><a href="manual-Z-H-2.html#node_toc_start">contents</a></span><span class=disable><span>; &nbsp;&nbsp;</span>index</span>]</i></div>
+<p></p>
+<a name="node_chap_Temp_20"></a>
+<h1 class=chapter>
+<div class=chapterheading>&nbsp;</div><br>
+<a href="manual-Z-H-2.html#node_toc_node_chap_Temp_20">Index</a></h1>
+<p>
+<a name="node_index_start"></a></p>
+<p>
+<br>
+<a href="manual-Z-H-10.html#node_idx_778"><tt>accessible?</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_564"><tt>after-time-rv</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_514"><tt>always-rv</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_384"><tt>any-match?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_28"><tt>any?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_32"><tt>any</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_80"><tt>arithmetic-shift</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_142"><tt>array-&gt;vector</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_138"><tt>array-ref</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_144"><tt>array-shape</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_136"><tt>array?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_132"><tt>array</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_66"><tt>ascii-&gt;char</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_68"><tt>ascii-limit</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_350"><tt>ascii-ranges</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_348"><tt>ascii-range</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_70"><tt>ascii-whitespaces</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_566"><tt>at-real-time-rv</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_14"><tt>atom?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_82"><tt>bit-count</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_72"><tt>bitwise-and</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_74"><tt>bitwise-ior</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_78"><tt>bitwise-not</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_76"><tt>bitwise-xor</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_90"><tt>byte-vector-length</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_92"><tt>byte-vector-ref</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_84"><tt>byte-vector?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_88"><tt>byte-vector</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_450"><tt>call-atomically</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_420"><tt>call-ensuring-atomicity</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_592"><tt>call-imported-binding</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_108"><tt>cell-ref</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_104"><tt>cell?</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_530"><tt>channel?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_64"><tt>char-&gt;ascii</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_516"><tt>choose</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_866"><tt>close-all-but</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_748"><tt>close-directory-stream</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_868"><tt>close-on-exec?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_256"><tt>close-socket</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_56"><tt>concatenate-symbol</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_472"><tt>condvar-has-value?</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_476"><tt>condvar-value</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_468"><tt>condvar?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_134"><tt>copy-array</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_234"><tt>current-column</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_460"><tt>current-proposal</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_232"><tt>current-row</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_406"><tt>current-thread</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_834"><tt>current-time</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_418"><tt>debug-message</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_216"><tt>default-hash-function</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_568"><tt>define-exported-binding</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_584"><tt>define-imported-binding</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_148"><tt>define-record-discloser</tt></a>, 
+<a href="manual-Z-H-7.html#node_idx_180">[2]</a><br>
+<a href="manual-Z-H-7.html#node_idx_182"><tt>define-record-resumer</tt></a>, 
+<a href="manual-Z-H-9.html#node_idx_604">[2]</a><br>
+<a href="manual-Z-H-7.html#node_idx_52"><tt>delete</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_48"><tt>delq</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_744"><tt>directory-stream?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_862"><tt>dup-switching-mode</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_864"><tt>dup2</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_860"><tt>dup</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_184"><tt>enum-set-&gt;list</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_192"><tt>enum-set-intersection</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_186"><tt>enum-set-member?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_194"><tt>enum-set-negation</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_190"><tt>enum-set-union</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_188"><tt>enum-set=?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_686"><tt>environment-alist</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_30"><tt>every?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_386"><tt>exact-match?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_632"><tt>exec-file-with-environment</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_630"><tt>exec-file</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_634"><tt>exec-with-alias</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_628"><tt>exec-with-environment</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_626"><tt>exec</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_624"><tt>exit</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_854"><tt>fd-port?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_796"><tt>file-info-device</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_806"><tt>file-info-group</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_798"><tt>file-info-inode</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_810"><tt>file-info-last-access</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_814"><tt>file-info-last-info-change</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_812"><tt>file-info-last-modification</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_800"><tt>file-info-link-count</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_808"><tt>file-info-mode</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_788"><tt>file-info-name</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_804"><tt>file-info-owner</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_802"><tt>file-info-size</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_790"><tt>file-info-type</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_786"><tt>file-info?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_818"><tt>file-mode+</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_828"><tt>file-mode-&gt;integer</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_820"><tt>file-mode-</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_824"><tt>file-mode&lt;=?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_822"><tt>file-mode=?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_826"><tt>file-mode&gt;=?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_816"><tt>file-mode?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_760"><tt>file-options-on?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_762"><tt>file-options-union</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_794"><tt>file-type-name</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_792"><tt>file-type?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_40"><tt>filter-map</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_36"><tt>filter</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_34"><tt>first</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_240"><tt>fluid</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_608"><tt>fork-and-forget</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_606"><tt>fork</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_236"><tt>fresh-line</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_676"><tt>get-effective-group-id</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_670"><tt>get-effective-user-id</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_780"><tt>get-file-info</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_782"><tt>get-file/link-info</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_674"><tt>get-group-id</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_680"><tt>get-groups</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_260"><tt>get-host-name</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_682"><tt>get-login-name</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_666"><tt>get-parent-process-id</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_784"><tt>get-port-info</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_664"><tt>get-process-id</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_668"><tt>get-user-id</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_720"><tt>group-id-&gt;group-info</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_700"><tt>group-id-&gt;integer</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_698"><tt>group-id=?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_696"><tt>group-id?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_728"><tt>group-info-id</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_730"><tt>group-info-members</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_726"><tt>group-info-name</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_724"><tt>group-info?</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_520"><tt>guard</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_246"><tt>have-system?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_872"><tt>i/o-flags</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_22"><tt>identity</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_376"><tt>ignore-case</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_574"><tt>import-definition</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_602"><tt>import-dynamic-externals</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_594"><tt>import-lambda-definition</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_830"><tt>integer-&gt;file-mode</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_702"><tt>integer-&gt;group-id</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_616"><tt>integer-&gt;process-id</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_638"><tt>integer-&gt;signal</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_694"><tt>integer-&gt;user-id</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_354"><tt>intersection</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_560"><tt>jar-take-rv</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_562"><tt>jar-take</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_556"><tt>jar?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_244"><tt>let-fluids</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_242"><tt>let-fluid</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_226"><tt>limit-output</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_766"><tt>link</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_126"><tt>list-&gt;queue</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_278"><tt>list-delete-neighbor-dups</tt></a>, 
+<a href="manual-Z-H-7.html#node_idx_328">[2]</a><br>
+<a href="manual-Z-H-10.html#node_idx_750"><tt>list-directory</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_304"><tt>list-merge-sort</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_266"><tt>list-merge</tt></a>, 
+<a href="manual-Z-H-7.html#node_idx_308">[2]</a><br>
+<a href="manual-Z-H-7.html#node_idx_264"><tt>list-sorted?</tt></a>, 
+<a href="manual-Z-H-7.html#node_idx_296">[2]</a><br>
+<a href="manual-Z-H-7.html#node_idx_270"><tt>list-sort</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_274"><tt>list-stable-sort</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_596"><tt>load-dynamic-externals</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_484"><tt>lock?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_684"><tt>lookup-environment-variable</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_586"><tt>lookup-exported-binding</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_570"><tt>lookup-imported-binding</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_740"><tt>machine-name</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_130"><tt>make-array</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_86"><tt>make-byte-vector</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_106"><tt>make-cell</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_528"><tt>make-channel</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_464"><tt>make-condvar</tt></a>, 
+<a href="manual-Z-H-8.html#node_idx_466">[2]</a><br>
+<a href="manual-Z-H-10.html#node_idx_768"><tt>make-directory</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_770"><tt>make-fifo</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_238"><tt>make-fluid</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_202"><tt>make-integer-table</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_552"><tt>make-jar</tt></a>, 
+<a href="manual-Z-H-8.html#node_idx_554">[2]</a><br>
+<a href="manual-Z-H-8.html#node_idx_482"><tt>make-lock</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_492"><tt>make-placeholder</tt></a>, 
+<a href="manual-Z-H-8.html#node_idx_494">[2]</a>, <a href="manual-Z-H-8.html#node_idx_540">[3]</a>, 
+<a href="manual-Z-H-8.html#node_idx_542">[4]</a><br>
+<a href="manual-Z-H-8.html#node_idx_458"><tt>make-proposal</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_112"><tt>make-queue</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_164"><tt>make-record-type</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_150"><tt>make-record</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_880"><tt>make-regexp</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_146"><tt>make-shared-array</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_650"><tt>make-signal-queue</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_96"><tt>make-sparse-vector</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_220"><tt>make-string-input-port</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_222"><tt>make-string-output-port</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_200"><tt>make-string-table</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_198"><tt>make-symbol-table</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_204"><tt>make-table-maker</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_196"><tt>make-table</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_832"><tt>make-time</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_228"><tt>make-tracking-input-port</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_230"><tt>make-tracking-output-port</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_392"><tt>match-end</tt></a>, 
+<a href="manual-Z-H-10.html#node_idx_890">[2]</a><br>
+<a href="manual-Z-H-7.html#node_idx_390"><tt>match-start</tt></a>, 
+<a href="manual-Z-H-10.html#node_idx_888">[2]</a><br>
+<a href="manual-Z-H-7.html#node_idx_394"><tt>match-submatches</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_886"><tt>match?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_388"><tt>match</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_508"><tt>maybe-commit-and-block-on-queue</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_506"><tt>maybe-commit-and-block</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_510"><tt>maybe-commit-and-make-ready</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_478"><tt>maybe-commit-and-wait-for-condvar</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_456"><tt>maybe-commit</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_488"><tt>maybe-obtain-lock</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_26"><tt>memq?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_20"><tt>n=</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_722"><tt>name-&gt;group-info</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_636"><tt>name-&gt;signal</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_706"><tt>name-&gt;user-info</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_352"><tt>negate</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_18"><tt>neq?</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_512"><tt>never-rv</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_24"><tt>no-op</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_382"><tt>no-submatches</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_16"><tt>null-list?</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_486"><tt>obtain-lock</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_366"><tt>one-of</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_742"><tt>open-directory-stream</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_756"><tt>open-file</tt></a>, 
+<a href="manual-Z-H-10.html#node_idx_758">[2]</a><br>
+<a href="manual-Z-H-10.html#node_idx_852"><tt>open-pipe</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_250"><tt>open-socket</tt></a>, 
+<a href="manual-Z-H-7.html#node_idx_252">[2]</a><br>
+<a href="manual-Z-H-10.html#node_idx_732"><tt>os-name</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_734"><tt>os-node-name</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_736"><tt>os-release-name</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_738"><tt>os-version-name</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_42"><tt>partition-list</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_548"><tt>placeholder-value-rv</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_500"><tt>placeholder-value</tt></a>, 
+<a href="manual-Z-H-8.html#node_idx_550">[2]</a><br>
+<a href="manual-Z-H-8.html#node_idx_496"><tt>placeholder?</tt></a>, 
+<a href="manual-Z-H-8.html#node_idx_544">[2]</a><br>
+<a href="manual-Z-H-10.html#node_idx_856"><tt>port-&gt;fd</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_876"><tt>port-is-a-terminal?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_878"><tt>port-terminal-name</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_62"><tt>pretty-print</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_614"><tt>process-id-&gt;integer</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_618"><tt>process-id-exit-status</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_620"><tt>process-id-terminating-signal</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_612"><tt>process-id=?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_610"><tt>process-id?</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_446"><tt>provisional-byte-vector-ref</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_426"><tt>provisional-car</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_428"><tt>provisional-cdr</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_434"><tt>provisional-cell-ref</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_442"><tt>provisional-string-ref</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_438"><tt>provisional-vector-ref</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_58"><tt>p</tt></a>, <a href="manual-Z-H-7.html#node_idx_60">[2]</a><br>
+<a href="manual-Z-H-7.html#node_idx_124"><tt>queue-&gt;list</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_116"><tt>queue-empty?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_122"><tt>queue-length</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_114"><tt>queue?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_346"><tt>ranges</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_344"><tt>range</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_746"><tt>read-directory-stream</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_536"><tt>receive-rv</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_538"><tt>receive</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_176"><tt>record-accessor</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_172"><tt>record-constructor</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_156"><tt>record-length</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_178"><tt>record-modifier</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_174"><tt>record-predicate</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_160"><tt>record-ref</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_170"><tt>record-type-field-names</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_168"><tt>record-type-name</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_166"><tt>record-type?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_158"><tt>record-type</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_154"><tt>record?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_152"><tt>record</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_884"><tt>regexp-match</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_340"><tt>regexp?</tt></a>, 
+<a href="manual-Z-H-10.html#node_idx_882">[2]</a><br>
+<a href="manual-Z-H-8.html#node_idx_490"><tt>release-lock</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_400"><tt>relinquish-timeslice</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_600"><tt>reload-dynamic-externals</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_858"><tt>remap-file-descriptors</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_774"><tt>remove-directory</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_46"><tt>remove-duplicates</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_776"><tt>rename</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_370"><tt>repeat</tt></a>, <a href="manual-Z-H-7.html#node_idx_372">[2]</a>, 
+<a href="manual-Z-H-7.html#node_idx_374">[3]</a><br>
+<a href="manual-Z-H-8.html#node_idx_526"><tt>select</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_532"><tt>send-rv</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_534"><tt>send</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_364"><tt>sequence</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_342"><tt>set</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_580"><tt>shared-binding-is-import?</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_578"><tt>shared-binding-name</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_572"><tt>shared-binding-ref</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_576"><tt>shared-binding?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_642"><tt>signal-name</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_644"><tt>signal-os-number</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_648"><tt>signal-process</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_654"><tt>signal-queue-monitored-signals</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_652"><tt>signal-queue?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_646"><tt>signal=?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_640"><tt>signal?</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_402"><tt>sleep</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_258"><tt>socket-accept</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_262"><tt>socket-client</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_254"><tt>socket-port-number</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_102"><tt>sparse-vector-&gt;list</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_98"><tt>sparse-vector-ref</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_396"><tt>spawn</tt></a>, <a href="manual-Z-H-8.html#node_idx_398">[2]</a><br>
+<a href="manual-Z-H-7.html#node_idx_362"><tt>string-end</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_218"><tt>string-hash</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_224"><tt>string-output-port-output</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_360"><tt>string-start</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_380"><tt>submatch</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_358"><tt>subtract</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_524"><tt>sync</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_248"><tt>system</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_210"><tt>table-ref</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_214"><tt>table-walk</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_208"><tt>table?</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_404"><tt>terminate-current-thread</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_368"><tt>text</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_410"><tt>thread-name</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_502"><tt>thread-queue-empty?</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_412"><tt>thread-uid</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_408"><tt>thread?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_850"><tt>time-&gt;string</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_838"><tt>time-seconds</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_844"><tt>time&lt;=?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_842"><tt>time&lt;?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_840"><tt>time=?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_848"><tt>time&gt;=?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_846"><tt>time&gt;?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_836"><tt>time?</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_590"><tt>undefine-exported-binding</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_588"><tt>undefine-imported-binding</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_356"><tt>union</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_772"><tt>unlink</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_598"><tt>unload-dynamic-externals</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_378"><tt>use-case</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_692"><tt>user-id-&gt;integer</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_704"><tt>user-id-&gt;user-info</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_690"><tt>user-id=?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_688"><tt>user-id?</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_714"><tt>user-info-group</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_716"><tt>user-info-home-directory</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_712"><tt>user-info-id</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_710"><tt>user-info-name</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_718"><tt>user-info-shell</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_708"><tt>user-info?</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_338"><tt>vector-binary-search3</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_336"><tt>vector-binary-search</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_294"><tt>vector-delete-neighbor-dups</tt></a>, 
+<a href="manual-Z-H-7.html#node_idx_332">[2]</a><br>
+<a href="manual-Z-H-7.html#node_idx_320"><tt>vector-heap-sort</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_324"><tt>vector-insert-sort</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_312"><tt>vector-merge-sort</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_282"><tt>vector-merge</tt></a>, 
+<a href="manual-Z-H-7.html#node_idx_316">[2]</a><br>
+<a href="manual-Z-H-7.html#node_idx_280"><tt>vector-sorted?</tt></a>, 
+<a href="manual-Z-H-7.html#node_idx_298">[2]</a>, <a href="manual-Z-H-7.html#node_idx_300">[3]</a>, 
+<a href="manual-Z-H-7.html#node_idx_302">[4]</a><br>
+<a href="manual-Z-H-7.html#node_idx_286"><tt>vector-sort</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_290"><tt>vector-stable-sort</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_622"><tt>wait-for-child-process</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_522"><tt>with-nack</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_752"><tt>working-directory</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_518"><tt>wrap</tt></a><br>
+<a href="manual-Z-H-6.html#node_idx_12"><tt>compound-interface</tt></a><br>
+<a href="manual-Z-H-6.html#node_idx_10"><tt>define-interface</tt></a><br>
+<a href="manual-Z-H-6.html#node_idx_2"><tt>define-structure</tt></a><br>
+<a href="manual-Z-H-6.html#node_idx_4"><tt>modify</tt></a><br>
+<a href="manual-Z-H-6.html#node_idx_8"><tt>prefix</tt></a><br>
+<a href="manual-Z-H-6.html#node_idx_6"><tt>subset</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-10.html#node_idx_660"><tt>add-signal-queue-signal!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_140"><tt>array-set!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_454"><tt>atomically!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-7.html#node_idx_94"><tt>byte-vector-set!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-8.html#node_idx_452"><tt>call-atomically!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_422"><tt>call-ensuring-atomicity!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_110"><tt>cell-set!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-7.html#node_idx_128"><tt>delete-from-queue!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_50"><tt>delq!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_120"><tt>dequeue!</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_656"><tt>dequeue-signal!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-7.html#node_idx_118"><tt>enqueue!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_424"><tt>ensure-atomicity!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-7.html#node_idx_38"><tt>filter!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-8.html#node_idx_558"><tt>jar-put!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-8.html#node_idx_416"><tt>kill-thread!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-7.html#node_idx_330"><tt>list-delete-neighbor-dups!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_268"><tt>list-merge!</tt></a>, 
+<a href="manual-Z-H-7.html#node_idx_310">[2]</a><br>
+<a href="manual-Z-H-7.html#node_idx_306"><tt>list-merge-sort!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_272"><tt>list-sort!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_276"><tt>list-stable-sort!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-7.html#node_idx_206"><tt>make-table-immutable!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_480"><tt>maybe-commit-and-set-condvar!</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_658"><tt>maybe-dequeue-signal!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_504"><tt>maybe-dequeue-thread!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-7.html#node_idx_44"><tt>partition-list!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_498"><tt>placeholder-set!</tt></a>, 
+<a href="manual-Z-H-8.html#node_idx_546">[2]</a><br>
+<a href="manual-Z-H-8.html#node_idx_448"><tt>provisional-byte-vector-set!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_436"><tt>provisional-cell-set!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_430"><tt>provisional-set-car!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_432"><tt>provisional-set-cdr!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_444"><tt>provisional-string-set!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_440"><tt>provisional-vector-set!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-7.html#node_idx_162"><tt>record-set!</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_662"><tt>remove-signal-queue-signal!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_54"><tt>reverse!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-10.html#node_idx_870"><tt>set-close-on-exec?!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_470"><tt>set-condvar-has-value?!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_474"><tt>set-condvar-value!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_462"><tt>set-current-proposal!</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_764"><tt>set-file-creation-mask!</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_678"><tt>set-group-id!</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_874"><tt>set-i/o-flags!</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_672"><tt>set-user-id!</tt></a><br>
+<a href="manual-Z-H-10.html#node_idx_754"><tt>set-working-directory!</tt></a><br>
+<a href="manual-Z-H-9.html#node_idx_582"><tt>shared-binding-set!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_100"><tt>sparse-vector-set!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-7.html#node_idx_212"><tt>table-set!</tt></a><br>
+<a href="manual-Z-H-8.html#node_idx_414"><tt>terminate-thread!</tt></a></p>
+<p>
+</p>
+<p></p>
+<p>
+<br>
+<a href="manual-Z-H-7.html#node_idx_334"><tt>vector-delete-neighbor-dups</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_322"><tt>vector-heap-sort!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_326"><tt>vector-insert-sort!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_284"><tt>vector-merge!</tt></a>, 
+<a href="manual-Z-H-7.html#node_idx_318">[2]</a><br>
+<a href="manual-Z-H-7.html#node_idx_314"><tt>vector-merge-sort!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_288"><tt>vector-sort!</tt></a><br>
+<a href="manual-Z-H-7.html#node_idx_292"><tt>vector-stable-sort!</tt></a></p>
+<p>
+</p>
+
+<p>
+</p>
+<div align=right class=navigation><i>[Go to <span><a href="manual.html">first</a>, <a href="manual-Z-H-12.html">previous</a></span><span class=disable>, next</span> page<span>; &nbsp;&nbsp;</span><span><a href="manual-Z-H-2.html#node_toc_start">contents</a></span><span class=disable><span>; &nbsp;&nbsp;</span>index</span>]</i></div>
+<p></p>
+</div>
+</body>
+</html>
