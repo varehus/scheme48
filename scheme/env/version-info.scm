@@ -1,1 +1,1 @@
-(define version-info "1.6")
+(define version-info "1.7")
