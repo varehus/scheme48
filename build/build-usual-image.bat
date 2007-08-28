@@ -21,6 +21,8 @@ echo ,load =scheme48/sort/interfaces.scm >> %srcdir%\build\build-usual-image.inp
 echo ,load =scheme48/sort/packages.scm >> %srcdir%\build\build-usual-image.input
 echo ,load =scheme48/more-packages.scm >> %srcdir%\build\build-usual-image.input
 echo ,load =scheme48/posix/packages.scm >> %srcdir%\build\build-usual-image.input
+echo ,load =scheme48/cml/interfaces.scm >> %srcdir%\build\build-usual-image.input
+echo ,load =scheme48/cml/packages.scm >> %srcdir%\build\build-usual-image.input
 echo ,load =scheme48/srfi/packages.scm >> %srcdir%\build\build-usual-image.input
 echo (ensure-loaded command-processor) >> %srcdir%\build\build-usual-image.input
 echo (ensure-loaded usual-commands) >> %srcdir%\build\build-usual-image.input
@@ -29,7 +31,7 @@ echo      (structure-package usual-commands) >> %srcdir%\build\build-usual-image
 echo      (list ((*structure-ref os-strings 'string-^>os-string) "batch"))) >> %srcdir%\build\build-usual-image.input
 echo (ensure-loaded usual-features) >> %srcdir%\build\build-usual-image.input
 echo ,structure more-structures more-structures-interface >> %srcdir%\build\build-usual-image.input
-echo ,in debuginfo (read-debug-info "%srcdir_cooked%/build/initial.debug") >> %srcdir%\build\build-usual-image.input
+echo ,in debuginfo (read-debug-info "%srcdir_cooked%build/initial.debug") >> %srcdir%\build\build-usual-image.input
 echo ,keep maps source files >> %srcdir%\build\build-usual-image.input
 echo ,translate =scheme48/ "%lib%/" >> %srcdir%\build\build-usual-image.input
 echo ,build ((*structure-ref package-commands-internal >> %srcdir%\build\build-usual-image.input
