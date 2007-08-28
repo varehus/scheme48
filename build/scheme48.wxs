@@ -17,7 +17,7 @@
    -->
        
   <Product 
-    Id="6E8F4C23-CBA7-4263-A204-0705BD7B1EDA"
+    Id="78a8c128-9543-42a1-8bf4-f82343cc5215"
     Name="Scheme 48 1.7"
     Version="1.7"
     Manufacturer="The Scheme 48 Maintainers, s48-info@s48.org"
@@ -25,7 +25,7 @@
     Language="1033">
 
     <Package 
-      Id="1D86A564-66F9-417A-9A0B-7623A51C4CDE"
+      Id="c61ee093-835b-4b08-a891-c3aa01f400bd"
       Description="Scheme 48"
       Comments="Scheme 48 Development System"
       Manufacturer="The Scheme 48 Maintainers"
@@ -45,7 +45,7 @@
         <Directory Id="Scheme48" Name="Scheme48" LongName="Scheme 48">
           <Directory Id="INSTALLDIR" Name="s48_1-6" LongName="Scheme 48 1.7">
 
-            <Component Id="Main" Guid="74BE448F-0473-422F-920F-70F1E1D5839F">
+            <Component Id="Main" Guid="b1eb22bc-68e7-4d16-a849-afe16b7ffd3b">
 
               <File Id="Scheme48VM" Name="S48VM.EXE" LongName="scheme48vm.exe" DiskId="1"
                 src="scheme48vm.exe" Vital="yes" />
@@ -94,7 +94,7 @@
             <?include scheme48-files.wxi ?>
 
             <Directory Id="include" Name="INCLUDE" LongName="include" >
-              <Component Id="include_component" Guid="5874B510-997C-4AC4-BB40-A26BABE73F57">
+              <Component Id="include_component" Guid="fe1e978d-8390-4035-9790-d82f389485e2">
                 <File Id="include_scheme48.h"
                       Name="S48.H" LongName="scheme48.h"
                       src="c/scheme48.h"
@@ -108,7 +108,7 @@
             </Directory>
 
             <Directory Id="build" Name="BUILD" LongName="build" >
-              <Component Id="build_component" Guid="0BEFEF99-AEFA-437F-AC1A-F06CF4053896">
+              <Component Id="build_component" Guid="7225bd7d-5e4f-4614-a18a-32b3bf84a94c">
 
                 <File Id="build_initial.image" Name="INITIAL.IMA" LongName="initial.image" DiskId="1"
                       src="build/initial.image" Vital="yes" />
