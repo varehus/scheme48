@@ -1,0 +1,555 @@
+\begin{theindex}
+
+  \item \texttt{accessible?}, \expandhtmlindex{860}
+  \item \texttt{add-signal-queue-signal!}, \expandhtmlindex{742}
+  \item \texttt{after-time-rv}, \expandhtmlindex{646}
+  \item \texttt{always-rv}, \expandhtmlindex{596}
+  \item \texttt{any}, \expandhtmlindex{32}
+  \item \texttt{any-match?}, \expandhtmlindex{394}
+  \item \texttt{any?}, \expandhtmlindex{28}
+  \item \texttt{arithmetic-shift}, \expandhtmlindex{72}
+  \item \texttt{array}, \expandhtmlindex{124}
+  \item \texttt{array->vector}, \expandhtmlindex{134}
+  \item \texttt{array-ref}, \expandhtmlindex{130}
+  \item \texttt{array-set!}, \expandhtmlindex{132}
+  \item \texttt{array-shape}, \expandhtmlindex{136}
+  \item \texttt{array?}, \expandhtmlindex{128}
+  \item \texttt{ascii-range}, \expandhtmlindex{358}
+  \item \texttt{ascii-ranges}, \expandhtmlindex{360}
+  \item \texttt{at-real-time-rv}, \expandhtmlindex{648}
+  \item \texttt{atom?}, \expandhtmlindex{14}
+  \item \texttt{atomically!}, \expandhtmlindex{536}
+
+  \indexspace
+
+  \item \texttt{bit-count}, \expandhtmlindex{74}
+  \item \texttt{bitwise-and}, \expandhtmlindex{64}
+  \item \texttt{bitwise-ior}, \expandhtmlindex{66}
+  \item \texttt{bitwise-not}, \expandhtmlindex{70}
+  \item \texttt{bitwise-xor}, \expandhtmlindex{68}
+  \item \texttt{byte-vector}, \expandhtmlindex{80}
+  \item \texttt{byte-vector->os-string}, \expandhtmlindex{244}
+  \item \texttt{byte-vector-length}, \expandhtmlindex{82}
+  \item \texttt{byte-vector-ref}, \expandhtmlindex{84}
+  \item \texttt{byte-vector-set!}, \expandhtmlindex{86}
+  \item \texttt{byte-vector?}, \expandhtmlindex{76}
+
+  \indexspace
+
+  \item \texttt{call-atomically}, \expandhtmlindex{532}
+  \item \texttt{call-atomically!}, \expandhtmlindex{534}
+  \item \texttt{call-ensuring-atomicity}, \expandhtmlindex{502}
+  \item \texttt{call-ensuring-atomicity!}, \expandhtmlindex{504}
+  \item \texttt{call-imported-binding}, \expandhtmlindex{674}
+  \item \texttt{call-with-os-string-text-codec}, \expandhtmlindex{254}
+  \item \texttt{cell-ref}, \expandhtmlindex{100}
+  \item \texttt{cell-set!}, \expandhtmlindex{102}
+  \item \texttt{cell?}, \expandhtmlindex{96}
+  \item \texttt{channel?}, \expandhtmlindex{612}
+  \item \texttt{char->scalar-value}, \expandhtmlindex{406}
+  \item \texttt{char-foldcase}, \expandhtmlindex{426}
+  \item \texttt{char-general-category}, \expandhtmlindex{416}
+  \item \texttt{char-titlecase}, \expandhtmlindex{424}
+  \item \texttt{char-titlecase?}, \expandhtmlindex{422}
+  \item \texttt{choose}, \expandhtmlindex{598}
+  \item \texttt{close-all-but}, \expandhtmlindex{948}
+  \item \texttt{close-directory-stream}, \expandhtmlindex{830}
+  \item \texttt{close-on-exec?}, \expandhtmlindex{950}
+  \item \texttt{close-socket}, \expandhtmlindex{266}
+  \item \texttt{compound-interface}, \expandhtmlindex{12}
+  \item \texttt{concatenate-symbol}, \expandhtmlindex{56}
+  \item \texttt{condvar-has-value?}, \expandhtmlindex{554}
+  \item \texttt{condvar-value}, \expandhtmlindex{558}
+  \item \texttt{condvar?}, \expandhtmlindex{550}
+  \item \texttt{copy-array}, \expandhtmlindex{126}
+  \item \texttt{current-column}, \expandhtmlindex{226}
+  \item \texttt{current-os-string-text-codec}, \expandhtmlindex{252}
+  \item \texttt{current-proposal}, \expandhtmlindex{542}
+  \item \texttt{current-row}, \expandhtmlindex{224}
+  \item \texttt{current-thread}, \expandhtmlindex{488}
+  \item \texttt{current-time}, \expandhtmlindex{916}
+
+  \indexspace
+
+  \item \texttt{debug-message}, \expandhtmlindex{500}
+  \item \texttt{default-hash-function}, \expandhtmlindex{208}
+  \item \texttt{define-exported-binding}, \expandhtmlindex{650}
+  \item \texttt{define-imported-binding}, \expandhtmlindex{666}
+  \item \texttt{define-interface}, \expandhtmlindex{10}
+  \item \texttt{define-record-discloser}, \expandhtmlindex{140}, 
+		\expandhtmlindex{172}
+  \item \texttt{define-record-resumer}, \expandhtmlindex{174}, 
+		\expandhtmlindex{686}
+  \item \texttt{define-structure}, \expandhtmlindex{2}
+  \item \texttt{define-text-codec}, \expandhtmlindex{474}, 
+		\expandhtmlindex{476}
+  \item \texttt{delete}, \expandhtmlindex{52}
+  \item \texttt{delete-from-queue!}, \expandhtmlindex{120}
+  \item \texttt{delq}, \expandhtmlindex{48}
+  \item \texttt{delq!}, \expandhtmlindex{50}
+  \item \texttt{dequeue!}, \expandhtmlindex{112}
+  \item \texttt{dequeue-signal!}, \expandhtmlindex{738}
+  \item \texttt{directory-stream?}, \expandhtmlindex{826}
+  \item \texttt{dup}, \expandhtmlindex{942}
+  \item \texttt{dup-switching-mode}, \expandhtmlindex{944}
+  \item \texttt{dup2}, \expandhtmlindex{946}
+
+  \indexspace
+
+  \item \texttt{enqueue!}, \expandhtmlindex{110}
+  \item \texttt{ensure-atomicity!}, \expandhtmlindex{506}
+  \item \texttt{enum-set->list}, \expandhtmlindex{176}
+  \item \texttt{enum-set-intersection}, \expandhtmlindex{184}
+  \item \texttt{enum-set-member?}, \expandhtmlindex{178}
+  \item \texttt{enum-set-negation}, \expandhtmlindex{186}
+  \item \texttt{enum-set-union}, \expandhtmlindex{182}
+  \item \texttt{enum-set=?}, \expandhtmlindex{180}
+  \item \texttt{environment-alist}, \expandhtmlindex{768}
+  \item \texttt{every?}, \expandhtmlindex{30}
+  \item \texttt{exact-match?}, \expandhtmlindex{396}
+  \item \texttt{exec}, \expandhtmlindex{708}
+  \item \texttt{exec-file}, \expandhtmlindex{712}
+  \item \texttt{exec-file-with-environment}, \expandhtmlindex{714}
+  \item \texttt{exec-with-alias}, \expandhtmlindex{716}
+  \item \texttt{exec-with-environment}, \expandhtmlindex{710}
+  \item \texttt{exit}, \expandhtmlindex{706}
+
+  \indexspace
+
+  \item \texttt{fd-port?}, \expandhtmlindex{936}
+  \item \texttt{file-info-device}, \expandhtmlindex{878}
+  \item \texttt{file-info-group}, \expandhtmlindex{888}
+  \item \texttt{file-info-inode}, \expandhtmlindex{880}
+  \item \texttt{file-info-last-access}, \expandhtmlindex{892}
+  \item \texttt{file-info-last-info-change}, \expandhtmlindex{896}
+  \item \texttt{file-info-last-modification}, \expandhtmlindex{894}
+  \item \texttt{file-info-link-count}, \expandhtmlindex{882}
+  \item \texttt{file-info-mode}, \expandhtmlindex{890}
+  \item \texttt{file-info-name}, \expandhtmlindex{870}
+  \item \texttt{file-info-owner}, \expandhtmlindex{886}
+  \item \texttt{file-info-size}, \expandhtmlindex{884}
+  \item \texttt{file-info-type}, \expandhtmlindex{872}
+  \item \texttt{file-info?}, \expandhtmlindex{868}
+  \item \texttt{file-mode+}, \expandhtmlindex{900}
+  \item \texttt{file-mode-}, \expandhtmlindex{902}
+  \item \texttt{file-mode->integer}, \expandhtmlindex{910}
+  \item \texttt{file-mode<=?}, \expandhtmlindex{906}
+  \item \texttt{file-mode=?}, \expandhtmlindex{904}
+  \item \texttt{file-mode>=?}, \expandhtmlindex{908}
+  \item \texttt{file-mode?}, \expandhtmlindex{898}
+  \item \texttt{file-options-on?}, \expandhtmlindex{842}
+  \item \texttt{file-options-union}, \expandhtmlindex{844}
+  \item \texttt{file-type-name}, \expandhtmlindex{876}
+  \item \texttt{file-type?}, \expandhtmlindex{874}
+  \item \texttt{filter}, \expandhtmlindex{36}
+  \item \texttt{filter!}, \expandhtmlindex{38}
+  \item \texttt{filter-map}, \expandhtmlindex{40}
+  \item \texttt{find-text-codec}, \expandhtmlindex{460}
+  \item \texttt{first}, \expandhtmlindex{34}
+  \item \texttt{fluid}, \expandhtmlindex{232}
+  \item \texttt{fork}, \expandhtmlindex{688}
+  \item \texttt{fork-and-forget}, \expandhtmlindex{690}
+  \item \texttt{fresh-line}, \expandhtmlindex{228}
+
+  \indexspace
+
+  \item \texttt{general-category-id}, \expandhtmlindex{414}
+  \item \texttt{general-category-primary-category}, 
+		\expandhtmlindex{418}
+  \item \texttt{general-category?}, \expandhtmlindex{412}
+  \item \texttt{get-effective-group-id}, \expandhtmlindex{758}
+  \item \texttt{get-effective-user-id}, \expandhtmlindex{752}
+  \item \texttt{get-file-info}, \expandhtmlindex{862}
+  \item \texttt{get-file/link-info}, \expandhtmlindex{864}
+  \item \texttt{get-group-id}, \expandhtmlindex{756}
+  \item \texttt{get-groups}, \expandhtmlindex{762}
+  \item \texttt{get-host-name}, \expandhtmlindex{270}
+  \item \texttt{get-login-name}, \expandhtmlindex{764}
+  \item \texttt{get-parent-process-id}, \expandhtmlindex{748}
+  \item \texttt{get-port-info}, \expandhtmlindex{866}
+  \item \texttt{get-process-id}, \expandhtmlindex{746}
+  \item \texttt{get-user-id}, \expandhtmlindex{750}
+  \item \texttt{group-id->group-info}, \expandhtmlindex{802}
+  \item \texttt{group-id->integer}, \expandhtmlindex{782}
+  \item \texttt{group-id=?}, \expandhtmlindex{780}
+  \item \texttt{group-id?}, \expandhtmlindex{778}
+  \item \texttt{group-info-id}, \expandhtmlindex{810}
+  \item \texttt{group-info-members}, \expandhtmlindex{812}
+  \item \texttt{group-info-name}, \expandhtmlindex{808}
+  \item \texttt{group-info?}, \expandhtmlindex{806}
+  \item \texttt{guard}, \expandhtmlindex{602}
+  \item \texttt{guess-port-text-codec-according-to-bom}, 
+		\expandhtmlindex{462}
+
+  \indexspace
+
+  \item \texttt{have-system?}, \expandhtmlindex{256}
+
+  \indexspace
+
+  \item \texttt{i/o-flags}, \expandhtmlindex{954}
+  \item \texttt{identity}, \expandhtmlindex{22}
+  \item \texttt{ignore-case}, \expandhtmlindex{386}
+  \item \texttt{import-definition}, \expandhtmlindex{656}
+  \item \texttt{import-dynamic-externals}, \expandhtmlindex{684}
+  \item \texttt{import-lambda-definition}, \expandhtmlindex{676}
+  \item \texttt{integer->file-mode}, \expandhtmlindex{912}
+  \item \texttt{integer->group-id}, \expandhtmlindex{784}
+  \item \texttt{integer->process-id}, \expandhtmlindex{698}
+  \item \texttt{integer->signal}, \expandhtmlindex{720}
+  \item \texttt{integer->user-id}, \expandhtmlindex{776}
+  \item \texttt{intersection}, \expandhtmlindex{364}
+
+  \indexspace
+
+  \item \texttt{jar-put!}, \expandhtmlindex{640}
+  \item \texttt{jar-take}, \expandhtmlindex{644}
+  \item \texttt{jar-take-rv}, \expandhtmlindex{642}
+  \item \texttt{jar?}, \expandhtmlindex{638}
+
+  \indexspace
+
+  \item \texttt{kill-thread!}, \expandhtmlindex{498}
+
+  \indexspace
+
+  \item \texttt{latin-1-codec}, \expandhtmlindex{448}
+  \item \texttt{let-fluid}, \expandhtmlindex{234}
+  \item \texttt{let-fluids}, \expandhtmlindex{236}
+  \item \texttt{limit-output}, \expandhtmlindex{218}
+  \item \texttt{link}, \expandhtmlindex{848}
+  \item \texttt{list->queue}, \expandhtmlindex{118}
+  \item \texttt{list-delete-neighbor-dups}, \expandhtmlindex{288}, 
+		\expandhtmlindex{338}
+  \item \texttt{list-delete-neighbor-dups!}, \expandhtmlindex{340}
+  \item \texttt{list-directory}, \expandhtmlindex{832}
+  \item \texttt{list-merge}, \expandhtmlindex{276}, 
+		\expandhtmlindex{318}
+  \item \texttt{list-merge!}, \expandhtmlindex{278}, 
+		\expandhtmlindex{320}
+  \item \texttt{list-merge-sort}, \expandhtmlindex{314}
+  \item \texttt{list-merge-sort!}, \expandhtmlindex{316}
+  \item \texttt{list-sort}, \expandhtmlindex{280}
+  \item \texttt{list-sort!}, \expandhtmlindex{282}
+  \item \texttt{list-sorted?}, \expandhtmlindex{274}, 
+		\expandhtmlindex{306}
+  \item \texttt{list-stable-sort}, \expandhtmlindex{284}
+  \item \texttt{list-stable-sort!}, \expandhtmlindex{286}
+  \item \texttt{load-dynamic-externals}, \expandhtmlindex{678}
+  \item \texttt{lock?}, \expandhtmlindex{566}
+  \item \texttt{lookup-environment-variable}, \expandhtmlindex{766}
+  \item \texttt{lookup-exported-binding}, \expandhtmlindex{668}
+  \item \texttt{lookup-imported-binding}, \expandhtmlindex{652}
+
+  \indexspace
+
+  \item \texttt{machine-name}, \expandhtmlindex{822}
+  \item \texttt{make-array}, \expandhtmlindex{122}
+  \item \texttt{make-byte-vector}, \expandhtmlindex{78}
+  \item \texttt{make-cell}, \expandhtmlindex{98}
+  \item \texttt{make-channel}, \expandhtmlindex{610}
+  \item \texttt{make-condvar}, \expandhtmlindex{546}, 
+		\expandhtmlindex{548}
+  \item \texttt{make-directory}, \expandhtmlindex{850}
+  \item \texttt{make-fifo}, \expandhtmlindex{852}
+  \item \texttt{make-fluid}, \expandhtmlindex{230}
+  \item \texttt{make-integer-table}, \expandhtmlindex{194}
+  \item \texttt{make-jar}, \expandhtmlindex{634}, \expandhtmlindex{636}
+  \item \texttt{make-lock}, \expandhtmlindex{564}
+  \item \texttt{make-placeholder}, \expandhtmlindex{574}, 
+		\expandhtmlindex{576}, \expandhtmlindex{622}, 
+		\expandhtmlindex{624}
+  \item \texttt{make-proposal}, \expandhtmlindex{540}
+  \item \texttt{make-queue}, \expandhtmlindex{104}
+  \item \texttt{make-record}, \expandhtmlindex{142}
+  \item \texttt{make-record-type}, \expandhtmlindex{156}
+  \item \texttt{make-regexp}, \expandhtmlindex{962}
+  \item \texttt{make-shared-array}, \expandhtmlindex{138}
+  \item \texttt{make-signal-queue}, \expandhtmlindex{732}
+  \item \texttt{make-sparse-vector}, \expandhtmlindex{88}
+  \item \texttt{make-string-input-port}, \expandhtmlindex{212}
+  \item \texttt{make-string-output-port}, \expandhtmlindex{214}
+  \item \texttt{make-string-table}, \expandhtmlindex{192}
+  \item \texttt{make-symbol-table}, \expandhtmlindex{190}
+  \item \texttt{make-table}, \expandhtmlindex{188}
+  \item \texttt{make-table-immutable!}, \expandhtmlindex{198}
+  \item \texttt{make-table-maker}, \expandhtmlindex{196}
+  \item \texttt{make-text-codec}, \expandhtmlindex{466}
+  \item \texttt{make-time}, \expandhtmlindex{914}
+  \item \texttt{make-tracking-input-port}, \expandhtmlindex{220}
+  \item \texttt{make-tracking-output-port}, \expandhtmlindex{222}
+  \item \texttt{match}, \expandhtmlindex{398}
+  \item \texttt{match-end}, \expandhtmlindex{402}, 
+		\expandhtmlindex{972}
+  \item \texttt{match-start}, \expandhtmlindex{400}, 
+		\expandhtmlindex{970}
+  \item \texttt{match-submatches}, \expandhtmlindex{404}
+  \item \texttt{match?}, \expandhtmlindex{968}
+  \item \texttt{maybe-commit}, \expandhtmlindex{538}
+  \item \texttt{maybe-commit-and-block}, \expandhtmlindex{588}
+  \item \texttt{maybe-commit-and-block-on-queue}, \expandhtmlindex{590}
+  \item \texttt{maybe-commit-and-make-ready}, \expandhtmlindex{592}
+  \item \texttt{maybe-commit-and-set-condvar!}, \expandhtmlindex{562}
+  \item \texttt{maybe-commit-and-wait-for-condvar}, 
+		\expandhtmlindex{560}
+  \item \texttt{maybe-dequeue-signal!}, \expandhtmlindex{740}
+  \item \texttt{maybe-dequeue-thread!}, \expandhtmlindex{586}
+  \item \texttt{maybe-obtain-lock}, \expandhtmlindex{570}
+  \item \texttt{memq?}, \expandhtmlindex{26}
+  \item \texttt{modify}, \expandhtmlindex{4}
+
+  \indexspace
+
+  \item \texttt{n=}, \expandhtmlindex{20}
+  \item \texttt{name->group-info}, \expandhtmlindex{804}
+  \item \texttt{name->signal}, \expandhtmlindex{718}
+  \item \texttt{name->user-info}, \expandhtmlindex{788}
+  \item \texttt{negate}, \expandhtmlindex{362}
+  \item \texttt{neq?}, \expandhtmlindex{18}
+  \item \texttt{never-rv}, \expandhtmlindex{594}
+  \item \texttt{no-op}, \expandhtmlindex{24}
+  \item \texttt{no-submatches}, \expandhtmlindex{392}
+  \item \texttt{null-list?}, \expandhtmlindex{16}
+  \item \texttt{null-text-codec}, \expandhtmlindex{444}
+
+  \indexspace
+
+  \item \texttt{obtain-lock}, \expandhtmlindex{568}
+  \item \texttt{one-of}, \expandhtmlindex{376}
+  \item \texttt{open-directory-stream}, \expandhtmlindex{824}
+  \item \texttt{open-file}, \expandhtmlindex{838}, 
+		\expandhtmlindex{840}
+  \item \texttt{open-pipe}, \expandhtmlindex{934}
+  \item \texttt{open-socket}, \expandhtmlindex{260}, 
+		\expandhtmlindex{262}
+  \item OS string, \expandhtmlindex{238}
+  \item \texttt{os-name}, \expandhtmlindex{814}
+  \item \texttt{os-node-name}, \expandhtmlindex{816}
+  \item \texttt{os-release-name}, \expandhtmlindex{818}
+  \item \texttt{os-string->byte-vector}, \expandhtmlindex{248}
+  \item \texttt{os-string->string}, \expandhtmlindex{250}
+  \item \var{os-string-thing}, \expandhtmlindex{240}
+  \item \texttt{os-version-name}, \expandhtmlindex{820}
+
+  \indexspace
+
+  \item \texttt{p}, \expandhtmlindex{58}, \expandhtmlindex{60}
+  \item \texttt{partition-list}, \expandhtmlindex{42}
+  \item \texttt{partition-list!}, \expandhtmlindex{44}
+  \item \texttt{placeholder-set!}, \expandhtmlindex{580}, 
+		\expandhtmlindex{628}
+  \item \texttt{placeholder-value}, \expandhtmlindex{582}, 
+		\expandhtmlindex{632}
+  \item \texttt{placeholder-value-rv}, \expandhtmlindex{630}
+  \item \texttt{placeholder?}, \expandhtmlindex{578}, 
+		\expandhtmlindex{626}
+  \item \texttt{port->fd}, \expandhtmlindex{938}
+  \item \texttt{port-is-a-terminal?}, \expandhtmlindex{958}
+  \item \texttt{port-terminal-name}, \expandhtmlindex{960}
+  \item \texttt{port-text-codec}, \expandhtmlindex{438}
+  \item \texttt{prefix}, \expandhtmlindex{8}
+  \item \texttt{pretty-print}, \expandhtmlindex{62}
+  \item \texttt{primary-category?}, \expandhtmlindex{420}
+  \item \texttt{process-id->integer}, \expandhtmlindex{696}
+  \item \texttt{process-id-exit-status}, \expandhtmlindex{700}
+  \item \texttt{process-id-terminating-signal}, \expandhtmlindex{702}
+  \item \texttt{process-id=?}, \expandhtmlindex{694}
+  \item \texttt{process-id?}, \expandhtmlindex{692}
+  \item \texttt{provisional-byte-vector-ref}, \expandhtmlindex{528}
+  \item \texttt{provisional-byte-vector-set!}, \expandhtmlindex{530}
+  \item \texttt{provisional-car}, \expandhtmlindex{508}
+  \item \texttt{provisional-cdr}, \expandhtmlindex{510}
+  \item \texttt{provisional-cell-ref}, \expandhtmlindex{516}
+  \item \texttt{provisional-cell-set!}, \expandhtmlindex{518}
+  \item \texttt{provisional-set-car!}, \expandhtmlindex{512}
+  \item \texttt{provisional-set-cdr!}, \expandhtmlindex{514}
+  \item \texttt{provisional-string-ref}, \expandhtmlindex{524}
+  \item \texttt{provisional-string-set!}, \expandhtmlindex{526}
+  \item \texttt{provisional-vector-ref}, \expandhtmlindex{520}
+  \item \texttt{provisional-vector-set!}, \expandhtmlindex{522}
+
+  \indexspace
+
+  \item \texttt{queue->list}, \expandhtmlindex{116}
+  \item \texttt{queue-empty?}, \expandhtmlindex{108}
+  \item \texttt{queue-length}, \expandhtmlindex{114}
+  \item \texttt{queue?}, \expandhtmlindex{106}
+
+  \indexspace
+
+  \item \texttt{range}, \expandhtmlindex{354}
+  \item \texttt{ranges}, \expandhtmlindex{356}
+  \item \texttt{read-directory-stream}, \expandhtmlindex{828}
+  \item \texttt{receive}, \expandhtmlindex{620}
+  \item \texttt{receive-rv}, \expandhtmlindex{618}
+  \item \texttt{record}, \expandhtmlindex{144}
+  \item \texttt{record-accessor}, \expandhtmlindex{168}
+  \item \texttt{record-constructor}, \expandhtmlindex{164}
+  \item \texttt{record-length}, \expandhtmlindex{148}
+  \item \texttt{record-modifier}, \expandhtmlindex{170}
+  \item \texttt{record-predicate}, \expandhtmlindex{166}
+  \item \texttt{record-ref}, \expandhtmlindex{152}
+  \item \texttt{record-set!}, \expandhtmlindex{154}
+  \item \texttt{record-type}, \expandhtmlindex{150}
+  \item \texttt{record-type-field-names}, \expandhtmlindex{162}
+  \item \texttt{record-type-name}, \expandhtmlindex{160}
+  \item \texttt{record-type?}, \expandhtmlindex{158}
+  \item \texttt{record?}, \expandhtmlindex{146}
+  \item \texttt{regexp-match}, \expandhtmlindex{966}
+  \item \texttt{regexp?}, \expandhtmlindex{350}, \expandhtmlindex{964}
+  \item \texttt{release-lock}, \expandhtmlindex{572}
+  \item \texttt{relinquish-timeslice}, \expandhtmlindex{482}
+  \item \texttt{reload-dynamic-externals}, \expandhtmlindex{682}
+  \item \texttt{remap-file-descriptors}, \expandhtmlindex{940}
+  \item \texttt{remove-directory}, \expandhtmlindex{856}
+  \item \texttt{remove-duplicates}, \expandhtmlindex{46}
+  \item \texttt{remove-signal-queue-signal!}, \expandhtmlindex{744}
+  \item \texttt{rename}, \expandhtmlindex{858}
+  \item \texttt{repeat}, \expandhtmlindex{380}, \expandhtmlindex{382}, 
+		\expandhtmlindex{384}
+  \item \texttt{reverse!}, \expandhtmlindex{54}
+
+  \indexspace
+
+  \item \texttt{scalar-value->char}, \expandhtmlindex{408}
+  \item \texttt{scalar-value?}, \expandhtmlindex{410}
+  \item \texttt{select}, \expandhtmlindex{608}
+  \item \texttt{send}, \expandhtmlindex{616}
+  \item \texttt{send-rv}, \expandhtmlindex{614}
+  \item \texttt{sequence}, \expandhtmlindex{374}
+  \item \texttt{set}, \expandhtmlindex{352}
+  \item \texttt{set-close-on-exec?!}, \expandhtmlindex{952}
+  \item \texttt{set-condvar-has-value?!}, \expandhtmlindex{552}
+  \item \texttt{set-condvar-value!}, \expandhtmlindex{556}
+  \item \texttt{set-current-proposal!}, \expandhtmlindex{544}
+  \item \texttt{set-file-creation-mask!}, \expandhtmlindex{846}
+  \item \texttt{set-group-id!}, \expandhtmlindex{760}
+  \item \texttt{set-i/o-flags!}, \expandhtmlindex{956}
+  \item \texttt{set-port-text-codec!}, \expandhtmlindex{440}
+  \item \texttt{set-port-text-codec-according-to-bom!}, 
+		\expandhtmlindex{464}
+  \item \texttt{set-user-id!}, \expandhtmlindex{754}
+  \item \texttt{set-working-directory!}, \expandhtmlindex{836}
+  \item \texttt{shared-binding-is-import?}, \expandhtmlindex{662}
+  \item \texttt{shared-binding-name}, \expandhtmlindex{660}
+  \item \texttt{shared-binding-ref}, \expandhtmlindex{654}
+  \item \texttt{shared-binding-set!}, \expandhtmlindex{664}
+  \item \texttt{shared-binding?}, \expandhtmlindex{658}
+  \item \texttt{signal-name}, \expandhtmlindex{724}
+  \item \texttt{signal-os-number}, \expandhtmlindex{726}
+  \item \texttt{signal-process}, \expandhtmlindex{730}
+  \item \texttt{signal-queue-monitored-signals}, \expandhtmlindex{736}
+  \item \texttt{signal-queue?}, \expandhtmlindex{734}
+  \item \texttt{signal=?}, \expandhtmlindex{728}
+  \item \texttt{signal?}, \expandhtmlindex{722}
+  \item \texttt{sleep}, \expandhtmlindex{484}
+  \item \texttt{socket-accept}, \expandhtmlindex{268}
+  \item \texttt{socket-client}, \expandhtmlindex{272}
+  \item \texttt{socket-port-number}, \expandhtmlindex{264}
+  \item \texttt{sparse-vector->list}, \expandhtmlindex{94}
+  \item \texttt{sparse-vector-ref}, \expandhtmlindex{90}
+  \item \texttt{sparse-vector-set!}, \expandhtmlindex{92}
+  \item \texttt{spawn}, \expandhtmlindex{478}, \expandhtmlindex{480}
+  \item \texttt{string->os-string}, \expandhtmlindex{242}
+  \item \texttt{string-downcase}, \expandhtmlindex{430}
+  \item \texttt{string-end}, \expandhtmlindex{372}
+  \item \texttt{string-foldcase}, \expandhtmlindex{434}
+  \item \texttt{string-hash}, \expandhtmlindex{210}
+  \item \texttt{string-output-port-output}, \expandhtmlindex{216}
+  \item \texttt{string-start}, \expandhtmlindex{370}
+  \item \texttt{string-titlecase}, \expandhtmlindex{432}
+  \item \texttt{string-upcase}, \expandhtmlindex{428}
+  \item \texttt{submatch}, \expandhtmlindex{390}
+  \item \texttt{subset}, \expandhtmlindex{6}
+  \item \texttt{subtract}, \expandhtmlindex{368}
+  \item \texttt{sync}, \expandhtmlindex{606}
+  \item \texttt{system}, \expandhtmlindex{258}
+
+  \indexspace
+
+  \item \texttt{table-ref}, \expandhtmlindex{202}
+  \item \texttt{table-set!}, \expandhtmlindex{204}
+  \item \texttt{table-walk}, \expandhtmlindex{206}
+  \item \texttt{table?}, \expandhtmlindex{200}
+  \item \texttt{terminate-current-thread}, \expandhtmlindex{486}
+  \item \texttt{terminate-thread!}, \expandhtmlindex{496}
+  \item \texttt{text}, \expandhtmlindex{378}
+  \item text codec, \expandhtmlindex{436}
+  \item \texttt{text-codec-decode-char-proc}, \expandhtmlindex{472}
+  \item \texttt{text-codec-encode-char-proc}, \expandhtmlindex{470}
+  \item \texttt{text-codec-names}, \expandhtmlindex{468}
+  \item \texttt{text-codec?}, \expandhtmlindex{442}
+  \item \texttt{thread-name}, \expandhtmlindex{492}
+  \item \texttt{thread-queue-empty?}, \expandhtmlindex{584}
+  \item \texttt{thread-uid}, \expandhtmlindex{494}
+  \item \texttt{thread?}, \expandhtmlindex{490}
+  \item \texttt{time->string}, \expandhtmlindex{932}
+  \item \texttt{time-seconds}, \expandhtmlindex{920}
+  \item \texttt{time<=?}, \expandhtmlindex{926}
+  \item \texttt{time<?}, \expandhtmlindex{924}
+  \item \texttt{time=?}, \expandhtmlindex{922}
+  \item \texttt{time>=?}, \expandhtmlindex{930}
+  \item \texttt{time>?}, \expandhtmlindex{928}
+  \item \texttt{time?}, \expandhtmlindex{918}
+
+  \indexspace
+
+  \item \texttt{undefine-exported-binding}, \expandhtmlindex{672}
+  \item \texttt{undefine-imported-binding}, \expandhtmlindex{670}
+  \item \texttt{union}, \expandhtmlindex{366}
+  \item \texttt{unlink}, \expandhtmlindex{854}
+  \item \texttt{unload-dynamic-externals}, \expandhtmlindex{680}
+  \item \texttt{us-ascii-codec}, \expandhtmlindex{446}
+  \item \texttt{use-case}, \expandhtmlindex{388}
+  \item \texttt{user-id->integer}, \expandhtmlindex{774}
+  \item \texttt{user-id->user-info}, \expandhtmlindex{786}
+  \item \texttt{user-id=?}, \expandhtmlindex{772}
+  \item \texttt{user-id?}, \expandhtmlindex{770}
+  \item \texttt{user-info-group}, \expandhtmlindex{796}
+  \item \texttt{user-info-home-directory}, \expandhtmlindex{798}
+  \item \texttt{user-info-id}, \expandhtmlindex{794}
+  \item \texttt{user-info-name}, \expandhtmlindex{792}
+  \item \texttt{user-info-shell}, \expandhtmlindex{800}
+  \item \texttt{user-info?}, \expandhtmlindex{790}
+  \item \texttt{utf-16be-codec}, \expandhtmlindex{454}
+  \item \texttt{utf-16le-codec}, \expandhtmlindex{452}
+  \item \texttt{utf-32be-codec}, \expandhtmlindex{458}
+  \item \texttt{utf-32le-codec}, \expandhtmlindex{456}
+  \item \texttt{utf-8-codec}, \expandhtmlindex{450}
+
+  \indexspace
+
+  \item \texttt{vector-binary-search}, \expandhtmlindex{346}
+  \item \texttt{vector-binary-search3}, \expandhtmlindex{348}
+  \item \texttt{vector-delete-neighbor-dups}, \expandhtmlindex{304}, 
+		\expandhtmlindex{342}, \expandhtmlindex{344}
+  \item \texttt{vector-heap-sort}, \expandhtmlindex{330}
+  \item \texttt{vector-heap-sort!}, \expandhtmlindex{332}
+  \item \texttt{vector-insert-sort}, \expandhtmlindex{334}
+  \item \texttt{vector-insert-sort!}, \expandhtmlindex{336}
+  \item \texttt{vector-merge}, \expandhtmlindex{292}, 
+		\expandhtmlindex{326}
+  \item \texttt{vector-merge!}, \expandhtmlindex{294}, 
+		\expandhtmlindex{328}
+  \item \texttt{vector-merge-sort}, \expandhtmlindex{322}
+  \item \texttt{vector-merge-sort!}, \expandhtmlindex{324}
+  \item \texttt{vector-sort}, \expandhtmlindex{296}
+  \item \texttt{vector-sort!}, \expandhtmlindex{298}
+  \item \texttt{vector-sorted?}, \expandhtmlindex{290}, 
+		\expandhtmlindex{308}, \expandhtmlindex{310}, 
+		\expandhtmlindex{312}
+  \item \texttt{vector-stable-sort}, \expandhtmlindex{300}
+  \item \texttt{vector-stable-sort!}, \expandhtmlindex{302}
+
+  \indexspace
+
+  \item \texttt{wait-for-child-process}, \expandhtmlindex{704}
+  \item \texttt{with-nack}, \expandhtmlindex{604}
+  \item \texttt{working-directory}, \expandhtmlindex{834}
+  \item \texttt{wrap}, \expandhtmlindex{600}
+
+  \indexspace
+
+  \item \texttt{x->os-string}, \expandhtmlindex{246}
+
+\end{theindex}

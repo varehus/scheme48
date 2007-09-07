@@ -1,0 +1,8 @@
+This is TeX2page, Version 20070803 (MzScheme 371, unix)
+(manual.t2p (css.t2p)) (manual.tex (myindex.tex) (proto.tex)
+(hacks.tex) (version-number.tex) (version-number.tex) (version-number.tex)
+[0] (intro.tex [1]) (user-guide.tex [2]) (command.tex [3])
+(module.tex [4]) (utilities.tex [5]) (unicode.tex [6] (../html/unicode-Z-G-1.gif))
+(thread.tex [7]) (external.tex [8]) (posix.tex [9]) (bibliography.tex
+[10]) (../html/manual-Z-I.ind)) [11]
+Output written on ../html/manual.html, ... (12 pages, 2 images).
