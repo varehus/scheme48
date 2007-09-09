@@ -340,7 +340,7 @@ $(IMAGE): $(VM) scheme/env/init-defpackage.scm scheme/more-interfaces.scm \
 		scheme/cml/interfaces.scm scheme/cml/packages.scm \
 		scheme/posix/packages.scm scheme/srfi/packages.scm \
 		$(usual-files) build/initial.debug build/build-usual-image
-	$(srcdir)/build/build-usual-image $(srcdir) \
+	$(srcdir)/build/build-usual-image $(srcdir) "`(cd $(srcdir) && pwd)`/scheme" '$(IMAGE)' './$(VM)' \
 		"`(cd $(srcdir) && pwd)`/scheme" "`pwd`/c" '$(IMAGE)' './$(VM)' \
 		'$(INITIAL)'
 
