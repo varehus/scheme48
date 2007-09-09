@@ -93,6 +93,7 @@
 	  inspector-menu-limit set-inspector-menu-limit!
 	  inspector-writing-depth set-inspector-writing-depth!
 	  inspector-writing-length set-inspector-writing-length!
+	  translations set-translations!
 
 	  maybe-menu
 	  set-menu!

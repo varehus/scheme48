@@ -94,6 +94,9 @@
 							(lambda () 5)))
 (define set-inspector-writing-length! (user-context-modifier 'inspector-writing-length))
   
+(define translations (user-context-accessor 'translations make-translations))
+(define set-translations! (user-context-modifier 'translations))
+
 ;----------------
 ; User session state.
 ;
