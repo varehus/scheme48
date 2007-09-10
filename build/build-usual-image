@@ -3,10 +3,11 @@
 
 date=`date`
 srcdir=$1
-lib=$2
-image=$3
-vm=$4
-initial=$5
+share=$2
+lib=$3
+image=$4
+vm=$5
+initial=$6
 USER=${USER-`logname 2>/dev/null || echo '*GOK*'`}
 
 $vm -i $initial -a batch <<EOF
@@ -33,7 +34,8 @@ $vm -i $initial -a batch <<EOF
 ,structure more-structures more-structures-interface
 ,in debuginfo (read-debug-info "$srcdir/build/initial.debug")
 ,keep maps source files
-,translate =scheme48/ "$lib/"
+(set-global-translation! "=scheme48/" "$share/")
+(set-global-translation! "=scheme48external/" "$lib/")
 ,build ((*structure-ref package-commands-internal
 			'new-command-processor)
 	"(made by $USER on $date)"
