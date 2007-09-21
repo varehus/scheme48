@@ -286,7 +286,10 @@
     (define-syntax assert
       (syntax-rules ()
         ((assert foo) #t)))
-    
+
+    (define (integer->unsigned x) x)
+    (define un> >)
+
     ; We just know this.
     (define useful-bits-per-word c-useful-bits-per-word))
   (files (vm/data data)))
