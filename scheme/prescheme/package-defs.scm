@@ -17,12 +17,10 @@
 			       (peek-char         scheme:peek-char)))
 	(subset i/o (byte-ready? read-byte peek-byte write-byte))
 	code-vectors bitwise ascii primitives signals enumerated
+	platform
 	define-record-types
 	bigbit)   ; make sure that bignum bitwise operations are loaded
   (optimize auto-integrate)
-  (begin
-    ; What we will get in C on many machines
-    (define pre-scheme-integer-size 32))
   (files ps-defenum prescheme memory))
 
 (define-structure ps-record-types (export define-record-type)
