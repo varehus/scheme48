@@ -440,6 +440,7 @@ configure: configure.in
 clean:
 	-rm -f $(VM) script-interpreter					\
 		*.o c/unix/*.o c/posix/*.o c/*.o c/fake/*.o c/bibop/*.o	\
+		$(POSIX_EXTERNAL)					\
 		c/*.a c/glue_gnu.s c/glue_darwin.s c/scheme48.exp 	\
 		TAGS $(IMAGE)						\
 		$(srcdir)/build/*.tmp $(srcdir)/$(MANPAGE) 		\
