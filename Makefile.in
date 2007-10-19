@@ -134,6 +134,7 @@ IMAGE = scheme48.image
 INITIAL = $(srcdir)/build/initial.image
 VM = scheme48vm
 POSIX_EXTERNAL = c/posix.so
+SRFI_27_EXTERNAL = c/srfi-27.so
 UNIX_OBJS = c/unix/misc.o c/unix/io.o c/unix/fd-io.o c/unix/event.o
 OBJS =	c/scheme48vm.o \
 	c/extension.o c/free.o c/double_to_string.o c/bignum.o \
@@ -155,15 +156,14 @@ CONFIG_FILES = scheme/interfaces.scm scheme/packages.scm \
 
 # The following is the first rule and therefore the "make" command's
 # default target.
-enough: vm $(POSIX_EXTERNAL) $(IMAGE) script-interpreter go
+enough: vm $(POSIX_EXTERNAL) $(SRFI_27_EXTERNAL) $(IMAGE) script-interpreter go
 
 # --------------------
 # External code to include in the VM
 # After changing any of these you should delete `scheme48vm' and remake it.
 
 EXTERNAL_OBJECTS = c/unix/socket.o c/unix/dynlink.o \
-		   c/unix/sysexits.o $(ASM_OBJECTS) \
-		   c/srfi-27.o
+		   c/unix/sysexits.o $(ASM_OBJECTS)
 
 # Rules for any external code.
 
@@ -212,6 +212,12 @@ $(POSIX_EXTERNAL) : $(POSIX_OBJECTS)
 
 
 # End of POSIX rules
+
+c/srfi-27.o: c/srfi-27.c $(SCHEM48HS)
+	$(CC) -c $(CPPFLAGS) $(DEFS) -I ./c -I$(srcdir)/c -I$(srcdir)/c/bibop $(CFLAGS) $(DYNAMIC_EXTERNALS_CFLAGS) -o $@ $<
+
+$(SRFI_27_EXTERNAL) : c/srfi-27.o
+	$(LD) -o $@ $(DYNAMIC_EXTERNALS_LDFLAGS) $^ $(MACOS_X86_64_LIBS)
 
 # Native-code glue rules
 
@@ -311,7 +317,6 @@ c/unix/io.o: c/io.h
 
 c/unix/socket.o: $(SCHEME48HS) c/fd-io.h c/event.h
 c/unix/dynlink.o: $(SCHEME48HS)
-c/unix/srfi-27.o: $(SCHEME48HS)
 
 c/script-interpreter.o: c/sysdep.h $(FAKEHS) c/script-interpreter.c
 	$(CC) -c $(CFLAGS) -o $@ \
@@ -411,7 +416,7 @@ inst-config-script:
 	chmod +x $$config_script
 
 inst-externals:
-	$(INSTALL_PROGRAM) $(POSIX_EXTERNAL) $(DESTDIR)$(LIB)/
+	$(INSTALL_PROGRAM) $(POSIX_EXTERNAL) $(SRFI_27_EXTERNAL) $(DESTDIR)$(LIB)/
 
 # Script to run scheme48 in this directory.
 go:
@@ -443,7 +448,7 @@ configure: configure.in
 clean:
 	-rm -f $(VM) script-interpreter					\
 		*.o c/unix/*.o c/posix/*.o c/*.o c/fake/*.o c/bibop/*.o	\
-		$(POSIX_EXTERNAL)					\
+		$(POSIX_EXTERNAL) $(SRFI_27_EXTERNAL)			\
 		c/*.a c/glue_gnu.s c/glue_darwin.s c/scheme48.exp 	\
 		TAGS $(IMAGE)						\
 		$(srcdir)/build/*.tmp $(srcdir)/$(MANPAGE) 		\
