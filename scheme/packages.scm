@@ -415,6 +415,7 @@
 	    callback
 	    command-levels
 	    command-processor
+	    command-state
 	    compact-tables
 	    conditions
 	    c-system-function
