@@ -443,7 +443,7 @@
 				       (enter-fixnum instruction-size)))
       (begin
 	(push *native-exception-cont*)
-	(set! *cont* *stack*)
+	(set-cont-to-stack!)
 	(write-string "handling exception for nc " (current-error-port))
 	(write-integer *native-exception-cont* (current-error-port))
 	(push-native-exception-continuation! (code+pc->code-pointer *native-exception-return-code*
