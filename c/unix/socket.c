@@ -367,7 +367,7 @@ s48_get_host_by_name(s48_value machine)
 
   handshake = malloc(sizeof(struct gethostbyname_handshake));
   if (handshake == NULL)
-    s48_out_of_memory_error();
+    s48_raise_out_of_memory_error();
 
   memcpy(handshake->host_name, s48_extract_byte_vector(machine), machine_length);
   handshake->host_name[machine_length] = '\0';
@@ -414,7 +414,7 @@ s48_get_host_by_name_result(s48_value sch_handshake)
     {
       int errno_val = handshake->errno_val;
       free(handshake);
-      s48_os_error("s48_get_host_by_name_result", errno_val, 0);
+      s48_raise_os_error(errno_val);
     }
   else
     {
@@ -466,7 +466,7 @@ s48_get_host_by_address(s48_value sch_addr)
   
   handshake = malloc(sizeof(struct gethostbyaddr_handshake));
   if (handshake == NULL)
-    s48_out_of_memory_error();
+    s48_raise_out_of_memory_error();
 
   memcpy(&(handshake->address),
 	 (char *) s48_extract_byte_vector(sch_addr), sizeof(struct in_addr));

@@ -108,7 +108,6 @@ START_LINKER-32 = echo ',batch';				\
 	       echo ',config ,load scheme/rts-packages-32.scm'; \
 	       echo ',open platform';	\
 	       echo ',open cells record-types';	\
-	       echo ',load scheme/alt/low-exception.scm';	\
 	       echo ',load $(linker-files)';			\
 	       echo ',load scheme/alt/init-defpackage.scm'
 
@@ -135,7 +134,7 @@ VM = scheme48vm
 POSIX_EXTERNAL = c/posix.so
 SRFI_27_EXTERNAL = c/srfi-27.so
 UNIX_OBJS = c/unix/misc.o c/unix/io.o c/unix/fd-io.o c/unix/event.o
-OBJS =	c/scheme48vm.o \
+OBJS =	c/scheme48vm-$(BIT_SUFFIX).o \
 	c/extension.o c/free.o c/double_to_string.o c/bignum.o \
 	c/external.o c/external-lib.o c/external-init.o c/init.o
 
@@ -339,7 +338,7 @@ $(IMAGE): $(VM) scheme/env/init-defpackage.scm scheme/more-interfaces.scm \
 		scheme/cml/interfaces.scm scheme/cml/packages.scm \
 		scheme/posix/packages.scm scheme/srfi/packages.scm \
 		$(usual-files) build/initial.debug build/build-usual-image
-	$(srcdir)/build/build-usual-image $(srcdir) "`(cd $(srcdir) && pwd)`/scheme" '$(IMAGE)' './$(VM)' \
+	$(srcdir)/build/build-usual-image $(srcdir) \
 		"`(cd $(srcdir) && pwd)`/scheme" "`pwd`/c" '$(IMAGE)' './$(VM)' \
 		'$(INITIAL)-$(BIT_SUFFIX)'
 
