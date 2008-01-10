@@ -35,7 +35,7 @@
 	   constructor
 	   (field more ...) ...))))))
 
-(define-structure ps-unsigned-integers ps-unsigned-integers-interface
+(define-structure ps-flonums ps-flonums-interface
   (open scheme)
   (optimize auto-integrate)
   (begin
@@ -44,7 +44,7 @@
     (define fl< <) (define fl> >)
     (define fl<= <=) (define fl>= >=)))
 
-(define-structure ps-flonums ps-flonums-interface
+(define-structure ps-unsigned-integers ps-unsigned-integers-interface
   (open scheme)
   (optimize auto-integrate)
   (begin

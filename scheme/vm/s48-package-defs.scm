@@ -13,7 +13,7 @@
     	  (error "assertion failed")))
     ))
 
-(define-structures external external-interface
+(define-structure external external-interface
   (open scheme bitwise ps-memory)
   (for-syntax (open scheme signals)) ; for error
   (files (util external)))
