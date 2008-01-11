@@ -323,8 +323,8 @@ struct gethostbyname_handshake
   long event_uid;
   char host_name[S48_MAX_HOST_NAME_LENGTH + 1]; /* is enough */
   int errno_val;
-  int h_length;
-  char* h_addr;
+  int host_length;
+  char* host_addr;
 };
 
 /*
@@ -343,14 +343,14 @@ gethostbyname_thread(void *void_handshake)
     handshake->errno_val = h_errno;
   else
     {
-      handshake->h_length = host->h_length;
-      handshake->h_addr = malloc(handshake->h_length);
-      if (handshake->h_addr == NULL)
+      handshake->host_length = host->h_length;
+      handshake->host_addr = malloc(handshake->host_length);
+      if (handshake->host_addr == NULL)
 	handshake->errno_val = ENOMEM;
       else
 	handshake->errno_val = 0;
       
-      memcpy(handshake->h_addr, host->h_addr, handshake->h_length);
+      memcpy(handshake->host_addr, host->h_addr, handshake->host_length);
     }
   s48_note_external_event((long) handshake->event_uid);
 }
@@ -419,8 +419,8 @@ s48_get_host_by_name_result(s48_value sch_handshake)
   else
     {
       s48_value sch_result
-	= s48_enter_byte_vector(handshake->h_addr, handshake->h_length);
-      free(handshake->h_addr);
+	= s48_enter_byte_vector(handshake->host_addr, handshake->host_length);
+      free(handshake->host_addr);
       free(handshake);
       return sch_result;
     }
@@ -518,7 +518,7 @@ s48_get_host_by_name(s48_value machine)
   RETRY_NULL(host, gethostbyname(machine_name));
   if (host == NULL)
     s48_raise_os_error(h_errno);
-  return s48_enter_byte_vector(host->h_addr, host->h_length);
+  return s48_enter_byte_vector(host->host_addr, host->host_length);
 }
 
 static s48_value
