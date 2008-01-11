@@ -15,6 +15,8 @@ echo ,open platform  >> build\build-initial-image.input
 echo ,open cells record-types >> build\build-initial-image.input
 echo ,load %linker-files% >> build\build-initial-image.input
 echo ,load scheme/alt/init-defpackage.scm >> build\build-initial-image.input
+echo (load-configuration "scheme/platform-interfaces.scm") >> build\build-initial-image.input
+echo (load-configuration "scheme/rts-packages-32.scm") >> build\build-initial-image.input
 echo (load-configuration "scheme/interfaces.scm") >> build\build-initial-image.input
 echo (load-configuration "scheme/vm/shared-interfaces.scm") >> build\build-initial-image.input
 echo (load-configuration "scheme/packages.scm") >> build\build-initial-image.input

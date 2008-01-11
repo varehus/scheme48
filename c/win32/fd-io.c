@@ -1266,19 +1266,13 @@ static s48_value	s48_socket(s48_value udp_p, s48_value input_p),
 			s48_close_socket_half(s48_value socket_channel,
 					      s48_value input_p),
                         s48_get_host_by_name(s48_value machine),
-                        s48_get_host_by_name_result(void),
+                        s48_get_host_by_name_result(s48_value event_uid),
                         s48_get_host_by_address(s48_value address),
-                        s48_get_host_by_address_result(void),
+                        s48_get_host_by_address_result(s48_value event_uid),
 			s48_get_host_name(void);
 
 /* Forward declaration. */
 static s48_value dup_socket_channel(long socket_fd);
-
-/*
- * For asynch gethostbyname.
- */
-
-long gethostby_event_uid;
 
 /*
  * Start up the sockets stuff and install all exported functions.
@@ -1312,8 +1306,6 @@ s48_init_socket(void)
   S48_EXPORT_FUNCTION(s48_get_host_by_address);
   S48_EXPORT_FUNCTION(s48_get_host_by_address_result);
   S48_EXPORT_FUNCTION(s48_get_host_name);
-
-  gethostby_event_uid = s48_external_event_uid("s48_event_gethostby");
 }
 
 static void
@@ -1353,10 +1345,15 @@ raise_windows_error(DWORD id)
 
 
 #define S48_MAX_HOST_NAME_LENGTH NI_MAXHOST
-static char host_name[S48_MAX_HOST_NAME_LENGTH + 1]; /* is enough */
-static char host_address[128]; /* should be enough */
-int host_address_size;
-int host_address_errno;
+
+struct gethostbyname_handshake
+{
+  long event_uid;
+  char host_name[S48_MAX_HOST_NAME_LENGTH + 1]; /* is enough */
+  int errno_val;
+  int host_length;
+  char* host_addr;
+};
 
 /*
  * Only one call can be active at any given time:
@@ -1364,8 +1361,9 @@ int host_address_errno;
  */
 
 static DWORD WINAPI
-gethostbyname_thread(LPVOID lpParameter)
+gethostbyname_thread(LPVOID void_handshake)
 {
+  struct gethostbyname_handshake *handshake = void_handshake;
   struct addrinfo *address_info;
   struct addrinfo hints;
   hints.ai_family = PF_INET;
@@ -1381,19 +1379,24 @@ gethostbyname_thread(LPVOID lpParameter)
    * if just passing in IDNA (which we'll need to do eventually
    * anyway) works aas well.
    */
-  host_address_errno = getaddrinfo(host_name,
-				   NULL, /* servname */
-				   &hints,
-				   &address_info);
-  if (host_address_errno == 0)
+  handshake->errno_val = getaddrinfo(handshake->host_name,
+				     NULL, /* servname */
+				     &hints,
+				     &address_info);
+  if (handshake->errno_val == 0)
     {
-      host_address_size = sizeof(struct in_addr);
-      memcpy(host_address,
+      handshake->host_length = sizeof(struct in_addr);
+      handshake->host_addr = malloc(handshake->host_length);
+      if (handshake->host_addr == NULL)
+	handshake->errno_val = ERROR_NOT_ENOUGH_MEMORY;
+      else
+	handshake->errno_val = 0;
+      memcpy(handshake->host_addr,
 	     (void *)&(((struct sockaddr_in*)address_info->ai_addr)->sin_addr),
-	     host_address_size);
+	     handshake->host_length);
     }
   freeaddrinfo(address_info);
-  s48_note_external_event(gethostby_event_uid);
+  s48_note_external_event((long) handshake->event_uid);
   ExitThread(0);
   return 0;
 }
@@ -1403,30 +1406,66 @@ s48_get_host_by_name(s48_value machine)
 {
   DWORD id;
   HANDLE thread_handle;
+  struct gethostbyname_handshake* handshake;
   
   int machine_length = S48_BYTE_VECTOR_LENGTH(machine);
   if (machine_length > S48_MAX_HOST_NAME_LENGTH)
     s48_raise_argument_type_error(machine);
 
-  memcpy(host_name, s48_extract_byte_vector(machine), machine_length);
-  host_name[machine_length] = '\0';
+  handshake = malloc(sizeof(struct gethostbyname_handshake));
+  if (handshake == NULL)
+    s48_raise_out_of_memory_error();
 
+  memcpy(handshake->host_name, s48_extract_byte_vector(machine), machine_length);
+  handshake->host_name[machine_length] = '\0';
+
+  handshake->event_uid = s48_external_event_uid();
   thread_handle = CreateThread(NULL, /* lpThreadAttributes */
 			       4096, /* dwStackSize */
 			       (LPTHREAD_START_ROUTINE)gethostbyname_thread,
-			       0, /* lpParameter */
+			       (LPVOID) handshake, /* lpParameter */
 			       0, /* dwCreationFlags, */
 			       &id);
 
-  return S48_FALSE;
+  {
+    s48_value sch_event_uid = S48_UNSPECIFIC;
+    s48_value sch_handshake = S48_UNSPECIFIC;
+    s48_value sch_result;
+    S48_DECLARE_GC_PROTECT(2);
+    
+    S48_GC_PROTECT_2(sch_event_uid, sch_handshake);
+    sch_event_uid = s48_enter_integer(handshake->event_uid);
+    sch_handshake = s48_enter_pointer(handshake);
+    
+    sch_result = s48_cons(sch_event_uid, sch_handshake);
+    S48_GC_UNPROTECT();
+    return sch_result;
+  }
 }
 
 static s48_value
-s48_get_host_by_name_result(void)
+s48_get_host_by_name_result(s48_value sch_handshake)
 {
-  if (host_address_errno)
-    s48_raise_os_error(host_address_errno);
-  return s48_enter_byte_vector(host_address, host_address_size);
+  struct gethostbyname_handshake* handshake
+    = s48_extract_pointer(sch_handshake);
+
+  s48_unregister_external_event_uid(handshake->event_uid);
+
+  if (handshake->errno_val)
+    {
+      int errno_val = handshake->errno_val;
+      free(handshake);
+      s48_raise_os_error(errno_val);
+      return S48_UNSPECIFIC; /* make Visual C++ happy */
+    }
+  else
+    {
+      s48_value sch_result
+	= s48_enter_byte_vector(handshake->host_addr, handshake->host_length);
+      free(handshake->host_addr);
+      free(handshake);
+      return sch_result;
+    }
 }
 
 /*
@@ -1435,21 +1474,30 @@ s48_get_host_by_name_result(void)
  * address.
  */
 
+struct gethostbyaddr_handshake
+{
+  long event_uid;
+  struct in_addr address;
+  char host_name[S48_MAX_HOST_NAME_LENGTH + 1];
+  int errno_val;
+};
 
 static DWORD WINAPI
-gethostbyaddr_thread(LPVOID lpParameter)
+gethostbyaddr_thread(LPVOID void_handshake)
 {
+  struct gethostbyaddr_handshake *handshake = void_handshake;
   struct sockaddr_in address;
   memset(&address, 0, sizeof(address));
   address.sin_family = AF_INET;
-  address.sin_addr = *((struct in_addr *) host_address);
+  address.sin_addr = handshake->address;
 
-  host_address_errno = getnameinfo((const struct sockaddr *)&address,
-				   sizeof(address),
-				   host_name, S48_MAX_HOST_NAME_LENGTH,
-				   NULL, 0, 0);
+  handshake->errno_val
+    = getnameinfo((const struct sockaddr *)&address,
+		  sizeof(address),
+		  handshake->host_name, S48_MAX_HOST_NAME_LENGTH,
+		  NULL, 0, 0);
 
-  s48_note_external_event(gethostby_event_uid);
+  s48_note_external_event((long) handshake->event_uid);
   ExitThread(0);
   return 0;
 }
@@ -1459,28 +1507,62 @@ s48_get_host_by_address(s48_value sch_addr)
 {
   DWORD id;
   HANDLE thread_handle;
+  struct gethostbyaddr_handshake* handshake;
 
-  host_address_size = sizeof(struct in_addr);
-  memcpy(host_address,
-	 (char *) s48_extract_byte_vector(sch_addr), host_address_size);
+  handshake = malloc(sizeof(struct gethostbyaddr_handshake));
+  if (handshake == NULL)
+    s48_raise_out_of_memory_error();
+
+  memcpy(&(handshake->address),
+	 (char *) s48_extract_byte_vector(sch_addr), sizeof(struct in_addr));
+
+  handshake->event_uid = s48_external_event_uid();
 
   thread_handle = CreateThread(NULL, /* lpThreadAttributes */
 			       4096, /* dwStackSize */
 			       (LPTHREAD_START_ROUTINE)gethostbyaddr_thread,
-			       0, /* lpParameter */
+			       handshake, /* lpParameter */
 			       0, /* dwCreationFlags, */
 			       &id);
-  return S48_FALSE;
+  
+  {
+    s48_value sch_event_uid = S48_UNSPECIFIC;
+    s48_value sch_handshake = S48_UNSPECIFIC;
+    s48_value sch_result;
+    S48_DECLARE_GC_PROTECT(2);
+    
+    S48_GC_PROTECT_2(sch_event_uid, sch_handshake);
+    sch_event_uid = s48_enter_integer(handshake->event_uid);
+    sch_handshake = s48_enter_pointer(handshake);
+    
+    sch_result = s48_cons(sch_event_uid, sch_handshake);
+    S48_GC_UNPROTECT();
+    return sch_result;
+  }
 }
 	 
 static s48_value 
-s48_get_host_by_address_result(void)
+s48_get_host_by_address_result(s48_value sch_handshake)
 {
-  if (host_address_errno)
-    s48_raise_os_error(host_address_errno);
-  return s48_enter_string_latin_1(host_name);
-}
+  struct gethostbyaddr_handshake* handshake
+    = s48_extract_pointer(sch_handshake);
+  s48_value sch_result;
 
+  s48_unregister_external_event_uid(handshake->event_uid);
+  if (handshake->errno_val)
+    {
+      int errno_val = handshake->errno_val;
+      free(handshake);
+      s48_raise_os_error(errno_val);
+      return S48_UNSPECIFIC; /* make Visual C++ happy */
+    }
+  else
+    {
+      sch_result = s48_enter_string_latin_1(handshake->host_name);
+      free(handshake);
+      return sch_result;
+    }
+}
 
 /*
  * Create an internet-domain stream (reliable, sequenced) socket.
@@ -1850,14 +1932,16 @@ s48_connect(s48_value channel,
   port_number = (unsigned short)S48_UNSAFE_EXTRACT_FIXNUM(port);
 
   memset((void *)&address, 0, sizeof(address));
+  address.sin_family = AF_INET;
 
   if (S48_BYTE_VECTOR_LENGTH(sch_address) > sizeof(address))
     s48_raise_range_error(s48_enter_fixnum(S48_BYTE_VECTOR_LENGTH(sch_address)),
 			  S48_UNSAFE_ENTER_FIXNUM(0),
 			  s48_enter_fixnum(sizeof(address)));
 
-  memcpy((void *)&address, (void *)host_address, host_address_size);
-
+  memcpy((void *)&address.sin_addr,
+	 (void *)s48_extract_byte_vector(sch_address),
+	 S48_BYTE_VECTOR_LENGTH(sch_address));
   address.sin_port = htons(port_number);
 
   /*
