@@ -8,6 +8,7 @@
 #define _XOPEN_SOURCE_EXTENDED 1		/* AIX wants this to be 1 */
 #include "sysdep.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <sys/param.h>
