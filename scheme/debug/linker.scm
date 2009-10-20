@@ -18,7 +18,7 @@
 
 (define (link-system structs make-resumer filename)
   (for-each ensure-loaded structs)
-  (let* ((p (make-simple-package structs eval #f))
+  (let* ((p (make-simple-package structs #t #f))
 	 (r (eval (make-resumer) p)))
     ;; (check-package p)
     r))

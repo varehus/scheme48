@@ -9,10 +9,10 @@
   (let* ((meta
 	  (make-simple-package
 	   (list scheme interfaces packages defpackage built-in-structures)
-	   eval #f 'meta))
+	   #t #f 'meta))
 	 (p1
 	  (eval '(begin
-		   (define p1 (make-simple-package (list scheme) eval #f 'p1))
+		   (define p1 (make-simple-package (list scheme) #t #f 'p1))
 		   p1)
 		meta)))
 
@@ -35,7 +35,7 @@
     
     (let ((p2
 	   (eval '(begin
-		    (define p2 (make-simple-package (list s1 scheme) eval #f 'p2))
+		    (define p2 (make-simple-package (list s1 scheme) #t #f 'p2))
 		    p2)
 		 meta)))
 
@@ -106,7 +106,7 @@
       
       (let ((p4
 	     (eval '(begin
-		      (define p4 (make-simple-package (list s3 scheme) eval #f 'p4))
+		      (define p4 (make-simple-package (list s3 scheme) #t #f 'p4))
 		      p4)
 		   meta)))
 	    

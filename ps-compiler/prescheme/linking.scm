@@ -94,7 +94,7 @@
 
 (define (make-very-simple-package name opens)
   (make-simple-package opens
-		       eval
+		       #t
 		       (make-env-for-syntax-promise scheme)
 		       name))
 
@@ -135,7 +135,7 @@
 ;  (let-fluid (structure-ref packages-internal $get-location) prescheme-unbound
 ;    (lambda () ))
   (make-simple-package '()
-		       eval
+		       #t
 		       (make-env-for-syntax-promise
 			  scheme
 			  defrecord-for-syntax-structure)

@@ -288,7 +288,7 @@
 ;
 ;(define b (make-compiler-base))
 ;
-;(define p (make-simple-package (list b) eval #f))
+;(define p (make-simple-package (list b) #t #f))
 ;
 ;; (define b-stuff (alpha-structure b))
 ;

@@ -54,7 +54,7 @@
 		  (map (lambda (name)
 			 (*structure-ref built-in-structures name))
 		       structs-to-open))
-	    eval
+	    #t
 	    (make-tower built-in-structures 'initial)
 	    'initial)))
     (environment-define! p 'built-in-structures built-in-structures)
