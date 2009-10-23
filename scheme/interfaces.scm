@@ -1124,6 +1124,7 @@
 (define-interface syntactic-interface
   (export expand
 	  expand-form
+	  expand-forms
 	  scan-forms
 	  expand-scanned-form
 	  syntax?

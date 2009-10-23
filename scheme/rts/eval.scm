@@ -45,15 +45,10 @@
 		     note-undefined?)))
 
 (define (compile-and-run forms package maybe-filename note-undefined?)
-  (let* ((env (if maybe-filename
-		  (bind-source-file-name maybe-filename
-					 (package->environment package))
-		  (package->environment package)))
-	 (template (compile-forms (map (lambda (form)
-					 (delay (expand-scanned-form form env)))
-				       (scan-forms forms env))
-				  maybe-filename
-				  (package-uid package))))
+  (let ((template (compile-forms (expand-forms (package->environment package)
+					       (list (cons maybe-filename forms)))
+				 maybe-filename
+				 (package-uid package))))
     (link! template package note-undefined?)
     (with-load-filename maybe-filename
       (lambda ()

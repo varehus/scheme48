@@ -2,6 +2,28 @@
 
 ; Macro expansion.
 
+; forms+files is a list of pairs; the car is a filename or #f, the cdr a list of forms
+; returns a list each element of which is a node or a promise of a node
+(define (expand-forms env forms+files)
+  (let ((scanned+envs
+	 (map (lambda (forms+file)
+		(let ((filename (car forms+file))
+		      (forms (cdr forms+file)))
+		  (let ((env (bind-source-file-name filename env)))
+		    (cons env
+			  (scan-forms forms env)))))
+	      forms+files)))
+    (reverse 
+     (fold (lambda (scanned+env expanded)
+	     (let ((env (car scanned+env)))
+	       (fold (lambda (form expanded)
+		       (cons (delay (expand-scanned-form form env))
+			     expanded))
+		     (cdr scanned+env)
+		     expanded)))
+	   scanned+envs
+	   '()))))
+
 ;----------------
 ; Scanning for definitions.
 ;

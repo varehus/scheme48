@@ -23,7 +23,7 @@
 	environments		;package-for-load
 	compiler-envs		;bind-source-filename
 	reading-forms		;read-forms $note-file-package
-	syntactic		;scan-forms expand-forms
+	syntactic		;scan-forms expand-form
 	compiler		;compile-forms
 	closures		;make-closure
 	vm-exposure		;invoke-closure

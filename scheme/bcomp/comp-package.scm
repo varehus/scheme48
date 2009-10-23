@@ -30,28 +30,12 @@
        (for-each (lambda (name)
 		   (define-usual-transform env name))
 		 transforms)
-       (let ((scanned+envs
-	      (map (lambda (forms+file)
-		     (let ((filename (car forms+file))
-			   (forms (cdr forms+file)))
-		       (let ((env (bind-source-file-name filename env)))
-			 (cons env
-			       (scan-forms forms env)))))
-		   (if needs-primitives?
-		       `((#f . ,(define-primitives env))
-			 . ,forms+files)
-		       forms+files))))
-	 (reverse 
-	  (fold (lambda (scanned+env expanded)
-		  (let ((env (car scanned+env)))
-		    (fold (lambda (form expanded)
-			    (cons (delay (expand-scanned-form form env))
-				  expanded))
-			  (cdr scanned+env)
-			  expanded)))
-		scanned+envs
-		'())))))))
-		       
+       (expand-forms env
+		     (if needs-primitives?
+			 `((#f . ,(define-primitives env))
+			   . ,forms+files)
+			 forms+files))))))
+		    
 ; NAME is the name of one of the usual Scheme macros (AND, OR, COND, and so
 ; forth).  This adds the appropriate transform to ENV.
 
