@@ -1113,6 +1113,8 @@
 	  lookup
 	  bind1 bind
 
+	  comp-env-filter
+
 	  bind-source-file-name	; re-exported by syntactic
 	  source-file-name
 

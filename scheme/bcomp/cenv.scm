@@ -29,6 +29,8 @@
    (else
     ((compiler-specials-lookup (compiler-env-specials cenv)) name))))
 
+; Note that clients assume that the bindings get layered on top of the
+; old ones; the old ones don't get elided.  See comp-env-filter below.
 (define (bind1 name binding cenv)
   (really-make-compiler-env (compiler-env-specials cenv)
 			    (cons (cons name binding) (compiler-env-alist cenv))))
@@ -36,6 +38,14 @@
 (define (bind names bindings cenv)
   (really-make-compiler-env (compiler-env-specials cenv)
 			    (append (map cons names bindings)
+				    (compiler-env-alist cenv))))
+
+; filters the local bindings only
+; proc takes a name and its binding
+(define (comp-env-filter proc cenv)
+  (really-make-compiler-env (compiler-env-specials cenv)
+			    (filter (lambda (p)
+				      (proc (car p) (cdr p)))
 				    (compiler-env-alist cenv))))
 
 ; Making the initial compiler environment.

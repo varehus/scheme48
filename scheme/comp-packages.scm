@@ -59,7 +59,8 @@
 
 (define-structure compiler-envs compiler-envs-interface
   (open scheme-level-2 define-record-types
-	meta-types bindings)
+	meta-types bindings
+	(subset util (filter)))
   (files (bcomp cenv))
   (optimize auto-integrate))
 
