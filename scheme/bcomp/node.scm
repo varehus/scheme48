@@ -163,6 +163,7 @@
 (define operator/call	     (get-operator 'call 'internal))
 (define operator/begin       (get-operator 'begin syntax-type))
 (define operator/name        (get-operator 'name 'leaf))
+(define operator/if          (get-operator 'if syntax-type))
 (define operator/letrec      (get-operator 'letrec))
 (define operator/letrec*     (get-operator 'letrec*))
 (define operator/pure-letrec (get-operator 'pure-letrec))

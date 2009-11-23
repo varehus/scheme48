@@ -1196,6 +1196,7 @@
 	  operator/call
 	  operator/begin
 	  operator/name
+	  operator/if
 	  operator/letrec
 	  operator/letrec*
 	  operator/pure-letrec
