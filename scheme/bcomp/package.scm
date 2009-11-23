@@ -141,7 +141,7 @@
 		       clients
 		       unstable?
 		       integrate?
-		       file-name reader clauses loaded?)
+		       file-name reader expander clauses loaded?)
   package?
   (uid	           package-uid)
   ;; #f if not initialized, then list of structures
@@ -157,6 +157,8 @@
   (get-location    package-get-location set-package-get-location!)
   (file-name       package-file-name)
   (reader          package-reader set-package-reader!)
+  ;; may be #f
+  (expander        package-expander set-package-expander!)
   (clauses         package-clauses)
   (loaded?         package-loaded? set-package-loaded?!)
   ;; compiler environment
@@ -207,7 +209,8 @@
 	       unstable?		;unstable (suitable for EVAL)?
 	       #t			;integrate?
 	       file			;file containing DEFINE-STRUCTURE form
-	       read
+	       read 
+	       #f                       ;expander
 	       clauses			;misc. DEFINE-STRUCTURE clauses
 	       #f)))			;loaded?
     (note-package-name! new name)

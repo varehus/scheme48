@@ -84,6 +84,10 @@
 			(let ((r (force (comp-env-macro-eval (package->environment package)))))
 			  (set-package-reader! package ((car r) (cadr clause) (cdr r))))
 			(values stuff transforms primitives?))
+		       ((expander)
+			(let ((r (force (comp-env-macro-eval (package->environment package)))))
+			  (set-package-expander! package ((car r) (cadr clause) (cdr r))))
+			(values stuff transforms primitives?))
 		       (else
 			(assertion-violation 'package-source
 					     "unrecognized define-structure keyword"

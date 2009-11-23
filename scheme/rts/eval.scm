@@ -45,8 +45,10 @@
 		     note-undefined?)))
 
 (define (compile-and-run forms package maybe-filename note-undefined?)
-  (let ((template (compile-forms (expand-forms (package->environment package)
-					       (list (cons maybe-filename forms)))
+  (let ((template (compile-forms ((or (package-expander package)
+				      expand-forms) ; default expander
+				  (package->environment package)
+				  (list (cons maybe-filename forms)))
 				 maybe-filename
 				 (package-uid package))))
     (link! template package note-undefined?)

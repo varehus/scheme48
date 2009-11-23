@@ -1367,6 +1367,7 @@
 	  package-clauses
 	  package-file-name
 	  package-reader set-package-reader!
+	  package-expander set-package-expander!
 	  package-opens
 	  set-package-integrate?!
 	  structure-name

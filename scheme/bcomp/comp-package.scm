@@ -30,11 +30,13 @@
        (for-each (lambda (name)
 		   (define-usual-transform env name))
 		 transforms)
-       (expand-forms env
-		     (if needs-primitives?
-			 `((#f . ,(define-primitives env))
-			   . ,forms+files)
-			 forms+files))))))
+       ((or (package-expander package)
+	    expand-forms) ; default expander
+	env
+	(if needs-primitives?
+	    `((#f . ,(define-primitives env))
+	      . ,forms+files)
+	    forms+files))))))
 		    
 ; NAME is the name of one of the usual Scheme macros (AND, OR, COND, and so
 ; forth).  This adds the appropriate transform to ENV.

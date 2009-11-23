@@ -20,6 +20,7 @@
 		    (load-filenames load-filenames-interface))
   (open scheme-level-2
 	packages        	;package-uid package->environment link!
+	(subset packages-internal (package-expander))
 	environments		;package-for-load
 	compiler-envs		;bind-source-filename
 	reading-forms		;read-forms $note-file-package
