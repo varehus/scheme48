@@ -311,6 +311,7 @@
 	    records-internal
 	    root-scheduler
 	    session-data
+	    syntax-rules-data
 	    syntax-rules-apply
 	    threads-internal
 	    vm-exceptions
