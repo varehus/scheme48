@@ -279,7 +279,8 @@
 	util)
   (files (bcomp optimize)))
 
-(define-structure compile-packages (export compile-package)
+(define-structure compile-packages (export compile-package
+					   define-operators)
   (open scheme-level-2 util tables
 	syntactic
 	packages

@@ -58,11 +58,8 @@
 ; caused an exception.
 
 (define (define-primitives env)
-  (table-walk (lambda (name op)
-		(let ((type (operator-type op)))
-		  (if (not (eq? (operator-type op) 'leaf))
-		      (comp-env-define! env name (operator-type op) op))))
-	      operators-table)
+
+  (define-operators env)
 
   (comp-env-define! env 'all-operators vector-type)
   
@@ -107,3 +104,9 @@
 
     procs))
 
+(define (define-operators env)
+  (table-walk (lambda (name op)
+		(let ((type (operator-type op)))
+		  (if (not (eq? (operator-type op) 'leaf))
+		      (comp-env-define! env name (operator-type op) op))))
+	      operators-table))
