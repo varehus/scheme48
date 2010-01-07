@@ -2,6 +2,10 @@
 
 ; Evaluator for nodes.
 
+; There's a more general clone of this in scheme/link/eval.scm, which
+; should eventually replace this.  `constant?' would have to be moved
+; out for that.
+
 ; This doesn't handle n-ary procedures.
 
 ; (NAME-NODE-BINDING name-node) is used as an EQ? key in local environments,

@@ -379,6 +379,7 @@
   (export ((analysis
 	    debuginfo
 	    expander
+	    eval-node
 	    flatloading
 	    linker
 	    link-config

@@ -310,6 +310,14 @@
 	  usage-assignment-count
 	  free-top-level-variables))
 
+(define-interface eval-node-interface
+  (export eval-node
+	  closure? closure-node closure-env
+	  make-top-level-eval-closure
+	  eval-closure-temp set-eval-closure-temp!
+	  apply-eval-closure
+	  unspecific?))
+
 ; --------------------
 ; Extended numbers: bignums, ratnums, etc.
 

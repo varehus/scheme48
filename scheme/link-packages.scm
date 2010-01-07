@@ -54,6 +54,15 @@
 	features)       ;make-immutable!
   (files (env debuginfo)))
 
+; Interpreter for syntactic tower
+
+(define-structure eval-node eval-node-interface
+  (open scheme
+	define-record-types
+	nodes
+	exceptions
+	(subset util (unspecific)))
+  (files (link eval)))
 
 ; Mumble.
 
@@ -75,6 +84,7 @@
 
 (define-structure link-config (export )  ;dummy structure...
   (open scheme-level-2
+	eval-node
 	linker
 	names ; name?
 	syntax-rules-apply
