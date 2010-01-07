@@ -14,20 +14,21 @@
 	  (*structure-ref interfaces 'make-simple-interface))
 	(env (interaction-environment)))
     (lambda (clauses id)
-      (if (null? clauses)
-	  ;; (make-syntactic-tower eval (list scheme) id)
-	  (comp-env-tower (package->environment env))
-	  (delay
-	    (let ((package (eval `(a-package ,(if id
-						  `(for-syntax ,id)
-						  '(for-syntax))
-					     ,@clauses)
-				 env)))
-	      (ensure-loaded (make-structure package
-					     (lambda ()
-					       (make-simple-interface #f '()))
-					     'for-syntax))
-	      (cons eval package)))))))
+	    (if (null? clauses)
+		;; (make-syntactic-tower eval (list scheme) id)
+		(comp-env-tower (package->environment env))
+		(cons (*structure-ref evaluation 'eval-node)
+		      (delay
+			(let ((package (eval `(a-package ,(if id
+							      `(for-syntax ,id)
+							      '(for-syntax))
+							 ,@clauses)
+					     env)))
+			  (ensure-loaded (make-structure package
+							 (lambda ()
+							   (make-simple-interface #f '()))
+							 'for-syntax))
+			  package)))))))
 
 (define-reader read)
 

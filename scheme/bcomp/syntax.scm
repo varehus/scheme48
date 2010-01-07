@@ -583,12 +583,25 @@
 	(syntax-violation 'letrec-syntax "invalid expression" exp))))
     
 (define (process-syntax form env name env-or-package)
-  (let ((eval+env (force (comp-env-tower env))))
-    (make-transform/macro ((car eval+env) form (cdr eval+env))
+  (let* ((eval-node+env (comp-env-tower env))
+	 (env  (force (cdr eval-node+env)))
+	 (node (expand-one-form (coerce-to-comp-env env) form)))
+    (make-transform/macro ((car eval-node+env) node env)
 			  env-or-package
 			  syntax-type
 			  form
 			  name)))
+
+(define (coerce-to-comp-env thing)
+  (cond
+   ((compiler-env? thing) thing)
+   ((package? thing) (package->environment thing))
+   (else
+    (assertion-violation 'coerce-to-comp-env "invalid argument" thing))))
+
+(define (expand-one-form env form)
+  (force (car
+	  (expand-forms env (list (cons #f (list form)))))))
 
 ; This just looks up the names that the LAP code will want and replaces them
 ; with the appropriate node.

@@ -94,10 +94,10 @@
 ; structs should be a non-null list of structures that should be
 ; opened at EVERY level of the tower.
 
-(define (make-syntactic-tower eval structs id)
+(define (make-syntactic-tower eval-node structs id)
   (let recur ((level 1))
-    (delay (cons eval
-		 (make-simple-package structs
+    (cons eval-node
+	  (delay (make-simple-package structs
 				      #t ; unstable
 				      (recur (+ level 1))
 				      `(for-syntax ,level ,id))))))

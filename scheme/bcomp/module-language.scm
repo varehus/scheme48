@@ -211,9 +211,10 @@
 ;   two arguments.  The first argument is a list of DEFINE-STRUCTURE
 ;   clauses, and the second is some identifying information (no
 ;   semantic content).  The procedure should return a "reflective
-;   tower", which is a promise that returns a pair (<eval-proc> . <env>).
+;   tower", which is a a pair (<eval-node-proc> . <promise>).
 ;   To evaluate the right-hand side of a DEFINE-SYNTAX (LET-SYNTAX, etc.) 
-;   form, <eval-proc> is called on the right-hand side and <env>.
+;   form, <eval-node-proc> is called on the expanded right-hand side (a node) 
+;   and the environment returned by <promise>. 
 ; Got that?
 
 (define-syntax define-syntactic-tower-maker

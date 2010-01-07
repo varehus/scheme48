@@ -4,8 +4,8 @@
 ; This file should be loaded into the bootstrap linker before any use
 ; of DEFINE-STRUCTURE.  Compare with env/init-defpackage.scm.
 
-(define (evaluate-transformer exp env)
-  (evaluate-node (force-node (car (expand-forms env (list (cons #f (list exp))))))
+(define (evaluate-transformer node env)
+  (evaluate-node node
 		 global-ref global-set!
 		 (lambda (closure)
 		   (lambda args (apply-eval-closure closure args)))
@@ -29,7 +29,7 @@
 
 ; Create a package with all the right stuff in it
 
-(define for-expansion-package
+(define (make-for-expansion-package)
   (let ((p (make-simple-package '() #t #f 'for-expansion)))
     (initialize-package! p)
     (let ((env (package->environment p)))
@@ -224,12 +224,11 @@
 
 (define-syntactic-tower-maker
   (lambda (clauses names)
-    (let ((env (package->environment for-expansion-package)))
-      (delay
-	(begin (if (not (null? clauses))
-		   (warn "a FOR-SYNTAX clause appears in a package being linked by the cross-linker"
-			 `(for-syntax ,@clauses)))
-	       (cons evaluate-transformer env))))))
+    (if (not (null? clauses))
+	(warn "a FOR-SYNTAX clause appears in a package being linked by the cross-linker"
+	      `(for-syntax ,@clauses)))
+    (cons evaluate-transformer
+	  (delay (package->environment (make-for-expansion-package))))))
 
 (define-reader read)
 

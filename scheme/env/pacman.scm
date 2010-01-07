@@ -314,22 +314,23 @@
 	  (make-simple-package (cons module-system
 				     (append meta-structs
 					     (list built-in)))
-			       #t  ;unstable?
+			       #t	;unstable?
 			       tower
 			       name)))
     (set-syntactic-tower-maker!
-         config
-	 (lambda (clauses id)
-	   (if (null? clauses)
-	       tower			;?
-	       (delay (let ((p (eval `(a-package ((for-syntax ,id)) ,@clauses)
-				     config)))
-			(quietly-ensure-loaded (make-structure
-						p
-						(lambda ()
-						  (make-simple-interface #f '()))
-						'for-syntax))
-			(cons eval p))))))
+     config
+     (lambda (clauses id)
+       (if (null? clauses)
+	   tower			;?
+	   (cons eval-node
+		 (delay (let ((p (eval `(a-package ((for-syntax ,id)) ,@clauses)
+				       config)))
+			  (quietly-ensure-loaded (make-structure
+						  p
+						  (lambda ()
+						    (make-simple-interface #f '()))
+						  'for-syntax))
+			  p))))))
     (set-reader! config read)
     config))
 

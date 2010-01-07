@@ -81,6 +81,7 @@
   (open scheme-level-2 util
 	meta-types names bindings
 	nodes compiler-envs
+	packages
 	low-exceptions tables fluids
 	var-utilities
 	transforms
@@ -264,6 +265,7 @@
 (define-structure scan-package scan-package-interface
   (open scheme-level-2 util
 	packages packages-internal
+	locations
 	meta-types bindings
 	compiler-envs
 	reading-forms
