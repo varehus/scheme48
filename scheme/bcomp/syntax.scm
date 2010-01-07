@@ -583,10 +583,10 @@
 	(syntax-violation 'letrec-syntax "invalid expression" exp))))
     
 (define (process-syntax form env name env-or-package)
-  (let* ((eval-node+env (comp-env-tower env))
-	 (env  (force (cdr eval-node+env)))
-	 (node (expand-one-form (coerce-to-comp-env env) form)))
-    (make-transform/macro ((car eval-node+env) node env)
+  (let* ((eval-node (comp-env-macro-eval-node env))
+	 (macro-env  (force (comp-env-macro-package-promise env)))
+	 (node (expand-one-form (coerce-to-comp-env macro-env) form)))
+    (make-transform/macro (eval-node node macro-env)
 			  env-or-package
 			  syntax-type
 			  form

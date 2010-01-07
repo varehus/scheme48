@@ -1118,7 +1118,8 @@
 	  bind-source-file-name	; re-exported by syntactic
 	  source-file-name
 
-	  comp-env-tower
+	  comp-env-macro-eval-node
+	  comp-env-macro-package-promise
 	  comp-env-define!
 
 	  extract-package-from-comp-env))	; temporary

@@ -8,15 +8,19 @@
 ; a DEFINE-STRUCTURE form is evaluated.
 
 (define-syntactic-tower-maker
-  (let ((comp-env-tower
-	  (*structure-ref compiler-envs 'comp-env-tower))
+  (let ((comp-env-macro-eval-node
+	  (*structure-ref compiler-envs 'comp-env-macro-eval-node))
+	(comp-env-macro-package-promise
+	 (*structure-ref compiler-envs 'comp-env-macro-package-promise))
 	(make-simple-interface
 	  (*structure-ref interfaces 'make-simple-interface))
 	(env (interaction-environment)))
     (lambda (clauses id)
 	    (if (null? clauses)
 		;; (make-syntactic-tower eval (list scheme) id)
-		(comp-env-tower (package->environment env))
+		(let ((env (package->environment env)))
+		  (cons (comp-env-macro-eval-node env)
+			(comp-env-macro-package-promise env)))
 		(cons (*structure-ref evaluation 'eval-node)
 		      (delay
 			(let ((package (eval `(a-package ,(if id

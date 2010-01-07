@@ -238,7 +238,8 @@
 					(if (null? maybe-static)
 					    #f
 					    (car maybe-static))))
-		     tower
+		     (and tower (car tower))
+		     (and tower (cdr tower))
 		     package))	; interim hack
 
 (define (opened-structure-for-name package name)

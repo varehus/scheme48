@@ -81,18 +81,18 @@
 				(append (reverse (cdr clause)) transforms)
 				primitives?))
 		       ((reader)
-			(let ((eval+env (comp-env-tower (package->environment package))))
+			(let ((env (force (comp-env-macro-package-promise (package->environment package)))))
 			  (set-package-reader! package 
 					       (contents
 						(binding-place
-						 (generic-lookup (force (cdr eval+env)) (cadr clause))))))
+						 (generic-lookup env (cadr clause))))))
 			(values stuff transforms primitives?))
 		       ((expander)
-			(let ((eval+env (comp-env-tower (package->environment package))))
+			(let ((env (force (comp-env-macro-package-promise (package->environment package)))))
 			  (set-package-expander! package
 						 (contents
 						  (binding-place
-						   (generic-lookup (force (cdr eval+env)) (cadr clause))))))
+						   (generic-lookup env (cadr clause))))))
 			(values stuff transforms primitives?))
 		       (else
 			(assertion-violation 'package-source

@@ -53,11 +53,12 @@
 			     (package-integrate? (environment-for-commands)))
     (set-environment-for-commands! p)))
 
-(define (get-syntactic-tower env)    ;Returns promise of (eval . env)
-  (comp-env-tower (if (package? env)
-		      (package->environment env)
-		      env)))	;Mumble
-
+(define (get-syntactic-tower env) ;Returns (eval-node . (promise env))
+  (let ((env (if (package? env)
+		 (package->environment env)
+		 env)))			;Mumble
+    (cons (comp-env-macro-eval-node env)
+	  (comp-env-macro-package-promise env))))
 
 ; load-package
 

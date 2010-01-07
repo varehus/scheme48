@@ -9,11 +9,12 @@
 ; Special names are used to retrieve various values from compiler environments.
 
 (define-record-type compiler-specials :compiler-specials
-  (make-compiler-specials lookup define! tower package source-file-name)
+  (make-compiler-specials lookup define! macro-eval-node macro-package-promise package source-file-name)
   compiler-specials?
   (lookup compiler-specials-lookup)
   (define! compiler-specials-define!)
-  (tower compiler-specials-tower)
+  (macro-eval-node compiler-specials-macro-eval-node)
+  (macro-package-promise compiler-specials-macro-package-promise)
   (package compiler-specials-package)
   (source-file-name compiler-specials-source-file-name))
 
@@ -52,17 +53,22 @@
 ;
 ;  lookup : name -> binding or (binding . path) or #f
 ;  define! : name type [static] -> void
-;  tower : syntactic tower, i.e. promise that returns
-;               (<eval> . <env>) for evaluating macro expanders
+;  macro-eval-node : <node> <env> -> val, evaluator for syntax-transformer nodes
+;  macro-package-promise : promise of package for syntax transformers
 
-(define (make-compiler-env lookup define! tower package)
-  (really-make-compiler-env (make-compiler-specials lookup define! tower package #f)
+(define (make-compiler-env lookup define! macro-eval-node macro-package-promise package)
+  (really-make-compiler-env (make-compiler-specials lookup define! 
+						    macro-eval-node macro-package-promise
+						    package #f)
 			    '()))
 
-; Tower for evaluating evaluating macro expanders.
+; Procedure evaluating macro expanders.
 
-(define (comp-env-tower cenv)
-  (compiler-specials-tower (compiler-env-specials cenv)))
+(define (comp-env-macro-eval-node cenv)
+  (compiler-specials-macro-eval-node (compiler-env-specials cenv)))
+
+(define (comp-env-macro-package-promise cenv)
+  (compiler-specials-macro-package-promise (compiler-env-specials cenv)))
 
 ; Function for adding definitions to the outer package.
 
@@ -88,7 +94,8 @@
 	(really-make-compiler-env (make-compiler-specials 
 				   (compiler-specials-lookup specials)
 				   (compiler-specials-define! specials)
-				   (compiler-specials-tower specials)
+				   (compiler-specials-macro-eval-node specials)
+				   (compiler-specials-macro-package-promise specials)
 				   (compiler-specials-package specials)
 				   filename)
 				  (compiler-env-alist env)))
