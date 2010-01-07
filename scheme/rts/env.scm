@@ -98,7 +98,7 @@
   (let recur ((level 1))
     (delay (cons eval
 		 (make-simple-package structs
-				      eval
+				      #t ; unstable
 				      (recur (+ level 1))
 				      `(for-syntax ,level ,id))))))
 
