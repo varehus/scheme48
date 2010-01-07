@@ -252,6 +252,7 @@
 	  get-structure
 	  ;get-package
 	  ;set-package-evaluator!
+	  make-reflective-tower ; backwards compatibility for PreScheme compiler
 	  ))
 
 (define-interface display-conditions-interface

@@ -102,9 +102,6 @@
 				      (recur (+ level 1))
 				      `(for-syntax ,level ,id))))))
 
-; backwards compatibility for PreScheme compiler
-(define make-reflective-tower make-syntactic-tower)
-
 ; (set-syntactic-tower-maker! p (lambda (clauses id) ...))
 ; where clauses is a list of DEFINE-STRUCTURE clauses
 

@@ -1439,7 +1439,6 @@
 	  environment-set!
 	  interaction-environment
 	  make-syntactic-tower
-	  make-reflective-tower ; backwards compatibility for PreScheme compiler
 	  scheme-report-environment
 	  null-environment
 	  set-interaction-environment!

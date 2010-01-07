@@ -216,7 +216,8 @@
 	bindings         ;binding? binding-place
 	nodes		 ;get-operator
 	transforms       ;make-transform
-	locations)       ;contents
+	locations       ;contents
+	package-commands-internal) ; make-reflective-tower on newer Scheme 48
   (access meta-types           		;syntax-type usual-variable-type
 	  variable             		;make-global-variable
 	  ps-types             		;type/unknown

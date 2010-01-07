@@ -147,8 +147,11 @@
 	exceptions
 	util			; every
 	os-strings
-        fluids)
-  (files (env pacman)))
+        fluids
+	(subset evaluation (eval-node)))
+  (files (env pacman)
+	 (env reflective-tower) ; for backwards compatibility with PreScheme compiler
+	 ))
 
 
 ; Debugging aids.
