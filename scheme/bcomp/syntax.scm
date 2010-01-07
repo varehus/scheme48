@@ -583,7 +583,7 @@
 	(syntax-violation 'letrec-syntax "invalid expression" exp))))
     
 (define (process-syntax form env name env-or-package)
-  (let ((eval+env (force (comp-env-macro-eval env))))
+  (let ((eval+env (force (comp-env-tower env))))
     (make-transform/macro ((car eval+env) form (cdr eval+env))
 			  env-or-package
 			  syntax-type

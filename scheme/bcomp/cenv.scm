@@ -9,11 +9,11 @@
 ; Special names are used to retrieve various values from compiler environments.
 
 (define-record-type compiler-specials :compiler-specials
-  (make-compiler-specials lookup define! macro-eval package source-file-name)
+  (make-compiler-specials lookup define! tower package source-file-name)
   compiler-specials?
   (lookup compiler-specials-lookup)
   (define! compiler-specials-define!)
-  (macro-eval compiler-specials-macro-eval)
+  (tower compiler-specials-tower)
   (package compiler-specials-package)
   (source-file-name compiler-specials-source-file-name))
 
@@ -52,17 +52,17 @@
 ;
 ;  lookup : name -> binding or (binding . path) or #f
 ;  define! : name type [static] -> void
-;  macro-eval : reflective tower, i.e. promise that returns
+;  tower : syntactic tower, i.e. promise that returns
 ;               (<eval> . <env>) for evaluating macro expanders
 
-(define (make-compiler-env lookup define! macro-eval package)
-  (really-make-compiler-env (make-compiler-specials lookup define! macro-eval package #f)
+(define (make-compiler-env lookup define! tower package)
+  (really-make-compiler-env (make-compiler-specials lookup define! tower package #f)
 			    '()))
 
-; EVAL function for evaluating macro expanders.
+; Tower for evaluating evaluating macro expanders.
 
-(define (comp-env-macro-eval cenv)
-  (compiler-specials-macro-eval (compiler-env-specials cenv)))
+(define (comp-env-tower cenv)
+  (compiler-specials-tower (compiler-env-specials cenv)))
 
 ; Function for adding definitions to the outer package.
 
@@ -88,7 +88,7 @@
 	(really-make-compiler-env (make-compiler-specials 
 				   (compiler-specials-lookup specials)
 				   (compiler-specials-define! specials)
-				   (compiler-specials-macro-eval specials)
+				   (compiler-specials-tower specials)
 				   (compiler-specials-package specials)
 				   filename)
 				  (compiler-env-alist env)))

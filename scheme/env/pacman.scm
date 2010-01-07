@@ -54,9 +54,9 @@
     (set-environment-for-commands! p)))
 
 (define (get-syntactic-tower env)    ;Returns promise of (eval . env)
-  (comp-env-macro-eval (if (package? env)
-			   (package->environment env)
-			   env)))	;Mumble
+  (comp-env-tower (if (package? env)
+		      (package->environment env)
+		      env)))	;Mumble
 
 
 ; load-package
