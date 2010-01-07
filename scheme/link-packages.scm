@@ -56,7 +56,7 @@
 
 ; Interpreter for syntactic tower
 
-(define-structure eval-node eval-node-interface
+(define-structure node-evaluation node-evaluation-interface
   (open scheme
 	define-record-types
 	nodes
@@ -84,7 +84,7 @@
 
 (define-structure link-config (export )  ;dummy structure...
   (open scheme-level-2
-	eval-node
+	node-evaluation
 	linker
 	names ; name?
 	syntax-rules-apply

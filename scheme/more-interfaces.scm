@@ -310,8 +310,8 @@
 	  usage-assignment-count
 	  free-top-level-variables))
 
-(define-interface eval-node-interface
-  (export eval-node
+(define-interface node-evaluation-interface
+  (export evaluate-node
 	  closure? closure-node closure-env
 	  make-top-level-eval-closure
 	  eval-closure-temp set-eval-closure-temp!

@@ -5,11 +5,11 @@
 ; of DEFINE-STRUCTURE.  Compare with env/init-defpackage.scm.
 
 (define (evaluate-transformer exp env)
-  (eval-node (force-node (car (expand-forms env (list (cons #f (list exp))))))
-	     global-ref global-set!
-	     (lambda (closure)
-	       (lambda args (apply-eval-closure closure args)))
-	     (lambda (proc args) (apply proc args))))
+  (evaluate-node (force-node (car (expand-forms env (list (cons #f (list exp))))))
+		 global-ref global-set!
+		 (lambda (closure)
+		   (lambda args (apply-eval-closure closure args)))
+		 (lambda (proc args) (apply proc args))))
 
 (define (global-ref name)
   (contents (name-location name)))

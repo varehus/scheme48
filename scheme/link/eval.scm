@@ -8,11 +8,11 @@
 ; and passed as-is to the global-environment arguments.
 
 ; Exports:
-; (EVAL-NODE node global-ref global-set! eval-primitive)
+; (EVALUATE-NODE node global-ref global-set! eval-primitive)
 ; EVAL-CLOSURE? (EVAL-CLOSURE-NODE closure) (EVAL-CLOSURE-ENV closure)
 ; (UNSPECIFIC? thing)
 
-(define (eval-node node global-ref global-set! coerce-closure eval-primitive)
+(define (evaluate-node node global-ref global-set! coerce-closure eval-primitive)
   (evaluate node (make-env '()
 			   (make-eval-data global-ref
 					   global-set!

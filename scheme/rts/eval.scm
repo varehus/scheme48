@@ -25,6 +25,9 @@
         filename package))
   (compile-and-run forms package filename #t))
 
+(define (eval-node node package)
+  (compile-and-run-nodes (list node) package #f #f))
+
 ; LOAD
 
 (define (load filename . package-option)
@@ -45,12 +48,17 @@
 		     note-undefined?)))
 
 (define (compile-and-run forms package maybe-filename note-undefined?)
-  (let ((template (compile-forms ((or (package-expander package)
-				      expand-forms) ; default expander
-				  (package->environment package)
-				  (list (cons maybe-filename forms)))
-				 maybe-filename
-				 (package-uid package))))
+  (let* ((env (if maybe-filename
+		  (bind-source-file-name maybe-filename
+					 (package->environment package))
+		  (package->environment package)))
+	 (nodes (map (lambda (form)
+		       (delay (expand-scanned-form form env)))
+		     (scan-forms forms env))))
+    (compile-and-run-nodes nodes package maybe-filename note-undefined?)))
+
+(define (compile-and-run-nodes nodes package maybe-filename note-undefined?)
+  (let ((template (compile-forms nodes maybe-filename (package-uid package))))
     (link! template package note-undefined?)
     (with-load-filename maybe-filename
       (lambda ()
