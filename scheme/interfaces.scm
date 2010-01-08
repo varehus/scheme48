@@ -1148,8 +1148,11 @@
 	  source-file-name
 
 	  comp-env-define!
+	  
+	  comp-env-phase
+	  comp-env-next-phase
 
-	  extract-package-from-comp-env))	; temporary
+	  comp-env-package)) ; temporary
 
 (define-interface syntactic-interface
   (export expand
@@ -1378,6 +1381,7 @@
 	  note-structure-name!
 	  (:package :type)
 	  ;; Compile-time environments
+	  extract-package-from-comp-env
 	  comp-env-macro-eval-node
 	  comp-env-macro-package-promise
 	  ))

@@ -104,16 +104,22 @@
 (define (bind-aliases token transform env-of-use)
   (let ((env-of-definition (transform-env transform)))
     (if (compiler-env? env-of-definition)
-	(make-compiler-env
-	 (lambda (name)
-	   (if (and (generated? name)
-		    (eq? (generated-token name)
-			 token))
-	       (lookup env-of-definition (generated-name name))
-	       (lookup env-of-use name)))
-	 (lambda (name type . rest)
-	   (assertion-violation 'bind-aliases "no definitions allowed" name))
-	 #f)
+	(let ((phase-of-use (comp-env-phase env-of-use)))
+	  (if (not (= phase-of-use (comp-env-phase env-of-definition)))
+	      (assertion-violation 'bind-aliases "phase mismatch" env-of-use env-of-definition))
+	  (make-compiler-env
+	   (lambda (name phase)
+	     (if (not (= phase phase-of-use))
+		 (assertion-violation 'bind-aliases "lookup phase mismatch" env-of-use env-of-definition phase))
+	     (if (and (generated? name)
+		      (eq? (generated-token name)
+			   token))
+		 (lookup env-of-definition (generated-name name))
+		 (lookup env-of-use name)))
+	   (lambda (name type . rest)
+	     (assertion-violation 'bind-aliases "no definitions allowed" name))
+	   #f
+	   phase-of-use))
 	env-of-use)))
 
 ; Generate names for bindings reached in ENV reached via PARENT-NAME.

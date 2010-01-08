@@ -581,23 +581,19 @@
 		    specs bindings)
 	  (expand-body (cddr exp) new-env))
 	(syntax-violation 'letrec-syntax "invalid expression" exp))))
+
+; env-or-package is a package with `define-syntax' (compile-time
+; environment otherwise), and it needs to be for reification.
     
 (define (process-syntax form env name env-or-package)
   (let* ((eval-node (comp-env-macro-eval-node env))
-	 (macro-env  (force (comp-env-macro-package-promise env)))
-	 (node (expand-one-form (coerce-to-comp-env macro-env) form)))
-    (make-transform/macro (eval-node node macro-env)
+	 (macro-env (comp-env-next-phase env))
+	 (node (expand-one-form macro-env form)))
+    (make-transform/macro (eval-node node (extract-package-from-comp-env macro-env))
 			  env-or-package
 			  syntax-type
 			  form
 			  name)))
-
-(define (coerce-to-comp-env thing)
-  (cond
-   ((compiler-env? thing) thing)
-   ((package? thing) (package->environment thing))
-   (else
-    (assertion-violation 'coerce-to-comp-env "invalid argument" thing))))
 
 (define (expand-one-form env form)
   (force (car

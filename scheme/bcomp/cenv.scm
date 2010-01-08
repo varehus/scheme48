@@ -9,11 +9,12 @@
 ; Special names are used to retrieve various values from compiler environments.
 
 (define-record-type compiler-specials :compiler-specials
-  (make-compiler-specials lookup define! package source-file-name)
+  (make-compiler-specials lookup define! package phase source-file-name)
   compiler-specials?
   (lookup compiler-specials-lookup)
   (define! compiler-specials-define!)
   (package compiler-specials-package)
+  (phase compiler-specials-phase)
   (source-file-name compiler-specials-source-file-name))
 
 (define-record-type compiler-env :compiler-env
@@ -22,11 +23,18 @@
   (specials compiler-env-specials)
   (alist compiler-env-alist))
 
+(define-record-discloser :compiler-env
+  (lambda (r)
+    (list 'compiler-env
+	  (comp-env-package r)
+	  (comp-env-phase r))))
+
 (define (lookup cenv name)
   (cond
    ((assq name (compiler-env-alist cenv)) => cdr)
    (else
-    ((compiler-specials-lookup (compiler-env-specials cenv)) name))))
+    (let ((specials (compiler-env-specials cenv)))
+    ((compiler-specials-lookup specials) name (compiler-specials-phase specials))))))
 
 ; Note that clients assume that the bindings get layered on top of the
 ; old ones; the old ones don't get elided.  See comp-env-filter below.
@@ -49,15 +57,18 @@
 
 ; Making the initial compiler environment.
 ;
-;  lookup : name -> binding or (binding . path) or #f
+;  lookup : name phase -> binding or (binding . path) or #f
 ;  define! : name type [static] -> void
 ;  macro-eval-node : <node> <env> -> val, evaluator for syntax-transformer nodes
 ;  macro-package-promise : promise of package for syntax transformers
 
-(define (make-compiler-env lookup define! package)
-  (really-make-compiler-env (make-compiler-specials lookup define! 
-						    package #f)
-			    '()))
+(define (make-compiler-env lookup define! package . phase-option)
+  (let ((phase (if (pair? phase-option)
+		   (car phase-option)
+		   0)))
+    (really-make-compiler-env (make-compiler-specials lookup define! 
+						      package phase #f)
+			      '())))
 
 ; Function for adding definitions to the outer package.
 
@@ -68,7 +79,7 @@
 ; The package on which the compiler environment is based.  This is a
 ; temporary hack to keep the package-editing code working.
 
-(define (extract-package-from-comp-env cenv)
+(define (comp-env-package cenv)
   (compiler-specials-package (compiler-env-specials cenv)))
 
 ; The name of the source file.
@@ -84,6 +95,7 @@
 				   (compiler-specials-lookup specials)
 				   (compiler-specials-define! specials)
 				   (compiler-specials-package specials)
+				   (compiler-specials-phase specials)
 				   filename)
 				  (compiler-env-alist env)))
       env))
@@ -91,5 +103,15 @@
 (define (source-file-name cenv)
   (compiler-specials-source-file-name (compiler-env-specials cenv)))
 
+(define (comp-env-phase cenv)
+  (compiler-specials-phase (compiler-env-specials cenv)))
 
-
+(define (comp-env-next-phase cenv)
+  (let ((specials (compiler-env-specials cenv)))
+    (really-make-compiler-env (make-compiler-specials
+			       (compiler-specials-lookup specials)
+			       (compiler-specials-define! specials)
+			       (compiler-specials-package specials)
+			       (+ 1 (compiler-specials-phase specials))
+			       (compiler-specials-source-file-name specials))
+			      '())))

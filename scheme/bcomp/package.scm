@@ -226,8 +226,8 @@
 ; pair (eval . env).
 
 (define (really-package->environment package tower)
-  (make-compiler-env (lambda (name)
-		       (package-lookup package name))
+  (make-compiler-env (lambda (name phase)
+		       (package-lookup (package-at-phase package phase) name))
 		     (lambda (name type . maybe-static)
 		       (cond
 			((and (symbol? name) ; generated names are hopefully of no interest here
@@ -493,6 +493,15 @@
 
 (define (comp-env-macro-package-promise cenv)
   (package-macro-package-promise (extract-package-from-comp-env cenv)))
+
+(define (extract-package-from-comp-env cenv)
+  (package-at-phase (comp-env-package cenv) (comp-env-phase cenv)))
+
+(define (package-at-phase package phase)
+    (if (zero? phase)
+	package
+	(package-at-phase (force (package-macro-package-promise package))
+			  (- phase 1))))
 
 ; --------------------
 ; Locations
