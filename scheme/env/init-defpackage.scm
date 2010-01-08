@@ -9,9 +9,9 @@
 
 (define-syntactic-tower-maker
   (let ((comp-env-macro-eval-node
-	  (*structure-ref compiler-envs 'comp-env-macro-eval-node))
+	  (*structure-ref packages 'comp-env-macro-eval-node))
 	(comp-env-macro-package-promise
-	 (*structure-ref compiler-envs 'comp-env-macro-package-promise))
+	 (*structure-ref packages 'comp-env-macro-package-promise))
 	(make-simple-interface
 	  (*structure-ref interfaces 'make-simple-interface))
 	(env (interaction-environment)))

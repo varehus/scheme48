@@ -141,7 +141,8 @@
 		       clients
 		       unstable?
 		       integrate?
-		       file-name reader expander clauses loaded?)
+		       file-name reader expander clauses macro-eval-node macro-package-promise
+		       loaded?)
   package?
   (uid	           package-uid)
   ;; #f if not initialized, then list of structures
@@ -159,6 +160,8 @@
   (reader          package-reader set-package-reader!)
   ;; may be #f
   (expander        package-expander set-package-expander!)
+  (macro-eval-node package-macro-eval-node)
+  (macro-package-promise package-macro-package-promise)
   (clauses         package-clauses)
   (loaded?         package-loaded? set-package-loaded?!)
   ;; compiler environment
@@ -212,6 +215,8 @@
 	       read 
 	       #f                       ;expander
 	       clauses			;misc. DEFINE-STRUCTURE clauses
+	       (and tower (car tower))
+	       (and tower (cdr tower))
 	       #f)))			;loaded?
     (note-package-name! new name)
     (set-package->environment! new (really-package->environment new tower))
@@ -238,8 +243,6 @@
 					(if (null? maybe-static)
 					    #f
 					    (car maybe-static))))
-		     (and tower (car tower))
-		     (and tower (cdr tower))
 		     package))	; interim hack
 
 (define (opened-structure-for-name package name)
@@ -482,6 +485,14 @@
   (table-walk (lambda (name binding)
 		(proc name (maybe-fix-place! binding)))
 	      (package-definitions package)))
+
+; Higher-level functionality for compile-time environments.
+
+(define (comp-env-macro-eval-node cenv)
+  (package-macro-eval-node (extract-package-from-comp-env cenv)))
+
+(define (comp-env-macro-package-promise cenv)
+  (package-macro-package-promise (extract-package-from-comp-env cenv)))
 
 ; --------------------
 ; Locations

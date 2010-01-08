@@ -1147,8 +1147,6 @@
 	  bind-source-file-name	; re-exported by syntactic
 	  source-file-name
 
-	  comp-env-macro-eval-node
-	  comp-env-macro-package-promise
 	  comp-env-define!
 
 	  extract-package-from-comp-env))	; temporary
@@ -1378,7 +1376,11 @@
 	  make-new-location		;ctop.scm
 	  structure-package
 	  note-structure-name!
-	  (:package :type)))
+	  (:package :type)
+	  ;; Compile-time environments
+	  comp-env-macro-eval-node
+	  comp-env-macro-package-promise
+	  ))
 
 (define-interface packages-internal-interface
   (export package-loaded?		;env/load-package.scm
@@ -1426,7 +1428,9 @@
 
 	  package-cached
 	  package-definitions
-	  package-clients))
+	  package-clients
+
+	  ))
 
 (define-interface scan-package-interface
   (export collect-packages

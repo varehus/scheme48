@@ -113,7 +113,6 @@
 	       (lookup env-of-use name)))
 	 (lambda (name type . rest)
 	   (assertion-violation 'bind-aliases "no definitions allowed" name))
-	 #f
 	 #f)
 	env-of-use)))
 
