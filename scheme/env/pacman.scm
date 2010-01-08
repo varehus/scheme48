@@ -279,7 +279,7 @@
 
 (define (make-user-envs commands built-in meta-structs)
   (let* ((tower (make-syntactic-tower
-		      eval
+		      eval-node
 		      (list (*structure-ref built-in 'scheme))
 		      'user))
 	 (user (make-user-package built-in tower))
