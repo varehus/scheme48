@@ -74,8 +74,7 @@
 	       (this-long? form 4))  ; may have name list for reifier
 	   (name? (cadr form)))
       (let ((name (cadr form))
-	    (source (caddr form))
-	    (package (extract-package-from-comp-env env)))
+	    (source (caddr form)))
 	(comp-env-define! env
 			  name
 			  syntax-type
@@ -83,8 +82,7 @@
 					      source
 					      `(cons ,source ',(cadddr form)))
 					  env
-					  name
-					  package))
+					  name))
 	'())
       (syntax-violation 'define-syntax "ill-formed syntax definition" form)))
 
@@ -555,8 +553,7 @@
 						  (list 'let-syntax)
 						  (process-syntax (cadr spec)
 								  env
-								  (car spec)
-								  env)))
+								  (car spec))))
 				  specs)
 			     env)))
 	(syntax-violation 'let-syntax "invalid expression" exp))))
@@ -576,18 +573,17 @@
 		      (set-binding-static! binding
 					   (process-syntax (cadr spec)
 							   new-env
-							   (car spec)
-							   new-env)))
+							   (car spec))))
 		    specs bindings)
 	  (expand-body (cddr exp) new-env))
 	(syntax-violation 'letrec-syntax "invalid expression" exp))))
     
-(define (process-syntax form env name env-or-package)
+(define (process-syntax form env name)
   (let* ((eval-node (comp-env-macro-eval-node env))
 	 (macro-env  (force (comp-env-macro-package-promise env)))
 	 (node (expand-one-form (coerce-to-comp-env macro-env) form)))
     (make-transform/macro (eval-node node macro-env)
-			  env-or-package
+			  (extract-package-from-comp-env env)
 			  syntax-type
 			  form
 			  name)))
