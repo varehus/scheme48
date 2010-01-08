@@ -143,6 +143,7 @@
 	bitwise			;for manipulating protection masks
 	exceptions
 	posix-file-options
+	channels
 	channel-i/o
 	channel-ports
 	os-strings)
@@ -178,8 +179,11 @@
 	  get-groups
 	  get-login-name
 
-	  lookup-environment-variable  lookup-environment-variable->string
-	  environment-alist environment-alist-as-strings
+	  lookup-environment-variable
+	  lookup-environment-variable->string
+	  set-environment-variable!
+	  environment-alist
+	  environment-alist-as-strings
 	  ))
 
 (define-interface posix-platform-names-interface

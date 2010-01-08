@@ -288,6 +288,7 @@
 	    with-new-proposal) :syntax)
 
 	  maybe-commit
+          proposal-active?
 	  remove-current-proposal!
 	  invalidate-current-proposal!
 
@@ -408,6 +409,7 @@
 	  insert
 	  unspecific
 	  symbol-append
+          x->boolean
 
 	  (receive :syntax)))
 
@@ -811,9 +813,36 @@
           decrement-counter!))
 
 (define-interface queues-interface
-  (export make-queue enqueue! dequeue! maybe-dequeue! queue-empty? empty-queue!
-	  queue? queue->list list->queue queue-head queue-length
-	  delete-from-queue! on-queue?))
+  (export queue?
+
+          ;; Constructors.
+          make-queue
+          list->queue
+
+          ;; Queue operations.
+          queue-empty?
+          enqueue!
+          enqueue-many!
+          queue-head-or-thunk
+	  queue-head-or-value
+          queue-head
+          maybe-queue-head
+          dequeue-or-thunk!
+	  dequeue-or-value!
+          dequeue!
+          maybe-dequeue!
+          empty-queue!
+
+          ;; The following operations are *very* slow, and may be
+          ;; removed in a future revision.
+          queue->list
+          queue-length
+          on-queue?
+          delete-from-queue!))
+
+(define-interface queues-internal-interface
+  ;; Exported for testing.
+  (export list->queue-list))
 
 (define-interface exceptions-interface
   (compound-interface (export with-exception-handler

@@ -392,6 +392,7 @@
 
 (define-structure proposals proposals-interface
   (open scheme-level-1 low-proposals
+        util
 	define-record-types define-sync-record-types
 	primitives)		 ;unspecific
   (files (rts proposal)))
@@ -444,8 +445,13 @@
 	((enum-case enumeration value)
 	 (unspecific))))))
 
-(define-structure queues queues-interface
-  (open scheme-level-1 proposals exceptions)
+(define-structures ((queues queues-interface)
+		    (queues-internal queues-internal-interface))
+  (open scheme-level-1
+        util
+        proposals
+        cells
+        exceptions)
   (files (big queue))
   (optimize auto-integrate))
 

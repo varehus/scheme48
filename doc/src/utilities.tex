@@ -246,30 +246,72 @@ The procedures are in structure \code{queues}.
 \proto{make-queue}{}{queue}
 \proto{queue?}{ value}{boolean}
 \proto{queue-empty?}{ queue}{boolean}
+\proto{list->queue}{ values}{queue}
 \protonoresultnoindex{enqueue!}{ queue value}\mainschindex{enqueue"!}
+\protonoresultnoindex{enqueue-many!}{ queue list}\mainschindex{enqueue-many"!}
+\proto{queue-head-or-value}{ queue value}{value}
+\proto{queue-head-or-thunk}{ queue thunk}{value}
+\proto{queue-head}{ queue}{value}
+\proto{maybe-queue-head}{ queue}{value}
+\protonoindex{dequeue-or-value!}{ queue value}{value}\mainschindex{dequeue-or-value"!}
+\protonoindex{dequeue-or-thunk!}{ queue thunk}{value}\mainschindex{dequeue-or-thunk"!}
 \protonoindex{dequeue!}{ queue}{value}\mainschindex{dequeue"!}
+\protonoindex{maybe-dequeue!}{ queue}{value}\mainschindex{maybe-dequeue"!}
+\protonoresultnoindex{empty-queue!}{ queue}\mainschindex{empty-queue"!}
 \end{protos}
-\noindent 
+\noindent
 \code{Make-queue} creates an empty queue, \code{queue?} is a predicate for
- identifying queues, \code{queue-empty?} tells you if a queue is empty,
- \code{enqueue!} and \code{dequeue!} add and remove values.
+ identifying queues, and \code{queue-empty?} tells you if a queue is empty.
+\code{List->queue} returns a queue containing \var{values}, preserving
+ their order.
+\code{Enqueue!} adds one value to the queue; \code{enqueue-many!} adds a
+ list of values to the queue.
+\code{Queue-head-or-value}, \code{queue-head-or-thunk}, \code{queue-head},
+ and \code{maybe-queue-head} return the first value in \var{queue} if it is
+ not empty; if the queue is empty, \code{queue-head-or-value} returns
+ \var{value}, \code{queue-head-or-thunk} tail-calls \var{thunk},
+ \code{queue-head} raises an error, and \code{maybe-queue-head} returns
+ \code{\#f}.
+\code{Dequeue-or-value!}, \code{dequeue-or-thunk!}, \code{dequeue!}, and
+ \code{maybe-dequeue!} remove a value from the queue if one is available; if
+ the queue is empty, \code{dequeue-or-value!} returns \var{value},
+ \code{dequeue-or-thunk!} tail-calls \var{thunk}, \code{dequeue!} raises an
+ error, and \code{maybe-dequeue!} returns \code{\#f}.
+\code{Empty-queue!} removes all values from \var{queue}.
 
+\code{(Dequeue-or-value! q value)} is more efficient than, but otherwise
+ equivalent to:
+\begin{example}
+(ensure-atomicity
+ (if (queue-empty? q)
+     value
+     (dequeue! q)))
+\end{example}
+
+Because \code{queue-head} and \code{dequeue!} raise exceptions if they are
+ called on an empty queue, they {\em must not} be called with a proposal
+ already active unless \code{queue-empty?} has returned \code{\#f} with the
+ same proposal active.
+
+The following procedures are not used in the \hack{} system, and are {\em
+ very} slow.  These operations may be removed from the \code{queues}
+ structure in a future revision.
 \begin{protos}
 \proto{queue-length}{ queue}{integer}
 \proto{queue->list}{ queue}{values}
-\proto{list->queue}{ values}{queue}
 \protonoindex{delete-from-queue!}{ queue value}{boolean}\mainschindex{delete-from-queue"!}
+\proto{on-queue?}{ queue value}{boolean}
 \end{protos}
 \noindent
 \code{Queue-length} returns the number of values in \var{queue}.
 \code{Queue->list} returns the values in \var{queue} as a list, in the
  order in which the values were added.
-\code{List->queue} returns a queue containing \var{values}, preserving
- their order.
-\code{Delete-from-queue} removes the first instance of \var{value} from
- \code{queue}, using \code{eq?} for comparisons.
-\code{Delete-from-queue} returns \code{\#t} if \var{value} is found and
- \code{\#f} if it is not.
+\code{Delete-from-queue!} removes the first instance of \var{value} from
+ \var{queue}, using \code{eqv?} for comparisons.
+\code{Delete-from-queue!} returns \code{\#t} if it removes an element and
+ \code{\#f} if it does not.
+\code{On-queue?} returns \code{\#t} if \var{value} is in the \var{queue}
+ (using \code{eqv?} for comparisons) and \code{\#f} if it is not.
 
 \section{Arrays}
 
@@ -493,7 +535,7 @@ These procedures construct the usual record-manipulating procedures.
 \code{Record-predicate} returns a predicate that return true when passed
  a record of type \cvar{record-type} and false otherwise.
 \code{Record-accessor} and \code{record-modifier} return procedures that
- reference and set the given field in records of the approriate type.
+ reference and set the given field in records of the appropriate type.
 
 \begin{protos}
 \protonoresult{define-record-discloser}{ record-type discloser}
@@ -517,7 +559,7 @@ The procedures described in this section can be used to define new
   (x kar set-kar!)
   (y kdr))
 \end{example}
-is (sematically) equivalent to
+is (semantically) equivalent to
 \begin{example}
 (define :pare (make-record-type 'pare '(x y)))
 (define kons (record-constructor :pare '(x y)))
@@ -1371,10 +1413,14 @@ A \code{reduce} expression can be rewritten as an equivalent \code{iterate}
 The predefined sequence types are:
 \begin{protos}
 \syntaxprotonoresultnoindex{list*}{ \cvar{elt-var} \cvar{list}}
+\syntaxprotonoresultnoindex{list-spine*}{ \cvar{elt-var} \cvar{list}}
+\syntaxprotonoresultnoindex{list-spine-cycle-safe*}
+ { \cvar{elt-var} \cvar{list} \cvar{on-cycle-thunk}}
 \syntaxprotonoresultnoindex{vector*}{ \cvar{elt-var} \cvar{vector}}
 \syntaxprotonoresultnoindex{string*}{ \cvar{elt-var} \cvar{string}}
 \syntaxprotonoresultnoindex{count*}
  { \cvar{elt-var} \cvar{start} [\cvar{end} [\cvar{step}]]}
+\syntaxprotonoresultnoindex{bits*}{ \cvar{elt-var} \cvar{i} [\cvar{size}]}
 \syntaxprotonoresultnoindex{input*}
  { \cvar{elt-var} \cvar{input-port} \cvar{read-procedure}}
 \syntaxprotonoresultnoindex{stream*}
@@ -1384,6 +1430,12 @@ The predefined sequence types are:
 For lists, vectors, and strings the element variable is bound to the
  successive elements of the list or vector, or the characters in the
  string.
+
+For \code{list-spine*} the element variable is bound to the successive
+ pairs in the spine of the list.
+\code{List-spine-cycle-safe*} is similar, but calls \cvar{on-cycle-thunk}
+ with no arguments and with the continuation of the loop macro at an
+ unspecified time if \cvar{list} contains a cycle.
 
 For \code{count*} the element variable is bound to the elements of the sequence
 \begin{example}
@@ -1397,6 +1449,15 @@ The sequence does not terminate if no \cvar{end} is given or if there
 For example, \code{(count* i 0 -1)} doesn't terminate
  because it begins past the \cvar{end} value and \code{(count* i 0 1 2)} doesn't
  terminate because it skips over the \cvar{end} value.
+
+For \code{bits*}, the element variable is bound to a sequence of
+ representations of successive bit-fields of \cvar{i}, from least to most
+ significant.
+If \cvar{size} is present, it must be a positive exact integer, and the
+ element variable is bound to a sequence of \cvar{size}-bit integers.
+If \cvar{size} is omitted, \code{bits*} iterates through single bits, and the
+ element variable is bound to a sequence of booleans. \code{\#t} represents 1,
+ and \code{\#f} represents 0.
 
 For \code{input*} the elements are the results of successive applications
  of \cvar{read-procedure} to \cvar{input-port}.
@@ -1440,6 +1501,9 @@ The synchronous sequences are:
 
 \begin{protos}
 \syntaxprotonoresultnoindex{list\%}{ \cvar{elt-var} \cvar{list}}
+\syntaxprotonoresultnoindex{list-spine\%}{ \cvar{elt-var} \cvar{list}}
+\syntaxprotonoresultnoindex{list-spine-cycle-safe\%}
+ { \cvar{elt-var} \cvar{list} \cvar{on-cycle-thunk}}
 \syntaxprotonoresultnoindex{vector\%}{ \cvar{elt-var} \cvar{vector}}
 \syntaxprotonoresultnoindex{string\%}{ \cvar{elt-var} \cvar{string}}
 \syntaxprotonoresultnoindex{count\%}
@@ -1451,7 +1515,7 @@ The synchronous sequences are:
 \end{protos}
 
 Note that the synchronous \code{count\%} must have an \cvar{end}, unlike the
- nonsynchronous \code{count\%}.
+ nonsynchronous \code{count*}.
 
 \subsection{Examples}
 
@@ -1519,7 +1583,7 @@ A non-synchronous sequence macro needs to supply three values:
 The first
  two methods are CPS'ed: they take another macro and argument to
  which to pass their result.
-The \code{synchronized?} method gets no additional arguments.
+The \code{sync} method gets no additional arguments.
 The \code{state-vars} method is passed a list of names which
  will be bound to the arguments to the sequence.
 The final method, for the step, is passed the list of names bound to
@@ -1532,8 +1596,8 @@ In addition there is
 The definition of \code{list*} is
 \begin{example}
 (define-syntax list*
-  (syntax-rules (synchronized? state-vars step)
-    ((list* synchronized? (next more))
+  (syntax-rules (sync state-vars step)
+    ((list* sync (next more))
      (next \#f more))
     ((list* state-vars (start-list) (next more))
      (next ((list-var start-list)) more))
@@ -1729,7 +1793,7 @@ reliably places the 4 of the first list before the equal-comparing -4
     (0 -1 -2 4 -4 7 8 -10)
 \end{verbatim}
 %
-  Some sort algorithms will \emph{not work correctly} if given a $\leq$
+  Some sort algorithms \emph{will not work correctly} if given a $\leq$
   when they expect a $<$ comparison (or vice-versa).
 
 %% For example,
@@ -2038,7 +2102,7 @@ Examples:
 \subsubsection{Algorithm-specific sorting packages}
 
 These packages provide more specific sorting functionality, that is,
-specific committment to particular algorithms that have particular
+specific commitment to particular algorithms that have particular
 pragmatic consequences (such as memory locality, asymptotic running time)
 beyond their semantic behaviour (sorting, stable sorting, merging, etc.).
 Programmers that need a particular algorithm can use one of these packages.
@@ -2383,7 +2447,7 @@ Choose the algorithm that matches your needs:
     exploits existing order in the input data, providing $O(n)$ best case.
 \item[Destructive list merge sort]
     Stable, fast and in-place (i.e., allocates no new cons cells). ``Fast''
-    means $O(n\log(n))$ worse-case, and substantially better if the data
+    means $O(n\log(n))$ worst-case, and substantially better if the data
     is already mostly ordered, all the way down to linear time for
     a completely-ordered input list (i.e., it is a ``natural'' sort).
 
@@ -2533,7 +2597,7 @@ any one of its arguments.
 \end{protos}
 \noindent
 \code{Repeat} returns a regular expression that matches zero or more
-occurences of its \cvar{reg-exp} argument.  With no count the result
+occurrences of its \cvar{reg-exp} argument.  With no count the result
 will match any number of times (\cvar{reg-exp}*).  With a single
 count the returned expression will match
  \cvar{reg-exp} exactly that number of times.
@@ -2733,7 +2797,7 @@ SRFI bindings can be accessed
 either by opening the appropriate structure
  (the structure \code{srfi-}\cvar{n} contains SRFI \cvar{n})
  or by loading structure \code{srfi-7} and then using
- the \code{,load-srfi-7-program} command to load an SRFI 7-style program.
+ the \code{,load-srfi-7-program} command to load an SRFI~7-style program.
 The syntax for the command is
 \begin{example}
 \code{,load-srfi-7-program \cvar{name} \cvar{filename}}

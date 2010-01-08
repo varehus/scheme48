@@ -118,7 +118,7 @@ A \cvar{proposal} is a record of reads from and and writes to locations in
 The \cvar{logging} operations listed below record any values read or
  written in the current proposal.
 A reading operation, such as \code{provisional-vector-ref}, first checks to
- see if the current proposal contains a value for the relevent location.
+ see if the current proposal contains a value for the relevant location.
 If so, that value is returned as the result of the read.
 If not, the current contents of the location are stored in the proposal and
  then returned as the result of the read.
@@ -131,13 +131,17 @@ A logging write to a location stores the new value as the current contents of
  the proposal contains.
 A logged read is valid if, at the time of the commit, the location contains
  the same value it had at the time of the original read (note that this does
- not mean that no change occured, simply that the value now is the same as
+ not mean that no change occurred, simply that the value now is the same as
  the value then).
 If a proposal has an invalid read then the effort to commit fails; no change
  is made to the value of any location.
 The verifications and subsequent writes to memory are performed atomically
  with respect to other proposal commit attempts.
-% Explain better.  Add an example?
+% Explain better?
+
+The \code{queues} structure (with source in \code{scheme/big/queue.scm})
+ is a thoroughly commented example of a moderately complex data structure
+ made thread-safe using optimistic concurrency.
 
 \begin{protos}
 \proto{call-ensuring-atomicity}{ thunk}{value \ldots}
@@ -157,7 +161,7 @@ This process repeats, with a new proposal on each iteration, until
  on its final invocation, while \code{ensure-atomicity!} discards any such
  values and returns nothing.
 
-\code{Ensure-Atomicity} and \code{ensure-atomicity!} are macro versions of
+\code{Ensure-atomicity} and \code{ensure-atomicity!} are macro versions of
 \code{call-ensuring-atomicity} and \code{call-ensuring-atomicity!}:
 \code{(ensure-atomicity \cvar{exp} \ldots)} expands into
 \code{(call-ensuring-atomicity (lambda () \cvar{exp} \ldots))}; likewise for
@@ -253,7 +257,7 @@ If the optional list of field tags is present then only those fields will
  to \code{call-ensuring-atomicity} and \code{call-ensuring-atomicity!} except that they
  always install a new proposal before calling \code{thunk}.
 The current proposal is saved and then restored after \code{thunk} returns.
-\code{Call-atomically} and \code{Call-atomically!} are useful if \code{thunk} contains
+\code{Call-atomically} and \code{call-atomically!} are useful if \code{thunk} contains
  code that is not to be combined with any other operation.
 
 \code{Atomically} and \code{atomically!} are macro versions of
@@ -264,34 +268,55 @@ The current proposal is saved and then restored after \code{thunk} returns.
 
 % example?
 
+The following procedures and macro are intended primarily for use in
+ implementing new synchronization primitives or complex thread-safe data
+ structures.
 \begin{protos}
 \syntaxproto{with-new-proposal}{ (\cvar{lose}) \cvar{exp} \ldots}{value \ldots}
+\proto{maybe-commit}{}{boolean}
+\proto{proposal-active?}{}{boolean}
+\protonoresultnoindex{remove-current-proposal!}{}\mainschindex{remove-current-proposal"!}
+\protonoresultnoindex{invalidate-current-proposal!}{}\mainschindex{invalidate-current-proposal"!}
 \end{protos}
-
-\code{With-new-proposal} saves the current proposal, installs a new
-one, executes the forms in the body, and returns whatever they
-returns.  It also binds \cvar{lose} to a thunk repeating the
-procedure of installing a new procedure and running the body.
+\noindent
+\code{With-new-proposal} saves the current proposal, installs a new one,
+ executes the forms in the body, reinstalls the formerly current proposal,
+ and returns whatever the last body form returned.
+It also binds \cvar{lose} to a thunk repeating the procedure of installing
+ a new procedure and running the body.
 Typically, the body will call \code{maybe-commit} and, if that fails,
-call \cvar{lose} to try again.
+ tail-call \cvar{lose} to try again.
+If \cvar{lose} is called from a non-tail position of the body, the results
+ are unspecified (and probably harmful).
+
+\code{Maybe-commit} verifies that any reads logged in the current proposal are
+ still valid and, if so, performs any writes that it contains.
+A logged read is valid if, at the time of the commit, the location read contains
+ the same value it had at the time of the original read (note that this does
+ not mean that no change occurred, simply that the value now is the same as
+ the value then).
+\code{Maybe-commit} returns \code{\#t} if the commit succeeds and \code{\#f}
+ if it fails.
+
+\code{Proposal-active?} returns \code{\#t} if a proposal is active, and
+ \code{\#f} otherwise.
+\code{Remove-current-proposal!} removes and discards the current proposal;
+ this can be used to clean up before raising an error.
+\code{Invalidate-current-proposal!} ensures that any attempt to commit the
+ current proposal will fail; this can be used if an operation on a
+ thread-safe data structure detects that it has seen the data structure in an
+ inconsistent state.
+
+
 
 The following procedures give access to the low-level proposal
 mechanism.  They are defined in the \code{low-proposals} structure.
 \begin{protos}
-\proto{maybe-commit}{}{boolean}
 \proto{make-proposal}{}{proposal}
 \proto{current-proposal}{}{proposal}
 \protonoresultnoindex{set-current-proposal!}{ proposal}\mainschindex{set-current-proposal"!}
 \end{protos}
 \noindent
-\code{Maybe-commit} verifies that any reads logged in the current proposal are
- still valid and, if so, performs any writes that it contains.
-A logged read is valid if, at the time of the commit, the location read contains
- the same value it had at the time of the original read (note that this does
- not mean that no change occured, simply that the value now is the same as
- the value then).
-\code{Maybe-commit} returns \code{\#t} if the commit succeeds and \code{\#f}
- if it fails.
 
 \code{Make-proposal} creates a new proposal.
 \code{Current-proposal} and \code{set-current-proposal} access and set
@@ -505,7 +530,7 @@ structure.
 %
 \code{Never-rv} is a rendezvous that is never enabled for
 synchronization.  (It is the same as the \code{never} event in CML.)
-\code{Always-rv} returns a rendezvous that is elways enabled for
+\code{Always-rv} returns a rendezvous that is always enabled for
 synchronization, and always yields the same value \cvar{value}.  (This
 is the same as the \code{alwaysEvt} function in CML.)
 %
@@ -621,7 +646,7 @@ functionality to the placeholders implemented by the
 \code{placeholders} structure (see Section~\ref{placeholders}), but
 additionally allow converting a placeholder into a rendezvous.  Note,
 however, that placeholders from \code{placeholders} are different from
-and not interchangable with placeholders from
+and not interchangeable with placeholders from
 \code{rendezvous-placeholders}.
 %
 \begin{protos}
@@ -653,7 +678,7 @@ more than once signals an error.  (This is the same as the CML
 returns it.  If the placeholder is empty, it blocks the current thread
 until it becomes full.  (This is the same as the CML \code{iGet}
 function.)  \code{Placeholder-value-rv} creates a rendezvous that
-will, upon synchronization, extrasct the value from the placeholder
+will, upon synchronization, extract the value from the placeholder
 and yield it as a result.  (This is the same as the CML \code{iGetEvt}
 function.)
 
