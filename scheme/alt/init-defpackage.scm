@@ -220,7 +220,7 @@
 		  (apply-rules . ,apply-rules)
 		  )))
     p))
-  
+
 
 (define-syntactic-tower-maker
   (lambda (clauses names)
@@ -228,7 +228,7 @@
 	(warn "a FOR-SYNTAX clause appears in a package being linked by the cross-linker"
 	      `(for-syntax ,@clauses)))
     (cons evaluate-transformer
-	  (delay (package->environment (make-for-expansion-package))))))
+	  (delay (make-for-expansion-package)))))
 
 (define-reader read)
 

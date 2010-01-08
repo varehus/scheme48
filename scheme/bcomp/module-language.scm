@@ -214,7 +214,7 @@
 ;   tower", which is a a pair (<eval-node-proc> . <promise>).
 ;   To evaluate the right-hand side of a DEFINE-SYNTAX (LET-SYNTAX, etc.) 
 ;   form, <eval-node-proc> is called on the expanded right-hand side (a node) 
-;   and the environment returned by <promise>. 
+;   and the package returned by <promise>. 
 ; Got that?
 
 (define-syntax define-syntactic-tower-maker
