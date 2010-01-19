@@ -224,25 +224,29 @@
     ))
 
 (define-syntactic-tower-maker
-  (lambda (for-syntaxes names)
-    (if (not (null? for-syntaxes))
+  (lambda (for-syntax-alist names)
+    (if (not (null? for-syntax-alist))
 	(warn "a FOR-SYNTAX clause appears in a package being linked by the cross-linker"
-	      for-syntaxes))
+	      for-syntax-alist))
     (cons evaluate-transformer
-	  (delay (cons (list (make-structure (make-for-expansion-package)
-					     (make-simple-interface #f
-								    (append '(quote
-									      define
-									      lambda 
-									      set!
-									      begin
-									      if
-									      letrec
-									      letrec*
-									      and or cond do let let* case quasiquote syntax-rules)
-									    (map car for-expansion-primitives)))
-					     'for-expansion))
-		       #f)))))
+	  (list 
+	   (cons 1
+		 (lambda ()
+		   (list
+		    (make-structure
+		     (make-for-expansion-package)
+		     (make-simple-interface #f
+					    (append '(quote
+						      define
+						      lambda 
+						      set!
+						      begin
+						      if
+						      letrec
+						      letrec*
+						      and or cond do let let* case quasiquote syntax-rules)
+						    (map car for-expansion-primitives)))
+		     'for-expansion))))))))
 
 (define-reader read)
 

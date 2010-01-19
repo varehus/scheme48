@@ -70,7 +70,7 @@
 (define (do-package package to-do done subgraphs ignore out)
   (let* ((source-file (package-file-name package))
 	 (opens (map structure-package
-		     ((package-opens-thunk package))))
+		     (package-opens package)))
 	 (old-subgraph (assq source-file subgraphs))
 	 (subgraph (or old-subgraph
 		       (list source-file))))

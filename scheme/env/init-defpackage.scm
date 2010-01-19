@@ -11,21 +11,21 @@
   (let ((package-syntactic-tower
 	 (*structure-ref packages 'package-syntactic-tower))
 	(package (interaction-environment)))
-    (lambda (for-syntaxes id)
-      (if (null? for-syntaxes)
+    (lambda (for-syntax-alist id)
+      (if (null? for-syntax-alist)
 	  ;; (make-syntactic-tower eval-node (list scheme) id)
 	  (package-syntactic-tower package)
 	  (cons (*structure-ref evaluation 'eval-node)
-		(let recur ((for-syntaxes for-syntaxes))
-		  (if (null? for-syntaxes)
-		      #f
-		      (delay
-			(let ((structures (map (lambda (struct)
-						 (eval struct package))
-					       (car for-syntaxes))))
-			  (for-each ensure-loaded structures)
-			  (cons structures
-				(recur (cdr for-syntaxes))))))))))))
+		(map (lambda (p)
+		       (cons (car p)
+			     (lambda ()
+			       (let ((structures
+				      (map (lambda (struct)
+					     (eval struct package))
+					   (cdr p))))
+				 (for-each ensure-loaded structures)
+				 structures))))
+		     for-syntax-alist))))))
 
 (define-reader read)
 

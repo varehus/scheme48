@@ -132,7 +132,7 @@
 
 (define-record-type package :package
   (really-make-package uid
-		       opens-thunk opens accesses-thunk
+		       opens-suspension accesses-thunk
 		       definitions
 		       undefineds
 		       undefined-but-assigneds
@@ -141,12 +141,11 @@
 		       clients
 		       unstable?
 		       integrate?
-		       file-name reader expander clauses macro-eval-node macro-structures-stream
+		       file-name reader expander clauses macro-eval-node macro-opens-table
 		       loaded?)
   package?
   (uid	           package-uid)
-  ;; #f if not initialized, then list of structures
-  (opens           package-opens-really set-package-opens!)
+  (opens-suspension package-opens-suspension)
   ;; name-table name -> binding
   (definitions     package-definitions)
   (unstable?       package-unstable?)
@@ -161,14 +160,13 @@
   ;; may be #f
   (expander        package-expander set-package-expander!)
   (macro-eval-node package-macro-eval-node)
-  (macro-structures-stream package-macro-structures-stream)
+  ;; phase -> :suspension
+  (macro-opens-table package-macro-opens-table)
   (clauses         package-clauses)
   (loaded?         package-loaded? set-package-loaded?!)
   ;; compiler environment
   (env             package->environment set-package->environment!)
 
-  ;; For package mutation
-  (opens-thunk     package-opens-thunk set-package-opens-thunk!)
   ;; thunk -> (list (pair name struct))
   (accesses-thunk  package-accesses-thunk)
   ;; locations introduced for missing values
@@ -191,6 +189,10 @@
 	  (list 'package (package-uid package) name)
 	  (list 'package (package-uid package))))))
 
+; questionable
+(define (package-opens-really package)
+  (suspension-structures (package-opens-suspension package)))
+
 (define (make-package opens-thunk accesses-thunk unstable? tower file clauses
 		      uid name)
   (let ((new (really-make-package
@@ -199,8 +201,7 @@
 			      (set! *package-uid* (+ uid 1)))
 			  uid)
 		   (new-package-uid))
-	       opens-thunk
-	       #f			;opens
+	       (make-suspension opens-thunk)
 	       accesses-thunk		;thunk returning alist
 	       (make-name-table)	;definitions
 	       #f			;undefineds
@@ -216,14 +217,17 @@
 	       #f                       ;expander
 	       clauses			;misc. DEFINE-STRUCTURE clauses
 	       (and tower (car tower))
-	       (and tower (cdr tower))
+	       (let ((table (make-integer-table)))
+		 (if tower
+		     (for-each (lambda (p)
+				 (table-set! table (car p)
+					     (make-suspension (cdr p))))
+			       (cdr tower)))
+		 table)
 	       #f)))			;loaded?
     (note-package-name! new name)
     (set-package->environment! new (really-package->environment new tower))
     new))
-
-; TOWER is a promise that is expected to deliver, when forced, a
-; pair (eval . env).
 
 (define (really-package->environment package tower)
   (make-compiler-env (lambda (name phase)
@@ -254,6 +258,26 @@
       (car opens))
      (else
       (loop (cdr opens))))))
+
+(define (package-initialized? package)
+  (suspension-forced? (package-opens-suspension package)))
+
+; for env/pedit.scm
+
+(define (package-add-opens! p thunk)
+  (let* ((sus (package-opens-suspension p))
+	 (previous-thunk (suspension-thunk sus)))
+    (set-suspension-thunk! sus 
+			   (lambda ()
+			     (let loop ((new (reverse (thunk)))
+					(structs (previous-thunk)))
+			       (cond
+				((null? new)
+				 structs)
+				((memq (car new) structs)
+				 (loop (cdr new) structs))
+				(else
+				 (loop (cdr new) (cons (car new) structs)))))))))
 
 ; Two tables that we add lazily.
 
@@ -296,10 +320,10 @@
 
 (define (package-opens package)
   (initialize-package-if-necessary! package)
-  (package-opens-really package))
+  (force-suspension (package-opens-suspension package)))
 
 (define (initialize-package-if-necessary! package)
-  (if (not (package-opens-really package))
+  (if (not (package-initialized? package))
       (initialize-package! package)))
 
 (define (package-accesses package)		;=> alist
@@ -377,16 +401,14 @@
   (really-package-lookup package name (package-integrate? package)))
 
 (define (package-lookup-at-phase package name phase)
-  (if (or (zero? phase)
-	  (generated? name))
-      (package-lookup package name)
-      (let loop ((phase (- phase 1))
-		 (structures-stream (package-macro-structures-stream package)))
-	(let ((p (force structures-stream)))
-	  (if (zero? phase)
-	      (search-opens (car p) name (package-integrate? package))
-	      (loop (- phase 1)
-		    (cdr p)))))))
+  (cond
+   ((or (zero? phase)
+	(generated? name))
+    (package-lookup package name))
+   ((table-ref (package-macro-opens-table package) phase)
+    => (lambda (susp)
+	 (search-opens (force-suspension susp) name (package-integrate? package))))
+   (else #f)))
 
 (define (really-package-lookup package name integrate?)
   (let ((probe (package-definition package name)))
@@ -443,8 +465,10 @@
 ; Package initialization
 
 (define (initialize-package! package)
-  (let ((opens ((package-opens-thunk package))))
-    (set-package-opens! package opens)
+  (let ((opens (reforce-suspension (package-opens-suspension package))))
+    (table-walk (lambda (phase susp)
+		  (reset-suspension! susp))
+		(package-macro-opens-table package))
     (check-for-duplicates! package)
     (for-each (lambda (struct)
 		(if (structure-unstable? struct)
@@ -498,7 +522,52 @@
 
 (define (package-syntactic-tower package)
   (cons (package-macro-eval-node package)
-	(package-macro-structures-stream package)))
+	(let ((alist '()))		; kludge
+ 	  (table-walk (lambda (phase susp)
+			(set! alist
+			      (cons (cons phase (suspension-thunk susp))
+				    alist)))
+		      (package-macro-opens-table package))
+	  alist)))
+
+; --------------------
+; Suspensions
+
+; like a promise, but can be re-initialized
+(define-record-type suspension :suspension
+  (really-make-suspension thunk structures)
+  suspension?
+  ;; yields list of structures
+  (thunk suspension-thunk really-set-suspension-thunk!)
+  ;; #f if uninitialized
+  (structures suspension-structures set-suspension-structures!))
+
+(define (make-suspension thunk)
+  (really-make-suspension thunk #f))
+
+(define (set-suspension-thunk! sus thunk)
+  (reset-suspension! sus)
+  (really-set-suspension-thunk! sus thunk))
+
+(define-record-discloser :suspension
+  (lambda (r)
+    (list 'suspension (suspension-structures r))))
+
+(define (suspension-forced? s)
+  (and (suspension-structures s)
+       #t))
+
+(define (force-suspension s)
+  (or (suspension-structures s)
+      (reforce-suspension s)))
+
+(define (reforce-suspension s)
+  (let ((structs ((suspension-thunk s))))
+    (set-suspension-structures! s structs)
+    structs))
+
+(define (reset-suspension! s)
+  (set-suspension-structures! s #f))
 
 ; --------------------
 ; Locations

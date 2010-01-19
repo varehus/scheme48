@@ -1413,12 +1413,10 @@
 
 	  ;; For package mutation
 	  for-each-definition
-	  set-package-opens!
 	  set-structure-interface!
-	  set-package-opens-thunk!
 	  structure-clients
-	  package-opens-thunk
-	  package-opens-really
+	  package-add-opens!
+	  package-initialized?
 	  package-undefineds
 	  package-undefined-but-assigneds
 	  package-note-caching!

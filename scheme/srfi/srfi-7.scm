@@ -144,15 +144,14 @@
   (let* ((c (config-package))
          (struct (environment-ref c name)))
     (ensure-loaded struct)
-    (package-open! (interaction-environment) (lambda () struct))))
+    (package-open! (interaction-environment) struct)))
 
 (define (open-scheme-shadowed! shadowed)
   (let* ((c (config-package)))
     (package-open! (interaction-environment)
-                   (lambda ()
-                     (make-modified-structure 
-                      (environment-ref c 'scheme)
-                      `((hide ,@shadowed)))))))
+		   (make-modified-structure 
+		    (environment-ref c 'scheme)
+		    `((hide ,@shadowed)))))))
 
 ; NEEDED is a list of SRFIs that we already know we need.  AVAILABLE is a list
 ; of other SRFIs that can be used.  This returns new needed and available lists

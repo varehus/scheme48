@@ -96,11 +96,11 @@
 
 (define (make-syntactic-tower eval-node structs id)
   (cons eval-node
-	(delay (cons structs #f))))
+	(list (cons 1 (lambda () structs)))))
 
-; (set-syntactic-tower-maker! p (lambda (for-syntaxes id) ...))
-; where for-syntaxes is a list lists of structure names to be opened
-; at their respective levels.
+; (set-syntactic-tower-maker! p (lambda (for-syntax-alist id) ...))
+; where for-syntaxes is an alist mapping phase levels to promises yielding lists
+; of structure names to be accessible at the respective level.
 
 (define set-syntactic-tower-maker!
   (let ((name (string->symbol ".make-syntactic-tower."))

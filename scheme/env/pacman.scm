@@ -91,12 +91,10 @@
 (define (open . specs)
   (for-each (lambda (spec)
               (let* ((c (config-package))
-                     (thunk (lambda ()
-                              (eval spec c)))
-                     (probe (thunk)))
+                     (probe (eval spec c)))
                 (if (structure? probe)
                     (if (ensure-loaded-query probe)
-                        (package-open! (environment-for-commands) thunk)
+                        (package-open! (environment-for-commands) probe)
                         (assertion-violation 'open "structure not loaded" spec))
                     (assertion-violation 'open "not a structure" spec))))
             specs))
@@ -304,20 +302,19 @@
 			       name)))
     (set-syntactic-tower-maker!
      config
-     (lambda (for-syntaxes id)
-       (if (null? for-syntaxes)
+     (lambda (for-syntax-alist id)
+       (if (null? for-syntax-alist)
 	   tower			;?
 	   (cons eval-node
-		 (let recur ((for-syntaxes for-syntaxes))
-		   (if (null? for-syntaxes)
-		       #f
-		       (delay
-			 (let ((structures (map (lambda (struct)
-						  (eval struct config))
-						(car for-syntaxes))))
-			   (for-each quietly-ensure-loaded structures)
-			   (cons structures
-				 (recur (cdr for-syntaxes)))))))))))
+		 (map (lambda (p)
+			(cons (car p)
+			      (lambda ()
+				(let ((structures (map (lambda (struct)
+							 (eval struct config))
+						       (cdr p))))
+				  (for-each quietly-ensure-loaded structures)
+				  structures))))
+		      for-syntax-alist)))))
     (set-reader! config read)
     config))
 

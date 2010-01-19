@@ -10,11 +10,10 @@
 
 ; (define (package-system-sentinel) #f)
 
-(define (package-open! p struct-thunk)
-  (if (not (memq (struct-thunk) (package-opens p)))
-      (let ((thunk (package-opens-thunk p)))
-        (set-package-opens-thunk! p (lambda ()
-                                      (cons (struct-thunk) (thunk))))
+(define (package-open! p struct)
+  (if (not (memq struct (package-opens p)))
+      (begin
+	(package-add-opens! p (lambda () (list struct)))
         (reinitialize-package! p)
         (verify-package p)
 	)))
@@ -22,8 +21,7 @@
 (define (reinitialize-package! p)
   (if *debug?*
       (begin (write `(reinitialize ,p)) (newline)))
-  ;; (set-package-opens! p #f)
-  (if (package-opens-really p)
+  (if (package-initialized? p)
       (initialize-package! p)))
 
 (define (reinitialize-structure! s)

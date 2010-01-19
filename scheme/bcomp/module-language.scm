@@ -127,48 +127,58 @@
 (define-syntax a-package
   (let ()
 
+    (define (add-to-phase alist phase opens)
+      (let recur ((alist alist))
+	(cond
+	 ((null? alist)
+	  (list (cons phase opens)))
+	 ((= phase (caar alist))
+	  (cons (cons phase
+		      (append (cdar alist) opens))
+		(cdr alist)))
+	 (else
+	  (cons (car alist)
+		(recur (cdr alist)))))))
+
     (define (parse-package-clauses form clauses rename compare)
       (let ((%open (rename 'open))
 	    (%access (rename 'access))
 	    (%for-syntax (rename 'for-syntax)))
+	
 
-	(define (parse-for-syntax form for-syntaxes clause rename compare)
-	  (let recur ((clauses (cdr clause))
-		      (structures-list for-syntaxes))
+	(define (parse-for-syntax form alist clause rename compare)
+      
+	  (let recur ((phase 1)
+		      (clauses (cdr clause))
+		      (alist alist))
 	    (if (null? clauses)
-		structures-list
+		alist
 		(let* ((clause (car clauses))
 		       (keyword (car clause)))
-		  (call-with-values
-		      (lambda ()
-			(if (null? structures-list)
-			    (values '() '())
-			    (values (car structures-list) (cdr structures-list))))
-		    (lambda (this-level higher-levels)
-		      (cond
-		       ((compare keyword %for-syntax)
-			(recur (cdr clauses)
-			       (cons this-level
-				     (recur (cdr clause)
-					    higher-levels))))
-		       ((compare keyword %open)
-			(recur (cdr clauses)
-			       (cons (append this-level (cdr clause))
-				     higher-levels)))
-		       (else
-			(display "Ignoring invalid for-syntax clause")
-			(newline)
-			(write clause)
-			(newline)))))))))
+		  (cond
+		   ((compare keyword %for-syntax)
+		    (recur phase
+			   (cdr clauses)
+			   (recur (+ 1 phase)
+				  (cdr clause)
+				  alist)))
+		   ((compare keyword %open)
+		    (recur phase
+			   (cdr clauses)
+			   (add-to-phase alist phase (cdr clause))))
+		   (else
+		    (display "Ignoring invalid for-syntax clause")
+		    (newline)
+		    (write clause)
+		    (newline)))))))
 
 	(let loop ((clauses clauses)
 		   (opens '())
 		   (accesses '())
-		   ;; list of lists of structure names
-		   (for-syntaxes '())
+		   (for-syntax-alist '())
 		   (others '()))
 	  (cond ((null? clauses)
-		 (values opens accesses for-syntaxes (reverse others)))
+		 (values opens accesses for-syntax-alist (reverse others)))
 		((not (list? (car clauses)))
 		 (display "Ignoring invalid define-structures clause")
 		 (newline)
@@ -176,7 +186,7 @@
 		 (loop (cdr clauses)
 		       opens
 		       accesses
-		       for-syntaxes
+		       for-syntax-alist
 		       others))
 		(else
 		 (let ((keyword (caar clauses)))
@@ -184,25 +194,25 @@
 			  (loop (cdr clauses)
 				(append opens (cdar clauses))
 				accesses
-				for-syntaxes
+				for-syntax-alist
 				others))
 			 ((compare keyword %access)
 			  (loop (cdr clauses)
 				opens
 				(append (cdar clauses) accesses)
-				for-syntaxes
+				for-syntax-alist
 				others))
 			 ((compare keyword %for-syntax)
 			  (loop (cdr clauses)
 				opens
 				accesses
-				(parse-for-syntax form for-syntaxes (car clauses) rename compare)
+				(parse-for-syntax form for-syntax-alist (car clauses) rename compare)
 				others))
 			 (else
 			  (loop (cdr clauses)
 				opens
 				accesses
-				for-syntaxes
+				for-syntax-alist
 				(cons (car clauses) others))))))))))
 
     (lambda (form rename compare)
@@ -210,7 +220,7 @@
 	    (clauses (cddr form)))
 	(call-with-values (lambda ()
 			    (parse-package-clauses form clauses rename compare))
-	  (lambda (opens accesses for-syntaxes others)
+	  (lambda (opens accesses for-syntax-alist others)
 	    (let ((%make (rename 'make-a-package))
 		  (%lambda (rename 'lambda))
 		  (%cons (rename 'cons))
@@ -224,7 +234,7 @@
 					    `(,%cons (,%quote ,a) ,a))
 					  accesses)))
 		       (,(string->symbol ".make-syntactic-tower.")
-			(,%quote ,for-syntaxes)
+			(,%quote ,for-syntax-alist)
 			(,%quote ,names))		; for discloser
 		       ,(string->symbol ".reader.")
 		       (,%file-name)
@@ -242,13 +252,14 @@
 ;   two arguments.  The first argument is a list of DEFINE-STRUCTURE
 ;   clauses, and the second is some identifying information (no
 ;   semantic content).  The procedure should return a "reflective
-;   tower", which is a a pair (<eval-node-proc> . <promise>).
+;   tower", which is a a pair (<eval-node-proc> . <alist>).
+;   The <alist> maps phase levels to thunks yielding lists of structures.
 ;   To evaluate the right-hand side of a DEFINE-SYNTAX (LET-SYNTAX, etc.) 
 ;   form, <eval-node-proc> is called on the expanded right-hand side (a node) 
 ;   and a suitable compile-time environment.
-;   The <promise> is an even stream of lists of loaded structures for
-;   level 1, level 2 and so on.  (I.e. the <promise> returns a pair of
-;   a list of loaded structures and another such promise.)
+;   The compile-time environment refers to the structures from the
+;   <alist> at the appropriate phase (1 for macro expansion, 2 for its
+;   macros etc.).
 ; Got that?
 
 (define-syntax define-syntactic-tower-maker
