@@ -10,25 +10,22 @@
 (define-syntactic-tower-maker
   (let ((package-syntactic-tower
 	 (*structure-ref packages 'package-syntactic-tower))
-	(make-simple-interface
-	  (*structure-ref interfaces 'make-simple-interface))
 	(package (interaction-environment)))
-    (lambda (clauses id)
-      (if (null? clauses)
+    (lambda (for-syntaxes id)
+      (if (null? for-syntaxes)
 	  ;; (make-syntactic-tower eval-node (list scheme) id)
 	  (package-syntactic-tower package)
 	  (cons (*structure-ref evaluation 'eval-node)
-		(delay
-		  (let ((package (eval `(a-package ,(if id
-							`(for-syntax ,id)
-							'(for-syntax))
-						   ,@clauses)
-				       package)))
-		    (ensure-loaded (make-structure package
-						   (lambda ()
-						     (make-simple-interface #f '()))
-						   'for-syntax))
-		    package)))))))
+		(let recur ((for-syntaxes for-syntaxes))
+		  (if (null? for-syntaxes)
+		      (cdr (package-syntactic-tower package))
+		      (delay
+			(let ((structures (map (lambda (struct)
+						 (eval struct package))
+					       (car for-syntaxes))))
+			  (for-each ensure-loaded structures)
+			  (cons structures
+				(recur (cdr for-syntaxes))))))))))))
 
 (define-reader read)
 

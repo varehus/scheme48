@@ -127,13 +127,44 @@
 (define-syntax a-package
   (let ()
 
-    (define (parse-package-clauses clauses rename compare)
+    (define (parse-package-clauses form clauses rename compare)
       (let ((%open (rename 'open))
 	    (%access (rename 'access))
 	    (%for-syntax (rename 'for-syntax)))
+
+	(define (parse-for-syntax form for-syntaxes clause rename compare)
+	  (let recur ((clauses (cdr clause))
+		      (structures-list for-syntaxes))
+	    (if (null? clauses)
+		structures-list
+		(let* ((clause (car clauses))
+		       (keyword (car clause)))
+		  (call-with-values
+		      (lambda ()
+			(if (null? structures-list)
+			    (values '() '())
+			    (values (car structures-list) (cdr structures-list))))
+		    (lambda (this-level higher-levels)
+		      (cond
+		       ((compare keyword %for-syntax)
+			(recur (cdr clauses)
+			       (cons this-level
+				     (recur (cdr clause)
+					    higher-levels))))
+		       ((compare keyword %open)
+			(recur (cdr clauses)
+			       (cons (append this-level (cdr clause))
+				     higher-levels)))
+		       (else
+			(display "Ignoring invalid for-syntax clause")
+			(newline)
+			(write clause)
+			(newline)))))))))
+
 	(let loop ((clauses clauses)
 		   (opens '())
 		   (accesses '())
+		   ;; list of lists of structure names
 		   (for-syntaxes '())
 		   (others '()))
 	  (cond ((null? clauses)
@@ -165,7 +196,7 @@
 			  (loop (cdr clauses)
 				opens
 				accesses
-				(append (cdar clauses) for-syntaxes)
+				(parse-for-syntax form for-syntaxes (car clauses) rename compare)
 				others))
 			 (else
 			  (loop (cdr clauses)
@@ -178,7 +209,7 @@
       (let ((names (cadr form))
 	    (clauses (cddr form)))
 	(call-with-values (lambda ()
-			    (parse-package-clauses clauses rename compare))
+			    (parse-package-clauses form clauses rename compare))
 	  (lambda (opens accesses for-syntaxes others)
 	    (let ((%make (rename 'make-a-package))
 		  (%lambda (rename 'lambda))
@@ -215,6 +246,9 @@
 ;   To evaluate the right-hand side of a DEFINE-SYNTAX (LET-SYNTAX, etc.) 
 ;   form, <eval-node-proc> is called on the expanded right-hand side (a node) 
 ;   and a suitable compile-time environment.
+;   The <promise> is an even stream of lists of loaded structures for
+;   level 1, level 2 and so on.  (I.e. the <promise> returns a pair of
+;   a list of loaded structures and another such promise.)
 ; Got that?
 
 (define-syntax define-syntactic-tower-maker

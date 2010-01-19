@@ -5,11 +5,9 @@
 ; Of course, this really creates a *syntactic* tower.
 (define (make-reflective-tower _eval structs id)
   (assert (eq? _eval eval))
-  (let recur ((level 1))
+  (let recur ()
     (cons eval-node
 	  (delay
-	    (make-simple-package structs
-				 #t ; unstable
-				 (recur (+ level 1))
-				 `(for-syntax ,level ,id))))))
+	    (cons structs
+		  (recur))))))
 

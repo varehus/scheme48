@@ -95,15 +95,13 @@
 ; opened at EVERY level of the tower.
 
 (define (make-syntactic-tower eval-node structs id)
-  (let recur ((level 1))
-    (cons eval-node
-	  (delay (make-simple-package structs
-				      #t ; unstable
-				      (recur (+ level 1))
-				      `(for-syntax ,level ,id))))))
+  (cons eval-node
+	(let recur ()
+	  (delay (cons structs (recur))))))
 
-; (set-syntactic-tower-maker! p (lambda (clauses id) ...))
-; where clauses is a list of DEFINE-STRUCTURE clauses
+; (set-syntactic-tower-maker! p (lambda (for-syntaxes id) ...))
+; where for-syntaxes is a list lists of structure names to be opened
+; at their respective levels.
 
 (define set-syntactic-tower-maker!
   (let ((name (string->symbol ".make-syntactic-tower."))

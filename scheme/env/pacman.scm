@@ -304,18 +304,20 @@
 			       name)))
     (set-syntactic-tower-maker!
      config
-     (lambda (clauses id)
-       (if (null? clauses)
+     (lambda (for-syntaxes id)
+       (if (null? for-syntaxes)
 	   tower			;?
 	   (cons eval-node
-		 (delay (let ((p (eval `(a-package ((for-syntax ,id)) ,@clauses)
-				       config)))
-			  (quietly-ensure-loaded (make-structure
-						  p
-						  (lambda ()
-						    (make-simple-interface #f '()))
-						  'for-syntax))
-			  p))))))
+		 (let recur ((for-syntaxes for-syntaxes))
+		   (if (null? for-syntaxes)
+		       (cdr tower)
+		       (delay
+			 (let ((structures (map (lambda (struct)
+						  (eval struct config))
+						(car for-syntaxes))))
+			   (for-each quietly-ensure-loaded structures)
+			   (cons structures
+				 (recur (cdr for-syntaxes)))))))))))
     (set-reader! config read)
     config))
 

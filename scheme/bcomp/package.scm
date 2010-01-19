@@ -141,7 +141,7 @@
 		       clients
 		       unstable?
 		       integrate?
-		       file-name reader expander clauses macro-eval-node macro-package-promise
+		       file-name reader expander clauses macro-eval-node macro-structures-stream
 		       loaded?)
   package?
   (uid	           package-uid)
@@ -161,7 +161,7 @@
   ;; may be #f
   (expander        package-expander set-package-expander!)
   (macro-eval-node package-macro-eval-node)
-  (macro-package-promise package-macro-package-promise)
+  (macro-structures-stream package-macro-structures-stream)
   (clauses         package-clauses)
   (loaded?         package-loaded? set-package-loaded?!)
   ;; compiler environment
@@ -377,7 +377,16 @@
   (really-package-lookup package name (package-integrate? package)))
 
 (define (package-lookup-at-phase package name phase)
-  (package-lookup (package-at-phase package phase) name))
+  (if (or (zero? phase)
+	  (generated? name))
+      (package-lookup package name)
+      (let loop ((phase (- phase 1))
+		 (structures-stream (package-macro-structures-stream package)))
+	(let ((p (force structures-stream)))
+	  (if (zero? phase)
+	      (search-opens (car p) name (package-integrate? package))
+	      (loop (- phase 1)
+		    (cdr p)))))))
 
 (define (really-package-lookup package name integrate?)
   (let ((probe (package-definition package name)))
@@ -487,15 +496,9 @@
 ; --------------------
 ; Utilities for phases
 
-(define (package-at-phase package phase)
-    (if (zero? phase)
-	package
-	(package-at-phase (force (package-macro-package-promise package))
-			  (- phase 1))))
-
 (define (package-syntactic-tower package)
   (cons (package-macro-eval-node package)
-	(package-macro-package-promise package)))
+	(package-macro-structures-stream package)))
 
 ; --------------------
 ; Locations
