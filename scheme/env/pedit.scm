@@ -79,7 +79,8 @@
 		(call-with-values
 		 (lambda ()
 		   (interface-ref (structure-interface (car opens))
-				  name))
+				  name
+				  0)) ; #### phase
 		 (lambda (base-name type)
 		   (if base-name
 		       ;; Shadowing
@@ -147,7 +148,8 @@
 		       (walk-population
 			(lambda (struct)
 			  (if (interface-member? (structure-interface struct)
-						 name)
+						 name
+						 0) ; #### phase
 			      (walk-population recur
 					       (structure-clients struct))))
 			(package-clients package))))))

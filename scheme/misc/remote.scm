@@ -30,7 +30,7 @@
 		    (for-each (lambda (name)
 				(recur name env trail))
 			      (transform-aux-names (binding-static b))))))))))
-  (for-each-declaration (lambda (name package-name type)
+  (for-each-declaration (lambda (name package-name phase type) ; #### phase
 			  (recur package-name s '())) 
 			(structure-interface s)))
 

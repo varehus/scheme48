@@ -1357,6 +1357,7 @@
 	  interface?
 	  interface-clients
 	  for-each-declaration
+	  for-each-phase
 	  note-interface-name!))
 
 ; Packages.

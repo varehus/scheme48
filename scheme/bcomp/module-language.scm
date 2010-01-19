@@ -50,30 +50,51 @@
     ((compound-interface ?int ...)
      (make-compound-interface #f ?int ...))))
 
-; <item> ::= <name> | (<name> <type>) | ((<name> ...) <type>)
+; <item> ::= <name> | (<name> <type>) | ((<name> ...) <type>) 
+;          | (<name> <phase>) (<name> <phase> <type>)
+;          | ((<name> ...) <phase>) ((<name> ...) <phase> <type>)
+; <phase> ::= (meta <int>) | run | expand
 
 (define-syntax export
   (lambda (e r c)
-    (let ((items (cdr e)))
-      (let loop ((items items)
-		 (plain '())
-		 (others '()))
+    (let ((%quote (r 'quote))
+	  (%list (r 'list))
+	  (%meta (r 'meta))
+	  (%run (r 'run))
+	  (%expand (r 'expand)))
+      
+      (define (maybe-parse-phase spec)
+	(cond
+	 ((c spec %run) 0)
+	 ((c spec %expand) 1)
+	 ((and (pair? spec)
+	       (c (car spec) %meta))
+	  (cadr spec))
+	 (else #f)))
+
+      (let loop ((items (cdr e))
+		 (ops '()))
 	(if (null? items)
 	    `(,(r 'make-simple-interface)
 	      #f
-	      (,(r 'list) (,(r 'quote) ,(list (reverse plain)
-					      ':undeclared))
-			  ,@(reverse others)))
+	      (,%list ,@(reverse ops)))
 	    (let ((item (car items)))
-	      (if (pair? item)
-		  (loop (cdr items)
-			plain
-			(cons `(,(r 'list) (,(r 'quote) ,(car item))
-					   ,(cadr item))
-			      others))
-		  (loop (cdr items)
-			(cons item plain)
-			others)))))))
+	      (cond
+	       ((not (pair? item))
+		(loop (cdr items)
+		      (cons `(,%quote ,item) ops)))
+	       ((maybe-parse-phase (cadr item))
+		=> (lambda (phase)
+		     (loop (cdr items)
+			   (cons `(,%list (,%quote ,(car item))
+					  ,phase
+					  ,@(cddr item))
+				 ops))))
+	       (else
+		(loop (cdr items)
+			   (cons `(,%list (,%quote ,(car item))
+					  ,(cadr item))
+				 ops)))))))))
   (make-simple-interface list quote value))
 
 		    

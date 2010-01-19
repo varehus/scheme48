@@ -134,7 +134,7 @@
 (define (check-structure structure)
   (let ((undefined '()))
     (for-each-export
-         (lambda (name want-type binding)
+         (lambda (name phase want-type binding)
 	   (if (binding? binding)
 	       (let ((have-type (binding-type binding)))
 		 (if (not (compatible-types? have-type want-type))

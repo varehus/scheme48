@@ -26,7 +26,7 @@
 
 (define (list-interface-1 int lookup)
   (let ((names '()))
-    (for-each-declaration (lambda (name package-name type)
+    (for-each-declaration (lambda (name package-name phase type)
 			    (if (not (assq name names))  ;compound signatures...
 				(set! names
 				      (cons (cons name

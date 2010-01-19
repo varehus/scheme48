@@ -91,7 +91,8 @@
 		(call-with-values
 		    (lambda ()
 		      (interface-ref (structure-interface (car opens))
-				     name))
+				     name
+				     0)) ; #### phase
 		  (lambda (internal-name type)
 		    (if internal-name
 			(begin
@@ -190,7 +191,7 @@
 	  (call-with-values
 	      (lambda ()
 		(interface-ref (structure-interface (car opens))
-			       name))
+			       name 0)) ; #### phase
 	    (lambda (internal-name type)
 	      (if internal-name
 		  (begin

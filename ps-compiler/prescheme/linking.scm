@@ -46,7 +46,7 @@
 	      (for-each (lambda (struct-name)
 			  (let ((my-names '()))
 			    (for-each-declaration
-			      (lambda (name package-name type)
+			      (lambda (name . _)
 				(set! my-names (cons name my-names)))
 			      (structure-interface
 			        (environment-ref config struct-name)))

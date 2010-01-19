@@ -181,7 +181,7 @@
 (define (process-exports struct p-form)
   (let* ((package (structure-package struct))
 	 (info (package-info package)))
-    (for-each-export (lambda (name want-type binding)
+    (for-each-export (lambda (name phase want-type binding) ; #### phase
 		       (if (not (process-one-binding name package info p-form))
 			   (warning 'process-exports "undefined export" name package)))
 		     struct)))
@@ -273,15 +273,17 @@
 
 (define (interface-expression struct)
   (let ((names '())
+	(phases '())
 	(types '()))
-    (for-each-export (lambda (name type binding)
+    (for-each-export (lambda (name phase type binding)
 		       (set! names (cons name names))
+		       (set! phases (cons phase phases))
 		       (set! types (cons (if (eq? type undeclared-type)
 					     ':undeclared
 					     (type->sexp type #t))
 					 types)))
 		     struct)
-    `(simple-interface ',(list->vector names) ',(list->vector types))))
+    `(simple-interface ',(list->vector names) ',(list->vector phases) ',(list->vector types))))
 
 (define *reify-debug*  ;#f
   (let ((fn "build/reify-debug.tmp"))

@@ -4,11 +4,15 @@
 ;
 ; An interface has four fields:
 ;   - A procedure for looking up names in the interface.  The procedure
-;     returns a base name and a type.  If the name is not exported the
-;     base name is #F.
+;     accepts a name and a phase, and returns a base name and a type.  
+;     If the name is not exported the base name is #F.
 ;   - A procedure for walking over the declarations in the interfaces.
-;     The name, base-name, and type of each exported name are passed
+;     The name, base-name, phase, and type of each exported name are passed
 ;     to the action procedure.
+;   - A procedure for walking over all phases of a given name.  It
+;     accepts an action procedure and a name.  The base-name, phase
+;     and type of each export of that name are passed to the action
+;     procedure.
 ;   - A population containing the structures that export this interface and
 ;     any compound or modified interfaces that build on it.  This population
 ;     is used for propogating changes when an interface or structure is
@@ -16,10 +20,11 @@
 ;   - A name for debugging.
 
 (define-record-type interface :interface
-  (really-make-interface ref walk clients name)
+  (really-make-interface ref walk walk-phases clients name)
   interface?
   (ref ref-method)
   (walk walk-method)
+  (walk-phases walk-phases-method)
   (clients interface-clients)
   (name interface-name set-interface-name!))
 
@@ -27,27 +32,33 @@
   (lambda (int)
     (list 'interface (interface-name int))))
 
-(define (make-interface ref walk name)
+(define (make-interface ref walk walk-phases name)
   (really-make-interface ref
 			 walk
+			 walk-phases
 			 (make-population)
 			 name))
 
 ; The generic lookup function, and a simplified version for use when the
 ; base name and type are not needed.
 
-(define (interface-ref int name)
-  ((ref-method int) name))
+(define (interface-ref int name phase)
+  ((ref-method int) name phase))
 
-(define (interface-member? int name)
+(define (interface-member? int name phase)
   (receive (base-name type)
-      (interface-ref int name)
+      (interface-ref int name phase)
     base-name))
 
 ; The generic walk function.
 
 (define (for-each-declaration proc int)
   ((walk-method int) proc))
+
+; Walking over all phases
+
+(define (for-each-phase proc int name)
+  ((walk-phases-method int) proc name))
 
 ; Adding to the client population.
 
@@ -64,41 +75,94 @@
 
 ;----------------
 ; Simple interfaces.  ITEMS is a list of items of the form:
-;  - <name>			; use the default type
-;  - (<name> <type>)		; use <type>
-;  - ((<name> ...) <type>)	; use <type> for each <name>
+;  - <name>			   ; use the default type, phase 0
+;  - (<name> <type>)		   ; use <type>, phase 0
+;  - (<name> <phase> <type>)       ; use <phase> and <type>
+;  - ((<name> ...) <type>)	   ; use <type> for each <name>, phase 0
+;  - ((<name> ...) <phase> <type>) ; use <type> for each <name>
 ;
 ; We make a table of the names and use it appropriately.
 
 (define (make-simple-interface name items)
   (let ((table (make-simple-interface-table items)))
-    (make-interface (lambda (name)
-		      (let ((type (table-ref table name)))
-			(if type
-			    (values name type)
-			    (values #f #f))))
+    (make-interface (lambda (name phase)
+		      (let ((entry (table-ref table name)))
+			(cond
+			 ((not entry) (values #f #f))
+			 ((table? entry)
+			  (let ((type (table-ref entry phase)))
+			    (if type
+				(values name type)
+				(values #f #f))))
+			 ((zero? phase)
+			  (values name entry))
+			 (else (values #f #f)))))
 		    (lambda (proc)
-		      (table-walk (lambda (name type)
-				    (proc name name type))
+		      (table-walk (lambda (name entry)
+				    (if (table? entry)
+					(table-walk (lambda (phase type)
+						      (proc name name phase type))
+						    entry)
+					(proc name name 0 entry)))
 				  table))
+		    (lambda (proc name)
+		      (let ((entry (table-ref table name)))
+			(cond
+			 ((not entry) (values))
+			 ((table? entry)
+			  (table-walk (lambda (phase type)
+					(proc name phase type))
+				      entry))
+			 (else (proc name 0 entry)))))
 		    name)))
+
+; The table maps a name to one of the following:
+; - a type (meaning a phase-0 export)
+; - a table mapping phases to types
 
 (define (make-simple-interface-table items)
   (let ((table (make-symbol-table)))
     (for-each (lambda (item)
-		(if (pair? item)
-		    (let ((name (car item))
-			  (type (cadr item)))
-		      (if (or (null? name)
-			      (pair? name))
-			  (for-each (lambda (name)
-				      (table-set! table name type))
-				    name)
-			  (table-set! table name type)))
-		    (table-set! table item undeclared-type)))
+		(receive (names phase type)
+		    (parse-simple-interface-item item)
+		  (for-each (lambda (name)
+			      (let ((previous (table-ref table name)))
+				(cond
+				 ((table? previous)
+				  (table-set! previous phase type))
+				 ((zero? phase)
+				  (table-set! table name type))
+				 (else
+				  (let ((phase-table (make-integer-table)))
+				    (if previous
+					(table-set! phase-table 0 previous))
+				    (table-set! phase-table phase type)
+				    (table-set! table name phase-table))))))
+			    names)))
 	      items)
     (make-table-immutable! table)
     table))
+
+; returns names phase type
+(define (parse-simple-interface-item item)
+  (if (pair? item)
+      (let* ((names (car item))
+	     (names (if (pair? names)
+			names
+			(list names)))
+	     (rest (cdr item)))
+	(if (integer? (car rest))
+	    (values names
+		    (car rest)
+		    (if (pair? (cdr rest))
+			(cadr rest)
+			undeclared-type))
+	    (values names 
+		    0
+		    (car rest))))
+      (values (list item) 0 undeclared-type)))
+	
+	    
 
 ;----------------
 ; Compound interfaces
@@ -107,18 +171,22 @@
 ; To do lookups or walks we walk down the list of included interfaces.
 
 (define (make-compound-interface name . ints)
-  (let ((int (make-interface (lambda (name)
+  (let ((int (make-interface (lambda (name phase)
 			       (let loop ((ints ints))
 				 (if (null? ints)
 				     (values #f #f)
 				     (receive (new-name type)
-					 (interface-ref (car ints) name)
+					 (interface-ref (car ints) name phase)
 				       (if new-name
 					   (values new-name type)
 					   (loop (cdr ints)))))))
 			     (lambda (proc)
 			       (for-each (lambda (int)
 					   (for-each-declaration proc int))
+					 ints))
+			     (lambda (proc name)
+			       (for-each (lambda (int)
+					   (for-each-phase proc int name))
 					 ints))
 			     name)))
     (for-each (lambda (i)
@@ -159,8 +227,9 @@
 	  (process-commands commands)
 	(lambda (interface)
 	  (let ((lookup (make-lookup alist hidden default interface))
-		(walker (make-interface-walker alist hidden default interface)))
-	    (let ((int (make-interface lookup walker #f)))
+		(walker (make-interface-walker alist hidden default interface))
+		(phase-walker (make-phase-walker alist hidden default interface)))
+	    (let ((int (make-interface lookup walker phase-walker #f)))
 	      (note-reference-to-interface! interface int)
 	      int))))
       (assertion-violation 'make-modified-interface-maker
@@ -323,14 +392,14 @@
 	(else
 	 #f)))
 
-; Curried version of MAKE-LOOKUP for making the INTERFACE-REF method for
+; Curried version of INTERFACE-LOOKUP for making the INTERFACE-REF method for
 ; modified structures.
 
 (define (make-lookup alist hidden default interface)
-  (lambda (name)
+  (lambda (name phase)
     (let ((alias (interface-lookup name alist hidden default)))
       (if alias
-	  (interface-ref interface alias)
+	  (interface-ref interface alias phase)
 	  (values #f #f)))))
 
 ; True if NAME begins with PREFIX (and is not just PREFIX).
@@ -369,7 +438,7 @@
 
 (define (walk-default proc alist hidden default interface)
   (for-each-declaration
-   (lambda (name base-name type)
+   (lambda (name base-name phase type)
      (let ((new-name
 	    (cond ((symbol? default)
 		   (symbol-append default name))
@@ -377,6 +446,7 @@
        (if (not (memq new-name hidden))
 	   (proc new-name
 		 base-name
+		 phase
 		 type))))
    interface))
 	 
@@ -385,11 +455,19 @@
 
 (define (walk-alist proc alist hidden interface)
   (for-each (lambda (pair)
-	      (receive (base-name type)
-		  (interface-ref interface (cdr pair))
-		(let ((new-name (car pair)))
-		  (if (and base-name (not (memq new-name hidden)))
-		      (proc new-name
-			    base-name
-			    type)))))
+	      (let ((new-name (car pair)))
+		(if (not (memq new-name hidden))
+		    (for-each-phase (lambda (base-name phase type)
+				      (proc new-name base-name phase type))
+				    interface (cdr pair)))))
 	    alist))
+
+;----------------
+; Return a procedure for walking over the phases of an export in a modified interface.
+
+(define (make-phase-walker alist hidden default interface)
+  (lambda (proc name)
+    (cond
+     ((interface-lookup name alist hidden default)
+      => (lambda (alias)
+	   (for-each-phase proc interface alias))))))

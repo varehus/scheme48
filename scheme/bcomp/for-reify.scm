@@ -9,11 +9,12 @@
 (define (primop name)
   (get-primop name))
 
-(define (simple-interface names types)
+(define (simple-interface names phases types)
   (make-simple-interface #f
-			 (map (lambda (name type)
-				(list name (sexp->type type #t)))
+			 (map (lambda (name phase type)
+				(list name phase (sexp->type type #t)))
 			      (vector->list names)
+			      (vector->list phases)
 			      (vector->list types))))
 
 (define (package names locs get-location uid)

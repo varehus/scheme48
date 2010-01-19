@@ -31,7 +31,7 @@
 	(l '()))
     (for-each (lambda (int)
 		(for-each-declaration
-		     (lambda (name package-name type)
+		     (lambda (name package-name phase type)
 		       (if (not (assq name l))
 			   (let ((s (eval name env)))
 			     (if (structure? s)

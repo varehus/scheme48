@@ -109,14 +109,15 @@
         (else
          (assertion-violation 'environment-stable? "invalid environment" env))))
 
-; Map PROC down the the [name type binding] triples provided by STRUCT.
+; Map PROC down the the [name phase type binding] triples provided by STRUCT.
 
 (define (for-each-export proc struct)
   (let ((int (structure-interface struct)))
     (for-each-declaration
-        (lambda (name base-name want-type)
-	  (let ((binding (real-structure-lookup struct 0 base-name want-type #t))) ; #### phases
+        (lambda (name base-name phase want-type)
+	  (let ((binding (real-structure-lookup struct phase base-name want-type #t)))
 	    (proc name
+		  phase
 		  (if (and (binding? binding)
 			   (eq? want-type undeclared-type))
 		      (let ((type (binding-type binding)))
@@ -488,7 +489,7 @@
 (define (structure-lookup-at-phase struct name phase integrate?)
   (call-with-values
       (lambda ()
-	(interface-ref (structure-interface struct) name))
+	(interface-ref (structure-interface struct) name phase))
     (lambda (base-name type)
       (if type
 	  (real-structure-lookup struct phase base-name type integrate?)
@@ -542,7 +543,7 @@
 	(duplicates '()))
     (for-each (lambda (struct)
 		(for-each-export 
-		 (lambda (name type binding)
+		 (lambda (name phase type binding) ; #### phases
 		   (cond
 		    ((table-ref imported-names name)
 		     => (lambda (p)
