@@ -303,8 +303,11 @@
 
 ; for env/pedit.scm
 
-(define (package-add-opens! p thunk)
-  (let* ((sus (package-opens-suspension p))
+(define (package-add-opens! p phase thunk)
+  (let* ((sus 
+	  (if (zero? phase)
+	      (package-opens-suspension p)
+	      (table-ref (package-macro-opens-table p) phase)))
 	 (previous-thunk (suspension-thunk sus)))
     (set-suspension-thunk! sus 
 			   (lambda ()

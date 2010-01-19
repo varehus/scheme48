@@ -90,13 +90,21 @@
 
 (define (open . specs)
   (for-each (lambda (spec)
-              (let* ((c (config-package))
-                     (probe (eval spec c)))
-                (if (structure? probe)
-                    (if (ensure-loaded-query probe)
-                        (package-open! (environment-for-commands) probe)
-                        (assertion-violation 'open "structure not loaded" spec))
-                    (assertion-violation 'open "not a structure" spec))))
+
+	      (define (do-it phase probe)
+		(if (ensure-loaded-query probe)
+		    (package-open! (environment-for-commands) probe)
+		    (assertion-violation 'open "structure not loaded" spec)))
+
+              (let ((probe (eval spec (config-package))))
+                (cond
+		 ((pair? probe)
+		  (for-each (lambda (struct)
+			      (do-it (car probe) struct))
+			    ((cdr probe))))
+		 ((structure? probe) (do-it 0 probe))
+		 (else
+		  (assertion-violation 'open "not a structure" spec)))))
             specs))
 
 (define (ensure-loaded-query struct)

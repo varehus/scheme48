@@ -10,10 +10,10 @@
 
 ; (define (package-system-sentinel) #f)
 
-(define (package-open! p struct)
+(define (package-open! p struct . maybe-phase)
   (if (not (memq struct (package-opens p)))
-      (begin
-	(package-add-opens! p (lambda () (list struct)))
+      (let ((phase (if (pair? maybe-phase) (car maybe-phase) 0)))
+	(package-add-opens! p phase (lambda () (list struct)))
         (reinitialize-package! p)
         (verify-package p)
 	)))
