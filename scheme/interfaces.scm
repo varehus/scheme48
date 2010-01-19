@@ -1496,7 +1496,7 @@
 	    export-syntactic-tower-maker
 	    export-reflective-tower-maker ; backwards compatibility for PreScheme compiler
 	    compound-interface
-	    modify subset with-prefix
+	    modify subset with-prefix for
 	    export
 	    structure structures let	; New
 	    begin			; mostly for macros

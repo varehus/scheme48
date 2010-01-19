@@ -114,13 +114,22 @@
 
 (define-syntax subset
   (syntax-rules ()
-    ((restrict struct (name ...))
+    ((subset struct (name ...))
      (modify struct (expose name ...)))))
 
 (define-syntax with-prefix
   (syntax-rules ()
     ((with-prefix struct the-prefix)
      (modify struct (prefix the-prefix)))))
+
+(define-syntax for
+  (syntax-rules (meta expand run)
+    ((for ?struct (meta ?level))
+     (cons ?level (lambda () (list ?struct))))
+    ((for ?struct run)
+     (for ?struct (meta 0)))
+    ((for ?struct expand)
+     (for ?struct (meta 1)))))
 
 ; Packages
 
@@ -143,7 +152,10 @@
     (define (parse-package-clauses form clauses rename compare)
       (let ((%open (rename 'open))
 	    (%access (rename 'access))
-	    (%for-syntax (rename 'for-syntax)))
+	    (%for-syntax (rename 'for-syntax))
+	    (%for (rename 'for))
+	    (%lambda (rename 'lambda))
+	    (%list (rename 'list)))
 	
 
 	(define (parse-for-syntax form alist clause rename compare)
@@ -172,6 +184,48 @@
 		    (write clause)
 		    (newline)))))))
 
+	;; Of the open specs, phased specs of the form (for ... ...) 
+	;; expand into expressions that evaluate to a pair (phase
+	;; . thunk), which is OK as an argument to `make-a-package',
+	;; wherease regular unphased specs evaluate to structures
+	;; directly - need to convert those into thunks.
+
+	;; (for ... ...) open spec?
+	(define (phased? spec)
+	  (and (pair? spec)
+	       (compare %for (car spec))))
+
+	;; don't create too many thunks (probably overkill)
+	(define (parse-open clause rename compare)
+
+	  ;; don't know whether the first spec is regular
+	  (define (add-regular specs opens)
+	    (let loop ((specs specs)
+		       (new-opens '()))
+
+	      (define (finish-opens)
+		(if (null? new-opens)
+		    opens
+		    (cons `(,%lambda () (,%list ,@(reverse new-opens))) opens)))
+
+	      (cond
+	       ((null? specs) (finish-opens))
+	       ((phased? (car specs))
+		(add-phased specs (finish-opens)))
+	       (else
+		(loop (cdr specs) (cons (car specs) new-opens))))))
+
+	  ;; first spec is definitely phased, so opens never finishes empty
+	  (define (add-phased specs opens)
+	    (cond
+	     ((null? specs) (reverse opens))
+	     ((phased? (car specs))
+	      (add-phased (cdr specs) (cons (car specs) opens)))
+	     (else
+	      (add-regular specs opens))))
+
+	  (add-regular (cdr clause) '()))
+
 	(let loop ((clauses clauses)
 		   (opens '())
 		   (accesses '())
@@ -192,7 +246,7 @@
 		 (let ((keyword (caar clauses)))
 		   (cond ((compare keyword %open)
 			  (loop (cdr clauses)
-				(append opens (cdar clauses))
+				(append opens (parse-open (car clauses) rename compare))
 				accesses
 				for-syntax-alist
 				others))
@@ -228,7 +282,7 @@
 		  (%quote (rename 'quote))
 		  (%a-package (rename 'a-package))
 		  (%file-name (rename '%file-name%)))
-	      `(,%make (,%list (,%lambda () (,%list ,@opens)))
+	      `(,%make (,%list ,@opens)
 		       (,%lambda ()
 			   (,%list ,@(map (lambda (a)
 					    `(,%cons (,%quote ,a) ,a))
