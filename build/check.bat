@@ -5,7 +5,7 @@ set runnable="%~1"
 echo ,batch > check.input
 echo ,exec ,load =scheme48/debug/check.scm >> check.input
 echo ,config ,load =scheme48/test-packages.scm >> check.input
-echo ,open base-test >> check.input
+echo ,open core-test >> check.input
 echo ,open big-test >> check.input
 echo ,open sockets-test >> check.input
 echo ,open tconc-queue-test >> check.input
@@ -26,7 +26,7 @@ echo ,open portable-srfi-test >> check.input
 echo ,config ,load =scheme48/ffi-test/test-packages.scm	>> check.input
 echo ,open ffi-test >> check.input
 echo ,open test-suites >> check.input
-echo (define-test-suite all-tests (compiler-tests base-tests big-tests misc-tests tcp-sockets-tests tconc-queue-tests transport-link-cell-tests tlc-table-tests tlc-table-weak-tests sort-tests env-tests r6rs-tests cml-tests portable-srfi-tests ffi-tests)) >> check.input
+echo (define-test-suite all-tests (compiler-tests core-tests big-tests misc-tests tcp-sockets-tests tconc-queue-tests transport-link-cell-tests tlc-table-tests tlc-table-weak-tests sort-tests env-tests r6rs-tests cml-tests portable-srfi-tests ffi-tests)) >> check.input
 echo (run-test-suite all-tests) >> check.input
 
 %runnable% -h 8000000 < check.input

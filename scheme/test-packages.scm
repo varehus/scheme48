@@ -7,6 +7,24 @@
 	fluids)
   (files (debug base-check)))
 
+(define-structure interfaces-test (export interfaces-tests)
+  (open scheme
+	receiving
+	(subset srfi-1 (lset=))
+	srfi-26
+	test-suites matchers
+	interfaces types meta-types)
+  (files (bcomp interface-check)))
+
+(define-structure core-test (export core-tests)
+  (open scheme
+	test-suites
+	base-test
+	interfaces-test)
+  (begin
+    (define-test-suite core-tests
+      (base-tests interfaces-tests))))
+
 ; Random tests, mostly for stuff in scheme/big
 
 (define-structure misc-big-test (export misc-big-tests)
