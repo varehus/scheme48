@@ -115,7 +115,7 @@
   (let ((int (structure-interface struct)))
     (for-each-declaration
         (lambda (name base-name want-type)
-	  (let ((binding (real-structure-lookup struct base-name want-type #t)))
+	  (let ((binding (real-structure-lookup struct 0 base-name want-type #t))) ; #### phases
 	    (proc name
 		  (if (and (binding? binding)
 			   (eq? want-type undeclared-type))
@@ -440,52 +440,64 @@
 ; Look up a name in a package.  Returns a binding if bound or #F if not.
 
 (define (package-lookup package name)
-  (really-package-lookup package name (package-integrate? package)))
+  (really-package-lookup package name 0 (package-integrate? package)))
 
 (define (package-lookup-at-phase package name phase)
-  (cond
-   ((or (zero? phase)
-	(generated? name))
-    (package-lookup package name))
-   ((table-ref (package-macro-opens-table package) phase)
-    => (lambda (susp)
-	 (search-opens (force-suspension susp) name (package-integrate? package))))
-   (else #f)))
+  (really-package-lookup package name phase (package-integrate? package)))
 
-(define (really-package-lookup package name integrate?)
-  (let ((probe (package-definition package name)))
-    (cond (probe
-	   (if integrate?
-	       probe
-	       (forget-integration probe)))
-	  ((generated? name)
-	   ; Access path is (generated-parent-name name)
-	   (generic-lookup (generated-env name)
-			   (generated-name name)))
-	  (else
-	   (search-opens (package-opens-really package) name integrate?)))))
+(define (really-package-lookup package name phase integrate?)
+  (cond ((and (zero? phase)
+	      (package-definition package name))
+	 => (lambda (probe)
+	      (if integrate?
+		  probe
+		  (forget-integration probe))))
+	((generated? name)
+	 ;; Access path is (generated-parent-name name)
+	 (generic-lookup (generated-env name)
+			 (generated-name name)))
+	((search-opens (package-opens-really package) name phase integrate?))
+	(else
+	 (search-macro-opens package name phase integrate?))))
+
+; Look for name in macro opens for PACKAGE
+; phase != 0
+(define (search-macro-opens package name phase integrate?)
+  (let ((table (package-macro-opens-table package)))
+    (let loop ((search-phase 1))
+      (cond
+       ((> search-phase phase) #f)
+       ((table-ref table search-phase)
+	=> (lambda (susp)
+	     (or (search-opens (force-suspension susp) name (- phase search-phase) integrate?)
+		 (loop (+ search-phase 1)))))
+       (else (loop (+ search-phase 1)))))))
 
 ; Look for NAME in structures OPENS.
 
-(define (search-opens opens name integrate?)
+(define (search-opens opens name phase integrate?)
   (let loop ((opens opens))
     (if (null? opens)
 	#f
-	(or (structure-lookup (car opens) name integrate?)
+	(or (structure-lookup-at-phase (car opens) name phase integrate?)
 	    (loop (cdr opens))))))
 
 (define (structure-lookup struct name integrate?)
+  (structure-lookup-at-phase struct name 0 integrate?))
+
+(define (structure-lookup-at-phase struct name phase integrate?)
   (call-with-values
-    (lambda ()
-      (interface-ref (structure-interface struct) name))
+      (lambda ()
+	(interface-ref (structure-interface struct) name))
     (lambda (base-name type)
       (if type
-	  (real-structure-lookup struct base-name type integrate?)
+	  (real-structure-lookup struct phase base-name type integrate?)
 	  #f))))
 
-(define (real-structure-lookup struct name type integrate?)
+(define (real-structure-lookup struct name phase type integrate?)
   (impose-type type
 	       (really-package-lookup (structure-package struct)
+				      phase
 				      name
 				      integrate?)
 	       integrate?))
