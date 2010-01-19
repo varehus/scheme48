@@ -18,7 +18,7 @@
 	  (cons (*structure-ref evaluation 'eval-node)
 		(let recur ((for-syntaxes for-syntaxes))
 		  (if (null? for-syntaxes)
-		      (cdr (package-syntactic-tower package))
+		      #f
 		      (delay
 			(let ((structures (map (lambda (struct)
 						 (eval struct package))

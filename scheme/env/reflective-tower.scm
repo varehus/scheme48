@@ -6,8 +6,5 @@
 (define (make-reflective-tower _eval structs id)
   (assert (eq? _eval eval))
   (let recur ()
-    (cons eval-node
-	  (delay
-	    (cons structs
-		  (recur))))))
+    (cons eval-node (delay (cons structs #f)))))
 

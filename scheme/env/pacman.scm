@@ -310,7 +310,7 @@
 	   (cons eval-node
 		 (let recur ((for-syntaxes for-syntaxes))
 		   (if (null? for-syntaxes)
-		       (cdr tower)
+		       #f
 		       (delay
 			 (let ((structures (map (lambda (struct)
 						  (eval struct config))

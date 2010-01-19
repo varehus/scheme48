@@ -92,12 +92,11 @@
 
 ; Make an infinite tower of packages for syntax.
 ; structs should be a non-null list of structures that should be
-; opened at EVERY level of the tower.
+; opened at level 1 of the tower.
 
 (define (make-syntactic-tower eval-node structs id)
   (cons eval-node
-	(let recur ()
-	  (delay (cons structs (recur))))))
+	(delay (cons structs #f))))
 
 ; (set-syntactic-tower-maker! p (lambda (for-syntaxes id) ...))
 ; where for-syntaxes is a list lists of structure names to be opened
