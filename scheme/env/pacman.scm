@@ -41,7 +41,7 @@
 		(lambda () structs))
               (lambda ()
                 (list (get-structure 'scheme)))))
-         (p (make-package opens-thunk
+         (p (make-package (list opens-thunk)
                           (lambda () '())
                           #t    ;unstable?
                           (package-syntactic-tower (user-environment))

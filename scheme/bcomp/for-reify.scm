@@ -18,7 +18,7 @@
 
 (define (package names locs get-location uid)
   (let ((end (vector-length names))
-	(p (make-package list list ;(lambda () '())
+	(p (make-package '() list ;(lambda () '())
 			 #f #f "" '()
 			 uid #f)))
     (set-package-loaded?! p #t)

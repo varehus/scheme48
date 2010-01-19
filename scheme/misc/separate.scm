@@ -98,7 +98,7 @@
 		  `(file: ,level current: ,*level*)))
 	(let* ((open-names (restore))
 	       (access-names (restore))
-	       (p (make-package (lambda () (map name->structure open-names))
+	       (p (make-package (list (lambda () (map name->structure open-names)))
 				(lambda ()
 				  (map (lambda (name)
 					 (cons name

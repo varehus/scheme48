@@ -62,10 +62,11 @@
 
 ; Packages are not what they appear to be.
 
-(define (make-a-package opens-thunk accesses-thunk tower reader
+(define (make-a-package opens accesses-thunk tower reader
 			file-name clauses name)
   (vector '<a-package>
-	  (delay (opens-thunk))
+	  (delay
+	    (apply append (map (lambda (open) (open)) opens)))
 	  (delay (accesses-thunk))
 	  file-name
 	  clauses
@@ -126,7 +127,7 @@
   (register-package! package))
 
 (define dummy-package
-  (make-a-package (lambda () '()) (lambda () '()) #f #f "" '() #f))
+  (make-a-package '() (lambda () '()) #f #f "" '() #f))
 (define dummy-interface
   (make-simple-interface 'dummy-interface '())) 
 	 

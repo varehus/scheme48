@@ -141,7 +141,7 @@
 		       clients
 		       unstable?
 		       integrate?
-		       file-name reader expander clauses macro-eval-node macro-opens-table
+		       file-name reader expander clauses macro-eval-node default-opens macro-opens-table
 		       loaded?)
   package?
   (uid	           package-uid)
@@ -159,8 +159,11 @@
   (reader          package-reader set-package-reader!)
   ;; may be #f
   (expander        package-expander set-package-expander!)
+  ;; car of tower
   (macro-eval-node package-macro-eval-node)
-  ;; phase -> :suspension
+  ;; cdr of tower
+  (default-opens package-default-opens)
+  ;; phase -> :suspension, created from default opens
   (macro-opens-table package-macro-opens-table)
   (clauses         package-clauses)
   (loaded?         package-loaded? set-package-loaded?!)
@@ -193,41 +196,77 @@
 (define (package-opens-really package)
   (suspension-structures (package-opens-suspension package)))
 
-(define (make-package opens-thunk accesses-thunk unstable? tower file clauses
+(define (make-package opens accesses-thunk unstable? tower file clauses
 		      uid name)
-  (let ((new (really-make-package
-	       (if uid
-		   (begin (if (>= uid *package-uid*)
-			      (set! *package-uid* (+ uid 1)))
-			  uid)
-		   (new-package-uid))
-	       (make-suspension opens-thunk)
-	       accesses-thunk		;thunk returning alist
-	       (make-name-table)	;definitions
-	       #f			;undefineds
-	       #f			;undefined-but-assigned
-	       (fluid-cell-ref $get-location)
+  (call-with-values
+      (lambda () (process-opens opens (if tower (cdr tower) '())))
+    (lambda (opens-suspension macro-opens-table)
+      (let ((new (really-make-package
+		  (if uid
+		      (begin (if (>= uid *package-uid*)
+				 (set! *package-uid* (+ uid 1)))
+			     uid)
+		      (new-package-uid))
+		  opens-suspension
+		  accesses-thunk	;thunk returning alist
+		  (make-name-table)	;definitions
+		  #f			;undefineds
+		  #f			;undefined-but-assigned
+		  (fluid-cell-ref $get-location)
 					;procedure for making new locations
-	       (make-name-table)	;bindings cached in templates
-	       (make-population)	;structures
-	       unstable?		;unstable (suitable for EVAL)?
-	       #t			;integrate?
-	       file			;file containing DEFINE-STRUCTURE form
-	       read 
-	       #f                       ;expander
-	       clauses			;misc. DEFINE-STRUCTURE clauses
-	       (and tower (car tower))
-	       (let ((table (make-integer-table)))
-		 (if tower
-		     (for-each (lambda (p)
-				 (table-set! table (car p)
-					     (make-suspension (cdr p))))
-			       (cdr tower)))
-		 table)
-	       #f)))			;loaded?
-    (note-package-name! new name)
-    (set-package->environment! new (really-package->environment new tower))
-    new))
+		  (make-name-table)	;bindings cached in templates
+		  (make-population)	;structures
+		  unstable?		;unstable (suitable for EVAL)?
+		  #t			;integrate?
+		  file		;file containing DEFINE-STRUCTURE form
+		  read 
+		  #f			;expander
+		  clauses	       ;misc. DEFINE-STRUCTURE clauses
+		  (and tower (car tower))
+		  (and tower (cdr tower))
+		  macro-opens-table
+		  #f)))			;loaded?
+	(note-package-name! new name)
+	(set-package->environment! new (really-package->environment new tower))
+	new))))
+
+; both arguments are:
+; (list (mixed (thunk (list structure))
+;              (pair phase (thunk (list structure)))))
+; The thunks are taken to be at phase 0
+; returns 2 values:
+; - suspension for phase-0 opens
+; - suspension table for phases != 0
+(define (process-opens opens default-opens)
+  (let ((table (make-integer-table))
+	(phase-0 '()))
+    (for-each (lambda (open)
+		(call-with-values
+		    (lambda () (if (pair? open)
+				   (values (car open) (cdr open))
+				   (values 0 open)))
+		  (lambda (phase open)
+		    (cond
+		     ((zero? phase)
+		      (set! phase-0 (cons open phase-0)))
+		     ((table-ref table phase)
+		      => (lambda (susp)
+			   (let ((thunk (suspension-thunk susp)))
+			     (set-suspension-thunk!
+			      susp
+			      (lambda ()
+				(append (thunk) (open)))))))
+		     (else
+		      (table-set! table phase
+				  (make-suspension open)))))))
+	      (append opens default-opens))
+    (let ((phase-0 (reverse phase-0)))
+      (values (make-suspension (lambda ()
+				 (apply append
+					(map (lambda (thunk)
+					       (thunk))
+					     phase-0))))
+	      table))))
 
 (define (really-package->environment package tower)
   (make-compiler-env (lambda (name phase)
@@ -330,12 +369,12 @@
   ((package-accesses-thunk package)))
 
 ; --------------------
-; A simple package has no ACCESSes or other far-out clauses.
+; A simple package has no opens at phases != 0, ACCESSes or other far-out clauses.
 
 (define (make-simple-package opens unstable? tower . name-option)
   (if (not (list? opens))
       (assertion-violation 'make-simple-package "invalid package opens list" opens))
-  (let ((package (make-package (lambda () opens)
+  (let ((package (make-package (list (lambda () opens))
 			       (lambda () '()) ;accesses-thunk
 			       unstable?
 			       tower
@@ -522,13 +561,7 @@
 
 (define (package-syntactic-tower package)
   (cons (package-macro-eval-node package)
-	(let ((alist '()))		; kludge
- 	  (table-walk (lambda (phase susp)
-			(set! alist
-			      (cons (cons phase (suspension-thunk susp))
-				    alist)))
-		      (package-macro-opens-table package))
-	  alist)))
+	(package-default-opens package)))
 
 ; --------------------
 ; Suspensions

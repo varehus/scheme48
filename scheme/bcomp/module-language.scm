@@ -228,7 +228,7 @@
 		  (%quote (rename 'quote))
 		  (%a-package (rename 'a-package))
 		  (%file-name (rename '%file-name%)))
-	      `(,%make (,%lambda () (,%list ,@opens))
+	      `(,%make (,%list (,%lambda () (,%list ,@opens)))
 		       (,%lambda ()
 			   (,%list ,@(map (lambda (a)
 					    `(,%cons (,%quote ,a) ,a))
