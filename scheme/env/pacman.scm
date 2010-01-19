@@ -44,7 +44,7 @@
          (p (make-package opens-thunk
                           (lambda () '())
                           #t    ;unstable?
-                          (get-syntactic-tower (user-environment))
+                          (package-syntactic-tower (user-environment))
                           ""    ;file containing DEFINE-STRUCTURE form
                           '()   ;clauses
                           #f    ;uid
@@ -52,13 +52,6 @@
     (set-package-integrate?! p
 			     (package-integrate? (environment-for-commands)))
     (set-environment-for-commands! p)))
-
-(define (get-syntactic-tower env) ;Returns (eval-node . (promise env))
-  (let ((env (if (package? env)
-		 (package->environment env)
-		 env)))			;Mumble
-    (cons (comp-env-macro-eval-node env)
-	  (comp-env-macro-package-promise env))))
 
 ; load-package
 
@@ -142,15 +135,6 @@
 	     set-ask-before-loading?!
 	     "will ask before loading modules"
 	     "will not ask before loading modules")
-
-(define-command-syntax 'for-syntax "[<command>]"
-  "go to current package's package for syntax"
-  '(&opt command))
-
-(define (for-syntax . maybe-command)
-  (in-package (cdr (force (get-syntactic-tower (environment-for-commands))))
-    maybe-command))
-
 
 ; ,user  goes to the user initial environment.
 

@@ -35,7 +35,7 @@
     (let ((env (package->environment p)))
       (define-operators env)
       (for-each (lambda (name)
-		  (define-usual-transform env name))
+		  (define-usual-transform p name))
 		'(and or cond do let let* case quasiquote syntax-rules))
       ;; all of `scheme', without I/O, promises, eval
       (for-each (lambda (pair)

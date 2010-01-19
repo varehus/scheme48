@@ -1368,6 +1368,7 @@
 	  make-modified-structure
 	  package-define!
 	  package-lookup
+	  package-lookup-at-phase
 	  package?			;command.scm
 	  structure-lookup		;env.scm
 	  generic-lookup		;inline.scm
@@ -1380,10 +1381,9 @@
 	  structure-package
 	  note-structure-name!
 	  (:package :type)
-	  ;; Compile-time environments
-	  extract-package-from-comp-env
-	  comp-env-macro-eval-node
-	  comp-env-macro-package-promise
+
+	  package-syntactic-tower
+	  package-macro-eval-node
 	  ))
 
 (define-interface packages-internal-interface

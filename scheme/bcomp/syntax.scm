@@ -74,8 +74,7 @@
 	       (this-long? form 4))  ; may have name list for reifier
 	   (name? (cadr form)))
       (let ((name (cadr form))
-	    (source (caddr form))
-	    (package (extract-package-from-comp-env env)))
+	    (source (caddr form)))
 	(comp-env-define! env
 			  name
 			  syntax-type
@@ -84,7 +83,7 @@
 					      `(cons ,source ',(cadddr form)))
 					  env
 					  name
-					  package))
+					  (comp-env-package env)))
 	'())
       (syntax-violation 'define-syntax "ill-formed syntax definition" form)))
 
@@ -586,10 +585,10 @@
 ; environment otherwise), and it needs to be for reification.
     
 (define (process-syntax form env name env-or-package)
-  (let* ((eval-node (comp-env-macro-eval-node env))
+  (let* ((eval-node (package-macro-eval-node (comp-env-package env)))
 	 (macro-env (comp-env-next-phase env))
 	 (node (expand-one-form macro-env form)))
-    (make-transform/macro (eval-node node (extract-package-from-comp-env macro-env))
+    (make-transform/macro (eval-node node macro-env)
 			  env-or-package
 			  syntax-type
 			  form

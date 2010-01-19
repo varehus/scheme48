@@ -582,12 +582,6 @@ foo> a
     except that the name {\tt load} needn't be bound in the current
     package to Scheme's {\tt load} procedure.
 
-\item \code{,for-syntax [\cvar{command}]} \\
-    This is similar to the {\tt ,config} and {\tt ,in} commands.  It
-    moves to or executes a command in the current package's ``package
-    for syntax,'' which is the package in which the forms $f$ in
-    {\tt (define-syntax \cvar{name} \cvar{f})} are evaluated.
-
   \item \code{,new-package [\cvar{struct-name} \ldots]} \\
     The {\tt,new-package} command creates a new package and moves the
     command processor to it.  With no arguments, only the standard

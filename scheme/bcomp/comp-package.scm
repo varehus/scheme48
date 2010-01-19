@@ -28,7 +28,7 @@
        (package-source package))
      (lambda (forms+files transforms needs-primitives?)
        (for-each (lambda (name)
-		   (define-usual-transform env name))
+		   (define-usual-transform package name))
 		 transforms)
        ((or (package-expander package)
 	    expand-forms) ; default expander
@@ -39,14 +39,14 @@
 	    forms+files))))))
 		    
 ; NAME is the name of one of the usual Scheme macros (AND, OR, COND, and so
-; forth).  This adds the appropriate transform to ENV.
+; forth).  This adds the appropriate transform to PACKAGE.
 
-(define (define-usual-transform env name)
-  (comp-env-define! env
+(define (define-usual-transform package name)
+  (comp-env-define! (package->environment package)
 		    name
 		    syntax-type
 		    (make-transform/macro (usual-transform name)
-					  (extract-package-from-comp-env env)
+					  package
 					  syntax-type
 					  `(usual-transform ',name)
 					  name)))

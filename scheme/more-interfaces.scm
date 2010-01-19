@@ -199,7 +199,6 @@
 	  reload-package
 	  structure
 	  open
-	  for-syntax
 	  exec
 	  user
 	  user-package-is

@@ -227,7 +227,7 @@
 
 (define (really-package->environment package tower)
   (make-compiler-env (lambda (name phase)
-		       (package-lookup (package-at-phase package phase) name))
+		       (package-lookup-at-phase package name phase))
 		     (lambda (name type . maybe-static)
 		       (cond
 			((and (symbol? name) ; generated names are hopefully of no interest here
@@ -376,6 +376,9 @@
 (define (package-lookup package name)
   (really-package-lookup package name (package-integrate? package)))
 
+(define (package-lookup-at-phase package name phase)
+  (package-lookup (package-at-phase package phase) name))
+
 (define (really-package-lookup package name integrate?)
   (let ((probe (package-definition package name)))
     (cond (probe
@@ -473,11 +476,6 @@
 		       (cdr (table-ref imported-names duplicate))))
 	      duplicates)))
 
-; (define (package->environment? env)
-;   (eq? env (package->environment
-;	        (extract-package-from-comp-env env))))
-
-
 ; --------------------
 ; For implementation of INTEGRATE-ALL-PRIMITIVES! in scanner, etc.
 
@@ -486,22 +484,18 @@
 		(proc name (maybe-fix-place! binding)))
 	      (package-definitions package)))
 
-; Higher-level functionality for compile-time environments.
-
-(define (comp-env-macro-eval-node cenv)
-  (package-macro-eval-node (extract-package-from-comp-env cenv)))
-
-(define (comp-env-macro-package-promise cenv)
-  (package-macro-package-promise (extract-package-from-comp-env cenv)))
-
-(define (extract-package-from-comp-env cenv)
-  (package-at-phase (comp-env-package cenv) (comp-env-phase cenv)))
+; --------------------
+; Utilities for phases
 
 (define (package-at-phase package phase)
     (if (zero? phase)
 	package
 	(package-at-phase (force (package-macro-package-promise package))
 			  (- phase 1))))
+
+(define (package-syntactic-tower package)
+  (cons (package-macro-eval-node package)
+	(package-macro-package-promise package)))
 
 ; --------------------
 ; Locations

@@ -2,14 +2,14 @@
 
 ; The entry point for all this.
 
-(define (link! template package noise?)
+(define (link! template env noise?)
   (if noise?
-      (noting-undefined-variables package
+      (noting-undefined-variables (env->package env)
 				  (lambda ()
-				    (really-link! template package)))
-      (really-link! template package)))
+				    (really-link! template env)))
+      (really-link! template env)))
 
-(define (really-link! template package)  
+(define (really-link! template env)  
   (do ((i 0 (+ i 1)))
       ((= i (template-length template)))
     (let ((x (template-ref template i)))
@@ -17,11 +17,11 @@
 	     (template-set! template
 			    i
 			    (get-location (thingie-binding x)
-					  package
+					  env
 					  (thingie-name x)
 					  (thingie-assigned? x))))
 	    ((template? x)
-	     (really-link! x package))))))
+	     (really-link! x env))))))
 
 ; GET-LOCATION returns a location to be stored away in a template.  If
 ; ASSGINED? (which is #t if the variable is SET!) matches the type of
@@ -32,28 +32,28 @@
 ; have done so.  If correct location becomes available later we will replace
 ; the bogus one (see env/pedit.scm).
 
-(define (get-location binding cenv name assigned?)
+(define (get-location binding env name assigned?)
   (cond
    ((binding? binding)
     (let ((place (binding-place binding))
 	  (type (binding-type binding)))
       (cond
        ((variable-type? type)
-	(note-caching! cenv name place)
+	(note-caching! env name place)
 	place)
        (assigned?
-	(get-location-for-unassignable cenv name))
+	(get-location-for-unassignable env name))
        ((value-type? type)
-	(note-caching! cenv name place)
+	(note-caching! env name place)
 	place)
        (else
-	(warning 'get-location "invalid variable reference" name cenv)
-	(note-caching! cenv name place)
+	(warning 'get-location "invalid variable reference" name env)
+	(note-caching! env name place)
 	place))))
     (assigned?
-     (get-location-for-undefined cenv name location-for-assignment))
+     (get-location-for-undefined env name location-for-assignment))
     (else
-     (get-location-for-undefined cenv name location-for-reference))))
+     (get-location-for-undefined env name location-for-reference))))
 
 ; Packages have three tables used by env/pedit.scm:
 ;   undefineds
@@ -103,60 +103,74 @@
 
 ; Find the actual package providing PLACE and remember that it is being used.
 
-(define (note-caching! cenv name place)
-  (if (generated? name)
-      (note-caching! (generated-env name)
-		     (generated-name name)
-		     place)
-      (let ((package (cenv->package cenv)))
-        (if (package? package)
-            (package-note-caching! package name place)))))
+; #### Note that we eventually need to cache for all phases, not just 0
+
+(define (note-caching! env name place)
+  (if (zero? (env-phase env))
+      (let recur ((env env) (name name))
+	(if (generated? name)
+	    (recur (generated-env name)
+		   (generated-name name))
+	    (let ((package (env->package env)))
+	      (if (package? package)
+		  (package-note-caching! package name place)))))))
 
 ; Get a location for NAME which is SET! but isn't supposed to be.
 
 ; In this case, we're creating a new, local location for the
 ; assignment to happen - the original location isn't touched.
 
-(define (get-location-for-unassignable cenv name)
-  (if (generated? name)
-      (get-location-for-unassignable (generated-env name)
-				     (generated-name name))
-      (let ((package (cenv->package cenv)))
-	(warning 'get-location-for-unassignable "invalid assignment" name)
-	(if (package? package)
-	    (lambda () (get-undefined-but-assigned package name))
-	    (lambda () (make-undefined-location name))))))
+(define (get-location-for-unassignable env name)
+  (if (zero? (env-phase env))
+      (let recur ((env env) (name name))
+	(if (generated? name)
+	    (recur (generated-env name)
+		   (generated-name name))
+	    (let ((package (env->package env)))
+	      (warning 'get-location-for-unassignable "invalid assignment" name)
+	      (if (package? package)
+		  (lambda () (get-undefined-but-assigned package name))
+		  (lambda () (make-undefined-location name))))))
+      (lambda () (make-undefined-location name))))
 
 ; Get a location for NAME, which is undefined.
 
-(define (get-location-for-undefined cenv name get-location)
-  (if (generated? name)
-      (get-location-for-undefined (generated-env name)
-				  (generated-name name)
-				  get-location)
-      (let ((package (cenv->package cenv)))
-	((or (fluid $note-undefined)
-	     (lambda (cenv name) (values)))
-	   cenv
-	   name)
-        (if (package? package)
-	    (let ((place (get-location package name)))
-	      (package-note-caching! package name place)
-	      place)
-	    (make-undefined-location name)))))
+(define (get-location-for-undefined env name get-location)
+  (if (zero? (env-phase env))
+      (let recur ((env env) (name name))
+	(if (generated? name)
+	    (recur (generated-env name) (generated-name name))
+	    (let ((package (env->package env)))
+	      ((or (fluid $note-undefined)
+		   (lambda (cenv name) (values)))
+	       env
+	       name)
+	      (if (package? package)
+		  (let ((place (get-location package name)))
+		    (package-note-caching! package name place)
+		    place)
+		  (make-undefined-location name)))))
+      (make-undefined-location name)))
 	    
-(define $note-undefined (make-fluid (lambda (cenv name) (values))))
+(define $note-undefined (make-fluid (lambda (env name) (values))))
 
-; Because of generated names CENV may not be an actual compile-env
+; Because of generated names ENV may not be an actual compile-env
 
-(define (cenv->package cenv)
-  (cond ((compiler-env? cenv)
+(define (env->package env)
+  (cond ((compiler-env? env)
          ;; This returns #f if package is stable (static linking).
-         (extract-package-from-comp-env cenv))
-        ((package? cenv)
-	 cenv)
-        ((structure? cenv)
-	 (structure-package cenv))))
+         (comp-env-package env))
+        ((package? env) env)
+	((structure? env) (structure-package env))
+	(else
+	 (assertion-violation 'env->package "can't be coerced to a package" env))))
+
+(define (env-phase env)
+  (cond ((compiler-env? env) (comp-env-phase env))
+        ((package? env) 0)
+        ((structure? env) 0)
+	(else
+	 (assertion-violation 'env-phase "can't be coerced to a package" env))))
 
 ; Exported for env/pedit.scm.
 

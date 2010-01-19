@@ -25,8 +25,8 @@
         filename package))
   (compile-and-run forms package filename #t))
 
-(define (eval-node node package)
-  (compile-and-run-nodes (list node) package #f #f))
+(define (eval-node node env) ; env can be package or compile-time environment
+  (compile-and-run-nodes (list node) env #f #f))
 
 ; LOAD
 
@@ -57,14 +57,17 @@
 		     (scan-forms forms env))))
     (compile-and-run-nodes nodes package maybe-filename note-undefined?)))
 
-(define (compile-and-run-nodes nodes package maybe-filename note-undefined?)
-  (let ((template (compile-forms nodes maybe-filename (package-uid package))))
-    (link! template package note-undefined?)
+(define (compile-and-run-nodes nodes env maybe-filename note-undefined?)
+  (let* ((package (if (compiler-env? env)
+		      (comp-env-package env)
+		      env))
+	 (uid (package-uid package))
+	 (template (compile-forms nodes maybe-filename uid)))
+    (link! template env note-undefined?)
     (with-load-filename maybe-filename
-      (lambda ()
-	(invoke-closure
-	 (make-closure template
-		       (package-uid package)))))))
+			(lambda ()
+			  (invoke-closure
+			   (make-closure template uid))))))
 
 (define $load-filename (make-fluid (make-cell #f)))
 

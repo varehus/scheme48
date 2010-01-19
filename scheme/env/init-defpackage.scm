@@ -8,31 +8,27 @@
 ; a DEFINE-STRUCTURE form is evaluated.
 
 (define-syntactic-tower-maker
-  (let ((comp-env-macro-eval-node
-	  (*structure-ref packages 'comp-env-macro-eval-node))
-	(comp-env-macro-package-promise
-	 (*structure-ref packages 'comp-env-macro-package-promise))
+  (let ((package-syntactic-tower
+	 (*structure-ref packages 'package-syntactic-tower))
 	(make-simple-interface
 	  (*structure-ref interfaces 'make-simple-interface))
-	(env (interaction-environment)))
+	(package (interaction-environment)))
     (lambda (clauses id)
-	    (if (null? clauses)
-		;; (make-syntactic-tower eval (list scheme) id)
-		(let ((env (package->environment env)))
-		  (cons (comp-env-macro-eval-node env)
-			(comp-env-macro-package-promise env)))
-		(cons (*structure-ref evaluation 'eval-node)
-		      (delay
-			(let ((package (eval `(a-package ,(if id
-							      `(for-syntax ,id)
-							      '(for-syntax))
-							 ,@clauses)
-					     env)))
-			  (ensure-loaded (make-structure package
-							 (lambda ()
-							   (make-simple-interface #f '()))
-							 'for-syntax))
-			  package)))))))
+      (if (null? clauses)
+	  ;; (make-syntactic-tower eval-node (list scheme) id)
+	  (package-syntactic-tower package)
+	  (cons (*structure-ref evaluation 'eval-node)
+		(delay
+		  (let ((package (eval `(a-package ,(if id
+							`(for-syntax ,id)
+							'(for-syntax))
+						   ,@clauses)
+				       package)))
+		    (ensure-loaded (make-structure package
+						   (lambda ()
+						     (make-simple-interface #f '()))
+						   'for-syntax))
+		    package)))))))
 
 (define-reader read)
 
