@@ -62,6 +62,7 @@
 
 (define (make-tower built-in-structures id)
   (make-syntactic-tower eval-node
+			ensure-loaded
 			(list (*structure-ref built-in-structures
 					      'scheme))
 			id))

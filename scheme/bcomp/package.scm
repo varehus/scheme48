@@ -142,7 +142,9 @@
 		       clients
 		       unstable?
 		       integrate?
-		       file-name reader expander clauses macro-eval-node default-opens macro-opens-table
+		       file-name reader expander clauses 
+		       macro-eval-node ensure-open-loaded default-opens ; tower
+		       macro-opens-table
 		       loaded?)
   package?
   (uid	           package-uid)
@@ -160,9 +162,12 @@
   (reader          package-reader set-package-reader!)
   ;; may be #f
   (expander        package-expander set-package-expander!)
-  ;; car of tower
+  ;; #0 of tower
   (macro-eval-node package-macro-eval-node)
-  ;; cdr of tower
+  ;; #1 of tower
+  ;; procedure that loads a structure
+  (ensure-open-loaded package-ensure-open-loaded)
+  ;; #2 of tower
   (default-opens package-default-opens)
   ;; phase -> :suspension, created from default opens
   (macro-opens-table package-macro-opens-table)
@@ -200,7 +205,7 @@
 (define (make-package opens accesses-thunk unstable? tower file clauses
 		      uid name)
   (call-with-values
-      (lambda () (process-opens opens (if tower (cdr tower) '())))
+      (lambda () (process-opens opens (if tower (vector-ref tower 2) '())))
     (lambda (opens-suspension macro-opens-table)
       (let ((new (really-make-package
 		  (if uid
@@ -223,8 +228,9 @@
 		  read 
 		  #f			;expander
 		  clauses	       ;misc. DEFINE-STRUCTURE clauses
-		  (and tower (car tower))
-		  (and tower (cdr tower))
+		  (and tower (vector-ref tower 0))
+		  (and tower (vector-ref tower 1))
+		  (and tower (vector-ref tower 2))
 		  macro-opens-table
 		  #f)))			;loaded?
 	(note-package-name! new name)
@@ -363,7 +369,7 @@
 
 (define (package-opens package)
   (initialize-package-if-necessary! package)
-  (force-suspension (package-opens-suspension package)))
+  (force-suspension (package-opens-suspension package) values))
 
 (define (initialize-package-if-necessary! package)
   (if (not (package-initialized? package))
@@ -470,7 +476,10 @@
        ((> search-phase phase) #f)
        ((table-ref table search-phase)
 	=> (lambda (susp)
-	     (or (search-opens (force-suspension susp) name (- phase search-phase) integrate?)
+	     (or (search-opens (force-suspension susp (package-ensure-open-loaded package))
+			       name
+			       (- phase search-phase)
+			       integrate?)
 		 (loop (+ search-phase 1)))))
        (else (loop (+ search-phase 1)))))))
 
@@ -587,7 +596,7 @@
     (table-walk (lambda (phase susp)
 		  (for-each (lambda (struct)
 			      (check-struct struct phase))
-			    (force-suspension susp)))
+			    (force-suspension susp values)))
 		(package-macro-opens-table package))
     (for-each (lambda (p)
 		(receive (entry stuff) (lookup-imported-name (car p) (cdr p))
@@ -611,8 +620,9 @@
 ; Utilities for phases
 
 (define (package-syntactic-tower package)
-  (cons (package-macro-eval-node package)
-	(package-default-opens package)))
+  (vector (package-macro-eval-node package)
+	  (package-ensure-open-loaded package)
+	  (package-default-opens package)))
 
 ; --------------------
 ; Suspensions
@@ -641,9 +651,11 @@
   (and (suspension-structures s)
        #t))
 
-(define (force-suspension s)
+(define (force-suspension s ensure)
   (or (suspension-structures s)
-      (reforce-suspension s)))
+      (let ((structs (reforce-suspension s)))
+	(for-each ensure structs)
+	structs)))
 
 (define (reforce-suspension s)
   (let ((structs ((suspension-thunk s))))

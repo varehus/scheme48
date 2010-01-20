@@ -8,7 +8,8 @@
 
 (define-structure environments environments-interface
   (open scheme-level-2
-	packages bindings meta-types 
+	packages 
+	bindings meta-types 
 	fluids cells
 	locations	; contents location-assigned?
 	exceptions)	; error
@@ -67,6 +68,7 @@
 	  interfaces		;make-simple-interface
 	  packages		;make-simple-package
 	  environments		;with-interaction-environment, etc.
+	  ensures-loaded
 	  usual-resumer)
     (files (env start)))
 

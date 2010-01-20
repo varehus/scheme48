@@ -270,6 +270,7 @@
 (define (make-user-envs commands built-in meta-structs)
   (let* ((tower (make-syntactic-tower
 		      eval-node
+		      ensure-loaded
 		      (list (*structure-ref built-in 'scheme))
 		      'user))
 	 (user (make-user-package built-in tower))
@@ -313,16 +314,15 @@
      (lambda (for-syntax-alist id)
        (if (null? for-syntax-alist)
 	   tower			;?
-	   (cons eval-node
-		 (map (lambda (p)
-			(cons (car p)
-			      (lambda ()
-				(let ((structures (map (lambda (struct)
-							 (eval struct config))
-						       (cdr p))))
-				  (for-each quietly-ensure-loaded structures)
-				  structures))))
-		      for-syntax-alist)))))
+	   (vector eval-node
+		   quietly-ensure-loaded
+		   (map (lambda (p)
+			  (cons (car p)
+				(lambda ()
+				  (map (lambda (struct)
+					 (eval struct config))
+				       (cdr p)))))
+			for-syntax-alist)))))
     (set-reader! config read)
     config))
 

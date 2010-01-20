@@ -94,9 +94,10 @@
 ; structs should be a non-null list of structures that should be
 ; opened at level 1 of the tower.
 
-(define (make-syntactic-tower eval-node structs id)
-  (cons eval-node
-	(list (cons 1 (lambda () structs)))))
+(define (make-syntactic-tower eval-node ensure-loaded structs id)
+  (vector eval-node
+	  ensure-loaded
+	  (list (cons 1 (lambda () structs)))))
 
 ; (set-syntactic-tower-maker! p (lambda (for-syntax-alist id) ...))
 ; where for-syntaxes is an alist mapping phase levels to promises yielding lists

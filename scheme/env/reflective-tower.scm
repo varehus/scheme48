@@ -5,6 +5,7 @@
 ; Of course, this really creates a *syntactic* tower.
 (define (make-reflective-tower _eval structs id)
   (assert (eq? _eval eval))
-  (cons eval-node
-	(list (cons 1 (delay structs)))))
+  (vector eval-node
+	  ensure-loaded
+	  (list (cons 1 (delay structs)))))
 

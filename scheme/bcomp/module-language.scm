@@ -327,7 +327,7 @@
 ;   two arguments.  The first argument is a list of DEFINE-STRUCTURE
 ;   clauses, and the second is some identifying information (no
 ;   semantic content).  The procedure should return a "reflective
-;   tower", which is a a pair (<eval-node-proc> . <alist>).
+;   tower", which is a a vector #(<eval-node-proc> <ensure-loaded-proc> <alist>).
 ;   The <alist> maps phase levels to thunks yielding lists of structures.
 ;   To evaluate the right-hand side of a DEFINE-SYNTAX (LET-SYNTAX, etc.) 
 ;   form, <eval-node-proc> is called on the expanded right-hand side (a node) 
@@ -335,6 +335,13 @@
 ;   The compile-time environment refers to the structures from the
 ;   <alist> at the appropriate phase (1 for macro expansion, 2 for its
 ;   macros etc.).
+;   The <ensure-loaded-proc> procedure accepts a structure (from the alist)
+;   and makes sure the structure is fully loaded.
+;
+;   <eval-node-proc> and <ensure-loaded-proc> are different for the
+;   building of the initial.image (where there's no way to run
+;   bytecode) and an actual running system.
+;
 ; Got that?
 
 (define-syntax define-syntactic-tower-maker

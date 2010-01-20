@@ -228,25 +228,26 @@
     (if (not (null? for-syntax-alist))
 	(warn "a FOR-SYNTAX clause appears in a package being linked by the cross-linker"
 	      for-syntax-alist))
-    (cons evaluate-transformer
-	  (list 
-	   (cons 1
-		 (lambda ()
-		   (list
-		    (make-structure
-		     (make-for-expansion-package)
-		     (make-simple-interface #f
-					    (append '(quote
-						      define
-						      lambda 
-						      set!
-						      begin
-						      if
-						      letrec
-						      letrec*
-						      and or cond do let let* case quasiquote syntax-rules)
-						    (map car for-expansion-primitives)))
-		     'for-expansion))))))))
+    (vector evaluate-transformer
+	    values ; our for-expansion structure doesn't need loading
+	    (list 
+	     (cons 1
+		   (lambda ()
+		     (list
+		      (make-structure
+		       (make-for-expansion-package)
+		       (make-simple-interface #f
+					      (append '(quote
+							define
+							lambda 
+							set!
+							begin
+							if
+							letrec
+							letrec*
+							and or cond do let let* case quasiquote syntax-rules)
+						      (map car for-expansion-primitives)))
+		       'for-expansion))))))))
 
 (define-reader read)
 
