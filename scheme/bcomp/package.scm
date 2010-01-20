@@ -524,7 +524,6 @@
     (table-walk (lambda (phase susp)
 		  (reset-suspension! susp))
 		(package-macro-opens-table package))
-    (check-for-duplicates! package)
     (for-each (lambda (struct)
 		(if (structure-unstable? struct)
 		    (add-to-population! package (structure-clients struct))))
@@ -538,30 +537,66 @@
 			       (cdr name+struct)))
 	    (package-accesses package)))
 
-(define (check-for-duplicates! package)
-  (let ((imported-names (make-symbol-table)) ; maps names to pair of first binding, lists of structures
-	(duplicates '()))
-    (for-each (lambda (struct)
-		(for-each-export 
-		 (lambda (name phase type binding) ; #### phases
-		   (cond
-		    ((table-ref imported-names name)
-		     => (lambda (p)
-			  (if (not (same-denotation? (car p) binding))
-			      (begin
-				(set! duplicates (cons name duplicates))
-				(if (not (memq struct (cdr p)))
-				    (set-cdr! p (cons struct (cdr p))))))))
-		    (else
-		     (table-set! imported-names name (cons binding (list struct))))))
-		 struct))
-	      (package-opens package))
-    (for-each (lambda (duplicate)
-		(apply warning 'check-for-duplicates!
-		       "duplicate name in opened structure"
-		       duplicate
-		       package
-		       (cdr (table-ref imported-names duplicate))))
+(define (check-package-for-duplicates! package)
+  (let ((imported-names (make-symbol-table)) ; maps names to pair of first binding, lists
+					; of structures, or table mapping phase to same
+	(duplicates '()))		; (list (pair name phase))
+
+    ;; returns (values entry (mixed list #f)) or (values #f #f)
+    (define (lookup-imported-name name phase)
+      (cond
+       ((table-ref imported-names name)
+	=> (lambda (entry)
+	     (cond
+	      ((table? entry)
+	       (values entry (table-ref entry phase)))
+	      ((zero? phase) (values entry entry))
+	      (else (values entry #f)))))
+       (else (values #f #f))))
+
+    (define (check-struct struct struct-phase)
+      (for-each-export 
+       (lambda (name export-phase type binding)
+	 (let ((phase (+ struct-phase export-phase)))
+	   (receive (entry p)
+	       (lookup-imported-name name phase)
+	     (cond
+	      ((not p)
+	       (let ((new (cons binding (list struct))))
+		 (cond
+		  ((table? entry)
+		   (table-set! entry phase new))
+		  (entry
+		   (let ((phase-table (make-integer-table)))
+		     (table-set! phase-table 0 entry)
+		     (table-set! phase-table phase new)
+		     (table-set! imported-names name phase-table)))
+		  ((zero? phase)
+		   (table-set! imported-names name new))
+		  (else
+		   (let ((phase-table (make-integer-table)))
+		     (table-set! phase-table phase new)
+		     (table-set! imported-names name phase-table))))))
+	      ((not (same-denotation? (car p) binding))
+	       (set! duplicates (cons (cons name phase) duplicates))
+	       (if (not (memq struct (cdr p)))
+		   (set-cdr! p (cons struct (cdr p)))))))))
+       struct))
+
+    (for-each (lambda (open) (check-struct open 0)) (package-opens package))
+    (table-walk (lambda (phase susp)
+		  (for-each (lambda (struct)
+			      (check-struct struct phase))
+			    (force-suspension susp)))
+		(package-macro-opens-table package))
+    (for-each (lambda (p)
+		(receive (entry stuff) (lookup-imported-name (car p) (cdr p))
+		  (apply warning 'check-for-duplicates!
+			 "duplicate name in opened structure"
+			 (car p)
+			 (cdr p)
+			 package
+			 (cdr stuff))))
 	      duplicates)))
 
 ; --------------------

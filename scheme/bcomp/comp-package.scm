@@ -3,6 +3,7 @@
 ; package -> template
 
 (define (compile-package package)
+  (check-package-for-duplicates! package)
   (let ((template (compile-forms ((get-optimizer
 				     (package-optimizer-names package))
 				    (expand-package package)

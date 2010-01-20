@@ -1412,6 +1412,9 @@
 	  set-package-integrate?!
 	  structure-name
 
+	  ;; For compiler
+	  check-package-for-duplicates!
+
 	  ;; For package mutation
 	  for-each-definition
 	  set-structure-interface!
