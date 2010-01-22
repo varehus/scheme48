@@ -15,15 +15,16 @@
 ; re-evaluating the thunk produces the new, correct interface (see
 ; env/pedit.scm).
 ;
-; Clients are packages that import the structure's bindings.
+; Clients are structures and packages that import the structure's bindings.
 
 (define-record-type structure :structure-type ; avoid name conflict with :STRUCTURE type
-  (really-make-structure package interface-thunk interface clients name)
+  (really-make-structure package interface-thunk interface client-alist name)
   structure?
   (interface-thunk structure-interface-thunk)
   (interface structure-interface-really set-structure-interface!)
   (package   structure-package)
-  (clients   structure-clients)
+  ;; alist phase -> population
+  (client-alist structure-client-alist set-structure-client-alist!)
   (name	     structure-name set-structure-name!))
 
 (define-record-discloser :structure-type
@@ -58,12 +59,42 @@
 					   int-thunk
 					   (lambda () int-thunk))
 				       #f
-				       (make-population)
+				       '()
 				       #f)))
     (if (not (null? name-option))
 	(note-structure-name! struct (car name-option)))
     (add-to-population! struct (package-clients package))
     struct))
+
+; Add a client to the structure; client opens struct at that phase.
+
+(define (add-structure-client! struct client phase)
+  (cond
+   ((assv phase (structure-client-alist struct))
+    => (lambda (p)
+	 (add-to-population! client (cdr p))))
+   (else
+    (let ((pop (make-population)))
+      (add-to-population! client pop)
+      (set-structure-client-alist! struct
+				   (cons (cons phase pop)
+					 (structure-client-alist struct)))))))
+
+; Return population of all clients that open struct at that phase, or #f.
+(define (structure-clients struct phase)
+  (cond
+   ((assv phase (structure-client-alist struct)) => cdr)
+   (else (make-population)))) ; this probably makes the procedure unwise to use
+
+; proc gets called on client, phase
+(define (for-each-structure-client proc struct)
+  (for-each (lambda (p)
+	      (let ((phase (car p)))
+		(walk-population (lambda (client)
+				   (proc client phase))
+				 (cdr p))))
+	    (structure-client-alist struct)))
+
 
 ; Make a structure by using COMMANDS to modify the STRUCTURE's interface.
 ; We parse the commands first so that errors are detected before the new
@@ -77,7 +108,7 @@
 				         (structure-interface structure)))
 				    (structure-name structure))))
     (if (structure-unstable? structure)
-	(add-to-population! new-struct (structure-clients structure)))
+	(add-structure-client! structure new-struct 0))
     new-struct))
 
 ; STRUCT has name NAME.  NAME can then also be used to refer to STRUCT's
@@ -476,11 +507,18 @@
        ((> search-phase phase) #f)
        ((table-ref table search-phase)
 	=> (lambda (susp)
-	     (or (search-opens (force-suspension susp (package-ensure-open-loaded package))
-			       name
-			       (- phase search-phase)
-			       integrate?)
-		 (loop (+ search-phase 1)))))
+	     (let ((opens
+		    (force-suspension susp
+				      (let ((ensure-open (package-ensure-open-loaded package)))
+					(lambda (struct)
+					  (ensure-open struct)
+					  (if (structure-unstable? struct)
+					      (add-structure-client! struct package search-phase)))))))
+	       (or (search-opens opens
+				 name
+				 (- phase search-phase)
+				 integrate?)
+		   (loop (+ search-phase 1))))))
        (else (loop (+ search-phase 1)))))))
 
 ; Look for NAME in structures OPENS.
@@ -535,7 +573,7 @@
 		(package-macro-opens-table package))
     (for-each (lambda (struct)
 		(if (structure-unstable? struct)
-		    (add-to-population! package (structure-clients struct))))
+		    (add-structure-client! struct package 0)))
 	      opens))
   (for-each (lambda (name+struct)
 	      ;; Cf. CLASSIFY method for STRUCTURE-REF

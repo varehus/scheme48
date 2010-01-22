@@ -1427,6 +1427,7 @@
 	  for-each-definition
 	  set-structure-interface!
 	  structure-clients
+	  for-each-structure-client
 	  package-add-opens!
 	  package-initialized?
 	  package-undefineds

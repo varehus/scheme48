@@ -151,7 +151,7 @@
 						 name
 						 0) ; #### phase
 			      (walk-population recur
-					       (structure-clients struct))))
+					       (structure-clients struct 0)))) ; #### phase
 			(package-clients package))))))
         losers)))
 
@@ -209,13 +209,13 @@
   (reinitialize-structure! struct)
   (if *debug?*
       (begin
-	(write `(verify-structure ,struct ,(population->list (structure-clients struct))))
+	(write `(verify-structure ,struct ,(population->list (structure-clients struct 0)))) ; #### phase
 	(newline)))
   (walk-population (lambda (thing)
 		     (cond
 		      ((package? thing) (note-verify-package thing))
 		      ((structure? thing) (verify-structure #f thing))))
-		   (structure-clients struct)))
+		   (structure-clients struct 0))) ; #### phase
 
 (define (verify-interface premature int)
   ;; add clients of old interface to new one
