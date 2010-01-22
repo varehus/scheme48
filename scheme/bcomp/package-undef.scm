@@ -108,13 +108,9 @@
 
 (define (note-caching! env name place)
   (if (zero? (env-phase env))
-      (let recur ((env env) (name name))
-	(if (generated? name)
-	    (recur (generated-env name)
-		   (generated-name name))
-	    (let ((package (env->package env)))
-	      (if (package? package)
-		  (package-note-caching! package name place)))))))
+      (receive (package name) (resolve-generated-name env name)
+	(if (package? package)
+	    (package-note-caching! package name place)))))
 
 ; Get a location for NAME which is SET! but isn't supposed to be.
 
@@ -123,36 +119,34 @@
 
 (define (get-location-for-unassignable env name)
   (if (zero? (env-phase env))
-      (let recur ((env env) (name name))
-	(if (generated? name)
-	    (recur (generated-env name)
-		   (generated-name name))
-	    (let ((package (env->package env)))
-	      (warning 'get-location-for-unassignable "invalid assignment" name)
-	      (if (package? package)
-		  (lambda () (get-undefined-but-assigned package name))
-		  (lambda () (make-undefined-location name))))))
+      (receive (package name) (resolve-generated-name env name)
+	(warning 'get-location-for-unassignable "invalid assignment" name)
+	(if (package? package)
+	    (lambda () (get-undefined-but-assigned package name))
+	    (lambda () (make-undefined-location name))))
       (lambda () (make-undefined-location name))))
 
 ; Get a location for NAME, which is undefined.
 
 (define (get-location-for-undefined env name get-location)
   (if (zero? (env-phase env))
-      (let recur ((env env) (name name))
-	(if (generated? name)
-	    (recur (generated-env name) (generated-name name))
-	    (let ((package (env->package env)))
-	      ((or (fluid $note-undefined)
-		   (lambda (cenv name) (values)))
-	       env
-	       name)
-	      (if (package? package)
-		  (let ((place (get-location package name)))
-		    (package-note-caching! package name place)
-		    place)
-		  (make-undefined-location name)))))
+      (receive (package name) (resolve-generated-name env name)
+	((or (fluid $note-undefined)
+	     (lambda (cenv name) (values)))
+	 env
+	 name)
+	(if (package? package)
+	    (let ((place (get-location package name)))
+	      (package-note-caching! package name place)
+	      place)
+	    (make-undefined-location name)))
       (make-undefined-location name)))
-	    
+
+(define (resolve-generated-name env name)
+  (if (generated? name)
+      (resolve-generated-name (generated-env name) (generated-name name))
+      (values (env->package env) name)))
+
 (define $note-undefined (make-fluid (lambda (env name) (values))))
 
 ; Because of generated names ENV may not be an actual compile-env
