@@ -1116,6 +1116,14 @@
 
 	  make-transform)) ; backwards compatibility
 
+(define-interface name+phase-tables-interface
+  (export make-name+phase-table
+	  name+phase-table-ref
+	  name+phase-table-set!
+	  name+phase-table-walk
+	  name+phase-table-walk-phases
+	  make-name+phase-table-immutable!))
+
 (define-interface bindings-interface
   (export binding?
 	  make-binding

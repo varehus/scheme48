@@ -38,6 +38,13 @@
 	 (bcomp transform))
   (optimize auto-integrate))
 
+(define-structure name+phase-tables name+phase-tables-interface
+  (open scheme-level-2
+	util
+	tables)
+  (files (bcomp name-phase-table))
+  (optimize auto-integrate))
+
 ; A thingie (placecard?) is used to hold a spot for a location that is to be
 ; found later.  The compiler sticks them in templates and the module system
 ; later replaces them with locations.
@@ -239,7 +246,8 @@
 
 (define-structure interfaces interfaces-interface
   (open scheme-level-2
-	define-record-types tables
+	define-record-types
+	name+phase-tables
 	util			;filter every receive symbol-append
 	low-exceptions		;error
 	weak			;populations
@@ -255,6 +263,7 @@
 	util features locations weak
         meta-types interfaces
 	names bindings
+	name+phase-tables
 	compiler-envs
 	templates
 	thingies)

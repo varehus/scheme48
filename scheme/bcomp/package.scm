@@ -547,45 +547,17 @@
 	    (package-accesses package)))
 
 (define (check-package-for-duplicates! package)
-  (let ((imported-names (make-symbol-table)) ; maps names to pair of first binding, lists
-					; of structures, or table mapping phase to same
+  (let ((imported-names (make-name+phase-table)) ; maps name+phase to pair of first binding, list of structures
 	(duplicates '()))		; (list (pair name phase))
-
-    ;; returns (values entry (mixed list #f)) or (values #f #f)
-    (define (lookup-imported-name name phase)
-      (cond
-       ((table-ref imported-names name)
-	=> (lambda (entry)
-	     (cond
-	      ((table? entry)
-	       (values entry (table-ref entry phase)))
-	      ((zero? phase) (values entry entry))
-	      (else (values entry #f)))))
-       (else (values #f #f))))
 
     (define (check-struct struct struct-phase)
       (for-each-export 
        (lambda (name export-phase type binding)
 	 (let ((phase (+ struct-phase export-phase)))
-	   (receive (entry p)
-	       (lookup-imported-name name phase)
+	   (receive (p token) (name+phase-table-ref imported-names name phase)
 	     (cond
 	      ((not p)
-	       (let ((new (cons binding (list struct))))
-		 (cond
-		  ((table? entry)
-		   (table-set! entry phase new))
-		  (entry
-		   (let ((phase-table (make-integer-table)))
-		     (table-set! phase-table 0 entry)
-		     (table-set! phase-table phase new)
-		     (table-set! imported-names name phase-table)))
-		  ((zero? phase)
-		   (table-set! imported-names name new))
-		  (else
-		   (let ((phase-table (make-integer-table)))
-		     (table-set! phase-table phase new)
-		     (table-set! imported-names name phase-table))))))
+	       (name+phase-table-set! imported-names name phase token (cons binding (list struct))))
 	      ((not (same-denotation? (car p) binding))
 	       (set! duplicates (cons (cons name phase) duplicates))
 	       (if (not (memq struct (cdr p)))
@@ -599,7 +571,7 @@
 			    (force-suspension susp values)))
 		(package-macro-opens-table package))
     (for-each (lambda (p)
-		(receive (entry stuff) (lookup-imported-name (car p) (cdr p))
+		(receive (stuff token) (name+phase-table-ref imported-names (car p) (cdr p))
 		  (apply warning 'check-for-duplicates!
 			 "duplicate name in opened structure"
 			 (car p)

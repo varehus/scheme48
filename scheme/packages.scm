@@ -342,6 +342,7 @@
 	    interfaces
 	    module-system
 	    names
+	    name+phase-tables
 	    nodes
 	    optimizer
 	    packages

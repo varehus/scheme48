@@ -86,34 +86,18 @@
 (define (make-simple-interface name items)
   (let ((table (make-simple-interface-table items)))
     (make-interface (lambda (name phase)
-		      (let ((entry (table-ref table name)))
-			(cond
-			 ((not entry) (values #f #f))
-			 ((table? entry)
-			  (let ((type (table-ref entry phase)))
-			    (if type
-				(values name type)
-				(values #f #f))))
-			 ((zero? phase)
-			  (values name entry))
-			 (else (values #f #f)))))
+		      (receive (type token) (name+phase-table-ref table name phase)
+			(if type
+			    (values name type)
+			    (values #f #f))))
 		    (lambda (proc)
-		      (table-walk (lambda (name entry)
-				    (if (table? entry)
-					(table-walk (lambda (phase type)
-						      (proc name name phase type))
-						    entry)
-					(proc name name 0 entry)))
-				  table))
+		      (name+phase-table-walk (lambda (name phase type)
+					       (proc name name phase type))
+					     table))
 		    (lambda (proc name)
-		      (let ((entry (table-ref table name)))
-			(cond
-			 ((not entry) (values))
-			 ((table? entry)
-			  (table-walk (lambda (phase type)
-					(proc name phase type))
-				      entry))
-			 (else (proc name 0 entry)))))
+		      (name+phase-table-walk-phases (lambda (phase type)
+						      (proc name phase type))
+						    table name))
 		    name)))
 
 ; The table maps a name to one of the following:
@@ -121,26 +105,15 @@
 ; - a table mapping phases to types
 
 (define (make-simple-interface-table items)
-  (let ((table (make-symbol-table)))
+  (let ((table (make-name+phase-table)))
     (for-each (lambda (item)
 		(receive (names phase type)
 		    (parse-simple-interface-item item)
 		  (for-each (lambda (name)
-			      (let ((previous (table-ref table name)))
-				(cond
-				 ((table? previous)
-				  (table-set! previous phase type))
-				 ((zero? phase)
-				  (table-set! table name type))
-				 (else
-				  (let ((phase-table (make-integer-table)))
-				    (if previous
-					(table-set! phase-table 0 previous))
-				    (table-set! phase-table phase type)
-				    (table-set! table name phase-table))))))
+			      (name+phase-table-set! table name phase #f type))
 			    names)))
 	      items)
-    (make-table-immutable! table)
+    (make-name+phase-table-immutable! table)
     table))
 
 ; returns names phase type
