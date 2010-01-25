@@ -1425,6 +1425,7 @@
 
 	  ;; For package mutation
 	  for-each-definition
+	  search-opens-export
 	  set-structure-interface!
 	  structure-clients
 	  for-each-structure-client

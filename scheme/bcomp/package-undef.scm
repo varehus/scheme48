@@ -83,34 +83,25 @@
 ; If this package is mutable and it gets NAME from some other structure
 ; then add NAME and PLACE to its table of cached locations.
 
-(define (package-note-caching! package name place)
-  (if (package-unstable? package)
-      (if (not (table-ref (package-definitions package) name))
-	  (let loop ((opens (package-opens package)))
-	    (if (not (null? opens))
-		(call-with-values
-		    (lambda ()
-		      (interface-ref (structure-interface (car opens))
-				     name
-				     0)) ; #### phase
-		  (lambda (internal-name type)
-		    (if internal-name
-			(begin
-			  (table-set! (package-cached package) name place)
-			  (package-note-caching!
-			   (structure-package (car opens))
-			   internal-name place))
-                        (loop (cdr opens))))))))))
+(define (package-note-caching! package name phase place)
+  (if (and (package-unstable? package)
+	   (or (not (zero? phase))
+	       (not (table-ref (package-definitions package) name))))
+      (receive (struct struct-phase internal-name type)
+	  (package-lookup-in-opens package name phase)
+	(if internal-name
+	    (begin
+	      (if (zero? phase)
+		  (table-set! (package-cached package) name place))
+	      (package-note-caching! (structure-package struct) 
+				     internal-name struct-phase place))))))
 
 ; Find the actual package providing PLACE and remember that it is being used.
 
-; #### Note that we eventually need to cache for all phases, not just 0
-
 (define (note-caching! env name place)
-  (if (zero? (env-phase env))
-      (receive (package name) (resolve-generated-name env name)
-	(if (package? package)
-	    (package-note-caching! package name place)))))
+  (receive (package name phase) (resolve-generated-name env name)
+    (if (package? package)
+	(package-note-caching! package name phase place))))
 
 ; Get a location for NAME which is SET! but isn't supposed to be.
 
@@ -118,34 +109,65 @@
 ; assignment to happen - the original location isn't touched.
 
 (define (get-location-for-unassignable env name)
-  (if (zero? (env-phase env))
-      (receive (package name) (resolve-generated-name env name)
-	(warning 'get-location-for-unassignable "invalid assignment" name)
-	(if (package? package)
-	    (lambda () (get-undefined-but-assigned package name))
-	    (lambda () (make-undefined-location name))))
-      (lambda () (make-undefined-location name))))
+  (receive (package name phase) (resolve-generated-name env name)
+    (warning 'get-location-for-unassignable "invalid assignment" package name phase)
+    (if (and (zero? phase) (package? package))
+	(lambda () (get-undefined-but-assigned package name))
+	(lambda () (make-undefined-location name)))))
 
 ; Get a location for NAME, which is undefined.
 
 (define (get-location-for-undefined env name get-location)
-  (if (zero? (env-phase env))
-      (receive (package name) (resolve-generated-name env name)
-	((or (fluid $note-undefined)
-	     (lambda (cenv name) (values)))
-	 env
-	 name)
-	(if (package? package)
-	    (let ((place (get-location package name)))
-	      (package-note-caching! package name place)
-	      place)
-	    (make-undefined-location name)))
-      (make-undefined-location name)))
+  (receive (package name phase) (resolve-generated-name env name)
+    ((or (fluid $note-undefined) values) env name)
+    (if (package? package)
+	(let ((place (get-location package name phase)))
+	  (package-note-caching! package name phase place)
+	  place)
+	(make-undefined-location name))))
 
 (define (resolve-generated-name env name)
-  (if (generated? name)
-      (resolve-generated-name (generated-env name) (generated-name name))
-      (values (env->package env) name)))
+  (let recur ((env env) (name name) (phase (env-phase env)))
+    (if (generated? name)
+	(recur (generated-env name) (generated-name name) 0)
+	(values (env->package env) name phase))))
+
+; returns struct, base-name, type
+; cf search-opens, structure-lookup-at-phase
+(define (search-opens-export opens name phase)
+  (let loop ((opens opens))
+    (if (null? opens)
+	(values #f #f #f)
+	(let ((struct (car opens)))
+	  (call-with-values
+	      (lambda ()
+		(interface-ref (structure-interface struct) name phase))
+	    (lambda (base-name type)
+	      (if base-name
+		  (values struct base-name type)
+		  (loop (cdr opens)))))))))
+
+; returns structure, phase within that structure, base-name, and type
+; cf. search-macro-opens
+(define (package-lookup-in-opens package name phase)
+  (receive (struct base-name type) (search-opens-export (package-opens package) name phase)
+      (if struct
+	  (values struct 0 base-name type)
+	  (let ((table (package-macro-opens-table package)))
+	    (let loop ((phase-level 1))
+	      (cond
+	       ((> phase-level phase)
+		(values #f #f #f #f))
+	       ((table-ref table phase-level)
+		=> (lambda (susp)
+		     (receive (struct base-name type)
+			 (search-opens-export (force-suspension susp (package-ensure-open-loaded package))
+					      name
+					      (- phase phase-level))
+		       (if struct
+			   (values struct (- phase phase-level) base-name type)
+			   (loop (+ phase-level 1))))))
+	       (else (loop (+ phase-level 1)))))))))
 
 (define $note-undefined (make-fluid (lambda (env name) (values))))
 
@@ -169,32 +191,28 @@
 
 ; Exported for env/pedit.scm.
 
-(define (location-for-reference package name)
-  (get-undefined-location package name get-undefined #f))
+(define (location-for-reference package name phase)
+  (get-undefined-location package name phase get-undefined #f))
 
-(define (location-for-assignment package name)
-  (get-undefined-location package name get-undefined-but-assigned #t))
+(define (location-for-assignment package name phase)
+  (get-undefined-location package name phase get-undefined-but-assigned #t))
 
-(define (get-undefined-location package name get-undefined warn-assignment?)
+(define (get-undefined-location package name phase get-undefined warn-assignment?)
   (let location ((package package)
 		 (name name)
+		 (phase phase)
 		 (warn? warn-assignment?))
-    (let loop ((opens (package-opens package)))
-      (if (null? opens)
-	  (get-undefined package name)
-	  (call-with-values
-	      (lambda ()
-		(interface-ref (structure-interface (car opens))
-			       name 0)) ; #### phase
-	    (lambda (internal-name type)
-	      (if internal-name
-		  (begin
-		    (if warn?
-			(warning 'location-for-assignment "invalid assignment" name))
-		    (location (structure-package (car opens))
-			      internal-name
-			      #f))
-		  (loop (cdr opens)))))))))
+    (receive (struct struct-phase internal-name type) 
+	(package-lookup-in-opens package name phase)
+      (if struct
+	  (begin
+	    (if warn?
+		(warning 'location-for-assignment "invalid assignment" name))
+	    (location (structure-package struct)
+		      internal-name
+		      struct-phase
+		      #f))
+	  (get-undefined package name)))))
 
 ;----------------
 ; Maintain and display a list of undefined names.

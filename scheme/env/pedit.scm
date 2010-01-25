@@ -74,26 +74,19 @@
     (if (and (not uloc)
 	     (symbol? name))	; interfaces can't handle generated names
 	(let recur ((q p))
-	  (let loop ((opens (package-opens q)))
-	    (if (not (null? opens))
-		(call-with-values
-		 (lambda ()
-		   (interface-ref (structure-interface (car opens))
-				  name
-				  0)) ; #### phase
-		 (lambda (base-name type)
-		   (if base-name
-		       ;; Shadowing
-		       (let* ((q (structure-package (car opens)))
-			      (probe (table-ref (package-undefineds q)
-						base-name)))
-			 (if probe
-			     (begin (if *debug?*
-					(note "undefined -> shadowed"
-					      name loc probe))
-				    (cope-with-mutation p name loc probe))
-			     (recur q)))
-		       (loop (cdr opens)))))))))
+	  (receive (struct base-name type) 
+	      (search-opens-export (package-opens q) name 0) ; we can only shadow phase-0 imports
+	    (if struct
+		;; Shadowing
+		(let* ((q (structure-package struct))
+		       (probe (table-ref (package-undefineds q)
+					 base-name)))
+		  (if probe
+		      (begin (if *debug?*
+				 (note "undefined -> shadowed"
+				       name loc probe))
+			     (cope-with-mutation p name loc probe))
+		      (recur q)))))))
     loc))
 
 ; COPE-WITH-MUTATION:
@@ -131,14 +124,15 @@
 
 
 ; Return a list of all packages that might have cached a particular
-; inherited binding.
+; inherited binding.  This is a conservative approximation.
 
 (define (packages-seeing-location package name loc)
-  (if (not (symbol? name)) ; interfaces cannot handle generated names
+  (if (not (symbol? name))  ; interfaces cannot handle generated names
       (list package)
-      (let ((losers '())) ; was (list package) but that disables the
-	                  ; entire procedure
-	(let recur ((package-or-structure package))
+      (let ((losers '()))   ; was (list package) but that disables the
+					; entire procedure
+	(let recur ((package-or-structure package)
+		    (phase 0))
 	  (let ((package (if (package? package-or-structure)
 			     package-or-structure
 			     (structure-package package-or-structure))))
@@ -149,9 +143,10 @@
 			(lambda (struct)
 			  (if (interface-member? (structure-interface struct)
 						 name
-						 0) ; #### phase
-			      (walk-population recur
-					       (structure-clients struct 0)))) ; #### phase
+						 phase)
+			      (for-each-structure-client (lambda (client open-phase)
+							   (recur client (+ phase open-phase)))
+							 struct)))
 			(package-clients package))))))
         losers)))
 
@@ -159,7 +154,7 @@
   (if *debug?*
       (begin (write `(forward ,loser ,new)) (newline)))
   (for-each (lambda (q)
-	      (package-note-caching! q name new))
+	      (package-note-caching! q name 0 new))
 	    (packages-seeing-location p name loser))
   (shadow-location! loser '() #f new))
 
@@ -209,13 +204,17 @@
   (reinitialize-structure! struct)
   (if *debug?*
       (begin
-	(write `(verify-structure ,struct ,(population->list (structure-clients struct 0)))) ; #### phase
-	(newline)))
-  (walk-population (lambda (thing)
-		     (cond
-		      ((package? thing) (note-verify-package thing))
-		      ((structure? thing) (verify-structure #f thing))))
-		   (structure-clients struct 0))) ; #### phase
+	(let ((alist '()))
+	  (for-each-structure-client (lambda (thing phase)
+				       (set! alist (cons (cons thing phase) alist)))
+				     struct)
+	  (write `(verify-structure ,struct ,alist))
+	  (newline))))
+  (for-each-structure-client (lambda (thing phase)
+			       (cond
+				((package? thing) (note-verify-package thing))
+				((structure? thing) (verify-structure #f thing))))
+			     struct))
 
 (define (verify-interface premature int)
   ;; add clients of old interface to new one
@@ -280,11 +279,11 @@
 			  (if (eq? place prev)
 			      (assertion-violation 'verify-package-undefineds
 						   "lossage"
-				     p name binding))
+						   p name binding))
 			  (set-location-forward! prev place name p)
 			  (set! newly-defined
 				(cons name newly-defined)))
-			(let ((loc (location-for-reference p name)))
+			(let ((loc (location-for-reference p name 0)))
 			  (if (not (eq? loc prev))
 			      ;; Newly imported
 			      (begin (set-location-forward! prev loc name p)
@@ -316,7 +315,7 @@
 			;; defined but has become newly undefined, or
 			;; (b) it was undefined before and is still, but
 			;; is inherited (or not) from a different place.
-			(let ((u (location-for-reference p name)))
+			(let ((u (location-for-reference p name 0)))
 			  (if (not (eq? u prev))
 			      (set! newly-undefined
 				    (cons name newly-undefined)))))))
@@ -340,7 +339,7 @@
                (write newly-undefined)
                (newline)))
     (for-each (lambda (name)
-		(let ((new (location-for-reference p name)))
+		(let ((new (location-for-reference p name 0)))
 		  (cope-with-mutation p name new
 				      (table-ref cached name))
 		  (table-set! cached name new)))
@@ -396,7 +395,7 @@
 		 (let ((new (package-lookup p name)))
 		   (if (binding? new)
 		       (binding-place new)
-		       (location-for-reference p name)))
+		       (location-for-reference p name 0)))
 		 name p))
 	(warning 'package-undefine!
 		 "can't undefine - binding is inherited"

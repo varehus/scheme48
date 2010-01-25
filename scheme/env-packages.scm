@@ -323,6 +323,7 @@
 
 (define-structure package-mutation package-mutation-interface
   (open scheme-level-2 cells
+	(subset util (receive))
         shadowing               ; shadow-location!
         packages
         interfaces
