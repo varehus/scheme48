@@ -56,7 +56,7 @@
 (define foo
   (make-simple-package (list scheme-level-2
 			     spatial traverse vm-exposure)
-		       eval (delay #f) 'foo))
+		       #t (delay #f) 'foo))
 
 ; (define command-processor (*structure-ref command 'command-processor))
 
