@@ -200,12 +200,10 @@
 			   (cdr clauses)
 			   (add-to-phase alist phase (cdr clause))))
 		   (else
-		    (warning 'parse-for-syntax
-			     "Ignoring invalid for-syntax clause"
-			     clause)
-		    (recur phase
-			   (cdr clauses)
-			   alist)))))))
+		    (display "Ignoring invalid for-syntax clause")
+		    (newline)
+		    (write clause)
+		    (newline)))))))
 
 	;; Of the open specs, phased specs of the form (for ... ...) 
 	;; expand into expressions that evaluate to a pair (phase
@@ -257,9 +255,9 @@
 	  (cond ((null? clauses)
 		 (values opens accesses for-syntax-alist (reverse others)))
 		((not (list? (car clauses)))
-		 (warning 'parse-package-clauses
-			  "Ignoring invalid define-structures clause"
-			  (car clauses))
+		 (display "Ignoring invalid define-structures clause")
+		 (newline)
+		 (write (car clauses)) (newline)
 		 (loop (cdr clauses)
 		       opens
 		       accesses

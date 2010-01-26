@@ -317,7 +317,7 @@
 	syntactic usual-macros types
 	interfaces
 	source-file-names	;%file-name%
-	low-exceptions		;error warning
+	low-exceptions		;error
 	tables)
   (files (bcomp module-language)
 	 (bcomp config)))
