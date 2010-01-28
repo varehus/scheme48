@@ -42,15 +42,18 @@
 ; forth).  This adds the appropriate transform to PACKAGE.
 
 (define (define-usual-transform package name)
-  (comp-env-define! (package->environment package)
-		    name
-		    syntax-type
-		    (make-transform/macro (usual-transform name)
-					  package
-					  syntax-type
-					  `(usual-transform ',name)
-					  name)))
-
+  (let ((loc
+	 (comp-env-define! (package->environment package)
+			   name
+			   syntax-type
+			   'syntax)))
+    (set-contents! loc
+		   (make-transform/macro (usual-transform name)
+					 package
+					 syntax-type
+					 `(usual-transform ',name)
+					 name))))
+    
 ; This adds definitions of all operators to ENV and returns a list of forms
 ; that define the closed-compiled versions of those operators that have such.
 ; It also adds a definition of ALL-OPERATORS to a vector of all the primitive

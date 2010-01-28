@@ -86,7 +86,7 @@
 
 (define-structure syntactic syntactic-interface
   (open scheme-level-2 util
-	meta-types names bindings
+	meta-types names bindings locations
 	nodes compiler-envs
 	packages
 	exceptions tables fluids
@@ -304,6 +304,7 @@
 	scan-package
 	usual-macros		;for usual-transforms
 	transforms		;for usual-transforms
+	locations
 	meta-types)		;for usual-transforms and define-all-operators
   (files (bcomp comp-package)))
 
@@ -366,7 +367,7 @@
 
 (define-structure inline inline-interface
   (open scheme-level-2 util var-utilities
-	meta-types names bindings nodes
+	meta-types names bindings locations nodes
 	compiler-envs
 	transforms
 	packages

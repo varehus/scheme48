@@ -57,6 +57,8 @@
 			  (operator-type static))
 			 ((structure? static)
 			  structure-type)
+			 ((eq? 'syntax static)
+			  syntax-type)
 			 (else
 			  (assertion-violation 'package-define-static!
 					       "unknown kind of static value" static)))

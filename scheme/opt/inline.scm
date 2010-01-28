@@ -222,6 +222,8 @@
 	(let ((static (binding-static binding)))
 	  (cond ((transform? static)
 		 (transform-env static))
+		((eq? static 'syntax)
+		 (transform-env (contents (binding-place binding))))
 		((structure? static)
 		 static)
 		(else

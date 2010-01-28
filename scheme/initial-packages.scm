@@ -101,6 +101,7 @@
 	meta-types			;sexp->type structure-type
 	interfaces			;make-simple-interface
 	bindings
+	locations
 	nodes				;get-operator operator? operator-type
 	primops				;get-primop primop? primop-type
 	usual-macros			;usual-transform

@@ -52,6 +52,7 @@
 
 (define *objects* '())          ;List of (object . creation-form)
 (define *object-count* 0)
+(define *syntax-locations* '()) ; Alist syntax location -> label of new location we've seen
 (define *initializations* '())
 (define *deal-with-location* (lambda (loc) loc))
 (define *package-table* #f)     ;Entries are package-info structures
@@ -114,6 +115,7 @@
 (define (flush-state)
   (set! *objects* '())
   (set! *object-count* 0)
+  (set! *syntax-locations* '())
   (set! *initializations* '())
   (set! *package-table* (make-table package-uid)))
 
@@ -238,13 +240,27 @@
 
 (define (really-process-one-binding name info binding p-form)
   (let ((static (binding-static binding))
-	(loc (*deal-with-location* (binding-place binding))))
-    (set-package-info-bindings!
-         info
-	 (cons (cons name loc)
-	       (package-info-bindings info)))
-    (if static
-	(add-package-define! p-form name (reify-object static)))))
+	(place (binding-place binding)))
+    (let ((loc (cond
+		((not (eq? static 'syntax)) (*deal-with-location* place))
+		((assq place *syntax-locations*) => cdr)
+		(else
+		 ;; The transporter can't transport the transform
+		 ;; sitting in the location, so we add code that fills it by hand.
+		 (let* ((loc (make-undefined-location (location-id place)))
+			(id (*deal-with-location* loc))
+			(t-form (process-transform (contents place))))
+		   (add-initialization!
+		    (lambda ()
+		      `(set-contents! (get-location ,id) ,t-form)))
+		   (set! *syntax-locations* (cons (cons place id) *syntax-locations*))
+		   id)))))
+      (set-package-info-bindings!
+       info
+       (cons (cons name loc)
+	     (package-info-bindings info)))
+      (if static
+	  (add-package-define! p-form name (reify-object static))))))
 
 (define (add-package-define! p-form name s-form)
   (add-initialization!

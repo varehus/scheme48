@@ -75,15 +75,15 @@
 	   (name? (cadr form)))
       (let ((name (cadr form))
 	    (source (caddr form)))
-	(comp-env-define! env
-			  name
-			  syntax-type
-			  (process-syntax (if (null? (cdddr form))
-					      source
-					      `(cons ,source ',(cadddr form)))
-					  env
-					  name
-					  (comp-env-package env)))
+	(let ((loc
+	       (comp-env-define! env name syntax-type 'syntax)))
+	  (set-contents! loc
+			 (process-syntax (if (null? (cdddr form))
+					     source
+					     `(cons ,source ',(cadddr form)))
+					 env
+					 name
+					 (comp-env-package env))))
 	'())
       (syntax-violation 'define-syntax "ill-formed syntax definition" form)))
 
@@ -137,18 +137,18 @@
 	   (if (and (node? op)
 		    (name-node? op))
 	       (let ((probe (node-ref op 'binding)))
-		 (if (binding? probe)
+		 (if (not (binding? probe))
+		     (cons op (cdr form))
 		     (let ((s (binding-static probe)))
-		       (cond ((and (transform? s)
-				   (eq? (binding-type probe) syntax-type))
-			      (expand-macro-application
-			        s (cons op (cdr form)) env expand-head))
-			     ((and (operator? s)
-				   (eq? s operator/structure-ref))
-			      (expand-structure-ref form env expand-head))
-			     (else
-			      (cons op (cdr form)))))
-		     (cons op (cdr form))))
+		       (cond
+			((eq? s 'syntax)
+			 (expand-macro-application
+			  (contents (binding-place probe)) (cons op (cdr form)) env expand-head))
+			((eq? (binding-static probe) operator/structure-ref)
+			 (expand-structure-ref form env expand-head))
+			(else 
+			 (cons op (cdr form)))))))
+	       
 	       (cons op (cdr form)))))
 	(else
 	 form)))
@@ -296,11 +296,10 @@
 			 (let ((s (binding-static probe)))
 			   (cond ((operator? s)
 				  (expand-operator-form s op-node form env))
-				 ((and (transform? s)
-				       (eq? (binding-type probe) syntax-type))
+				 ((eq? s 'syntax)
 				  ;; Non-syntax transforms get done later
 				  (expand-macro-application
-				   s (cons op-node (cdr form)) env expand))
+				   (contents (binding-place probe)) (cons op-node (cdr form)) env expand))
 				 (else
 				  (expand-call op-node form env))))
 			 (expand-call op-node form env)))
@@ -550,12 +549,14 @@
 	  (expand-body (cddr exp)
 		       (bind (map car specs)
 			     (map (lambda (spec)
-				    (make-binding syntax-type
-						  (list 'let-syntax)
-						  (process-syntax (cadr spec)
-								  env
-								  (car spec)
-								  env)))
+				    (let ((name (car spec)))
+				      (make-binding syntax-type
+						    (make-location name
+								   (process-syntax (cadr spec)
+										   env
+										   (car spec)
+										   env))
+						    'syntax)))
 				  specs)
 			     env)))
 	(syntax-violation 'let-syntax "invalid expression" exp))))
@@ -567,19 +568,24 @@
 	(let* ((specs (cadr exp))
 	       (bindings (map (lambda (spec)
 				(make-binding syntax-type
-					      (list 'letrec-syntax)
-					      'unassigned))
+					      (make-undefined-location (car spec))
+					      'syntax))
 			      specs))
 	       (new-env (bind (map car specs) bindings env)))
 	  (for-each (lambda (spec binding)
-		      (set-binding-static! binding
-					   (process-syntax (cadr spec)
-							   new-env
-							   (car spec)
-							   new-env)))
+		      (set-contents! (binding-place binding)
+				     (process-syntax (cadr spec)
+						     new-env
+						     (car spec)
+						     new-env)))
 		    specs bindings)
 	  (expand-body (cddr exp) new-env))
 	(syntax-violation 'letrec-syntax "invalid expression" exp))))
+
+(define (make-location name cont)
+  (let ((loc (make-undefined-location name)))
+    (set-contents! loc cont)
+    loc))
 
 ; env-or-package is a package with `define-syntax' (compile-time
 ; environment otherwise), and it needs to be for reification.
