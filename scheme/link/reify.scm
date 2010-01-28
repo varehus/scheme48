@@ -1,7 +1,21 @@
 ; Copyright (c) 1993-2008 by Richard Kelsey and Jonathan Rees. See file COPYING.
 
-
 ; Structure reification.
+
+; Here's what this does: The linker needs to dump a startup procedure
+; to the image, which refers to a bunch of structures.  So these
+; structures need to be dumped to image somehow, but in fact the
+; transport code only knows how to dump a few builtin types, but not
+; structures.
+; 
+; So we do the next best thing: We create code that, when evaluated,
+; creates these structures ("reification"), and dump *that* - the
+; transporter knows how to do it.  The code will then be run as the
+; first thing off the startup procedure.
+
+; This code only reifies the structures and the syntax and inline
+; transformers - the transport code takes care of the locations
+; holding the regular value bindings of the structures.
 
 (define *least* #f)
 
