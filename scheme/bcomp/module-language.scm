@@ -174,6 +174,7 @@
       (let ((%open (rename 'open))
 	    (%access (rename 'access))
 	    (%for-syntax (rename 'for-syntax))
+	    (%no-default-opens (rename 'no-default-opens))
 	    (%for (rename 'for))
 	    (%lambda (rename 'lambda))
 	    (%list (rename 'list)))
@@ -251,17 +252,17 @@
 		   (opens '())
 		   (accesses '())
 		   (for-syntax-alist '())
+		   (no-default-opens? #f)
 		   (others '()))
 	  (cond ((null? clauses)
-		 (values opens accesses for-syntax-alist (reverse others)))
+		 (values opens accesses for-syntax-alist no-default-opens? (reverse others)))
 		((not (list? (car clauses)))
 		 (display "Ignoring invalid define-structures clause")
 		 (newline)
 		 (write (car clauses)) (newline)
 		 (loop (cdr clauses)
-		       opens
-		       accesses
-		       for-syntax-alist
+		       opens accesses
+		       for-syntax-alist no-default-opens?
 		       others))
 		(else
 		 (let ((keyword (caar clauses)))
@@ -269,25 +270,31 @@
 			  (loop (cdr clauses)
 				(append opens (parse-open (car clauses) rename compare))
 				accesses
-				for-syntax-alist
+				for-syntax-alist no-default-opens?
 				others))
 			 ((compare keyword %access)
 			  (loop (cdr clauses)
 				opens
 				(append (cdar clauses) accesses)
-				for-syntax-alist
+				for-syntax-alist no-default-opens?
 				others))
 			 ((compare keyword %for-syntax)
 			  (loop (cdr clauses)
-				opens
-				accesses
+				opens accesses
 				(parse-for-syntax form for-syntax-alist (car clauses) rename compare)
+				#f
+				others))
+			 ((compare keyword %no-default-opens)
+			  (loop (cdr clauses)
+				opens accesses
+				'()
+				#t
 				others))
 			 (else
 			  (loop (cdr clauses)
 				opens
 				accesses
-				for-syntax-alist
+				for-syntax-alist no-default-opens?
 				(cons (car clauses) others))))))))))
 
     (lambda (form rename compare)
@@ -295,7 +302,7 @@
 	    (clauses (cddr form)))
 	(call-with-values (lambda ()
 			    (parse-package-clauses form clauses rename compare))
-	  (lambda (opens accesses for-syntax-alist others)
+	  (lambda (opens accesses for-syntax-alist no-default-opens? others)
 	    (let ((%make (rename 'make-a-package))
 		  (%lambda (rename 'lambda))
 		  (%cons (rename 'cons))
@@ -309,7 +316,9 @@
 					    `(,%cons (,%quote ,a) ,a))
 					  accesses)))
 		       (,(string->symbol ".make-syntactic-tower.")
-			(,%quote ,for-syntax-alist)
+			,(if no-default-opens?
+			     #f
+			     `(,%quote ,for-syntax-alist))
 			(,%quote ,names))		; for discloser
 		       ,(string->symbol ".reader.")
 		       (,%file-name)
@@ -324,19 +333,22 @@
 
 ; (DEFINE-SYNTACTIC-TOWER-MAKER <proc>)
 ;   <proc> should be an expression that evaluates to a procedure of
-;   two arguments.  The first argument is a list of DEFINE-STRUCTURE
-;   clauses, and the second is some identifying information (no
-;   semantic content).  The procedure should return a "reflective
-;   tower", which is a a vector #(<eval-node-proc> <ensure-loaded-proc> <alist>).
-;   The <alist> maps phase levels to thunks yielding lists of structures.
-;   To evaluate the right-hand side of a DEFINE-SYNTAX (LET-SYNTAX, etc.) 
-;   form, <eval-node-proc> is called on the expanded right-hand side (a node) 
-;   and a suitable compile-time environment.
-;   The compile-time environment refers to the structures from the
-;   <alist> at the appropriate phase (1 for macro expansion, 2 for its
-;   macros etc.).
-;   The <ensure-loaded-proc> procedure accepts a structure (from the alist)
-;   and makes sure the structure is fully loaded.
+;   two arguments.  The first argument describes the for-syntax
+;   clauses in the DEFINE-STRUCTURE form: It is either #f (meaning
+;   that a `no-default-opens' clause was present), or an alist mapping
+;   phases to lists of structure name. The second argument is some
+;   identifying information (no semantic content).
+;
+;   The procedure should return a "reflective tower", which is a a
+;   vector #(<eval-node-proc> <ensure-loaded-proc> <alist>).  The
+;   <alist> maps phase levels to thunks yielding lists of structures.
+;   To evaluate the right-hand side of a DEFINE-SYNTAX (LET-SYNTAX,
+;   etc.) form, <eval-node-proc> is called on the expanded right-hand
+;   side (a node) and a suitable compile-time environment.  The
+;   compile-time environment refers to the structures from the <alist>
+;   at the appropriate phase (1 for macro expansion, 2 for its macros
+;   etc.).  The <ensure-loaded-proc> procedure accepts a structure
+;   (from the alist) and makes sure the structure is fully loaded.
 ;
 ;   <eval-node-proc> and <ensure-loaded-proc> are different for the
 ;   building of the initial.image (where there's no way to run

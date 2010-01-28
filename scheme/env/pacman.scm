@@ -312,17 +312,20 @@
     (set-syntactic-tower-maker!
      config
      (lambda (for-syntax-alist id)
-       (if (null? for-syntax-alist)
-	   tower			;?
-	   (vector eval-node
-		   quietly-ensure-loaded
-		   (map (lambda (p)
-			  (cons (car p)
-				(lambda ()
-				  (map (lambda (struct)
-					 (eval struct config))
-				       (cdr p)))))
-			for-syntax-alist)))))
+       (cond
+	((not for-syntax-alist)
+	 (vector eval-node quietly-ensure-loaded '()))
+	((null? for-syntax-alist) tower) ;?
+	(else
+	 (vector eval-node
+		 quietly-ensure-loaded
+		 (map (lambda (p)
+			(cons (car p)
+			      (lambda ()
+				(map (lambda (struct)
+				       (eval struct config))
+				     (cdr p)))))
+		      for-syntax-alist))))))
     (set-reader! config read)
     config))
 
