@@ -1383,7 +1383,7 @@
 	  generic-lookup		;inline.scm
 	  structure-interface		;config.scm
 	  package->environment
-	  link!
+	  link link!
 	  structure?
 	  package-uid			;reifier
 	  make-new-location		;ctop.scm

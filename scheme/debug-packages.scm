@@ -96,7 +96,7 @@
 (define-structure run evaluation-interface
   (open scheme-level-2
 	tables
-	packages        	;package-uid package->environment link!
+	packages        	;package-uid package->environment link
 	compiler-envs		;bind-source-filename
 	reading-forms		;read-forms $note-file-package
 	syntactic		;scan-forms expand-form

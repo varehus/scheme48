@@ -23,6 +23,31 @@
 	    ((template? x)
 	     (really-link! x env))))))
 
+; The same thing, but persistent.
+
+(define (link template package noise?)
+  (if noise?
+      (noting-undefined-variables package
+				  (lambda ()
+				    (really-link template package)))
+      (really-link template package)))
+
+(define (really-link template package)  
+  (do ((new (make-template (template-length template) 0))
+       (size (template-length template))
+       (i 0 (+ i 1)))
+      ((= i size) new)
+    (let ((x (template-ref template i)))
+      (template-set! new i
+		     (cond ((thingie? x)
+			    (get-location (thingie-binding x)
+					  package
+					  (thingie-name x)
+					  (thingie-assigned? x)))
+			   ((template? x)
+			    (really-link x package))
+			   (else x))))))
+
 ; GET-LOCATION returns a location to be stored away in a template.  If
 ; ASSGINED? (which is #t if the variable is SET!) matches the type of
 ; the binding, then we just return the binding's location after noting

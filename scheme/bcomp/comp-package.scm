@@ -10,8 +10,7 @@
 				    package)
 				 (package-name package)
 				 (package-uid package))))
-    (link! template package #t)		; #t means warn about undefined variables
-    template))
+    (link template package #t)))		; #t means warn about undefined variables
 
 ; First we map down the FORMS+FILES, adding the filenames to ENV and
 ; scanning the forms.  Then we walk down the list of scanned forms and
