@@ -26,7 +26,8 @@
   (compile-and-run forms package filename #t))
 
 (define (eval-node node env) ; env can be package or compile-time environment
-  (compile-and-run-nodes (list node) env #f #f))
+  ;; exported for macro expansion; hence we report undefined variables
+  (compile-and-run-nodes (list node) env #f #t))
 
 ; LOAD
 

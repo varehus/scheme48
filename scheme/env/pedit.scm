@@ -58,7 +58,7 @@
 			  name)))
     (if aloc				; Assigned?
 	(begin (if *debug?*
-		   (note "assigned -> defined" name))
+		   (begin (write `(assigned -> defined ,name)) (newline)))
 	       (table-set! (package-undefined-but-assigneds p) name #f)
 	       (set-location-forward! aloc new name p)))
     new))
@@ -67,8 +67,14 @@
   (let* ((uloc (table-ref (package-undefineds p) name))
 	 (loc
 	  (if uloc
-	      (begin (if *debug?* (note "undefined -> defined" name uloc))
+	      (begin (if *debug?*
+			 (begin (write `(undefined -> defined ,name ,uloc)) (newline)))
 		     (table-set! (package-undefineds p) name #f)
+		     (display "Newly accessible in ")
+		     (write (package-name p))
+		     (display ": ")
+		     (write name)
+		     (newline)
 		     uloc)
 	      (make-new-location p name))))
     (if (and (not uloc)
@@ -83,8 +89,7 @@
 					 base-name)))
 		  (if probe
 		      (begin (if *debug?*
-				 (note "undefined -> shadowed"
-				       name loc probe))
+				 (begin (write `(undefined -> shadowed ,name ,loc ,probe)) (newline)))
 			     (cope-with-mutation p name loc probe))
 		      (recur q)))))))
     loc))
@@ -172,9 +177,12 @@
 
 (define (really-verify-later! thunk)	;cf. define-structure macro
   (let ((premature (ignore-errors thunk))) ; old value if we're redefining
+    (if *debug?*
+	(begin (write `(really-verify-later! ,premature)) (newline)))
     (let ((cell (fluid $losers))
 	  (loser (if (or (structure? premature)
-			 (interface? premature))
+			 (interface? premature)
+			 (package? premature))
 		     (cons premature thunk)
 		     (cons #f thunk))))
       (cell-set! cell
@@ -270,6 +278,8 @@
         (defs (package-definitions p))
         (undefs (package-undefineds p)))
     (table-walk (lambda (name prev)
+		  (if *debug?*
+		      (begin (write `(verify undefined ,name ,prev)) (newline)))
                   (if (table-ref defs name)
 		      (assertion-violation 'verify-package-undefineds
 					   "lossage" p name))
@@ -284,6 +294,11 @@
 			  (set! newly-defined
 				(cons name newly-defined)))
 			(let ((loc (location-for-reference p name 0)))
+			  (if *debug?*
+			      (begin (write `(verify undefined 
+						     location ,loc ,(contents loc)
+						     previous ,prev ,(contents prev)))
+				     (newline)))
 			  (if (not (eq? loc prev))
 			      ;; Newly imported
 			      (begin (set-location-forward! prev loc name p)
