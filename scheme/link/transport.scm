@@ -52,6 +52,8 @@
            (transport-vector thing))
           ((string? thing)
 	   (transport-string thing))
+	  ((record? thing)
+	   (transport-record thing))
           (else
            (assertion-violation 'transport
 				"cannot transport object" thing stuff))))) ; DELETEME stuff
@@ -87,6 +89,8 @@
 
 (define *locations* #f)  ; Table of already-transported locations
 
+(define *record-type-alist* '()) ; record types are shared
+
 ; We need to preserve sharing of vectors because `syntax-rules' relies on it.
 (define *vector-alist* #f) ; Table of already-transported vectors
 
@@ -95,7 +99,8 @@
   (set! *heap*    '())
   (set! *symbols* (make-table))
   (set! *locations* (make-table location-id))
-  (set! *vector-alist* '()))
+  (set! *vector-alist* '())
+  (set! *record-type-alist* '()))
 
 ; Allocate a new stored object in the heap.  DATA is whatever data is
 ; associated with the object, LEN is the length of the object (not
@@ -244,6 +249,36 @@
 	(vector-set! new i (transport (ref vector i) vector type)))
       (set! *vector-alist* (cons (cons vector descriptor) *vector-alist*))
       descriptor))))
+
+(define (transport-record rec)
+  (let* ((size (record-length rec))
+	 (data (allocate-d-vector (enum stob record) size #f)))
+    (let ((descriptor (car data))
+	  (new (cdr data)))
+      (vector-set! new 0 (transport-record-type (record-ref rec 0)))
+      (do ((i 1 (+ 1 i)))
+	  ((>= i size))
+	(vector-set! new i (transport (record-ref rec i))))
+      descriptor)))
+
+(define (transport-record-type rt)
+  (cond
+   ((assq rt *record-type-alist*) => cdr)
+   (else
+    (let* ((size (record-length rt))
+	   (data (allocate-d-vector (enum stob record) size #f)))
+      (let ((descriptor (car data))
+	    (new (cdr data)))
+	(set! *record-type-alist* (cons (cons rt descriptor) *record-type-alist*))
+	(vector-set! new 0 (transport #f)) ; will fill it in at resumption time, cf. rts/record.scm
+	(do ((i 1 (+ 1 i)))
+	    ((>= i size))
+	  (let ((val (record-ref rt i)))
+	    (vector-set! new i
+			 (transport (if (procedure? val) ; hack, probably discloser
+					#f
+					val)))))
+	descriptor)))))
 
 ;==============================================================================
 ; Writing the heap out to a port.

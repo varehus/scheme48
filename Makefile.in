@@ -116,7 +116,7 @@ START_LINKER-32 = echo ',batch';				\
 	       echo ',config ,load scheme/platform-interfaces.scm'; \
 	       echo ',config ,load scheme/rts-packages-32.scm'; \
 	       echo ',open platform';	\
-	       echo ',open cells record-types';	\
+	       echo ',open cells records record-types';	\
 	       echo ',load scheme/alt/low-exception.scm';	\
 	       echo ',load $(linker-files)';			\
 	       echo ',load scheme/alt/init-defpackage.scm'
@@ -129,7 +129,7 @@ START_LINKER-64 = echo ',batch';				\
 	       echo ',config ,load scheme/platform-interfaces.scm'; \
 	       echo ',config ,load scheme/rts-packages-64.scm'; \
 	       echo ',open platform';	\
-	       echo ',open cells record-types';	\
+	       echo ',open cells records record-types';	\
 	       echo ',load scheme/alt/low-exception.scm';	\
 	       echo ',load $(linker-files)';			\
 	       echo ',load scheme/alt/init-defpackage.scm'

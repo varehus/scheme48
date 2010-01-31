@@ -281,3 +281,16 @@
 	  (record-type-uid rt)
 	  (record-type-name rt))))
 
+; this fixes up the record-type type of the records in the initial image
+(let* ((rs (find-all (enum stob record)))
+       (size (vector-length rs)))
+  (let loop ((i 0))
+    (if (< i size)
+	(begin
+	  (let ((rt (record-ref (vector-ref rs i) 0)))
+	    (if (not (record-ref rt 0))
+		(begin
+		  (record-set! rt 0 *record-type*)
+		  (set-record-type-discloser! rt
+					      (make-default-record-discloser (record-type-name rt))))))
+	  (loop (+ 1 i))))))

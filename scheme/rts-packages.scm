@@ -27,7 +27,8 @@
 (define-structures ((record-types record-types-interface)
 		    (records-internal records-internal-interface))
   (open scheme-level-1 records low-exceptions
-	primitives)
+	primitives
+	architecture enumerated)
   (files (rts record))
   (optimize auto-integrate))
 

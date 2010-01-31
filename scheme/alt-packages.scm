@@ -41,6 +41,7 @@
 	architecture
 	templates
 	closures
+	records
 	low-exceptions)
   (files (link data)
 	 (link transport)
