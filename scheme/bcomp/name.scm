@@ -89,30 +89,3 @@
 	 (warning 'desyntaxify "invalid datum in quotation" thing)
 	 thing)))
 
-;----------------
-; Qualified names
-; 
-; A qualified name is a generated name that has been translated into a path.
-; For example, if syntax A introduces a reference to procedure B, then the
-; reference to B, as a qualified name, will be #(>> A B).  If B refers to
-; C and is substituted in-line, then the reference to C is #(>> #(>> A B) C).
-; The binding for C can be located by going to the structure which supplies A,
-; finding where it gets B from, and then looking up C there.
-
-; These can't be records because they are included in linked images.
-
-(define (make-qualified transform-name sym uid)
-  (vector '>> transform-name sym uid))
-
-(define (qualified? thing)
-  (and (vector? thing)
-       (= (vector-length thing) 4)
-       (eq? (vector-ref thing 0) '>>)))
-
-(define (qualified-parent-name q) (vector-ref q 1))
-(define (qualified-symbol q) (vector-ref q 2))
-(define (qualified-uid q) (vector-ref q 3))
-
-  
-
-

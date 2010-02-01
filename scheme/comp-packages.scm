@@ -73,7 +73,9 @@
 
 (define-structure nodes nodes-interface
   (open scheme-level-2
-	meta-types names packages packages-internal
+	meta-types 
+	names qualified-names
+	packages packages-internal
 	compiler-envs bindings transforms
 	exceptions define-record-types tables
 	util)
@@ -271,6 +273,17 @@
 	 (bcomp package-undef))
   (optimize auto-integrate))
 
+(define-structure qualified-names qualified-names-interface
+  (open scheme-level-2
+	exceptions
+	locations
+	names transforms
+	packages packages-internal
+	compiler-envs
+	bindings)
+  (files (bcomp qualified))
+  (optimize auto-integrate))
+
 (define-structure scan-package scan-package-interface
   (open scheme-level-2 util
 	packages packages-internal
@@ -367,7 +380,7 @@
 
 (define-structure inline inline-interface
   (open scheme-level-2 util var-utilities
-	meta-types names bindings locations nodes
+	meta-types names qualified-names bindings locations nodes
 	compiler-envs
 	transforms
 	packages

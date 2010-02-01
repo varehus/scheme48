@@ -1091,12 +1091,6 @@
 
 	  make-name-table
 
-	  make-qualified
-	  qualified?
-	  qualified-parent-name
-	  qualified-symbol
-	  qualified-uid
-
           desyntaxify
 	  ))
 
@@ -1140,7 +1134,12 @@
 
 	  same-denotation?
 	  ))
-	  
+
+(define-interface qualified-names-interface
+  (export make-qualified qualified?
+	  qualified-parent-name qualified-symbol qualified-uid
+	  name->qualified qualified->name))
+
 ;----------------
 ; Syntactic interfaces
 
@@ -1205,8 +1204,6 @@
 	  make-similar-node
 	  force-node
 	  schemify
-
-	  name->qualified
 
 	  get-operator
 	  make-operator-table
@@ -1469,8 +1466,7 @@
 
 (define-interface inline-interface
   (export make-inline-transform
-	  inline-transform		;bcomp/for-reify.scm
-	  qualified->name))
+	  inline-transform))		;bcomp/for-reify.scm
 
 (define-interface usages-interface
   (export find-usages

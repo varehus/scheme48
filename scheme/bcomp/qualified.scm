@@ -1,0 +1,104 @@
+; Copyright (c) 1993-2008 by Richard Kelsey and Jonathan Rees. See file COPYING.
+
+; Qualified names
+; 
+; A qualified name is a generated name that has been translated into a path.
+; For example, if syntax A introduces a reference to procedure B, then the
+; reference to B, as a qualified name, will be #(>> A B).  If B refers to
+; C and is substituted in-line, then the reference to C is #(>> #(>> A B) C).
+; The binding for C can be located by going to the structure which supplies A,
+; finding where it gets B from, and then looking up C there.
+
+; These can't be records because they are included in linked images.
+
+(define (make-qualified transform-name sym uid)
+  (vector '>> transform-name sym uid))
+
+(define (qualified? thing)
+  (and (vector? thing)
+       (= (vector-length thing) 4)
+       (eq? (vector-ref thing 0) '>>)))
+
+(define (qualified-parent-name q) (vector-ref q 1))
+(define (qualified-symbol q) (vector-ref q 2))
+(define (qualified-uid q) (vector-ref q 3))
+
+; Convert an alias (generated name) to S-expression form ("qualified name").
+
+(define (name->qualified name env)
+  (cond ((not (generated? name))
+	 name)
+	((let ((d0 (lookup env name))
+	       (d1 (lookup env (generated-name name))))
+	   (and d0 d1 (same-denotation? d0 d1)))
+	 (generated-name name))   ;+++
+	(else
+	 (make-qualified (qualify-parent (generated-parent-name name)
+					 env)
+			 (generated-name name)
+			 (generated-uid name)))))
+
+; As an optimization, we elide intermediate steps in the lookup path
+; when possible.  E.g.
+;     #(>> #(>> #(>> define-record-type define-accessors)
+;              define-accessor)
+;         record-ref)
+; is replaced with
+;     #(>> define-record-type record-ref)
+
+(define (qualify-parent name env)
+  (let recur ((name name) (env env))
+    (if (generated? name)
+	(let ((parent (generated-parent-name name)))
+	  (if (and (environment-stable? env) 
+		   (let ((b1 (generic-lookup env name))
+			 (b2 (generic-lookup env parent)))
+		     (and b1
+			  b2
+			  (or (same-denotation? b1 b2)
+			      (and (binding? b1)
+				   (binding? b2)
+				   (let ((s1 (binding-static b1))
+					 (s2 (binding-static b2)))
+				     (and (transform? s1)
+					  (transform? s2)
+					  (eq? (transform-env s1)
+					       (transform-env s2)))))))))
+	      (recur parent env)	;+++
+	      (make-qualified (recur parent (generated-env name))
+			      (generated-name name)
+			      (generated-uid name))))
+	name)))
+
+; --------------------
+; Convert a qualified name #(>> parent-name symbol) to an alias.
+
+(define (qualified->name qualified rename)
+  (let recur ((name qualified))
+    (if (qualified? name)
+	(let ((parent (recur (qualified-parent-name name))))
+	  (generate-name (qualified-symbol name)
+			 (get-qualified-env (generated-env parent)
+					    (generated-name parent))
+			 parent))
+	(rename name))))
+
+(define (get-qualified-env env parent)
+  (let ((binding (generic-lookup env parent)))
+    (if (binding? binding)
+	(let ((static (binding-static binding)))
+	  (cond ((transform? static)
+		 (transform-env static))
+		((eq? static 'syntax)
+		 (transform-env (contents (binding-place binding))))
+		((structure? static)
+		 static)
+		(else
+		 (assertion-violation 'get-qualified-env "invalid qualified reference"
+				      env parent static))))
+	(assertion-violation 'get-qualified-env "invalid qualified reference"
+			     env parent binding))))
+
+  
+
+

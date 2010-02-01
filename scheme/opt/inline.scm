@@ -203,32 +203,4 @@
 	(node-set! node 'binding binding))
     node))
 
-; --------------------
-; Convert a qualified name #(>> parent-name symbol) to an alias.
-
-(define (qualified->name qualified rename)
-  (let recur ((name qualified))
-    (if (qualified? name)
-	(let ((parent (recur (qualified-parent-name name))))
-	  (generate-name (qualified-symbol name)
-			 (get-qualified-env (generated-env parent)
-					    (generated-name parent))
-			 parent))
-	(rename name))))
-
-(define (get-qualified-env env parent)
-  (let ((binding (generic-lookup env parent)))
-    (if (binding? binding)
-	(let ((static (binding-static binding)))
-	  (cond ((transform? static)
-		 (transform-env static))
-		((eq? static 'syntax)
-		 (transform-env (contents (binding-place binding))))
-		((structure? static)
-		 static)
-		(else
-		 (assertion-violation 'get-qualified-env "invalid qualified reference"
-				      env parent static))))
-	(assertion-violation 'get-qualified-env "invalid qualified reference"
-			     env parent binding))))
 
