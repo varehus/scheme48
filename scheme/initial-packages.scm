@@ -69,7 +69,7 @@
 	  interfaces		;make-simple-interface
 	  packages		;make-simple-package
 	  environments		;with-interaction-environment, etc.
-	  ensures-loaded
+	  load-packages
 	  usual-resumer)
     (files (env start)))
 
@@ -79,7 +79,7 @@
 ; Utility to load packages following dependency links (OPEN and ACCESS)
 ;Cf. (link-initial-system) and Makefile
 
-(define-structure ensures-loaded (export ensure-loaded)
+(define-structure load-packages load-packages-interface
   (open scheme-level-2
 	features		;current-noise-port
 	packages		;package-uid package-clients

@@ -28,7 +28,7 @@
        (append (struct-list scheme
 			    environments
 			    module-system
-			    ensures-loaded
+			    load-packages
 			    packages
 			    packages-internal)
 	       (desirable-structures))))

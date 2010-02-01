@@ -42,7 +42,7 @@
   (open scheme
         packages		;make-simple-package
         reification
-        ensures-loaded
+	load-packages
 	)		; (enum interrupt keyboard)
   (files linker))
 
@@ -67,7 +67,7 @@
 	structure-refs    ;the real one
 	loadc		  ;defines structure-ref, but not the one we want
 	flatloading
-	ensures-loaded
+	load-packages
 	interfaces)
   (access built-in-structures)
   (begin 0))

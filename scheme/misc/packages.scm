@@ -51,7 +51,7 @@
   (open scheme-level-2
 	packages
 	environments
-	ensures-loaded
+	load-packages
 	package-commands-internal
 	exceptions)
   (files require))

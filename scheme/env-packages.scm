@@ -139,7 +139,7 @@
         package-mutation        ; package-system-sentinel
         environments            ; *structure-ref, etc.
 	compiler-envs		; syntactic-tower
-        ensures-loaded          ; ensure-loaded
+        load-packages           ; ensure-loaded
 	debug-messages
 	interfaces
 	ascii

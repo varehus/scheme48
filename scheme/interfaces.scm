@@ -1555,6 +1555,10 @@
   (export with-load-filename
 	  current-load-filename))
 
+(define-interface load-packages-interface
+  (export ensure-loaded
+	  invoke-package))
+
 ; Bindings needed by the form composed by REIFY-STRUCTURES.
 
 (define-interface for-reification-interface

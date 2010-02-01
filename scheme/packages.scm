@@ -366,7 +366,7 @@
   (export ((environments
 	    load-filenames
 	    evaluation
-	    ensures-loaded
+	    load-packages
 	    ;; for-reification is in there, but shouldn't get reified.
 	    )
 	   :structure)

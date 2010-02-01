@@ -8,7 +8,7 @@
 		      platform
 		      environments
 		      module-system
-		      ensures-loaded
+		      load-packages
 		      packages
 		      packages-internal)))  ; package-for-syntax
     (link-reified-system (append (desirable-structures)

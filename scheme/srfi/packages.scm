@@ -122,7 +122,7 @@
 	(subset evaluation			(eval-from-file))
 
 	(subset package-commands-internal	(config-package))
-	ensures-loaded
+	load-packages
 	(subset packages			(note-structure-name!))
 
 	; for defining the command
