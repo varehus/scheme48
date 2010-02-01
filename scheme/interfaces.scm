@@ -1380,7 +1380,6 @@
 	  generic-lookup		;inline.scm
 	  structure-interface		;config.scm
 	  package->environment
-	  link link!
 	  structure?
 	  package-uid			;reifier
 	  make-new-location		;ctop.scm
@@ -1423,7 +1422,6 @@
 
 	  ;; For package mutation
 	  for-each-definition
-	  search-opens-export
 	  set-structure-interface!
 	  structure-clients
 	  for-each-structure-client
@@ -1431,19 +1429,21 @@
 	  package-initialized?
 	  package-undefineds
 	  package-undefined-but-assigneds
-	  package-note-caching!
 	  structure-interface-really
 	  make-new-location
 	  $get-location
 	  set-package-get-location!
 	  initialize-structure!
 	  initialize-package!
-	  location-for-reference
 
 	  package-cached
 	  package-definitions
 	  package-clients
 
+	  ;; For linker
+	  package-macro-opens-table
+	  package-ensure-open-loaded
+	  force-suspension
 	  ))
 
 (define-interface scan-package-interface
@@ -1455,6 +1455,12 @@
 (define-interface optimizer-interface
   (export set-optimizer!
 	  get-optimizer))
+
+(define-interface dynamic-linker-interface
+  (export link link!
+	  location-for-reference
+	  search-opens-export
+	  package-note-caching!))
 
 (define-interface undefined-interface
   (export noting-undefined-variables

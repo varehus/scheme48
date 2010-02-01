@@ -16,6 +16,7 @@
 	names			;name->symbol
 	scan-package		;collect-packages
 	compile-packages	;compile-package
+	dynamic-linker
 	reification
 	closures		;make closure to pass to write-image
 	filenames

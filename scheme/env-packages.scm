@@ -329,6 +329,7 @@
         interfaces
 	bindings
         packages-internal
+	dynamic-linker
         defpackage              ; set-verify-later!
         locations
         disclosers              ; location-info

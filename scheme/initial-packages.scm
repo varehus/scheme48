@@ -27,6 +27,7 @@
 	reading-forms		;read-forms $note-file-package
 	syntactic		;scan-forms expand-form
 	compiler		;compile-forms
+	dynamic-linker
 	closures		;make-closure
 	vm-exposure		;invoke-closure
 	features		;current-noise-port force-output
@@ -85,6 +86,7 @@
 	packages-internal	;package-loaded? set-package-loaded?!
 	scan-package		;collect-packages check-structure
 	compile-packages	;compile-package
+	dynamic-linker
 	closures		;make-closure
 	vm-exposure		;invoke-closure
 	environments		;with-interaction-environment

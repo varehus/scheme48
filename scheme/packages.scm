@@ -334,6 +334,7 @@
 	    debug-data
 	    debug-data-internal
 	    defpackage
+	    dynamic-linker
 	    filenames
 	    flat-environments
 	    frames

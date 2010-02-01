@@ -258,8 +258,7 @@
   (optimize auto-integrate))
 
 (define-structures ((packages packages-interface)
-		    (packages-internal packages-internal-interface)
-		    (undefined undefined-interface))
+		    (packages-internal packages-internal-interface))
   (open scheme-level-2
 	define-record-types tables fluids exceptions cells
 	util features locations weak
@@ -269,9 +268,24 @@
 	compiler-envs
 	templates
 	thingies)
-  (files (bcomp package)
-	 (bcomp package-undef))
+  (files (bcomp package))
   (optimize auto-integrate))
+
+(define-structures ((dynamic-linker dynamic-linker-interface)
+		    (undefined undefined-interface))
+  (open scheme-level-2
+	util
+	fluids
+	exceptions
+	meta-types
+	interfaces
+	names qualified-names bindings
+	packages packages-internal
+	compiler-envs
+	tables
+	locations
+	templates thingies)
+  (files (bcomp package-undef)))
 
 (define-structure qualified-names qualified-names-interface
   (open scheme-level-2
