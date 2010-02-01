@@ -6,11 +6,8 @@
     (for-each (lambda (package)
 		(display #\[ out)
 		(display (package-name package) out)
-		(with-interaction-environment package
-		  (lambda ()
-		    (invoke-closure
-		      (make-closure (compile-package package)
-				    (package-uid package)))))
+		(compile-package package)
+		(invoke-package package)
 		(set-package-loaded?! package #t)
 		(walk-population check-structure
 				 (package-clients package))
@@ -20,3 +17,12 @@
 				(lambda (package)
 				  (not (package-loaded? package)))))))
 
+(define (invoke-package package)
+  (with-interaction-environment 
+   package
+   (lambda ()
+     (invoke-closure
+      (make-closure
+       ;; #t means warn about undefined variables
+       (link (package-invoke-template package) package #t)
+       (package-uid package))))))

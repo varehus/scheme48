@@ -97,12 +97,10 @@
 
 
 (define (expand&compile-form form package)
-  (let* ((env (package->environment package))
-	 (template (compile-forms (map (lambda (form)
-					 (expand-scanned-form form env))
-				       (scan-forms (list form) env))
-				  #f	;filename
-				  (package-uid package))))
+  (let ((template (compile-forms (expand-forms (package->environment package)
+					       (list (cons #f (list form))))
+				 #f	;filename
+				 (package-uid package))))
     (link! template package #t)
     template))
 
@@ -118,7 +116,8 @@
     (map (lambda (package)
 	   (display #\[ out)
 	   (display (package-name package) out)
-	   (let ((template (compile-package package)))
+	   (compile-package package)
+	   (let ((template (link (package-invoke-template package) package #t)))
 	     (display #\] out)
 	     (newline out)
 	     template))

@@ -1398,6 +1398,7 @@
 (define-interface packages-internal-interface
   (export package-loaded?		;env/load-package.scm
 	  set-package-loaded?!		;env/load-package.scm
+	  package-invoke-template set-package-invoke-template! ;env/load-package.scm
 	  package-name
 	  flush-location-names
 	  package-name-table		;debuginfo

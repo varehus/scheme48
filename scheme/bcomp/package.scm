@@ -176,6 +176,7 @@
 		       file-name reader expander clauses 
 		       macro-eval-node ensure-open-loaded default-opens ; tower
 		       macro-opens-table
+		       invoke-template
 		       loaded?)
   package?
   (uid	           package-uid)
@@ -220,7 +221,12 @@
   (clients         package-clients)
   ;; locations used here that were supposed to have been provided by someone else
   ;; name-table name -> place, see binding.scm
-  (cached	   package-cached))
+  (cached	   package-cached)
+
+  ;; template (unlinked) that invokes this package, i.e. runs the
+  ;; run-time part of the package
+  (invoke-template package-invoke-template set-package-invoke-template!)
+  )
 
 (define-record-discloser :package
   (lambda (package)
@@ -263,6 +269,7 @@
 		  (and tower (vector-ref tower 1))
 		  (and tower (vector-ref tower 2))
 		  macro-opens-table
+		  #f			;invoke-template
 		  #f)))			;loaded?
 	(note-package-name! new name)
 	(set-package->environment! new (really-package->environment new tower))

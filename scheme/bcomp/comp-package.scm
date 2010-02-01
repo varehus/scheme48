@@ -4,13 +4,13 @@
 
 (define (compile-package package)
   (check-package-for-duplicates! package)
-  (let ((template (compile-forms ((get-optimizer
-				     (package-optimizer-names package))
-				    (expand-package package)
-				    package)
-				 (package-name package)
-				 (package-uid package))))
-    (link template package #t)))		; #t means warn about undefined variables
+  (set-package-invoke-template! package
+				(compile-forms ((get-optimizer
+						 (package-optimizer-names package))
+						(expand-package package)
+						package)
+					       (package-name package)
+					       (package-uid package))))
 
 ; First we map down the FORMS+FILES, adding the filenames to ENV and
 ; scanning the forms.  Then we walk down the list of scanned forms and
