@@ -60,7 +60,27 @@
 		       (record-type-base parent i))))
     (record-set! rt (+ extension-count *first-extension-slot*) rt)
 
+    (maybe-fix-up-initial-records! rt)
+
     rt))
+
+; poor man's nongenerative records; see comment at the bottom of this file
+(define (maybe-fix-up-initial-records! rt)
+  (cond
+   ((assq (record-type-name rt) *initial-record-alist*)
+    => (lambda (p)
+	 (for-each (lambda (rec)
+		     (record-set! rec 0 rt))
+		   (cdr p))
+	 (let loop ((alist *initial-record-alist*)
+		    (res '()))
+	   (cond
+	    ((null? alist)
+	     (set! *initial-record-alist* res))
+	    ((eq? p (car alist))
+	     (loop (cdr alist) res))
+	    (else
+	     (loop (cdr alist) (cons (car alist) res)))))))))
 
 (define (record-type? obj)
   (and (record? obj)
@@ -281,16 +301,27 @@
 	  (record-type-uid rt)
 	  (record-type-name rt))))
 
-; this fixes up the record-type type of the records in the initial image
+; alist record-type-name -> (list record)
+; see link/transport.scm
+(define *initial-record-alist* '())
+
+; This fixes up the record-type type of the records in the initial image
+; These records have only the name of the record type in place of the record type.
+; `make-record-type' will detect these, and patch up the corresponding records.
+
 (let* ((rs (find-all (enum stob record)))
        (size (vector-length rs)))
   (let loop ((i 0))
     (if (< i size)
-	(begin
-	  (let ((rt (record-ref (vector-ref rs i) 0)))
-	    (if (not (record-ref rt 0))
-		(begin
-		  (record-set! rt 0 *record-type*)
-		  (set-record-type-discloser! rt
-					      (make-default-record-discloser (record-type-name rt))))))
+	(let* ((rec (vector-ref rs i))
+	       (rt (record-ref rec 0)))
+	  (if (symbol? rt)
+	      (cond
+	       ((assq rt *initial-record-alist*)
+		=> (lambda (p)
+		     (set-cdr! p (cons rec (cdr p)))))
+	       (else
+		(set! *initial-record-alist*
+		      (cons (cons rt (list rec))
+			    *initial-record-alist*)))))
 	  (loop (+ 1 i))))))

@@ -89,7 +89,7 @@
 
 (define *locations* #f)  ; Table of already-transported locations
 
-(define *record-type-alist* '()) ; record types are shared
+(define *record-type-alist* '()) ; name -> record type
 
 ; We need to preserve sharing of vectors because `syntax-rules' relies on it.
 (define *vector-alist* #f) ; Table of already-transported vectors
@@ -261,24 +261,17 @@
 	(vector-set! new i (transport (record-ref rec i))))
       descriptor)))
 
+; we just use the name as the record type; rts/record.scm will fix it up for us
 (define (transport-record-type rt)
-  (cond
-   ((assq rt *record-type-alist*) => cdr)
-   (else
-    (let* ((size (record-length rt))
-	   (data (allocate-d-vector (enum stob record) size #f)))
-      (let ((descriptor (car data))
-	    (new (cdr data)))
-	(set! *record-type-alist* (cons (cons rt descriptor) *record-type-alist*))
-	(vector-set! new 0 (transport #f)) ; will fill it in at resumption time, cf. rts/record.scm
-	(do ((i 1 (+ 1 i)))
-	    ((>= i size))
-	  (let ((val (record-ref rt i)))
-	    (vector-set! new i
-			 (transport (if (procedure? val) ; hack, probably discloser
-					#f
-					val)))))
-	descriptor)))))
+  (let ((name (record-type-name rt)))
+    (cond
+     ((assq name *record-type-alist*)
+      => (lambda (p)
+	   (if (not (eq? (cdr p) rt))
+	       (assertion-violation 'transport-record-type "two record types of the same name" (cdr p) rt))))
+     (else
+      (set! *record-type-alist* (cons (cons name rt) *record-type-alist*))))
+    (transport name)))
 
 ;==============================================================================
 ; Writing the heap out to a port.
