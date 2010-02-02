@@ -29,7 +29,12 @@
           ((closure? thing)
            (transport-closure thing))
           ((code-vector? thing)
-           (allocate-b-vector thing code-vector-length))
+	   (cond
+	    ((assq thing *code-vector-alist*) => cdr)
+	    (else
+	     (let ((desc (allocate-b-vector thing code-vector-length)))
+	       (set! *code-vector-alist* (cons (cons thing desc) *code-vector-alist*))
+	       desc))))
           ((location? thing)
            (let ((address (table-ref *locations* thing)))
              (cond (address address)
@@ -94,12 +99,16 @@
 ; We need to preserve sharing of vectors because `syntax-rules' relies on it.
 (define *vector-alist* #f) ; Table of already-transported vectors
 
+; We'll have lots of sharing of those.
+(define *code-vector-alist* #f) ; Table of already-transported code vectors
+
 (define (initialize-memory)
   (set! *hp*      0)
   (set! *heap*    '())
   (set! *symbols* (make-table))
   (set! *locations* (make-table location-id))
   (set! *vector-alist* '())
+  (set! *code-vector-alist* '())
   (set! *record-type-alist* '()))
 
 ; Allocate a new stored object in the heap.  DATA is whatever data is
