@@ -24,7 +24,7 @@
 	 (least 1000000)
 	 (greatest -1000000)
 	 (locs (make-table))
-	 (loser (reify-structures-1 some
+	 (loser (reify-structures-1 (sort-structure-alist some)
 				    (lambda (loc)
 				      (let ((id (location-id loc)))
 					(if (not (table-ref locs id))
@@ -46,6 +46,35 @@
 	      v)
 	    least)))
 
+; sort structure alist topologically
+(define (sort-structure-alist alist)
+  (let ((rev-alist (map (lambda (p) (cons (cdr p) (car p))) alist))
+	(seen '())
+	(sorted '()))
+
+    (define (visit struct)
+      (let* ((p
+	      (or (assq struct rev-alist)
+		  (cons struct #f)))
+	     (struct (car p)))
+	(if (not (memq struct seen))
+	    (let ((package (structure-package struct)))
+	      (set! seen (cons struct seen))
+	      (for-each visit (package-opens package))
+	      (for-each visit (package-accesses package))
+	      ;; In principle, we should include opens at higher
+	      ;; phases, but there's typically only the link-time
+	      ;; bogus package there, which we can't reify anyway.
+	      ;; For other `for-syntax' clauses, we fail in other
+	      ;; ways, anyway.
+	      (set! sorted (cons (flip p) sorted))))))
+
+    (define (flip p)
+      (cons (cdr p) (car p)))
+
+    (for-each visit (map car rev-alist))
+
+    (reverse sorted)))
 
 ; This is pretty gross.  We really want some kind of object dumper
 ; instead.
@@ -144,6 +173,7 @@
 		    ,(reify-object (cdr thing)))))
 	((symbol? thing)
 	 `',thing)
+	((boolean? thing) thing)
 	((transform? thing)
 	 (process-transform thing))
 	((operator? thing)
@@ -162,6 +192,7 @@
 			    ;; Each binding is a pair (name . loc)
 			    ',(list->vector (map car bindings)) ;names
 			    ',(list->vector (map cdr bindings)) ;location ids
+			    (list ,@(map reify-object (package-opens thing)))
 			    get-location
 			    ,(package-uid thing))))
 		      (lambda ()
@@ -234,7 +265,11 @@
 	(let ((binding (package-lookup package name)))
 	  (table-set! (package-info-table info) name #t)
 	  (if (binding? binding)
-	      (begin (really-process-one-binding name info binding p-form)
+	      (begin (really-process-one-binding name info binding 
+						 ;; Only include a package-define! if the binding
+						 ;; is really sitting in this package.
+						 (and (table-ref (package-definitions package) name)
+						      p-form))
 		     #t)
 	      #f)))))
 
@@ -259,7 +294,7 @@
        info
        (cons (cons name loc)
 	     (package-info-bindings info)))
-      (if static
+      (if (and p-form static)
 	  (add-package-define! p-form name (reify-object static))))))
 
 (define (add-package-define! p-form name s-form)

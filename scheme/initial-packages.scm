@@ -64,6 +64,7 @@
 
   (define-structure initial-system (export start)
     (open scheme
+	  util
 	  evaluation
 	  command
 	  interfaces		;make-simple-interface

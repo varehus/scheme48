@@ -19,6 +19,7 @@
 
 ; The structs argument is an a-list of (name . structure), as computed
 ; by the expression returned by reify-structures.
+; The name may be #f for a structure where no binding should happen.
 
 (define (make-built-in-structures structs)
   (let* ((p (make-simple-package '() #f #f 'built-in-structures))
@@ -26,12 +27,13 @@
 		  (lambda ()
 		    (make-simple-interface
 		       #f			;name
-		       (cons 'built-in-structures (map car structs))))
+		       (cons 'built-in-structures (filter values (map car structs)))))
 		  'built-in-structures)))
     (for-each (lambda (name+struct)
-		(environment-define! p
-				     (car name+struct)
-				     (cdr name+struct)))
+		(if (car name+struct)
+		    (environment-define! p
+					 (car name+struct)
+					 (cdr name+struct))))
 	      structs)
     (environment-define! p 'built-in-structures s)
     s))
