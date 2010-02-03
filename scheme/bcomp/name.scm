@@ -28,7 +28,7 @@
 
 (define-record-discloser :generated
   (lambda (name)
-    (list 'generated (generated-name name) (generated-uid name))))
+    (list 'generated (generated-name name) (generated-uid name) (generated-env name))))
 
 (define (generate-name name env parent-name)    ;for opt/inline.scm
   (make-generated name (cons #f #f) env parent-name))

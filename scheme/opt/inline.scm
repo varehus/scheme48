@@ -148,14 +148,8 @@
 (define (make-substitution rename formals args)
   (let ((subs (map cons formals args)))
     (lambda (name)
-      (let ((probe (assq name subs)))
-	(cond (probe
-	       (cdr probe))
-	      ((generated? name)
-	       (note 'make-substitution "this shouldn't happen" name)
-	       name)			;TEMPORARY KLUDGE.
-	      (else
-	       (rename name)))))))
+      (cond ((assq name subs) => cdr)
+	    (else (rename name))))))
 
 ; Turn an s-expression back into a node.
 ; ST is an S-expression as returned by MAKE-SUBSTITUTION-TEMPLATE.
@@ -175,7 +169,7 @@
 	     ((quote)
 	      (make-node (get-operator 'quote) st))
 	     ((package-name)
-	      (let ((node (make-node operator/name (cadr st))))
+	      (let ((node (make-node operator/name (rename (cadr st)))))
 		(node-set! node 'binding (caddr st))
 		node))
 	     ((call)
