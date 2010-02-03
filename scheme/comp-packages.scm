@@ -45,19 +45,7 @@
   (files (bcomp name-phase-table))
   (optimize auto-integrate))
 
-; A thingie (placecard?) is used to hold a spot for a location that is to be
-; found later.  The compiler sticks them in templates and the module system
-; later replaces them with locations.
-;
-; We can't use (BEGIN ...) for this trivial package because it is loaded
-; by flatload, which can't handle them.
-
-(define-structure thingies (export make-thingie
-				   thingie?
-				   thingie-binding
-				   thingie-name
-				   thingie-assigned?
-				   set-thingie-assigned?!)
+(define-structure thingies thingies-interface
   (open scheme-level-2 define-record-types)
   (optimize auto-integrate)
   (files (bcomp thingie)))
@@ -263,11 +251,11 @@
 	define-record-types tables fluids exceptions cells
 	util features locations weak
         meta-types interfaces
-	names bindings
+	names
+	bindings
 	name+phase-tables
 	compiler-envs
-	templates
-	thingies)
+	templates)
   (files (bcomp package))
   (optimize auto-integrate))
 

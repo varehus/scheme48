@@ -1138,7 +1138,20 @@
 (define-interface qualified-names-interface
   (export make-qualified qualified?
 	  qualified-parent-name qualified-symbol qualified-uid
-	  name->qualified qualified->name))
+	  name->qualified qualified->name
+	  get-qualified-env))
+
+(define-interface thingies-interface
+  (export make-thingie
+	  thingie?
+	  thingie-binding
+	  thingie-name
+	  thingie-assigned?
+	  set-thingie-assigned?!
+	  make-placecard placecard?
+	  placecard-type-sexp
+	  placecard-qualified-name
+	  placecard-assigned?))
 
 ;----------------
 ; Syntactic interfaces
@@ -1460,7 +1473,8 @@
   (export link link!
 	  location-for-reference
 	  search-opens-export
-	  package-note-caching!))
+	  package-note-caching!
+	  freeze-template!))
 
 (define-interface undefined-interface
   (export noting-undefined-variables

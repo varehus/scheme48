@@ -58,7 +58,8 @@
       `(begin (define-enumeration op
 		,(map car data))
 	      (define opcode-arg-specs
-		'#(,@(map cdr data)))))))
+		'#(,@(map cdr data))))))
+  (define begin define-enumeration quote))
 
 ; Instructions marked *EXP* are experimental and are not normally used by
 ; byte-code compiler.

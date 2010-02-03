@@ -10,18 +10,12 @@
       (really-link! template env)))
 
 (define (really-link! template env)  
-  (do ((i 0 (+ i 1)))
-      ((= i (template-length template)))
-    (let ((x (template-ref template i)))
-      (cond ((thingie? x)
-	     (template-set! template
-			    i
-			    (get-location (thingie-binding x)
-					  env
-					  (thingie-name x)
-					  (thingie-assigned? x))))
-	    ((template? x)
-	     (really-link! x env))))))
+  (let recur ((template template))
+    (do ((size (template-length template))
+	 (i 0 (+ i 1)))
+	((= i size) template)
+      (template-set! template i
+		     (link-one (template-ref template i) env recur)))))
 
 ; The same thing, but persistent.
 
@@ -32,21 +26,29 @@
 				    (really-link template package)))
       (really-link template package)))
 
-(define (really-link template package)  
-  (do ((new (make-template (template-length template) 0))
-       (size (template-length template))
-       (i 0 (+ i 1)))
-      ((= i size) new)
-    (let ((x (template-ref template i)))
+(define (really-link template env)  
+  (let recur ((template template))
+    (do ((new (make-template (template-length template) 0))
+	 (size (template-length template))
+	 (i 0 (+ i 1)))
+	((= i size) new)
       (template-set! new i
-		     (cond ((thingie? x)
-			    (get-location (thingie-binding x)
-					  package
-					  (thingie-name x)
-					  (thingie-assigned? x)))
-			   ((template? x)
-			    (really-link x package))
-			   (else x))))))
+		     (link-one (template-ref template i) env recur)))))
+
+(define (link-one x env recur)
+  (cond ((thingie? x)
+	 (get-location (thingie-binding x)
+		       env
+		       (thingie-name x)
+		       (thingie-assigned? x)))
+	((placecard? x)
+	 (compute-location env
+			   (placecard-qualified-name x)
+			   (sexp->type (placecard-type-sexp x) #t)
+			   (placecard-assigned? x))) 
+	((template? x)
+	 (recur x))
+	(else x)))
 
 ; GET-LOCATION returns a location to be stored away in a template.  If
 ; ASSGINED? (which is #t if the variable is SET!) matches the type of
@@ -60,25 +62,80 @@
 (define (get-location binding env name assigned?)
   (cond
    ((binding? binding)
-    (let ((place (binding-place binding))
-	  (type (binding-type binding)))
+    (note-location! env name (binding-place binding) (binding-type binding) assigned?))
+   (assigned?
+    (get-location-for-undefined env name location-for-assignment))
+   (else
+    (get-location-for-undefined env name location-for-reference))))
+
+(define (compute-location env qualified type assigned?)
+  (let ((name (qualified->name qualified
+			       (lambda (name) (generate-name name env #f)))))
+    (cond
+     ((really-compute-location env name)
+      => (lambda (place) 
+	   (note-location! env name place type assigned?)))
+     (assigned?
+      (warning 'get-location "undefined and assigned" env qualified name)
+      (get-location-for-undefined env name location-for-assignment))
+     (else
+      (warning 'get-location "undefined" env qualified name)
+      (get-location-for-undefined env name location-for-reference)))))
+
+(define (really-compute-location env name)
+  (let recur ((env env)
+	      (name name)
+	      (phase #f))
+    (let ((package (env->package env))
+	  (phase (or phase
+		     (env-phase env))))
       (cond
-       ((variable-type? type)
-	(note-caching! env name place)
-	place)
-       (assigned?
-	(get-location-for-unassignable env name))
-       ((value-type? type)
-	(note-caching! env name place)
-	place)
+       ((and (zero? phase)
+	     (table-ref (package-definitions package) name)) => binding-place)
+       ((generated? name)
+	(recur (generated-env name)
+	       (generated-name name)
+	       #f))
        (else
-	(warning 'get-location "invalid variable reference" name env)
-	(note-caching! env name place)
-	place))))
-    (assigned?
-     (get-location-for-undefined env name location-for-assignment))
-    (else
-     (get-location-for-undefined env name location-for-reference))))
+	(receive (struct struct-phase base-name type)
+	    (package-lookup-in-opens package name phase)
+	  (and struct
+	       (recur (structure-package struct) base-name struct-phase))))))))
+
+(define (note-location! env name place type assigned?)
+  (cond
+   ((variable-type? type)
+    (note-caching! env name place)
+    place)
+   (assigned?
+    (get-location-for-unassignable env name))
+   ((value-type? type)
+    (note-caching! env name place)
+    place)
+   (else
+    (warning 'note-location! "invalid variable reference" name env)
+    (note-caching! env name place)
+    place)))
+
+; Freeze the thingies for transportation by the static linker
+
+(define (freeze-template! template env)
+  (let recur ((template template))
+    (do ((size (template-length template))
+	 (i 0 (+ i 1)))
+	((= i size) template)
+      (let ((x (template-ref template i)))
+	(cond
+	 ((thingie? x)
+	  (template-set! template i (thingie->placecard x env)))
+	 ((template? x)
+	  (recur x)))))))
+
+; essentially the inverse to compute-location
+(define (thingie->placecard thingie env)
+  (make-placecard (type->sexp (binding-type (thingie-binding thingie)) #t)
+		  (name->qualified (thingie-name thingie) env)
+		  (thingie-assigned? thingie)))
 
 ; Packages have three tables used by env/pedit.scm:
 ;   undefineds

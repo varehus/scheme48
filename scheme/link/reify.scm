@@ -178,23 +178,34 @@
 	 (process-transform thing))
 	((operator? thing)
 	 `(operator ',(operator-name thing)
-		    ',(type->sexp (operator-type thing) #t)))
+		    ',(operator-type->sexp (operator-type thing))))
 	((primop? thing)
 	 `(primop ',(primop-name thing)))
 	;; ((interface? thing) ...)
 	(else (assertion-violation 'reify-object "don't know how to reify this" thing))))
 
+(define (operator-type->sexp t)
+  (case t
+   ((internal leaf #f) t)
+   (else (type->sexp t #t))))
+
 (define (reify-package thing)
   (process-one-object thing
 		      (lambda ()
-			(let ((bindings (package-info-bindings (package-info thing))))
+			(let ((invoke-template (package-invoke-template thing))
+			      (bindings (package-info-bindings (package-info thing))))
+			  (freeze-template! invoke-template thing)
 			  `(package
 			    ;; Each binding is a pair (name . loc)
 			    ',(list->vector (map car bindings)) ;names
 			    ',(list->vector (map cdr bindings)) ;location ids
 			    (list ,@(map reify-object (package-opens thing)))
 			    get-location
-			    ,(package-uid thing))))
+			    ,(package-uid thing)
+			    ;; We put it in a list, otherwise it'll sit directly in a 
+			    ;; template at top level, where the linker couldn't distinguish
+			    ;; it from a regular sub-template.
+			    ,(strange-quotation (list invoke-template)))))
 		      (lambda ()
 			(table-set! *package-table*
 				    thing
@@ -227,12 +238,13 @@
 
 (define (process-exports struct p-form)
   (let* ((package (structure-package struct))
-	 (info (package-info package)))
-    (for-each-export (lambda (name phase want-type binding) ; #### phase
-		       (if (not (process-one-binding name package info p-form))
-			   (warning 'process-exports "undefined export" name package)))
-		     struct)))
-
+	 (info (package-info package))
+	 (process-name
+	  (lambda (name . _)
+	    (if (not (process-one-binding name package info p-form))
+		(warning 'process-exports "undefined export" name package)))))
+    (for-each-definition process-name package)
+    (for-each-export process-name struct)))
 
 ; Packages...
 
@@ -334,7 +346,6 @@
 					name)
 			       '())))))
 	   (lambda () #f))))))
-
 
 (define (interface-expression struct)
   (let ((names '())

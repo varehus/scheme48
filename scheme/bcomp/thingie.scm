@@ -3,9 +3,6 @@
 ; A thingie (placecard?) is used to hold a spot for a location that is to be
 ; found later.  The compiler sticks them in templates and the module system
 ; later replaces them with locations.
-;
-; We can't use (BEGIN ...) for this trivial package because it is loaded
-; by flatload, which can't handle them.
 
 (define-record-type thingie :thingie
   (make-thingie binding name assigned?)
@@ -14,3 +11,10 @@
   (name thingie-name)
   (assigned? thingie-assigned? set-thingie-assigned?!))
 
+; Thingie variant amenable to transportation
+(define-record-type placecard :placecard
+  (make-placecard type-sexp qualified-name assigned?)
+  placecard?
+  (type-sexp placecard-type-sexp) ; preserve sharing
+  (qualified-name placecard-qualified-name) ; ditto
+  (assigned? placecard-assigned?))

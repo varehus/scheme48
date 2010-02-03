@@ -4,7 +4,11 @@
 ; Cf. link/reify.scm.
 
 (define (operator name type-exp)
-  (get-operator name (sexp->type type-exp #t)))
+  (let ((type
+	 (case type-exp
+	   ((internal leaf #f) type-exp)
+	   (else (sexp->type type-exp #t)))))
+    (get-operator name type)))
 
 (define (primop name)
   (get-primop name))
@@ -17,7 +21,7 @@
 			      (vector->list phases)
 			      (vector->list types))))
 
-(define (package names locs opens get-location uid)
+(define (package names locs opens get-location uid invoke-template-in-a-list)
   (let ((end (vector-length names))
 	(p (make-package (list (lambda () opens)) list ;(lambda () '())
 			 #f #f "" '()
@@ -33,6 +37,7 @@
 			     usual-variable-type
 			     (get-location (vector-ref locs i))
 			     #f))))
+    (set-package-invoke-template! p (car invoke-template-in-a-list)) ; see comment in reify.scm
     (make-table-immutable! (package-definitions p))
     p))
 

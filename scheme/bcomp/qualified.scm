@@ -28,8 +28,8 @@
 (define (name->qualified name env)
   (cond ((not (generated? name))
 	 name)
-	((let ((d0 (lookup env name))
-	       (d1 (lookup env (generated-name name))))
+	((let ((d0 (generic-lookup env name))
+	       (d1 (generic-lookup env (generated-name name))))
 	   (and d0 d1 (same-denotation? d0 d1)))
 	 (generated-name name))   ;+++
 	(else
