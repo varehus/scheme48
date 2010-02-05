@@ -8,6 +8,7 @@
     (link-reified-system structures-to-open
 			 'revised^5
 			 `(start ',(map car structures-to-open))
+			 '()
 			 initial-system
 			 for-reification
 			 ;; Extra stuff (from more-packages.scm)

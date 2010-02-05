@@ -19,12 +19,15 @@
 
 (define *least* #f)
 
-(define (reify-structures some)
+; `default-opens' is a list of (pair phase (list structure))
+
+(define (reify-structures some default-opens)
   (let* ((count 0)
 	 (least 1000000)
 	 (greatest -1000000)
 	 (locs (make-table))
 	 (loser (reify-structures-1 (sort-structure-alist some)
+				    default-opens
 				    (lambda (loc)
 				      (let ((id (location-id loc)))
 					(if (not (table-ref locs id))
@@ -94,7 +97,7 @@
 ; to the labels at startup time to re-obtain the corresponding
 ; locations.
 
-(define (reify-structures-1 alist deal-with-location)
+(define (reify-structures-1 alist default-opens deal-with-location)
   (flush-state)
   (set! *deal-with-location* deal-with-location)
 
@@ -108,6 +111,27 @@
 	       ;; silly code to avoid oversize template
 	       (begin ,@(map (lambda (exprs) `(let ((foo (lambda (x) ,@exprs))) (foo 'foo)))
 			     (split-into-sublists init-exprs 100)))
+	       ,@(if (pair? default-opens)
+		     (let ((names (map (lambda (phase+structs)
+					 (string->symbol (string-append "phase-"
+									(number->string (car phase+structs)))))
+				       default-opens))) 
+		       `((let (,@(map (lambda (phase+structs name)
+					`(,name
+					  ;; make sure the-objects can get GC'ed
+					  (let ((structs (list ,@(map reify-object (cdr phase+structs)))))
+					    (lambda () structs))))
+				      default-opens names))
+			   ,@(apply 
+			      append
+			      (map (lambda (package)
+				     (map (lambda (phase+structs opens-name)
+					    `(package-add-opens! ,(reify-package package)
+								 ,(car phase+structs)
+								 ,opens-name))
+					  default-opens names))
+				   (collect-packages (map cdr alist) (lambda (p) #t)))))))
+		     '())
 	       (let ((structs ,result-form))
 		 (set! the-objects #f)	;SO IT CAN BE GC'D
 		 (set! get-location #f)

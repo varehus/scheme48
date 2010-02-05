@@ -350,9 +350,14 @@
 
 (define (package-add-opens! p phase thunk)
   (let* ((sus 
-	  (if (zero? phase)
-	      (package-opens-suspension p)
-	      (table-ref (package-macro-opens-table p) phase)))
+	  (cond
+	   ((zero? phase)
+	    (package-opens-suspension p))
+	   ((table-ref (package-macro-opens-table p) phase))
+	   (else
+	    (let ((sus (make-suspension (lambda () '()))))
+	      (table-set! (package-macro-opens-table p) phase sus)
+	      sus))))
 	 (previous-thunk (suspension-thunk sus)))
     (set-suspension-thunk! sus 
 			   (lambda ()

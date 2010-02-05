@@ -13,13 +13,15 @@
 ; resumer-exp should evaluate to a procedure
 ;   (lambda (structs-thunk) ... (lambda (arg i-port i-port-encoding o-port o-port-encoding ...) ...))
 
-(define (link-reified-system some filename make-resumer-exp . structs)
+; `default-opens' is a list of (pair phase (list structure))
+
+(define (link-reified-system some filename make-resumer-exp default-opens . structs)
   (link-system (append structs (map cdr some))
 	       (lambda ()
 		 `(,make-resumer-exp
 		   (lambda ()
 		     ,(call-with-values
-			  (lambda () (reify-structures some))
+			  (lambda () (reify-structures some default-opens))
 			(lambda (exp locs least-uid)
 			  `(,exp (lambda (i)
 				   (vector-ref ,(strange-quotation locs)
@@ -39,12 +41,12 @@
 ;   (lambda (locs) ... (lambda (arg i-port i-port-encoding o-port o-port-encoding ...) ...))
 
 (define (link-semireified-system some filename
-				 make-resumer-exp . structs)
+				 make-resumer-exp default-opens . structs)
   (let ((loser #f))
     (link-system (append structs (map cdr some))
 		 (lambda ()
 		   (call-with-values (lambda ()
-				       (reify-structures some))
+				       (reify-structures some default-opens))
 		     (lambda (exp locs least)
 		       (set! loser exp)
 		       `(,make-resumer-exp ,(strange-quotation locs)
@@ -64,7 +66,8 @@
 
 
 ; (link-system structs make-resumer filename)
-;    structs is a list of structures to be compiled,
+;    structs is a list of structures to be compiled (which should
+;    include packages-internal, if there are default-opens),
 ;    make-resumer is a thunk which should return an expression, to be
 ;      evaluated in a package that opens the given structures, that
 ;      evaluates to the procedure to be called after all

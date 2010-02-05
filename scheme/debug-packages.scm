@@ -86,6 +86,7 @@
 			     (cons 'command mini-command))
 		       '(scheme/debug mini)
 		       'start
+		       '()
 		       mini-system mini-for-reification))
 
 
@@ -134,6 +135,7 @@
 	(link-reified-system structs
 			     '(scheme/debug medium)
 			     `(start ',(map car structs))
+			     '()
 			     medium-system for-reification)))))
 
 ;;; load this into a Scheme implementation you trust, call TEST-ALL
