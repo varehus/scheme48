@@ -217,8 +217,10 @@
   (process-one-object thing
 		      (lambda ()
 			(let ((invoke-template (package-invoke-template thing))
+			      (visit-template (package-visit-template thing))
 			      (bindings (package-info-bindings (package-info thing))))
 			  (freeze-template! invoke-template thing)
+			  (freeze-template! visit-template thing)
 			  `(package
 			    ;; Each binding is a pair (name . loc)
 			    ',(list->vector (map car bindings)) ;names
@@ -229,7 +231,8 @@
 			    ;; We put it in a list, otherwise it'll sit directly in a 
 			    ;; template at top level, where the linker couldn't distinguish
 			    ;; it from a regular sub-template.
-			    ,(strange-quotation (list invoke-template)))))
+			    ,(strange-quotation (list invoke-template))
+			    ,(strange-quotation (list visit-template)))))
 		      (lambda ()
 			(table-set! *package-table*
 				    thing

@@ -186,6 +186,7 @@
 	nodes var-utilities
 	primops
 	segments
+	(subset templates (template?))
 	debug-data-internal	; keep-source-code?
 	flat-environments
 	frames
@@ -251,7 +252,7 @@
 	define-record-types tables fluids exceptions cells
 	util features locations weak
         meta-types interfaces
-	names
+	names transforms
 	bindings
 	name+phase-tables
 	compiler-envs

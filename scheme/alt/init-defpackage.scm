@@ -4,12 +4,14 @@
 ; This file should be loaded into the bootstrap linker before any use
 ; of DEFINE-STRUCTURE.  Compare with env/init-defpackage.scm.
 
-(define (evaluate-transformer node env)
-  (evaluate-node node
-		 global-ref global-set!
-		 (lambda (closure)
-		   (lambda args (apply-eval-closure closure args)))
-		 (lambda (proc args) (apply proc args))))
+(define (compile-transformer name node env)
+  (values #f
+	  (lambda ()
+	    (evaluate-node node
+			   global-ref global-set!
+			   (lambda (closure)
+			     (lambda args (apply-eval-closure closure args)))
+			   (lambda (proc args) (apply proc args))))))
 
 (define (global-ref name)
   (contents (name-location name)))
@@ -218,6 +220,11 @@
     (vector? . ,vector?)
     (zero? . ,zero?)
 
+    ;; kludge; needed by defpackage structure
+    (display . ,display)
+    (write . ,write)
+    (newline . ,newline)
+
     ;; More goodies needed for transformers:
     (make-explicit-renaming-transformer/4 . ,make-explicit-renaming-transformer/4)
     (apply-rules . ,apply-rules)
@@ -229,8 +236,8 @@
 	(warn "a FOR-SYNTAX clause appears in a package being linked by the cross-linker"
 	      for-syntax-alist))
     (if (not for-syntax-alist)
-	(vector evaluate-transformer values '())
-	(vector evaluate-transformer
+	(vector compile-transformer values '())
+	(vector compile-transformer
 		values ; our for-expansion structure doesn't need loading
 		(list 
 		 (cons 1

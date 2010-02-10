@@ -14,14 +14,14 @@
     (lambda (for-syntax-alist id)
       (cond
        ((not for-syntax-alist) 
-	(vector (*structure-ref evaluation 'eval-node)
+	(vector (*structure-ref evaluation 'compile-syntax-node)
 		(*structure-ref load-packages 'ensure-loaded)		  
 		#f))
        ((null? for-syntax-alist)
 	  ;; (make-syntactic-tower eval-node ensure-loaded (list scheme) id)
 	(package-syntactic-tower package))
        (else
-	(vector (*structure-ref evaluation 'eval-node)
+	(vector (*structure-ref evaluation 'compile-syntax-node)
 		(*structure-ref load-packages 'ensure-loaded)		  
 		(map (lambda (p)
 		       (cons (car p)

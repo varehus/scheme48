@@ -69,17 +69,22 @@
     (get-location-for-undefined env name location-for-reference))))
 
 (define (compute-location env qualified type assigned?)
-  (let ((name (qualified->name qualified
-			       (lambda (name) (generate-name name env #f)))))
+  (let* ((env (if (syntax-type? type)
+		  ;; The toplevel syntax templates are at phase 1, but create
+		  ;; bindings at phase 0; hence we must shift down.
+		  (env->package env)
+		  env))
+	 (name (qualified->name qualified
+				(lambda (name) (generate-name name env #f)))))
     (cond
      ((really-compute-location env name)
       => (lambda (place) 
 	   (note-location! env name place type assigned?)))
      (assigned?
-      (warning 'get-location "undefined and assigned" env qualified name)
+      (warning 'compute-location "undefined and assigned" env qualified name)
       (get-location-for-undefined env name location-for-assignment))
      (else
-      (warning 'get-location "undefined" env qualified name)
+      (warning 'compute-location "undefined" env qualified name)
       (get-location-for-undefined env name location-for-reference)))))
 
 (define (really-compute-location env name)
@@ -110,6 +115,9 @@
    (assigned?
     (get-location-for-unassignable env name))
    ((value-type? type)
+    (note-caching! env name place)
+    place)
+   ((syntax-type? type)
     (note-caching! env name place)
     place)
    (else

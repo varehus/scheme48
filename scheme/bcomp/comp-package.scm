@@ -1,16 +1,18 @@
 ; Copyright (c) 1993-2008 by Richard Kelsey and Jonathan Rees. See file COPYING.
 
-; package -> template
-
 (define (compile-package package)
   (check-package-for-duplicates! package)
-  (set-package-invoke-template! package
-				(compile-forms ((get-optimizer
-						 (package-optimizer-names package))
-						(expand-package package)
-						package)
-					       (package-name package)
-					       (package-uid package))))
+  (receive (expanded for-syntax) (expand-package package)
+    (let ((name (package-name package))
+	  (uid (package-uid package)))
+      (set-package-invoke-template! package
+				    (compile-forms ((get-optimizer
+						     (package-optimizer-names package))
+						    expanded
+						    package)
+						   name uid))
+      (set-package-visit-template! package
+				   (compile-syntax-forms for-syntax name uid)))))
 
 ; First we map down the FORMS+FILES, adding the filenames to ENV and
 ; scanning the forms.  Then we walk down the list of scanned forms and

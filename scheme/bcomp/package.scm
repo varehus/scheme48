@@ -174,9 +174,10 @@
 		       unstable?
 		       integrate?
 		       file-name reader expander clauses 
-		       macro-eval-node ensure-open-loaded default-opens ; tower
+		       macro-compile-syntax-node ensure-open-loaded default-opens ; tower
 		       macro-opens-table
 		       invoke-template
+		       visit-template
 		       loaded?)
   package?
   (uid	           package-uid)
@@ -195,10 +196,10 @@
   ;; may be #f
   (expander        package-expander set-package-expander!)
   ;; #0 of tower
-  (macro-eval-node package-macro-eval-node)
+  (macro-compile-syntax-node package-macro-compile-syntax-node)
   ;; #1 of tower
   ;; procedure that loads a structure
-  (ensure-open-loaded package-ensure-open-loaded)
+  (ensure-open-loaded package-ensure-open-loaded set-package-ensure-open-loaded!)
   ;; #2 of tower
   (default-opens package-default-opens)
   ;; phase -> :suspension, created from default opens
@@ -226,6 +227,8 @@
   ;; template (unlinked) that invokes this package, i.e. runs the
   ;; run-time part of the package
   (invoke-template package-invoke-template set-package-invoke-template!)
+  ;; ditto for the expand-time part of the package
+  (visit-template package-visit-template set-package-visit-template!)
   )
 
 (define-record-discloser :package
@@ -270,6 +273,7 @@
 		  (and tower (vector-ref tower 2))
 		  macro-opens-table
 		  #f			;invoke-template
+		  #f			;visit-template
 		  #f)))			;loaded?
 	(note-package-name! new name)
 	(set-package->environment! new (really-package->environment new tower))
@@ -449,8 +453,24 @@
   (initialize-package-if-necessary! package)
   (let ((probe (table-ref (package-definitions package) name)))
     (if probe
-	(maybe-fix-place! probe)
+	(begin
+	  (maybe-fix-place! probe)
+	  (maybe-fix-transform! package name probe)
+	  probe)
 	#f)))
+
+; kludge: (re-)visiting a package doesn't create transforms, only the
+; transformation procedures; fix that up
+(define (maybe-fix-transform! package name binding)
+  (if (and (eq? (binding-static binding) 'syntax)
+	   (not (transform? (contents (binding-place binding)))))
+      (let ((loc (binding-place binding)))
+	(set-contents! loc
+		       (make-transform/macro (contents loc)
+					     package
+					     syntax-type
+					     #f
+					     name)))))
 
 (define (package-define! package name type place static)
   (let ((probe (table-ref (package-definitions package) name)))
@@ -642,7 +662,7 @@
 ; Utilities for phases
 
 (define (package-syntactic-tower package)
-  (vector (package-macro-eval-node package)
+  (vector (package-macro-compile-syntax-node package)
 	  (package-ensure-open-loaded package)
 	  (package-default-opens package)))
 

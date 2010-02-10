@@ -18,11 +18,19 @@
 				  (not (package-loaded? package)))))))
 
 (define (invoke-package package)
+  (invoke-package-template package package (package-invoke-template package)))
+
+(define (visit-package package)
+  (invoke-package-template package 
+			   (comp-env-next-phase (package->environment package))
+			   (package-visit-template package)))
+
+(define (invoke-package-template package env template)
   (with-interaction-environment 
    package
    (lambda ()
      (invoke-closure
       (make-closure
        ;; #t means warn about undefined variables
-       (link (package-invoke-template package) package #t)
+       (link template env #t)
        (package-uid package))))))

@@ -148,7 +148,7 @@
 	util			; every
 	os-strings
         fluids
-	(subset evaluation (eval-node)))
+	(subset evaluation (compile-syntax-node)))
   (files (env pacman)
 	 (env reflective-tower) ; for backwards compatibility with PreScheme compiler
 	 ))

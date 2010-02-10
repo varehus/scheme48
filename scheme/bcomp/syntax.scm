@@ -3,26 +3,36 @@
 ; Macro expansion.
 
 ; forms+files is a list of pairs; the car is a filename or #f, the cdr a list of forms
-; returns a list each element of which is a node or a promise of a node
+; returns:
+; - a list each element of which is a node or a promise of a node
+; - a list each element of which is a pair consisting of the name of a
+;   syntax definition, and the compiled template of the right-hand side
 (define (expand-forms env forms+files)
   (let ((scanned+envs
 	 (map (lambda (forms+file)
 		(let ((filename (car forms+file))
 		      (forms (cdr forms+file)))
 		  (let ((env (bind-source-file-name filename env)))
-		    (cons env
-			  (scan-forms forms env)))))
+		    (receive (expanded expanded-for-syntax) (really-scan-forms forms env)
+		      (list env
+			    expanded
+			    expanded-for-syntax)))))
 	      forms+files)))
-    (reverse 
-     (fold (lambda (scanned+env expanded)
-	     (let ((env (car scanned+env)))
-	       (fold (lambda (form expanded)
-		       (cons (delay (expand-scanned-form form env))
-			     expanded))
-		     (cdr scanned+env)
-		     expanded)))
-	   scanned+envs
-	   '()))))
+     (receive (expanded expanded-for-syntax)
+	 (fold->2 (lambda (scanned+env expanded expanded-for-syntax)
+		    (apply (lambda (env scanned more-expanded-for-syntax)
+			     (values
+			      (fold (lambda (form expanded)
+				      (cons (delay (expand-scanned-form form env))
+					    expanded))
+				    scanned
+				    expanded)
+			      (append more-expanded-for-syntax expanded-for-syntax)))
+			   scanned+env))
+		  scanned+envs
+		  '() '())
+       (values (reverse expanded)
+	       (reverse expanded-for-syntax)))))
 
 ;----------------
 ; Scanning for definitions.
@@ -32,23 +42,30 @@
 ; added to ENV.
 
 (define (scan-forms forms env)
-  (let loop ((forms forms) (expanded '()))
+  (receive (expanded expanded-for-syntax)
+      (really-scan-forms forms env)
+    expanded))
+
+; returns list of run forms, and reversed list of (pair template-or-node)
+(define (really-scan-forms forms env)
+  (let loop ((forms forms) (expanded '()) (expanded-for-syntax '()))
     (if (null? forms)
-	(reverse expanded)
+	(values (reverse expanded) expanded-for-syntax)
 	(let ((form (expand-head (car forms) env))
 	      (more-forms (cdr forms)))
 	  (cond ((define? form)
 		 (loop more-forms
-		       (cons (scan-define form env) expanded)))
+		       (cons (scan-define form env) expanded)
+		       expanded-for-syntax))
 		((define-syntax? form)
 		 (loop more-forms
-		       (append (scan-define-syntax form env)
-			       expanded)))
+		       expanded
+		       (cons (scan-define-syntax form env) expanded-for-syntax)))
 		((begin? form)
 		 (loop (append (cdr form) more-forms)
-		       expanded))
+		       expanded expanded-for-syntax))
 		(else
-		 (loop more-forms (cons form expanded))))))))
+		 (loop more-forms (cons form expanded) expanded-for-syntax)))))))
 
 (define (expand-scanned-form form env)
   (if (define? form)
@@ -77,14 +94,17 @@
 	    (source (caddr form)))
 	(let ((loc
 	       (comp-env-define! env name syntax-type 'syntax)))
-	  (set-contents! loc
-			 (process-syntax (if (null? (cdddr form))
-					     source
-					     `(cons ,source ',(cadddr form)))
-					 env
-					 name
-					 (comp-env-package env))))
-	'())
+	  (receive (transform template-or-node) 
+	      (process-syntax (if (null? (cdddr form))
+				  source
+				  `(cons ,source ',(cadddr form)))
+			      env
+			      name
+			      (comp-env-package env))
+
+	    (set-contents! loc transform)
+	    (cons (expand name env)
+		  template-or-node))))
       (syntax-violation 'define-syntax "ill-formed syntax definition" form)))
 
 ; This is used by the ,expand command.
@@ -550,13 +570,11 @@
 		       (bind (map car specs)
 			     (map (lambda (spec)
 				    (let ((name (car spec)))
-				      (make-binding syntax-type
-						    (make-location name
-								   (process-syntax (cadr spec)
-										   env
-										   (car spec)
-										   env))
-						    'syntax)))
+				      (receive (transform template-or-node)
+					  (process-syntax (cadr spec) env name env)
+					(make-binding syntax-type
+						      (make-location name transform)
+						      'syntax))))
 				  specs)
 			     env)))
 	(syntax-violation 'let-syntax "invalid expression" exp))))
@@ -573,11 +591,9 @@
 			      specs))
 	       (new-env (bind (map car specs) bindings env)))
 	  (for-each (lambda (spec binding)
-		      (set-contents! (binding-place binding)
-				     (process-syntax (cadr spec)
-						     new-env
-						     (car spec)
-						     new-env)))
+		      (receive (transform template-or-node)
+			  (process-syntax (cadr spec) new-env (car spec) new-env)
+			(set-contents! (binding-place binding) transform)))
 		    specs bindings)
 	  (expand-body (cddr exp) new-env))
 	(syntax-violation 'letrec-syntax "invalid expression" exp))))
@@ -589,20 +605,21 @@
 
 ; env-or-package is a package with `define-syntax' (compile-time
 ; environment otherwise), and it needs to be for reification.
-    
+; returns transform, template or node
 (define (process-syntax form env name env-or-package)
-  (let* ((eval-node (package-macro-eval-node (comp-env-package env)))
+  (let* ((compile-syntax-node (package-macro-compile-syntax-node (comp-env-package env)))
 	 (macro-env (comp-env-next-phase env))
 	 (node (expand-one-form macro-env form)))
-    (make-transform/macro (eval-node node macro-env)
-			  env-or-package
-			  syntax-type
-			  form
-			  name)))
+    (receive (template thunk) (compile-syntax-node name node macro-env)
+      (values (make-transform/macro (thunk)
+				    env-or-package
+				    syntax-type
+				    form
+				    name)
+	      (or template node)))))
 
 (define (expand-one-form env form)
-  (force (car
-	  (expand-forms env (list (cons #f (list form)))))))
+  (expand-scanned-form (car (scan-forms (list form) env)) env))
 
 ; This just looks up the names that the LAP code will want and replaces them
 ; with the appropriate node.

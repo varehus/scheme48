@@ -59,7 +59,8 @@
 ;
 ;  lookup : name phase -> binding or (binding . path) or #f
 ;  define! : name type [static] -> void
-;  macro-eval-node : <node> <env> -> val, evaluator for syntax-transformer nodes
+;  macro-compile-syntax-node : 
+;     <name> <node> <env> -> <template-or-#f> <thunk>, evaluator for syntax-transformer nodes
 ;  macro-package-promise : promise of package for syntax transformers
 
 (define (make-compiler-env lookup define! package . phase-option)

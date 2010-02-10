@@ -269,7 +269,7 @@
 
 (define (make-user-envs commands built-in meta-structs)
   (let* ((tower (make-syntactic-tower
-		      eval-node
+		      compile-syntax-node
 		      ensure-loaded
 		      (list (*structure-ref built-in 'scheme))
 		      'user))
@@ -314,10 +314,10 @@
      (lambda (for-syntax-alist id)
        (cond
 	((not for-syntax-alist)
-	 (vector eval-node quietly-ensure-loaded '()))
+	 (vector compile-syntax-node quietly-ensure-loaded '()))
 	((null? for-syntax-alist) tower) ;?
 	(else
-	 (vector eval-node
+	 (vector compile-syntax-node
 		 quietly-ensure-loaded
 		 (map (lambda (p)
 			(cons (car p)

@@ -25,9 +25,19 @@
         filename package))
   (compile-and-run forms package filename #t))
 
-(define (eval-node node env) ; env can be package or compile-time environment
-  ;; exported for macro expansion; hence we report undefined variables
-  (compile-and-run-nodes (list node) env #f #t))
+; for macro expansion
+; returns unlinked template, thunk that runs the node
+(define (compile-syntax-node name node env) ; env can be package or compile-time environment
+  (let* ((package (if (compiler-env? env)
+		      (comp-env-package env)
+		      env))
+	 (uid (package-uid package))
+	 (template (compile-rhs name node uid))
+	 (linked (link template env #t)))
+    (values template
+	    (lambda ()
+	      (invoke-closure
+	       (make-closure linked uid))))))
 
 ; LOAD
 
@@ -49,26 +59,18 @@
 		     note-undefined?)))
 
 (define (compile-and-run forms package maybe-filename note-undefined?)
-  (let* ((env (if maybe-filename
-		  (bind-source-file-name maybe-filename
-					 (package->environment package))
-		  (package->environment package)))
-	 (nodes (map (lambda (form)
-		       (delay (expand-scanned-form form env)))
-		     (scan-forms forms env))))
-    (compile-and-run-nodes nodes package maybe-filename note-undefined?)))
-
-(define (compile-and-run-nodes nodes env maybe-filename note-undefined?)
-  (let* ((package (if (compiler-env? env)
-		      (comp-env-package env)
-		      env))
-	 (uid (package-uid package))
-	 (template (compile-forms nodes maybe-filename uid)))
-    (link! template env note-undefined?)
-    (with-load-filename maybe-filename
-			(lambda ()
-			  (invoke-closure
-			   (make-closure template uid))))))
+  (let ((env (package->environment package)))
+    (call-with-values
+	(lambda ()
+	  (expand-forms env (list (cons maybe-filename forms))))
+      (lambda (nodes for-syntax)
+	(let* ((uid (package-uid package))
+	       (template (compile-forms nodes maybe-filename uid)))
+	  (link! template env note-undefined?)
+	  (with-load-filename maybe-filename
+			      (lambda ()
+				(invoke-closure
+				 (make-closure template uid)))))))))
 
 (define $load-filename (make-fluid (make-cell #f)))
 

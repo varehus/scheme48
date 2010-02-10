@@ -25,7 +25,7 @@
 	environments		;package-for-load
 	compiler-envs		;bind-source-filename
 	reading-forms		;read-forms $note-file-package
-	syntactic		;scan-forms expand-form
+	syntactic		;expand-forms
 	compiler		;compile-forms
 	dynamic-linker
 	closures		;make-closure
@@ -92,6 +92,7 @@
 	vm-exposure		;invoke-closure
 	environments		;with-interaction-environment
 	weak			;walk-population
+	(subset compiler-envs (comp-env-next-phase))
 	)
   (files (env load-package)))
 

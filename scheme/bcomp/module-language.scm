@@ -340,17 +340,23 @@
 ;   identifying information (no semantic content).
 ;
 ;   The procedure should return a "reflective tower", which is a a
-;   vector #(<eval-node-proc> <ensure-loaded-proc> <alist>).  The
-;   <alist> maps phase levels to thunks yielding lists of structures.
-;   To evaluate the right-hand side of a DEFINE-SYNTAX (LET-SYNTAX,
-;   etc.) form, <eval-node-proc> is called on the expanded right-hand
-;   side (a node) and a suitable compile-time environment.  The
-;   compile-time environment refers to the structures from the <alist>
-;   at the appropriate phase (1 for macro expansion, 2 for its macros
-;   etc.).  The <ensure-loaded-proc> procedure accepts a structure
+;   vector #(<compile-syntax-node-proc> <ensure-loaded-proc> <alist>).
+;   The <alist> maps phase levels to thunks yielding lists of
+;   structures.  To evaluate the right-hand side of a DEFINE-SYNTAX
+;   (LET-SYNTAX, etc.) form, <compile-syntax-node-proc> is called on
+;   the name of a syntax binding, the expanded right-hand side (a
+;   node) and a suitable compile-time environment.  The compile-time
+;   environment refers to the structures from the <alist> at the
+;   appropriate phase (1 for macro expansion, 2 for its macros etc.).
+
+;   The <compile-syntax-node-proc> turns two values: a template with the
+;   compiled code (or #f during linking), and a thunk running the
+;   compiled code.
+
+;   The <ensure-loaded-proc> procedure accepts a structure
 ;   (from the alist) and makes sure the structure is fully loaded.
 ;
-;   <eval-node-proc> and <ensure-loaded-proc> are different for the
+;   <compile-syntax-node-proc> and <ensure-loaded-proc> are different for the
 ;   building of the initial.image (where there's no way to run
 ;   bytecode) and an actual running system.
 ;

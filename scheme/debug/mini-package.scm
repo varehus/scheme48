@@ -4,7 +4,8 @@
 ; Miniature package system.  This links mini-eval up to the output of
 ; the package reifier.
 
-(define (package names locs get-location uid) ;Reified package
+(define (package names locs get-location uid ;Reified package
+		 invoke-template-in-a-list visit-template-in-a-list)
   (lambda (name)
     (let loop ((i (- (vector-length names) 1)))
       (if (< i 0)

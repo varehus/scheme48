@@ -21,7 +21,8 @@
 			      (vector->list phases)
 			      (vector->list types))))
 
-(define (package names locs opens get-location uid invoke-template-in-a-list)
+(define (package names locs opens get-location uid 
+		 invoke-template-in-a-list visit-template-in-a-list)
   (let ((end (vector-length names))
 	(p (make-package (list (lambda () opens)) list ;(lambda () '())
 			 #f #f "" '()
@@ -38,6 +39,8 @@
 			     (get-location (vector-ref locs i))
 			     #f))))
     (set-package-invoke-template! p (car invoke-template-in-a-list)) ; see comment in reify.scm
+    (set-package-visit-template! p (car visit-template-in-a-list))
+    (set-package-ensure-open-loaded! p values)
     (make-table-immutable! (package-definitions p))
     p))
 

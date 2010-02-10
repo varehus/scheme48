@@ -84,7 +84,7 @@
 				    (node-ref name 'binding)
 				    (node-form name)
 				    #f))
-		  (begin (depth-check! frame 2)
+		  (begin (depth-check! frame 2) ; see compile-rhs
 			 (instruction (enum op push)))
 		  (compile-expression (caddr form)
 				      2			; stack depth
@@ -96,6 +96,73 @@
 				location-contents-offset
 				0)	; do not log in current proposal
 		   cont))))
+
+; This is for the rhs of a macro definition
+(define (compile-rhs name node package-key) ; #### should take filename?
+  (with-package-key 
+   package-key
+   (lambda ()
+     (compile-form node #f #f))))
+
+; Input is a list of (pair name template-or-node)
+(define (compile-syntax-forms pairs filename package-key)
+  (with-package-key 
+   package-key
+   (lambda ()
+     (if (null? pairs)
+	 (segment->template (sequentially
+			     (lambda-protocol 0 #t #f #f)
+			     (deliver-value (instruction (enum op unspecific))
+					    (return-cont #f)))
+			    (make-frame #f #f 0 #f #f #f))
+	 (compile-syntax-forms-loop (reverse pairs)
+				    filename
+				    #f)))))			;next template
+
+(define (compile-syntax-forms-loop pairs filename next)
+  (if (null? pairs)
+      next
+      (compile-syntax-forms-loop (cdr pairs)
+				 filename
+				 (compile-syntax-form (caar pairs) (cdar pairs) filename next))))
+
+; Compile a single top-level form, returning a template.  NEXT is either #F or
+; a template; if it is a template we jump to it after FORM.
+; Stack has zero args, no env, template.
+  
+(define (compile-syntax-form name template-or-node filename next)
+  (let ((frame (make-frame #f filename 0 #t #f #f))
+	(template (if (template? template-or-node)
+		      template-or-node
+		      (compile-form template-or-node #f #f))))
+    (segment->template
+      (sequentially
+        (lambda-protocol 0 #t #f #f)	; template, no env, no closure
+	(assemble-syntax-definition name template frame an-ignore-values-cont)
+	(if next
+	    (call-template-inst next #f 0 1 frame)
+	    (instruction (enum op values) 0 0)))
+      frame)))
+
+; Note we only compile the code for the transformation procedure (+
+; aux names), not the transform object; package-lookup fixes this up again.
+ 
+(define (assemble-syntax-definition name template frame cont)
+  (sequentially (stack-indirect-instruction
+		 (template-offset frame 1)
+		 (binding->index frame
+				 (node-ref name 'binding)
+				 (node-form name)
+				 #f))
+		(begin (depth-check! frame 2) ; see compile-rhs
+		       (instruction (enum op push)))
+		(template-call template 2 frame (named-cont (node-form name)))
+		(deliver-value
+		 (instruction (enum op stored-object-set!)
+			      (enum stob location)
+			      location-contents-offset
+			      0)      ; do not log in current proposal
+		 cont)))
 
 (define location-contents-offset
   (cond ((assq 'location stob-data)

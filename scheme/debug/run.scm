@@ -34,15 +34,13 @@
 ;----------------
 
 (define (compile-and-run forms package maybe-filename)
-  (let* ((env (if maybe-filename
-		  (bind-source-file-name maybe-filename
-					 (package->environment package))
-		  (package->environment package)))
-	 (nodes (map (lambda (form)
-		       (expand-scanned-form form env))
-		     (scan-forms forms env))))
-    (if (not (null? nodes))
-	(run-nodes nodes env))))
+  (call-with-values 
+      (lambda () (expand-forms env (list (cons maybe-filename forms))))
+    (lambda (expanded expanded-for-syntax)
+      (let* ((env (package->environment package))
+	     (nodes (map force-node expanded)))
+	(if (not (null? nodes))
+	    (run-nodes nodes env))))))
 
 (define (run-nodes nodes env)
   (do ((nodes nodes (cdr nodes)))

@@ -1016,7 +1016,7 @@
 	  join-type
 	  meet-type
 	  sexp->type type->sexp rail-type->sexp
-	  syntax-type
+	  syntax-type syntax-type?
 	  any-values-type
 	  any-arguments-type
 	  value-type value-type?
@@ -1289,6 +1289,8 @@
 
 (define-interface compiler-interface
   (export compile-forms
+	  compile-rhs
+	  compile-syntax-forms
           make-startup-procedure	;link/link.scm
 	  set-type-check?!		; for timings
 	  define-compilator		;assem.scm
@@ -1401,13 +1403,14 @@
 	  (:package :type)
 
 	  package-syntactic-tower
-	  package-macro-eval-node
+	  package-macro-compile-syntax-node
 	  ))
 
 (define-interface packages-internal-interface
   (export package-loaded?		;env/load-package.scm
 	  set-package-loaded?!		;env/load-package.scm
 	  package-invoke-template set-package-invoke-template! ;env/load-package.scm
+	  package-visit-template set-package-visit-template!
 	  package-name
 	  flush-location-names
 	  package-name-table		;debuginfo
@@ -1455,7 +1458,7 @@
 
 	  ;; For linker
 	  package-macro-opens-table
-	  package-ensure-open-loaded
+	  package-ensure-open-loaded set-package-ensure-open-loaded!
 	  force-suspension
 	  ))
 
@@ -1562,7 +1565,7 @@
 
 (define-interface evaluation-interface
   (export eval load load-into load-script-into eval-from-file 
-	  eval-node
+	  compile-syntax-node
 	  ))
 
 (define-interface load-filenames-interface
@@ -1571,7 +1574,7 @@
 
 (define-interface load-packages-interface
   (export ensure-loaded
-	  invoke-package))
+	  invoke-package visit-package))
 
 ; Bindings needed by the form composed by REIFY-STRUCTURES.
 

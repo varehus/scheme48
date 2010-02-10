@@ -125,6 +125,10 @@
 ; Top of the lattice.
 
 (define syntax-type (named-atomic-type ':syntax))
+
+(define (syntax-type? t)
+  (eq? t syntax-type))
+
 (define other-static-type (new-atomic-type))
 
 ; --------------------

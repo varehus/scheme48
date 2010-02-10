@@ -90,12 +90,11 @@
       (assertion-violation 'null-environment
 			   "no such Scheme report environment")))
 
-; Make an infinite tower of packages for syntax.
 ; structs should be a non-null list of structures that should be
 ; opened at level 1 of the tower.
 
-(define (make-syntactic-tower eval-node ensure-loaded structs id)
-  (vector eval-node
+(define (make-syntactic-tower compile-syntax-node ensure-loaded structs id)
+  (vector compile-syntax-node
 	  ensure-loaded
 	  (list (cons 1 (lambda () structs)))))
 

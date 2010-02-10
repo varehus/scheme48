@@ -100,12 +100,14 @@
 
 
 (define (expand&compile-form form package)
-  (let ((template (compile-forms (expand-forms (package->environment package)
-					       (list (cons #f (list form))))
-				 #f	;filename
-				 (package-uid package))))
-    (link! template package #t)
-    template))
+  (receive (expanded for-syntax)
+      (expand-forms (package->environment package)
+		    (list (cons #f (list form))))
+    (let ((template (compile-forms expanded
+				   #f	;filename
+				   (package-uid package))))
+      (link! template package #t)
+      template)))
 
 (define *loser* #f)
 (define *debug-linker?* #f)
@@ -115,6 +117,13 @@
 	(out (current-noise-port)))
     (for-each (lambda (package)
 		(set-package-get-location! package generator))
+	      packages)
+    (for-each (lambda (package)
+		(display #\[ out)
+		(display (package-name package) out)
+		(compile-package package)
+		(display #\] out)
+		(newline out))
 	      packages)
     (map (lambda (package)
 	   (display #\[ out)
