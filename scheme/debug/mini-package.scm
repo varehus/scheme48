@@ -5,7 +5,8 @@
 ; the package reifier.
 
 (define (package names locs get-location uid ;Reified package
-		 invoke-template-in-a-list visit-template-in-a-list)
+		 invoke-template-in-a-list visit-template-in-a-list 
+		 usual-transforms)
   (lambda (name)
     (let loop ((i (- (vector-length names) 1)))
       (if (< i 0)

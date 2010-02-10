@@ -203,7 +203,7 @@
   ;; #2 of tower
   (default-opens package-default-opens)
   ;; phase -> :suspension, created from default opens
-  (macro-opens-table package-macro-opens-table)
+  (macro-opens-table package-macro-opens-table set-package-macro-opens-table!)
   (clauses         package-clauses)
   (loaded?         package-loaded? set-package-loaded?!)
   ;; compiler environment
@@ -374,6 +374,11 @@
 				 (loop (cdr new) structs))
 				(else
 				 (loop (cdr new) (cons (car new) structs)))))))))
+
+; for the static linker
+
+(define (package-zap-macro-opens! p)
+  (set-package-macro-opens-table! p (make-integer-table)))
 
 ; Two tables that we add lazily.
 

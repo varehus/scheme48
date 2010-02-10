@@ -101,6 +101,7 @@
 (define-structure for-reification for-reification-interface
   (open scheme-level-1
 	packages packages-internal
+	(subset compile-packages (define-usual-transform)) ; the entire package may be a bit much
 	exceptions
 	meta-types			;sexp->type structure-type
 	interfaces			;make-simple-interface

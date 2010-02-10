@@ -7,7 +7,7 @@
 ;   (lambda (arg i-port i-port-encoding o-port o-port-encoding ...) ...)
 
 (define (link-simple-system filename resumer-exp . structs)
-  (link-system structs (lambda () resumer-exp) filename))
+  (link-system structs (lambda () resumer-exp) '() filename))
 
 
 ; resumer-exp should evaluate to a procedure
@@ -26,6 +26,7 @@
 			  `(,exp (lambda (i)
 				   (vector-ref ,(strange-quotation locs)
 					       (- i ,least-uid)))))))))
+	       default-opens
 	       filename))
 
 ; The compiler doesn't like to see unusual objects quoted, but this will
@@ -51,6 +52,7 @@
 		       (set! loser exp)
 		       `(,make-resumer-exp ,(strange-quotation locs)
 					   ,least))))
+		 default-opens
 		 filename)
     (let ((f (namestring filename #f 'env)))
       (call-with-output-file f
@@ -65,7 +67,7 @@
 		 port))))))
 
 
-; (link-system structs make-resumer filename)
+; (link-system structs make-resumer default-opens filename)
 ;    structs is a list of structures to be compiled (which should
 ;    include packages-internal, if there are default-opens),
 ;    make-resumer is a thunk which should return an expression, to be
@@ -74,7 +76,7 @@
 ;      initializations are run, and
 ;    filename is the name of the file to which the image should be written.
 
-(define (link-system structs make-resumer filename)
+(define (link-system structs make-resumer default-opens filename)
   (with-fresh-compiler-state
    (if *debug-linker?* 100000 0)    ;Location uid
    (lambda ()
@@ -83,6 +85,7 @@
 	    (generator (make-location-generator location-info
 						(if *debug-linker?* 10000 0)))
 	    (templates (compile-structures structs
+					   default-opens
 					   generator
 					   package->environment))
 	    (package (make-simple-package structs #f #f))
@@ -98,7 +101,7 @@
        (write-debug-info location-info
 			 (namestring filename #f 'debug))))))
 
-
+ 
 (define (expand&compile-form form package)
   (receive (expanded for-syntax)
       (expand-forms (package->environment package)
@@ -112,7 +115,7 @@
 (define *loser* #f)
 (define *debug-linker?* #f)
 
-(define (compile-structures structs generator package->env)
+(define (compile-structures structs default-opens generator package->env)
   (let ((packages (collect-packages structs (lambda (package) #t)))
 	(out (current-noise-port)))
     (for-each (lambda (package)
@@ -125,18 +128,31 @@
 		(display #\] out)
 		(newline out))
 	      packages)
-    (map (lambda (package)
-	   (display #\[ out)
-	   (display (package-name package) out)
-	   (compile-package package)
-	   (let ((template (link (package-invoke-template package) package #t)))
-	     (display #\] out)
-	     (newline out)
-	     template))
-	 packages)))
+    (append (map (lambda (package)
+		   ;; make template amenable to transportation, but link before we do that to
+		   ;; avoid problems with generated names
+		   (let* ((template (package-invoke-template package))
+			  (linked (link template package #t)))
+		     (freeze-template! template package)
+		     linked))
+		 packages)
+	    (map (lambda (package)
+		   (let ((template (package-visit-template package)))
+		     ;; we don't want to link against the phony link-time package
+		     (package-zap-macro-opens! package)
+		     (for-each (lambda (p)
+				 (package-add-opens! package (car p)
+						     (lambda () (cdr p))))
+			       (reverse default-opens))
+		     ;; ditto, also make sure the syntax definitions
+		     ;; are re-linked against the new macro opens
+		     (let ((env (comp-env-next-phase (package->environment package))))
+		       (freeze-template! template env)
+		       (link template env #t))))
+		 packages))))
 
 ; Locations in new image will have their own sequence of unique id's.
-
+	    
 (define (make-location-generator location-info start)
 
   (let ((*location-uid* start))

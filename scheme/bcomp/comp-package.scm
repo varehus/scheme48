@@ -44,11 +44,7 @@
 ; forth).  This adds the appropriate transform to PACKAGE.
 
 (define (define-usual-transform package name)
-  (let ((loc
-	 (comp-env-define! (package->environment package)
-			   name
-			   syntax-type
-			   'syntax)))
+  (let ((loc (package-define! package name syntax-type #f 'syntax)))
     (set-contents! loc
 		   (make-transform/macro (usual-transform name)
 					 package

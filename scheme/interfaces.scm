@@ -1460,6 +1460,7 @@
 	  package-macro-opens-table
 	  package-ensure-open-loaded set-package-ensure-open-loaded!
 	  force-suspension
+	  package-zap-macro-opens!
 	  ))
 
 (define-interface scan-package-interface
@@ -1471,6 +1472,11 @@
 (define-interface optimizer-interface
   (export set-optimizer!
 	  get-optimizer))
+
+(define-interface compile-packages-interface
+  (export compile-package
+	  define-operators
+	  define-usual-transform))
 
 (define-interface dynamic-linker-interface
   (export link link!
