@@ -383,6 +383,7 @@
 (define-structure inline inline-interface
   (open scheme-level-2 util var-utilities
 	meta-types names qualified-names bindings locations nodes
+	(subset dynamic-linker (compute-binding))
 	compiler-envs
 	transforms
 	packages

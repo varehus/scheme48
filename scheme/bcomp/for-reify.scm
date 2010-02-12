@@ -48,10 +48,11 @@
     (make-table-immutable! (package-definitions p))
     p))
 
-(define (transform kind names+proc env type-exp source name)
+;; proc+names is the value of the expression stashed in the transform's source field
+(define (transform kind proc+names env type-exp source name)
   (cond
    ((eq? kind 'inline)
-    (make-transform/inline names+proc env (sexp->type type-exp #t) source name))
+    (reflect-inline-transform proc+names env (sexp->type type-exp #t) source name))
    (else
     (assertion-violation 'transform
 			 "unknown transform kind" kind))))

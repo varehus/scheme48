@@ -19,11 +19,9 @@
 				 name)))
 			  qualified-free)))
       (make-transform/inline (inline-transform form aux-names)
-			     package		;env ?
+			     package	;env ?
 			     type
-			     `(inline-transform ',(remove-bindings form
-								   qualified-free)
-						',aux-names)
+			     `'(,(remove-bindings form qualified-free) . ,aux-names)
 			     name))))
 
 ; This routine is obligated to return an S-expression.
@@ -151,6 +149,46 @@
       (cond ((assq name subs) => cdr)
 	    (else (rename name))))))
 
+; undo reification
+(define (reflect-inline-transform st+names env type source name)
+  (let ((st (car st+names))
+	(aux-names (cdr st+names)))
+    (make-transform/inline (inline-transform (restore-bindings st env) aux-names)
+			   env
+			   type
+			   `',st+names
+			   name)))
+
+(define (restore-bindings st env)
+
+  (let label ((st st))
+    (cond ((symbol? st) st)
+	  ((qualified? st)
+	   (let ((name (qualified->name st env)))
+	     (cond
+	      ((compute-binding env name)
+	       => (lambda (binding)
+		    `(package-name ,name ,binding)))
+	      (else
+	       (assertion-violation 'restore-bindings "couldn't compute binding" st name env)))))
+	  ((pair? st)
+	   (case (car st)
+	     ((quote) st)
+	     ((package-name) st)
+	     ((call)
+	      (cons 'call (map label (cdr st))))
+	     ((loophole)
+	      (list 'loophole
+		    (cadr st)
+		    (label (caddr st))))
+	     ((lambda)
+	      (list 'lambda
+		    (cadr st)
+		    (label (caddr st))))
+	     (else
+	      (cons (car st) (map label (cdr st))))))
+	  (else st))))
+
 ; Turn an s-expression back into a node.
 ; ST is an S-expression as returned by MAKE-SUBSTITUTION-TEMPLATE.
 
@@ -161,9 +199,6 @@
 	     (if (name? foo)
 		 (reconstitute-name foo package)
 		 foo)))
-	  ((qualified? st)
-	   (reconstitute-name (qualified->name st rename)
-			      package))
 	  ((pair? st)
 	   (case (car st)
 	     ((quote)

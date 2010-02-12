@@ -73,7 +73,10 @@
 ; --------------------
 ; Convert a qualified name #(>> parent-name symbol) to an alias.
 
-(define (qualified->name qualified rename)
+; Note that a roundtrip generated -> qualified -> generated does not
+; preserve identity.
+
+(define (qualified->name qualified env)
   (let recur ((name qualified))
     (if (qualified? name)
 	(let ((parent (recur (qualified-parent-name name))))
@@ -82,7 +85,7 @@
 						     (generated-name parent))
 				  parent
 				  (qualified-uid name)))
-	(rename name))))
+	(generate-name name env #f))))
 
 (define (get-qualified-env env parent)
   (let ((binding (generic-lookup env parent)))

@@ -1489,7 +1489,8 @@
 	  location-for-reference
 	  search-opens-export
 	  package-note-caching!
-	  freeze-template!))
+	  freeze-template!
+	  compute-binding))
 
 (define-interface undefined-interface
   (export noting-undefined-variables
@@ -1501,7 +1502,7 @@
 
 (define-interface inline-interface
   (export make-inline-transform
-	  inline-transform))		;bcomp/for-reify.scm
+	  reflect-inline-transform))		;bcomp/for-reify.scm
 
 (define-interface usages-interface
   (export find-usages

@@ -74,12 +74,11 @@
 		  ;; bindings at phase 0; hence we must shift down.
 		  (env->package env)
 		  env))
-	 (name (qualified->name qualified
-				(lambda (name) (generate-name name env #f)))))
+	 (name (qualified->name qualified env)))
     (cond
-     ((really-compute-location env name)
-      => (lambda (place) 
-	   (note-location! env name place type assigned?)))
+     ((compute-binding env name)
+      => (lambda (binding) 
+	   (note-location! env name (binding-place binding) type assigned?)))
      (assigned?
       (warning 'compute-location "undefined and assigned" env qualified name)
       (get-location-for-undefined env name location-for-assignment))
@@ -87,7 +86,7 @@
       (warning 'compute-location "undefined" env qualified name)
       (get-location-for-undefined env name location-for-reference)))))
 
-(define (really-compute-location env name)
+(define (compute-binding env name)
   (let recur ((env env)
 	      (name name)
 	      (phase #f))
@@ -96,7 +95,7 @@
 		     (env-phase env))))
       (cond
        ((and (zero? phase)
-	     (table-ref (package-definitions package) name)) => binding-place)
+	     (table-ref (package-definitions package) name)))
        ((generated? name)
 	(let ((genv (generated-env name)))
 	  (cond
