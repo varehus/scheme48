@@ -1080,7 +1080,8 @@
 	  name->symbol
 
 	  make-name-generator
-	  generate-name		;qualified->name in opt/inline.scm
+	  generate-name
+	  generate-name-with-uid
 	  generated?
 
 	  generated-name
@@ -1090,6 +1091,10 @@
 	  generated-uid
 
 	  make-name-table
+
+	  make-generated-name-table
+	  generated-name-table-set!
+	  generated-name-table-ref
 
           desyntaxify
 	  ))
@@ -1457,6 +1462,7 @@
 	  package-clients
 
 	  ;; For linker
+	  package-generated-names
 	  package-macro-opens-table
 	  package-ensure-open-loaded set-package-ensure-open-loaded!
 	  force-suspension

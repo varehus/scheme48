@@ -98,9 +98,16 @@
        ((and (zero? phase)
 	     (table-ref (package-definitions package) name)) => binding-place)
        ((generated? name)
-	(recur (generated-env name)
-	       (generated-name name)
-	       #f))
+	(let ((genv (generated-env name)))
+	  (cond
+	   ((and (eq? env genv)
+		 (generated-name-table-ref (package-generated-names package) name))
+	    => (lambda (name)
+		 (recur env name phase)))
+	   (else
+	    (recur (generated-env name)
+		   (generated-name name)
+		   #f)))))
        (else
 	(receive (struct struct-phase base-name type)
 	    (package-lookup-in-opens package name phase)

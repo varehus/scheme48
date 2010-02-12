@@ -77,10 +77,11 @@
   (let recur ((name qualified))
     (if (qualified? name)
 	(let ((parent (recur (qualified-parent-name name))))
-	  (generate-name (qualified-symbol name)
-			 (get-qualified-env (generated-env parent)
-					    (generated-name parent))
-			 parent))
+	  (generate-name-with-uid (qualified-symbol name)
+				  (get-qualified-env (generated-env parent)
+						     (generated-name parent))
+				  parent
+				  (qualified-uid name)))
 	(rename name))))
 
 (define (get-qualified-env env parent)

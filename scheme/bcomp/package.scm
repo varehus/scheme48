@@ -166,6 +166,7 @@
   (really-make-package uid
 		       opens-suspension accesses-thunk
 		       definitions
+		       generated-names
 		       undefineds
 		       undefined-but-assigneds
 		       get-location
@@ -184,6 +185,10 @@
   (opens-suspension package-opens-suspension)
   ;; name-table name -> binding
   (definitions     package-definitions)
+  ;; generated-names-table, mapping to generated names
+  ;; Needed to retrieve generated names whose identity has gotten
+  ;; lost through name->qualified  
+  (generated-names package-generated-names)
   (unstable?       package-unstable?)
   ;; value of integrate clause; use integration in this packages
   (integrate?      package-integrate? set-package-integrate?!)
@@ -256,6 +261,7 @@
 		  opens-suspension
 		  accesses-thunk	;thunk returning alist
 		  (make-name-table)	;definitions
+		  (make-generated-name-table) ;generated-names
 		  #f			;undefineds
 		  #f			;undefined-but-assigned
 		  (fluid-cell-ref $get-location)
@@ -478,16 +484,20 @@
 					     name)))))
 
 (define (package-define! package name type place static)
-  (let ((probe (table-ref (package-definitions package) name)))
-    (if probe
-	(begin
-	  (clobber-binding! probe type place static)
-	  (binding-place (maybe-fix-place! probe)))
-	(let ((place (or place (get-new-location package name))))
-	  (table-set! (package-definitions package)
-		      name
-		      (make-binding type place static))
-	  place))))
+  (cond
+   ((table-ref (package-definitions package) name)
+    => (lambda (probe)
+	 (clobber-binding! probe type place static)
+	 (binding-place (maybe-fix-place! probe))))
+   (else
+    (let ((place (or place (get-new-location package name))))
+      (table-set! (package-definitions package)
+		  name
+		  (make-binding type place static))
+      (if (generated? name)
+	  (generated-name-table-set! (package-generated-names package)
+				     name name))
+      place))))
 
 (define (package-add-static! package name static)
   (let ((probe (table-ref (package-definitions package) name)))

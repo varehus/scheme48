@@ -33,6 +33,9 @@
 (define (generate-name name env parent-name)    ;for opt/inline.scm
   (make-generated name (cons #f #f) env parent-name))
 
+(define (generate-name-with-uid name env parent-name uid) ;for bcomp/qualified.scm
+  (make-generated name (cons uid #f) env parent-name))
+
 (define (generated-uid generated-name)
   (let ((token (generated-token generated-name)))
     (or (car token)
@@ -61,6 +64,27 @@
 
 (define make-name-table
   (make-table-maker eq? name-hash))
+
+; This is for the name normalization in package.scm:
+
+(define (generated-hash p)
+  (+ (* 11 (symbol-hash (car p)))
+     (cdr p)))
+
+(define (generated=? p1 p2)
+  (and (eq? (car p1) (car p2))
+       (eqv? (cdr p1) (cdr p2))))
+
+(define make-generated-name-table
+  (make-table-maker generated=? generated-hash))
+
+(define (generated-name-table-set! table name val)
+  (table-set! table (cons (generated-name name)
+			  (generated-uid name))
+	      val))
+
+(define (generated-name-table-ref table name)
+  (table-ref table (cons (generated-name name) (generated-uid name))))
 
 ; Used by QUOTE to turn generated names back into symbols
 
