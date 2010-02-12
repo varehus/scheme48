@@ -39,12 +39,13 @@
 (define (generated-uid generated-name)
   (let ((token (generated-token generated-name)))
     (or (car token)
-	(let ((uid *generated-uid*))
-	  (set! *generated-uid* (+ *generated-uid* 1))
-	  (set-car! token uid)
-	  uid))))
+	(atomically
+	 (let ((uid (provisional-car *generated-uid*)))
+	   (provisional-set-car! *generated-uid* (+ uid 1))
+	   (set-car! token uid)
+	   uid)))))
 
-(define *generated-uid* 0)
+(define *generated-uid* (list 0))
 
 (define (name->symbol name)
   (if (symbol? name)

@@ -94,6 +94,10 @@
   (files (alt weak)
 	 (rts population)))
 
+(define-structure proposals (export atomically provisional-car provisional-set-car!)
+  (open scheme-level-1)
+  (files (alt proposal)))
+
 (define-structure debug-messages (export debug-message)
   (open scheme-level-2)
   (files (alt debug-message)))

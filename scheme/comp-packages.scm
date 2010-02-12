@@ -28,6 +28,7 @@
 		    (transforms transforms-interface))
   (open scheme-level-2
 	define-record-types tables
+	proposals
 	exceptions
 	meta-types	;sexp->type
 	bindings	;same-denotation?
