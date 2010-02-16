@@ -17,7 +17,7 @@
   (source    transform-source)    ;for reification
   (id	     transform-id))
 
-(define (make-transform/macro thing env type source id)
+(define (make-transform/macro thing env type id)
   (let ((type (if (or (pair? type)
 		      (symbol? type))
 		  (sexp->type type #t)
@@ -39,10 +39,11 @@
 		 (lambda (exp name? rename compare)
 		   (transformer exp rename compare))))))
 	  (make-immutable!
-	   (really-make-transform 'macro proc env type aux-names source id)))))))
+	   (really-make-transform 'macro proc env type aux-names #f id)))))))
 
 ; for backwards compatibility with the PreScheme compiler
-(define make-transform make-transform/macro)
+(define (make-transform thing env type source id)
+  (make-transform/macro thing env type id))
 
 (define (make-transform/inline thing env type source id)
   (let ((type (if (or (pair? type)

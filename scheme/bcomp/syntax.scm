@@ -614,7 +614,6 @@
       (values (make-transform/macro (thunk)
 				    env-or-package
 				    syntax-type
-				    form
 				    name)
 	      (or template node)))))
 

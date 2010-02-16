@@ -49,7 +49,6 @@
 		   (make-transform/macro (usual-transform name)
 					 package
 					 syntax-type
-					 `(usual-transform ',name)
 					 name))))
     
 ; This adds definitions of all operators to ENV and returns a list of forms

@@ -480,7 +480,6 @@
 		       (make-transform/macro (contents loc)
 					     package
 					     syntax-type
-					     #f
 					     name)))))
 
 (define (package-define! package name type place static)
