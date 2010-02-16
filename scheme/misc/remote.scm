@@ -24,12 +24,12 @@
 	  (begin
 	    (note-location! (binding-place b))
 	    (let ((t (binding-static b)))
-	      (if (and (transform? t) (not (member t trail)))
+	      (if (and (inline-transform? t) (not (member t trail)))
 		  (let ((trail (cons t trail))
-			(env (transform-env t)))
+			(env (inline-transform-env t)))
 		    (for-each (lambda (name)
 				(recur name env trail))
-			      (transform-aux-names (binding-static b))))))))))
+			      (inline-transform-aux-names (binding-static b))))))))))
   (for-each-declaration (lambda (name package-name phase type) ; #### phase
 			  (recur package-name s '())) 
 			(structure-interface s)))

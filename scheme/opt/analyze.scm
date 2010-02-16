@@ -41,7 +41,7 @@
 		(let ((method (inlinable-rhs? rhs type package lhs)))
 		  (if method
 		      (begin (package-add-static! package lhs method)
-			     (if (transform? method)
+			     (if (inline-transform? method)
 				 lhs
 				 #f))
 		      #f))))))
@@ -216,7 +216,7 @@
 (define-analyzer 'call
   (lambda (exp ret?)
     (let ((static (static-value (car exp))))
-      (if (transform? static)
+      (if (inline-transform? static)
           (let ((new-node
                  (apply-inline-transform static
                                          exp

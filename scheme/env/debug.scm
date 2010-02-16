@@ -740,10 +740,10 @@ Kind should be one of: names maps files source tabulate"
         (static (binding-static binding)))
     (cond ((variable-type? type) "mutable variable")
           ((eq? type undeclared-type) "unknown denotation")
-          ((subtype? type syntax-type)
-           (if (transform? static) "macro" "special operator"))
+	  ((eq? static 'syntax) "macro")
+          ((subtype? type syntax-type) "special operator")
           ((primop? static) "primitive procedure")
-          ((transform? static) "integrated procedure")
+          ((inline-transform? static) "integrated procedure")
           (else "variable"))))
 
 ; ,expand <form>

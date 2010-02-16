@@ -196,8 +196,8 @@
 	((symbol? thing)
 	 `',thing)
 	((boolean? thing) thing)
-	((transform? thing)
-	 (process-transform thing))
+	((inline-transform? thing)
+	 (process-inline-transform thing))
 	((operator? thing)
 	 `(operator ',(operator-name thing)
 		    ',(operator-type->sexp (operator-type thing))))
@@ -334,25 +334,21 @@
 			      ',name
 			      ,s-form))))
 
-(define (process-transform transform)
-  (if (not (eq? 'inline (transform-kind transform)))
-      (assertion-violation 'process-transform
-			   "can only reify inline transforms"
-			   transform))
-  (let ((env (transform-env transform)))
+(define (process-inline-transform transform)
+  (let ((env (inline-transform-env transform)))
     (if (not (package? env))
 	(assertion-violation 'process-transform
 			     "transform environment must be a package"))
-    (let ((name (transform-id transform))
+    (let ((name (inline-transform-id transform))
 	  (env-form (reify-package env))
-	  (aux-names (transform-aux-names transform)))
+	  (aux-names (inline-transform-aux-names transform)))
       (process-one-object
        transform
        (lambda ()
-	 `(reflect-inline-transform ',(transform-source transform)
+	 `(reflect-inline-transform ',(inline-transform-source transform)
 				    ',aux-names
 				    ,env-form
-				    ',(type->sexp (transform-type transform) #t) ;type
+				    ',(type->sexp (inline-transform-type transform) #t) ;type
 				    ',name))
        (lambda ()
 	 (let ((info (package-info env)))

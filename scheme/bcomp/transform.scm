@@ -5,17 +5,15 @@
 ; A transform represents a source-to-source rewrite rule: either a
 ; macro or an in-line procedure.
 
-(define-record-type transform :transform
-  (really-make-transform kind xformer env type aux-names source id)
-  transform?
-  ;; macro or inline
-  (kind      transform-kind)
-  (xformer   transform-procedure)
-  (env	     transform-env)
-  (type	     transform-type)
-  (aux-names transform-aux-names) ;for reification
-  (source    transform-source)    ;for reification
-  (id	     transform-id))
+(define-record-type macro-transform :macro-transform
+  (really-make-macro-transform xformer env id)
+  macro-transform?
+  (xformer   macro-transform-procedure)
+  (env	     macro-transform-env)
+  (id	     macro-transform-id))
+
+(define-record-discloser :macro-transform
+  (lambda (m) (list 'inline-transform (macro-transform-id m))))
 
 (define (make-transform/macro thing env type id)
   (let ((type (if (or (pair? type)
@@ -39,35 +37,45 @@
 		 (lambda (exp name? rename compare)
 		   (transformer exp rename compare))))))
 	  (make-immutable!
-	   (really-make-transform 'macro proc env type aux-names #f id)))))))
+	   (really-make-macro-transform proc env id)))))))
 
 ; for backwards compatibility with the PreScheme compiler
 (define (make-transform thing env type source id)
-  (make-transform/macro thing env type id))
+  (make-transform/macro thing env syntax-type id))
+
+(define-record-type inline-transform :inline-transform
+  (really-make-inline-transform xformer env type aux-names source id)
+  inline-transform?
+  (xformer   inline-transform-procedure)
+  (env	     inline-transform-env)
+  (type	     inline-transform-type)
+  (aux-names inline-transform-aux-names) ;for reification
+  (source    inline-transform-source)    ;for reification
+  (id	     inline-transform-id))
+
+(define-record-discloser :inline-transform
+  (lambda (m) (list 'inline-transform (macro-transform-id m))))
 
 (define (make-transform/inline xformer aux-names env type source id)
   (make-immutable!
-   (really-make-transform 'inline xformer env type aux-names source id)))
-
-(define-record-discloser :transform
-  (lambda (m) (list 'transform (transform-id m))))
+   (really-make-inline-transform xformer env type aux-names source id)))
 
 ; See also: Rees, "Implementing Lexically Scoped Macros",
 ; Lisp Pointers VI(1), January-March 1993
 (define (maybe-apply-macro-transform transform exp parent-name env-of-use)
   (let* ((token (cons #f #f))
 	 (new-env (bind-aliases token transform env-of-use))
-	 (rename (make-name-generator (transform-env transform)
+	 (rename (make-name-generator (macro-transform-env transform)
 				      token
 				      parent-name))
 	 (compare (make-keyword-comparator new-env)))
-    (values ((transform-procedure transform) exp name? rename compare)
+    (values ((macro-transform-procedure transform) exp name? rename compare)
 	    new-env)))
 
 (define (apply-inline-transform transform exp parent-name)
-  (let* ((env (transform-env transform))
+  (let* ((env (inline-transform-env transform))
 	 (rename (make-name-generator env (cons #f #f) parent-name)))
-    ((transform-procedure transform) exp env rename)))
+    ((inline-transform-procedure transform) exp env rename)))
 
 ; Two keywords are the same if:
 ;  - they really are the same
@@ -99,7 +107,7 @@
 ; names.
 
 (define (bind-aliases token transform env-of-use)
-  (let ((env-of-definition (transform-env transform)))
+  (let ((env-of-definition (macro-transform-env transform)))
     (if (compiler-env? env-of-definition)
 	(let ((phase-of-use (comp-env-phase env-of-use)))
 	  (if (not (= phase-of-use (comp-env-phase env-of-definition)))

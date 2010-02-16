@@ -1104,16 +1104,17 @@
 	  make-transform/inline
 	  maybe-apply-macro-transform
 	  apply-inline-transform
-	  transform?
-	  transform-kind
-	  transform-type
+	  macro-transform? inline-transform?
+	  inline-transform-type
 
-	  transform-env		; These are used to reify transforms.
-	  transform-aux-names
-	  transform-source
-	  transform-id
+	  inline-transform-env
+	  macro-transform-env
+	  ;; These are used to reify transforms.
+	  inline-transform-aux-names
+	  inline-transform-source
+	  inline-transform-id macro-transform-id
 
-	  make-transform)) ; backwards compatibility
+	  make-transform)) ; backwards compatibility for the PreScheme compiler
 
 (define-interface name+phase-tables-interface
   (export make-name+phase-table
@@ -1185,7 +1186,6 @@
 	  expand-forms
 	  scan-forms
 	  expand-scanned-form
-	  syntax?
 	  static-value
 	  make-compiler-env
 	  bind-source-file-name))

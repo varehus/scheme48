@@ -483,7 +483,7 @@
 ; transformation procedures; fix that up
 (define (maybe-fix-transform! package name binding)
   (if (and (eq? (binding-static binding) 'syntax)
-	   (not (transform? (contents (binding-place binding)))))
+	   (not (macro-transform? (contents (binding-place binding)))))
       (let ((loc (binding-place binding)))
 	(set-contents! loc
 		       (make-transform/macro (contents loc)

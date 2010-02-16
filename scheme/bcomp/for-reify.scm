@@ -51,8 +51,8 @@
 (define (package-define-static! package name static)
   (package-define! package
 		   name
-		   (cond ((transform? static)
-			  (transform-type static))
+		   (cond ((inline-transform? static)
+			  (inline-transform-type static))
 			 ((primop? static)
 			  (primop-type static))
 			 ((operator? static)

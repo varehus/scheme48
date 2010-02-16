@@ -245,7 +245,7 @@
         packages-internal       ; [set-]package-integrate?[!], flush-location-names
 	bindings
 	meta-types
-	(subset transforms (transform?))
+	(subset transforms (inline-transform?))
 	(subset primops (primop?))
 	undefined		; noting-undefined-variables
         continuations           ; continuation-template, continuation-preview

@@ -389,16 +389,6 @@
 ;      (table-set! (package-seen p) name info))
 ;  info)
 ;
-;; Little utility for warning messages.
-;
-;(define (binding-description-string d)
-;  (cond ((transform? d)
-;         (if (syntax? d) "macro" "integrated procedure"))
-;        ((operator? d)
-;         (if (syntax? d) "special operator" "primitive procedure"))
-;        (else "variable")))
-
-
 
 (define (package-undefine! p name)
   (let ((probe (table-ref (package-definitions p) name)))

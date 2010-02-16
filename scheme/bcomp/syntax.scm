@@ -674,9 +674,3 @@
   (or (number? exp) (char? exp) (string? exp) (boolean? exp)
       (code-vector? exp)))
 
-(define (syntax? d)
-  (cond ((operator? d)
-	 (eq? (operator-type d) syntax-type))
-	((transform? d)
-	 (eq? (transform-type d) syntax-type))
-	(else #f)))

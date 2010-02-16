@@ -288,7 +288,7 @@
 		 (if (primop-compilator static)
 		     ((primop-compilator static) node depth frame cont)
 		     (compile-unknown-call node depth frame cont)))
-		((transform? static)
+		((inline-transform? static)
 		 (let* ((form (node-form node))
 			(new (apply-inline-transform static
 						     form

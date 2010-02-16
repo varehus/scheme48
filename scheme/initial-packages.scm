@@ -111,6 +111,6 @@
 	primops				;get-primop primop? primop-type
 	usual-macros			;usual-transform
 	inline				;inline-transform
-	transforms			;make-transform/xxx transform? transform-type
+	transforms			;make-transform/xxx inline-transform? inline-transform-type
 	tables)
   (files (bcomp for-reify)))
