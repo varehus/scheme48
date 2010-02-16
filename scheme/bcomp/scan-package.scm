@@ -45,63 +45,66 @@
 ;   (define-all-operators)
 ;   (usual-transforms name ...)
 ;
-; Returns a list of pairs (file . (node1 node2 ...)), a list of names
-; of standard transforms, and a boolean value which is true if the package
-; is to include definitions of all primitives.
+; Returns a list of pairs (file . (node1 node2 ...)), after setting
+; the `reader', `expander', `all-operators?', `usual-transforms', and
+; `optimizers' fields of the package.
 
 (define (package-source package)
   (let* ((config-file (package-file-name package))
-	 (dir (if config-file
-		  (file-name-directory config-file)
-		  #f)))
-    (call-with-values
-	(lambda ()
-	  (fold->3 (lambda (clause stuff transforms primitives?)
-		     (case (car clause)
-		       ((files)
-			(values (read-files (cdr clause) stuff dir package)
-				transforms
-				primitives?))
-		       ((begin)
-			(values (cons (cons config-file (cdr clause))
-				      stuff)
-				transforms
-				primitives?))
-		       ((integrate)
-			(set-package-integrate?! package
-						 (or (null? (cdr clause))
-						     (cadr clause)))
-			(values stuff transforms primitives?))
-		       ((optimize)
-			(values stuff transforms primitives?))
-		       ((define-all-operators)
-			(values stuff transforms #t))
-		       ((usual-transforms)
-			(values stuff
-				(append (reverse (cdr clause)) transforms)
-				primitives?))
-		       ((reader)
-			(set-package-reader! package 
-					     (contents
-					      (binding-place
-					       (package-lookup-at-phase package (cadr clause) 1))))
-			(values stuff transforms primitives?))
-		       ((expander)
-			(set-package-expander! package
-					       (contents
-						(binding-place
-						 (package-lookup-at-phase package (cadr clause) 1))))
-			(values stuff transforms primitives?))
-		       (else
-			(assertion-violation 'package-source
-					     "unrecognized define-structure keyword"
-					     clause))))
-		   (package-clauses package)
-		   '() '() #f))
-      (lambda (stuff transforms primitives?)
-	(values (reverse stuff)
-		(reverse transforms)
-		primitives?)))))
+	 (dir (cond
+	       (config-file => file-name-directory)
+	       (else #f))))
+    (reverse
+     (fold (lambda (clause stuff)
+	     (case (car clause)
+	       ((files)
+		(read-files (cdr clause) stuff dir package))
+	       ((begin)
+		(cons (cons config-file (cdr clause))
+		      stuff))
+	       (else
+		(case (car clause)
+		  ((integrate)
+		   (set-package-integrate?! package
+					    (or (null? (cdr clause))
+						(cadr clause))))
+		  ((optimize)
+		   (set-package-optimizers! package
+					    (append-uniq (package-optimizers package)
+							 (cdr clause))))
+		  ((define-all-operators)
+		   (set-package-all-operators?! package #t))
+		  ((usual-transforms)
+		   (set-package-usual-transforms! package
+						  (append-uniq (package-usual-transforms package)
+							       (cdr clause))))
+		  ((reader)
+		   (set-package-reader! package 
+					(contents
+					 (binding-place
+					  (package-lookup-at-phase package (cadr clause) 1)))))
+		  ((expander)
+		   (set-package-expander! package
+					  (contents
+					   (binding-place
+					    (package-lookup-at-phase package (cadr clause) 1)))))
+		  (else
+		   (assertion-violation 'package-source
+					"unrecognized define-structure keyword"
+					clause)))
+		stuff)))
+	   (package-clauses package)
+	   '()))))
+
+; append all elements of `new' to 'lis' that aren't in there already
+(define (append-uniq lis new)
+  (reverse
+   (fold (lambda (one result)
+	   (if (memq one result)
+	       result
+	       (cons one result)))
+	 new
+	 (reverse lis))))
 
 ; Also prints out the filenames (courtesy of READ-FORMS).
 
@@ -116,20 +119,6 @@
 		  stuff)))
 	all-files
 	stuff))
-
-(define (package-optimizer-names package)
-  (if (package-integrate? package)
-      (let ((opts (apply append
-			 (map cdr (filter (lambda (clause)
-					    (eq? (car clause) 'optimize))
-					  (package-clauses package))))))
-	(reduce (lambda (name opts)
-		  (if (memq name opts)
-		      opts
-		      (cons name opts)))
-		opts
-		'()))
-      '()))
 
 (define (check-structure structure)
   (let ((undefined '()))

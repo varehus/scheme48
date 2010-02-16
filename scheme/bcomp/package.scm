@@ -174,7 +174,7 @@
 		       clients
 		       unstable?
 		       integrate?
-		       file-name reader expander clauses 
+		       file-name reader expander clauses all-operators? usual-transforms optimizers
 		       macro-compile-syntax-node ensure-open-loaded default-opens ; tower
 		       macro-opens-table
 		       invoke-template
@@ -210,6 +210,12 @@
   ;; phase -> :suspension, created from default opens
   (macro-opens-table package-macro-opens-table set-package-macro-opens-table!)
   (clauses         package-clauses)
+  ;; structure had define-all-operators clause?
+  (all-operators?   package-all-operators? set-package-all-operators?!)
+  ;; names of usual transforms
+  (usual-transforms package-usual-transforms set-package-usual-transforms!)
+  ;; names of optimizers
+  (optimizers      package-optimizers set-package-optimizers!)
   (loaded?         package-loaded? set-package-loaded?!)
   ;; compiler environment
   (env             package->environment set-package->environment!)
@@ -273,7 +279,10 @@
 		  file		;file containing DEFINE-STRUCTURE form
 		  read 
 		  #f			;expander
-		  clauses	       ;misc. DEFINE-STRUCTURE clauses
+		  clauses		;misc. DEFINE-STRUCTURE clauses
+		  #f			;all-operators?
+		  '()			;usual-transforms
+		  '()			;optimizers
 		  (and tower (vector-ref tower 0))
 		  (and tower (vector-ref tower 1))
 		  (and tower (vector-ref tower 2))

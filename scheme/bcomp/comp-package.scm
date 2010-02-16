@@ -6,8 +6,10 @@
     (let ((name (package-name package))
 	  (uid (package-uid package)))
       (set-package-invoke-template! package
-				    (compile-forms ((get-optimizer
-						     (package-optimizer-names package))
+				    (compile-forms ((get-optimizer 
+						     (if (package-integrate? package)
+							 (package-optimizers package)
+							 '()))
 						    expanded
 						    package)
 						   name uid))
@@ -24,21 +26,16 @@
 ; order.
 
 (define (expand-package package)
-  (let ((env (package->environment package)))
-    (call-with-values
-     (lambda ()
-       (package-source package))
-     (lambda (forms+files transforms needs-primitives?)
-       (for-each (lambda (name)
-		   (define-usual-transform package name))
-		 transforms)
-       ((or (package-expander package)
-	    expand-forms) ; default expander
-	env
-	(if needs-primitives?
-	    `((#f . ,(define-primitives env))
-	      . ,forms+files)
-	    forms+files))))))
+  (let ((env (package->environment package))
+	 (forms+files (package-source package)))
+    (define-usual-transforms package)
+    ((or (package-expander package)
+	 expand-forms) ; default expander
+     env
+     (if (package-all-operators? package)
+	 `((#f . ,(define-primitives env))
+	   . ,forms+files)
+	 forms+files))))
 		    
 ; NAME is the name of one of the usual Scheme macros (AND, OR, COND, and so
 ; forth).  This adds the appropriate transform to PACKAGE.
@@ -50,7 +47,12 @@
 					 package
 					 syntax-type
 					 name))))
-    
+
+(define (define-usual-transforms package)
+  (for-each (lambda (name)
+	      (define-usual-transform package name))
+ 	    (package-usual-transforms package)))
+
 ; This adds definitions of all operators to ENV and returns a list of forms
 ; that define the closed-compiled versions of those operators that have such.
 ; It also adds a definition of ALL-OPERATORS to a vector of all the primitive

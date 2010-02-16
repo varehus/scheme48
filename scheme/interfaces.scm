@@ -1416,6 +1416,9 @@
 	  set-package-loaded?!		;env/load-package.scm
 	  package-invoke-template set-package-invoke-template! ;env/load-package.scm
 	  package-visit-template set-package-visit-template!
+	  package-all-operators? set-package-all-operators?!
+	  package-usual-transforms set-package-usual-transforms!
+	  package-optimizers set-package-optimizers!
 	  package-name
 	  flush-location-names
 	  package-name-table		;debuginfo
@@ -1472,7 +1475,6 @@
 (define-interface scan-package-interface
   (export collect-packages
 	  package-source
-	  package-optimizer-names
 	  check-structure))
 
 (define-interface optimizer-interface
