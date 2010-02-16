@@ -1597,12 +1597,11 @@
   (export operator
 	  simple-interface
 	  package
-	  transform
 	  primop
 	  ;; From usual-macros
 	  usual-transform
 	  ;; From inline
-	  inline-transform
+	  reflect-inline-transform
 	  ;; From packages
 	  package-define-static!
 	  ;; From primops

@@ -18,10 +18,11 @@
 				((not (qualified? name))
 				 name)))
 			  qualified-free)))
-      (make-transform/inline (inline-transform form aux-names)
-			     package	;env ?
+      (make-transform/inline (inline-transform form)
+			     aux-names
+			     package
 			     type
-			     `'(,(remove-bindings form qualified-free) . ,aux-names)
+			     (remove-bindings form qualified-free)
 			     name))))
 
 ; This routine is obligated to return an S-expression.
@@ -122,26 +123,24 @@
 ;----------------
 ; ST stands for substitution template (cf. MAKE-SUBSTITUTION-TEMPLATE)
 
-(define (inline-transform st aux-names)
-  (cons
-   (if (and (pair? st)
-	    (eq? (car st) 'lambda))
-       (let ((formals (cadr st))
-	     (body (caddr st)))
-	 (lambda (exp package rename)
-	   (let ((args (cdr exp)))
-	     (if (= (length formals) (length args))
-		 (reconstitute body
-			       package
-			       (make-substitution rename formals args))
-		 ;; No need to generate warning since the type checker will
-		 ;; produce one.  Besides, we don't want to produce a warning
-		 ;; for things like (> x y z).
-		 exp))))
-       (lambda (exp package rename)
-	 (cons (reconstitute st package rename)
-	       (cdr exp))))
-   aux-names))
+(define (inline-transform st)
+  (if (and (pair? st)
+	   (eq? (car st) 'lambda))
+      (let ((formals (cadr st))
+	    (body (caddr st)))
+	(lambda (exp package rename)
+	  (let ((args (cdr exp)))
+	    (if (= (length formals) (length args))
+		(reconstitute body
+			      package
+			      (make-substitution rename formals args))
+		;; No need to generate warning since the type checker will
+		;; produce one.  Besides, we don't want to produce a warning
+		;; for things like (> x y z).
+		exp))))
+      (lambda (exp package rename)
+	(cons (reconstitute st package rename)
+	      (cdr exp)))))
 
 (define (make-substitution rename formals args)
   (let ((subs (map cons formals args)))
@@ -150,17 +149,15 @@
 	    (else (rename name))))))
 
 ; undo reification
-(define (reflect-inline-transform st+names env type source name)
-  (let ((st (car st+names))
-	(aux-names (cdr st+names)))
-    (make-transform/inline (inline-transform (restore-bindings st env) aux-names)
-			   env
-			   type
-			   `',st+names
-			   name)))
+(define (reflect-inline-transform st aux-names env type-sexp name)
+  (make-transform/inline (inline-transform (restore-bindings st env))
+			 aux-names
+			 env
+			 (sexp->type type-sexp #t)
+			 st
+			 name))
 
 (define (restore-bindings st env)
-
   (let label ((st st))
     (cond ((symbol? st) st)
 	  ((qualified? st)

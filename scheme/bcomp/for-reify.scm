@@ -48,15 +48,6 @@
     (make-table-immutable! (package-definitions p))
     p))
 
-;; proc+names is the value of the expression stashed in the transform's source field
-(define (transform kind proc+names env type-exp source name)
-  (cond
-   ((eq? kind 'inline)
-    (reflect-inline-transform proc+names env (sexp->type type-exp #t) source name))
-   (else
-    (assertion-violation 'transform
-			 "unknown transform kind" kind))))
-
 (define (package-define-static! package name static)
   (package-define! package
 		   name

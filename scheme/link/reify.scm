@@ -335,35 +335,35 @@
 			      ,s-form))))
 
 (define (process-transform transform)
-  (let ((name (transform-id transform))
-	(env (transform-env transform)))
-    (let ((env-form
-	   (if (package? env)
-	       (reify-package env)
-	       (reify-object env))))
+  (if (not (eq? 'inline (transform-kind transform)))
+      (assertion-violation 'process-transform
+			   "can only reify inline transforms"
+			   transform))
+  (let ((env (transform-env transform)))
+    (if (not (package? env))
+	(assertion-violation 'process-transform
+			     "transform environment must be a package"))
+    (let ((name (transform-id transform))
+	  (env-form (reify-package env))
+	  (aux-names (transform-aux-names transform)))
       (process-one-object
        transform
-       (let ((source (transform-source transform))
-	     (kind (transform-kind transform)))
-	 (lambda ()
-	   `(transform ',kind
-		       ,source		;transformer
-		       ,env-form
-		       ',(type->sexp (transform-type transform) #t) ;type
-		       #f		;',source  -- omitted to save space...
-		       ',name)))
-       (if (package? env)
-	   (lambda ()
-	     (let ((info (package-info env)))
-	       (for-each (lambda (name)
-			   (process-one-binding name env info env-form))
-			 (or (transform-aux-names transform) ; () must be true
-			     (begin
-			       (warning 'process-transform
-					"reified macro's auxiliary bindings are unknown"
-					name)
-			       '())))))
-	   (lambda () #f))))))
+       (lambda ()
+	 `(reflect-inline-transform ',(transform-source transform)
+				    ',aux-names
+				    ,env-form
+				    ',(type->sexp (transform-type transform) #t) ;type
+				    ',name))
+       (lambda ()
+	 (let ((info (package-info env)))
+	   (for-each (lambda (name)
+		       (process-one-binding name env info env-form))
+		     (or aux-names	; () must be true
+			 (begin
+			   (warning 'process-transform
+				    "reified macro's auxiliary bindings are unknown"
+				    name)
+			   '())))))))))
 
 (define (interface-expression struct)
   (let ((names '())

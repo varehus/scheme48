@@ -45,13 +45,9 @@
 (define (make-transform thing env type source id)
   (make-transform/macro thing env type id))
 
-(define (make-transform/inline thing env type source id)
-  (let ((type (if (or (pair? type)
-		      (symbol? type))
-		  (sexp->type type #t)
-		  type)))
-    (make-immutable!
-     (really-make-transform 'inline (car thing) env type (cdr thing) source id))))
+(define (make-transform/inline xformer aux-names env type source id)
+  (make-immutable!
+   (really-make-transform 'inline xformer env type aux-names source id)))
 
 (define-record-discloser :transform
   (lambda (m) (list 'transform (transform-id m))))
