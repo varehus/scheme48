@@ -134,7 +134,7 @@
 ; Determining stack usage.  No longer used.
 ;
 ;(define-structure stack-check (export maximum-stack-use)
-;  (open scheme-level-2 architecture code-vectors exceptions)
+;  (open scheme-level-2 architecture code-vectors low-exceptions)
 ;  (files (bcomp stack-check))
 ;  (optimize auto-integrate))
 
