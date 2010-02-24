@@ -403,7 +403,8 @@
 		      ?id ?body ...)
      (make-method-info (list ?type ...)
 		       (not (null? '?rest))
-		       (let ((?id (with-next-method ?next (?formal ... . ?rest)
+		       (let ((?id (with-next-method ?id ?next
+				    (?formal ... . ?rest)
 				    ?body ...)))
 			 ;; The (let ...) is a hack for the Scheme 48
 			 ;; byte code compiler, which will remember
@@ -412,14 +413,7 @@
 			 ;; shows up in backtraces and the inspector.
 			 ?id)))))
 
-; Non-hygienic, a la Dylan
-
-(define-syntax with-next-method
-  (cons (lambda (e r c)
-	  (let ((next (or (cadr e) 'next-method)))
-	    `(,(r 'lambda) (,next ,@(caddr e))
-			   ,@(cdddr e))))
-	'(lambda)))
+;; WITH-NEXT-METHOD is defined in a separate file.
 
 ; DEFINE-METHOD macro.
 

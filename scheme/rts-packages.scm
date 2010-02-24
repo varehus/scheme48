@@ -56,7 +56,8 @@
 	records record-types records-internal
 	bitwise util primitives
 	low-exceptions)
-  (files (rts method))
+  (files (rts method)
+	 (rts method-er))
   (optimize auto-integrate))
 
 (define-structure number-i/o number-i/o-interface
