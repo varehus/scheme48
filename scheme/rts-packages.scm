@@ -56,7 +56,8 @@
 	records record-types records-internal
 	bitwise util primitives
 	low-exceptions)
-  (files (rts method))
+  (files (rts method)
+	 (rts method-er))
   (optimize auto-integrate))
 
 (define-structure number-i/o number-i/o-interface
@@ -320,7 +321,7 @@
 		    (exceptions-internal exceptions-internal-interface)
 		    (handle handle-interface))
   (open scheme-level-1
-	(subset low-exceptions (initialize-low-exception-procedures!))
+	low-exceptions-internal
 	signal-conditions
 	fluids cells
 	conditions
@@ -340,7 +341,7 @@
 	closures	  ;closure-template
 	number-i/o)       ; number->string, for backtrace
   (files (rts exception)))  ; Needs generic, arch
-	
+
 (define-structure interrupts interrupts-interface
   (open scheme-level-1
 	fluids

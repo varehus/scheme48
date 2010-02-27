@@ -8,7 +8,7 @@
   (open scheme-level-2
 	define-record-types tables bitwise
 	features ;make-immutable!
-	util exceptions)
+	util low-exceptions)
   (files (bcomp mtype))
   (optimize auto-integrate))
 
@@ -29,7 +29,7 @@
   (open scheme-level-2
 	define-record-types tables
 	proposals
-	exceptions
+	low-exceptions
 	meta-types	;sexp->type
 	bindings	;same-denotation?
 	features	;make-immutable! string-hash
@@ -66,7 +66,7 @@
 	names qualified-names
 	packages packages-internal
 	compiler-envs bindings transforms
-	exceptions define-record-types tables
+	low-exceptions define-record-types tables
 	util)
   (files (bcomp node)
 	 (bcomp schemify))
@@ -80,7 +80,7 @@
 	meta-types names bindings locations
 	nodes compiler-envs
 	packages
-	exceptions tables fluids
+	low-exceptions tables fluids
 	var-utilities
 	transforms
         code-vectors
@@ -100,7 +100,7 @@
 	syntax-rules-compiler
 	util
 	tables 
-	exceptions
+	low-exceptions
 	syntax-transformers)
   (files (bcomp usual)
 	 (bcomp syntax-rules)))
@@ -134,14 +134,14 @@
 ; Determining stack usage.  No longer used.
 ;
 ;(define-structure stack-check (export maximum-stack-use)
-;  (open scheme-level-2 architecture code-vectors exceptions)
+;  (open scheme-level-2 architecture code-vectors low-exceptions)
 ;  (files (bcomp stack-check))
 ;  (optimize auto-integrate))
 
 ; Compiler back end
 
 (define-structure segments segments-interface
-  (open scheme-level-2 util tables exceptions fluids
+  (open scheme-level-2 util tables low-exceptions fluids
 	define-record-types
 	bitwise vm-data
 	code-vectors
@@ -158,7 +158,7 @@
 (define-structure primops primops-interface
   (open scheme-level-2 tables define-record-types
 	meta-types
-	exceptions)
+	low-exceptions)
   (files (bcomp primop))
   (optimize auto-integrate))
 
@@ -170,14 +170,14 @@
 	primops
 	var-utilities		;n-ary?
 	util			;last
-	exceptions)
+	low-exceptions)
   (files (bcomp recon)))
 
 ; The compiler itself.
 
 (define-structures ((compiler compiler-interface)
 		    (bc-generation bc-generation-interface))
-  (open scheme-level-2 util exceptions
+  (open scheme-level-2 util low-exceptions
 	features		;force-output
 	enumerated		;enumerand->name
 	ascii
@@ -205,7 +205,7 @@
 	architecture			; two-byte-limit
 	templates			; template-overhead
 	debug-data-internal		; new-debug-data
-	exceptions			; error
+	low-exceptions			; error
 	thingies)
   (files (bcomp frame))
   (optimize auto-integrate))
@@ -218,7 +218,7 @@
   (open scheme-level-2
 	fluids filenames cells
 	features		;current-noise-port force-output
-	exceptions          ;error
+	low-exceptions          ;error
 	(subset packages-internal (package-reader))
 	)
   (files (bcomp read-form)))
@@ -227,7 +227,7 @@
 ; Live-variable analysis for closures.
 
 (define-structure flat-environments (export flatten-form)
-  (open scheme-level-2 nodes exceptions
+  (open scheme-level-2 nodes low-exceptions
 	optimizer primops
 	util			;every
 	var-utilities)
@@ -241,7 +241,7 @@
 	define-record-types
 	name+phase-tables
 	util			;filter every receive symbol-append
-	exceptions		;error
+	low-exceptions		;error
 	weak			;populations
 	meta-types)
   (files (bcomp interface))
@@ -250,7 +250,7 @@
 (define-structures ((packages packages-interface)
 		    (packages-internal packages-internal-interface))
   (open scheme-level-2
-	define-record-types tables fluids exceptions cells
+	define-record-types tables fluids low-exceptions cells
 	util features locations weak
         meta-types interfaces
 	names transforms
@@ -266,7 +266,7 @@
   (open scheme-level-2
 	util
 	fluids
-	exceptions
+	low-exceptions
 	meta-types
 	interfaces
 	names qualified-names bindings
@@ -279,7 +279,7 @@
 
 (define-structure qualified-names qualified-names-interface
   (open scheme-level-2
-	exceptions
+	low-exceptions
 	locations
 	names transforms
 	packages packages-internal
@@ -296,14 +296,14 @@
 	compiler-envs
 	reading-forms
 	filenames
-	exceptions
+	low-exceptions
 	features		;current-noise-port force-output
 	)
   (files (bcomp scan-package)))
 
 (define-structure optimizer optimizer-interface
   (open scheme-level-2
-	exceptions tables
+	low-exceptions tables
 	util)
   (files (bcomp optimize)))
 
@@ -334,7 +334,7 @@
 	syntactic usual-macros types
 	interfaces
 	source-file-names	;%file-name%
-	exceptions		;error
+	low-exceptions		;error
 	tables)
   (files (bcomp module-language)
 	 (bcomp config)))
@@ -360,7 +360,7 @@
 	reconstruction
 	var-utilities
 	define-record-types
-	util exceptions tables strong)
+	util low-exceptions tables strong)
   (files (opt usage)
          (opt sort)))
 
@@ -375,7 +375,7 @@
 	transforms
 	syntactic               ;static-value
 	packages
-	exceptions
+	low-exceptions
 	features		;force-output
 	optimizer		;set-optimizer!
 	util)
@@ -389,11 +389,11 @@
 	transforms
 	packages
 	usages
-	exceptions)
+	low-exceptions)
   (files (opt inline)))
 
 (define-structure strong (export strongly-connected-components)
-  (open scheme-level-2 define-record-types exceptions)
+  (open scheme-level-2 define-record-types low-exceptions)
   (files (big strong))) ;!
 
 
@@ -403,11 +403,11 @@
 (define-structure tables general-tables-interface
   (open scheme-level-1
 	define-record-types
-	exceptions
+	low-exceptions
 	features)    ; string-hash, make-immutable!
   (files (big general-table))
   (optimize auto-integrate))
 
 (define-structure filenames filenames-interface
-  (open scheme-level-1 exceptions fluids cells)
+  (open scheme-level-1 low-exceptions fluids cells)
   (files (big filename)))
