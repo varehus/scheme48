@@ -331,7 +331,7 @@
   (open scheme-level-2
 	packages 
 	(subset packages-internal (set-package-reader!))
-	syntactic usual-macros types
+	usual-macros types
 	interfaces
 	source-file-names	;%file-name%
 	low-exceptions		;error
