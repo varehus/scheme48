@@ -1484,7 +1484,8 @@
 (define-interface compile-packages-interface
   (export compile-package
 	  define-operators
-	  define-usual-transform))
+	  define-usual-transform
+	  define-usual-transforms))
 
 (define-interface dynamic-linker-interface
   (export link link!

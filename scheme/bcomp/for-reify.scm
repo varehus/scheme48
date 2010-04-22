@@ -42,9 +42,8 @@
     (set-package-invoke-template! p (car invoke-template-in-a-list)) ; see comment in reify.scm
     (set-package-visit-template! p (car visit-template-in-a-list))
     (set-package-ensure-open-loaded! p values)
-    (for-each (lambda (name)
-		(define-usual-transform p name))
-	      usual-transforms)
+    (set-package-usual-transforms! p usual-transforms)
+    (define-usual-transforms p)
     (make-table-immutable! (package-definitions p))
     p))
 
