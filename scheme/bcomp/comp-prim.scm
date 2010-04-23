@@ -125,7 +125,11 @@
 
 ; Define all the primitives that correspond to opcodes in the obvious way.
 
-(do ((opcode 0 (+ opcode 1)))
+; #### We use an internal feature of the enums here, to avoid
+; using the unhygienic op-count
+
+(do ((op-count (vector-length (op components)))
+     (opcode 0 (+ opcode 1)))
     ((= opcode op-count))
   (let ((arg-specs (vector-ref opcode-arg-specs opcode))
         (name (enumerand->name opcode op)))

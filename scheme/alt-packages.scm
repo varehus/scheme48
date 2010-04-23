@@ -59,10 +59,9 @@
   (open scheme-level-1 records)
   (files (alt jar-defrecord)))
 
-; Same as in rts-packages.scm:
 (define-structure enumerated enumerated-interface
   (open scheme-level-1 low-exceptions)
-  (files (rts defenum scm)))
+  (files (alt defenum-r5rs)))
 
 (define-structure fluids fluids-interface
   (open scheme-level-1 low-exceptions)
