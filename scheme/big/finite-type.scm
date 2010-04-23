@@ -116,19 +116,29 @@
     (let ((name (cadr form0))
 	  (names (caddr form0))
 	  (elts (cadddr form0))
-	  (%vector-ref (rename0 'vector-ref))
-	  (%code-quote (rename0 'code-quote)))
-      `(define-syntax ,name
-	 (lambda (form1 rename1 compare1)
-	   (let ((elt (cadr form1)))
-	     (let loop ((names ',names) (i 0))
-	       (cond ((null? names)
-		      form1)
-		     ((compare1 elt (car names))
-		      (list (,%code-quote ,%vector-ref) (rename1 ',elts) i))
-		     (else
-		      (loop (cdr names) (+ i 1))))))))))
-  (vector-ref code-quote))
+	  (%define-syntax (rename0 'define-syntax))
+	  (%lambda1 (rename0 'lambda 1))
+	  (%let1 (rename0 'let 1))
+	  (%car1 (rename0 'car 1))
+	  (%cdr1 (rename0 'cdr 1))
+	  (%+1 (rename0 '+ 1))
+	  (%cadr1 (rename0 'cadr 1))
+	  (%list1 (rename0 'list 1))
+	  (%cond1 (rename0 'cond 1))
+	  (%null?1 (rename0 'null? 1))
+	  (%quote1 (rename0 'quote 1))
+	  (%else1 (rename0 'else 1)))
+      `(,%define-syntax ,name
+	 (,%lambda1 (form1 rename1 compare1)
+	   (,%let1 ((elt (,%cadr1 form1)))
+	     (,%let1 loop ((names (,%quote1 ,names)) (i 0))
+	       (,%cond1 ((,%null?1 names)
+			 form1)
+			((compare1 elt (,%car1 names))
+			 (,%list1 (rename1 (,%quote1 vector-ref)) (rename1 (,%quote1 ,elts)) i))
+			(,%else1
+			 (loop (,%cdr1 names) (,%+1 i 1))))))))))
+  (lambda let car cdr + cadr list vector-ref cond null? vector-ref quote code-quote))
 
 ; (define-enumerated-type <id and dispatch-macro>
 ;   <type name>
