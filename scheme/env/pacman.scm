@@ -271,7 +271,7 @@
   (let* ((tower (make-syntactic-tower
 		      compile-syntax-node
 		      ensure-loaded
-		      (list (*structure-ref built-in 'scheme))
+		      '()
 		      'user))
 	 (user (make-user-package built-in tower))
 	 (config-package (make-config-package 'config
@@ -312,20 +312,15 @@
     (set-syntactic-tower-maker!
      config
      (lambda (for-syntax-alist id)
-       (cond
-	((not for-syntax-alist)
-	 (vector compile-syntax-node quietly-ensure-loaded '()))
-	((null? for-syntax-alist) tower) ;?
-	(else
-	 (vector compile-syntax-node
-		 quietly-ensure-loaded
-		 (map (lambda (p)
-			(cons (car p)
-			      (lambda ()
-				(map (lambda (struct)
-				       (eval struct config))
-				     (cdr p)))))
-		      for-syntax-alist))))))
+       (vector compile-syntax-node quietly-ensure-loaded
+	       (and for-syntax-alist
+		    (map (lambda (p)
+			   (cons (car p)
+				 (lambda ()
+				   (map (lambda (struct)
+					  (eval struct config))
+					(cdr p)))))
+			 for-syntax-alist)))))
     (set-reader! config read)
     config))
 

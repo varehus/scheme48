@@ -3,6 +3,17 @@
 ; Link script.
 
 (define (link-initial-system)
+
+  ;; populate the packages needed for macro expansion
+  (populate-structure! syntax-transformers
+		       `((make-explicit-renaming-transformer/4 . ,make-explicit-renaming-transformer/4)
+			 (explicit-renaming-transformer/4? . ,explicit-renaming-transformer/4?)
+			 (explicit-renaming-transformer/4-proc . ,explicit-renaming-transformer/4-proc)))
+  (populate-structure! syntax-rules-apply
+		       `((apply-rules . ,apply-rules)))
+  ;; kludge: `syntax-rules' expands into call to `cons', so we need that
+  (populate-structure! scheme-level-0
+		       `((cons . ,cons)))
   (let ((structures-to-open		;Structures to open for the initial
 	 (struct-list scheme		;system's read-eval-print loop.
 		      platform
@@ -18,13 +29,22 @@
 			 ;; procedure that maps the reified-structure alist
 			 ;; to the startup procedure:
 			 `(start ',(map car structures-to-open))
+			 ;; replace `static-scheme' (see alt/init-defpackage.scm) by `scheme'
 			 (lambda (opens-alist)
 			   (map (lambda (p)
 				  (case (car p)
-				    ((1) (list 1 scheme)) ; replace macro opens by scheme
+				    ((1)
+				     (cons 1 
+					   (map (lambda (struct)
+						  (case (structure-name struct)
+						    ((static-scheme) scheme)
+						    (else struct)))
+						(cdr p))))
 				    (else p)))
 				opens-alist))
-			 (lambda (struct phase) #f)
+			 ;; make sure we get the syntax-rules transformer before `scheme-level-1'
+			 (lambda (struct phase)
+			   (eq? (structure-name struct) 'syntax-rules-transform))
 			 ;; Structures to open for evaluating that
 			 ;; expression and the expression that
 			 ;; evaluates to the reified-structure alist:
@@ -53,6 +73,12 @@
 		    initial-structures-interface))
     (reverse l)))
 
+(define (populate-structure! struct alist)
+  (let ((package (structure-package struct)))
+    (for-each (lambda (pair)
+		(let ((loc (package-define! package (car pair) value-type #f #f)))
+		  (set-contents! loc (cdr pair))))
+	      alist)))
 
 ; Your choice of evaluators:
 
@@ -65,3 +91,4 @@
 
 (define initial-system
   (make-initial-system scheme (make-mini-command scheme)))
+

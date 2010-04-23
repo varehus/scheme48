@@ -336,6 +336,7 @@
 	source-file-names	;%file-name%
 	low-exceptions		;error
 	tables)
+  (for-syntax (open scheme))
   (files (bcomp module-language)
 	 (bcomp config)))
 

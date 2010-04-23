@@ -72,6 +72,7 @@
 				;   interaction-environment
 	root-scheduler          ; call-when-deadlocked!
 	conditions)
+  (for-syntax (open scheme))
 
   (files (env user)
 	 (env command-level)))

@@ -31,21 +31,6 @@
 
 ; Create a package with all the right stuff in it
 
-(define (make-for-expansion-package)
-  (let ((p (make-simple-package '() #t #f 'for-expansion)))
-    (initialize-package! p)
-    (let ((env (package->environment p)))
-      (define-operators env)
-      (for-each (lambda (name)
-		  (define-usual-transform p name))
-		'(and or cond do let let* case quasiquote syntax-rules))
-      ;; all of `scheme', without I/O, promises, eval
-      (for-each (lambda (pair)
-		  (let ((loc (package-define! p (car pair) value-type #f #f)))
-		    (set-contents! loc (cdr pair))))
-		for-expansion-primitives))
-    p))
-
 (define for-expansion-primitives
   `((* . ,*)
     (+ . ,+)
@@ -224,39 +209,49 @@
     (display . ,display)
     (write . ,write)
     (newline . ,newline)
-
-    ;; More goodies needed for transformers:
-    (make-explicit-renaming-transformer/4 . ,make-explicit-renaming-transformer/4)
-    (apply-rules . ,apply-rules)
     ))
+
+(define for-expansion-package
+  (let ((p (make-simple-package '() #t #f 'for-expansion)))
+    (initialize-package! p)
+    (let ((env (package->environment p)))
+      (define-operators env)
+      (for-each (lambda (name)
+		  (define-usual-transform p name))
+		'(and or cond do let let* case quasiquote))
+      ;; most of `scheme'
+      (for-each (lambda (pair)
+		  (let ((loc (package-define! p (car pair) value-type #f #f)))
+		    (set-contents! loc (cdr pair))))
+		for-expansion-primitives))
+    p))
+
+(define static-scheme
+  (make-structure
+   for-expansion-package
+   (make-simple-interface #f
+			  (append '(quote
+				    define
+				    lambda 
+				    set!
+				    begin
+				    if
+				    letrec
+				    letrec*
+				    and or cond do let let* case quasiquote)
+				  (map car for-expansion-primitives)))
+   'static-scheme))
 
 (define-syntactic-tower-maker
   (lambda (for-syntax-alist names)
-    (if (not (null? for-syntax-alist))
+    (if (and (pair? for-syntax-alist)
+	     (not (equal? for-syntax-alist '((1 scheme)))))
 	(warn "a FOR-SYNTAX clause appears in a package being linked by the cross-linker"
 	      for-syntax-alist))
-    (if (not for-syntax-alist)
-	(vector compile-transformer values '())
-	(vector compile-transformer
-		values ; our for-expansion structure doesn't need loading
-		(list 
-		 (cons 1
-		       (lambda ()
-			 (list
-			  (make-structure
-			   (make-for-expansion-package)
-			   (make-simple-interface #f
-						  (append '(quote
-							    define
-							    lambda 
-							    set!
-							    begin
-							    if
-							    letrec
-							    letrec*
-							    and or cond do let let* case quasiquote syntax-rules)
-							  (map car for-expansion-primitives)))
-			   'for-expansion)))))))))
+    (vector compile-transformer values ; our for-expansion structure doesn't need loading
+	    (if (null? for-syntax-alist)
+		'()
+		(list (cons 1 (lambda () (list static-scheme))))))))
 
 (define-reader read)
 

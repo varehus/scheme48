@@ -79,6 +79,7 @@
 	;; conditions	; error?
 	util 
 	exceptions)
+  (for-syntax (open scheme))
   (files doodl))
 
 

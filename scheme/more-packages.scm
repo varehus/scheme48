@@ -210,6 +210,7 @@
 
 (define-structure destructuring (export (destructure :syntax))
   (open scheme-level-2)
+  (for-syntax (open scheme))
   (files (big destructure)))
 
 (define-structure mvlet (export ((mvlet mvlet*) :syntax))
@@ -266,6 +267,7 @@
 (define-structure defrecord defrecord-interface
   (open scheme-level-1 records record-types loopholes
 	primitives)			; unspecific, low-level record ops
+  (for-syntax (open scheme))
   (files (big defrecord)))
 
 (define-structures ((masks masks-interface)
@@ -285,6 +287,7 @@
 	util
 	exceptions
 	external-calls)
+  (for-syntax (open scheme))
   (optimize auto-integrate)
   (files (big enum-set)))
 
@@ -344,6 +347,7 @@
 					;bitwise		;for {enter|extract}_integer() helpers
 	(subset record-types		(define-record-resumer))
 	(subset records-internal	(:record-type)))
+  (for-syntax (open scheme))
   (files (big import-def)
 	 (big callback)))
 
@@ -523,6 +527,7 @@
   (open scheme-level-2 code-quotation define-record-types
 	enumerated
 	features)		; make-immutable
+  (for-syntax (open scheme))
   (files (big finite-type)))
 
 ; nondeterminism via call/cc

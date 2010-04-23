@@ -76,8 +76,13 @@
   (files (alt template)
 	 (rts template)))
 
-(define-structure util util-interface
+(define-structure util-low util-low-interface
   (open scheme-level-1)
+  (files (rts util-low)))
+
+(define-structure util util-interface
+  (open scheme-level-1
+	util-low)
   (files (rts util)))
 
 (define-structure syntax-rules-data syntax-rules-data-interface

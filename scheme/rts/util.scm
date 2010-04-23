@@ -9,11 +9,6 @@
 ; we import something equivalent to this from `primitives':
 ; (define (unspecific) (if #f #f))
 
-(define (reduce cons nil list)		;used by length, append, etc.
-  (if (null? list)
-      nil
-      (cons (car list) (reduce cons nil (cdr list)))))
-
 (define (filter pred lst)
   (reduce (lambda (x rest)
 	    (if (pred x) (cons x rest) rest))
@@ -32,15 +27,6 @@
 (define posq (pos eq?))
 (define posv (pos eqv?))
 (define posqual (pos equal?))
-
-; Is pred true of any element of l?
-
-(define (any pred l)
-  ;; (reduce or #f l), sort of
-  (if (null? l)
-      #f
-      (or (pred (car l))
-	  (any pred (cdr l)))))
 
 ; Is pred true of every element of l?
 

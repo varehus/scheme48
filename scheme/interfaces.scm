@@ -351,8 +351,8 @@
 
 ; Level 1: The rest of Scheme except for I/O.
 
-(define-interface scheme-level-1-adds-interface
-  (export ((case delay quasiquote syntax-rules) :syntax)
+(define-interface scheme-level-1x-adds-interface ; all but syntax-rules
+  (export ((case quasiquote) :syntax)
 	  abs
 	  append  assoc assv	  
 	  boolean?
@@ -368,7 +368,7 @@
 	  char-upper-case? char-whitespace? char<=?
 	  char>=? char>?
 	  equal? eqv? even? expt
-	  for-each force
+	  for-each
 	  gcd
 	  inexact?
 	  lcm length list list->string list->vector
@@ -391,9 +391,18 @@
 	  vector->list vector-fill!
 	  zero?))
 
-(define-interface scheme-level-1-interface
-  (compound-interface scheme-level-1-adds-interface
+(define-interface scheme-level-1x-interface
+  (compound-interface scheme-level-1x-adds-interface
 		      scheme-level-0-interface))
+
+(define-interface scheme-level-1-interface
+  (compound-interface scheme-level-1x-interface
+		      (export (syntax-rules expand :syntax)
+			      (delay :syntax)
+			      force)))
+
+(define-interface util-low-interface
+  (export reduce any))
 
 (define-interface util-interface
   (export any

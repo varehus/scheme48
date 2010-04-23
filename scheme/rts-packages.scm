@@ -1,26 +1,49 @@
 ; Copyright (c) 1993-2008 by Richard Kelsey and Jonathan Rees. See file COPYING.
 
-(define-structures ((scheme-level-1 scheme-level-1-interface)
-		    (util util-interface)
+(define-structure syntax-rules-data syntax-rules-data-interface
+  (open scheme-level-0)
+  (files (rts syntax-rules-data)))
+
+(define-structures ((scheme-level-1x scheme-level-1x-interface)
+		    (util-low util-low-interface)
 		    (set-text-procedures (export set-char-map-procedures!
-						 set-string-ci-procedures!))
-		    (syntax-rules-data syntax-rules-data-interface)
-		    (syntax-rules-apply syntax-rules-apply-interface))
+						 set-string-ci-procedures!)))
   (open scheme-level-0 ascii low-exceptions
 	(subset primitives (unspecific))
         bitwise
-	debug-messages
-	code-quotation syntax-transformers)			; needed by SYNTAX-RULES
-  (usual-transforms case quasiquote syntax-rules)
+	debug-messages)
+  (usual-transforms case quasiquote)
   (files (rts charmap)
 	 (rts base)
-	 (rts util)
+	 (rts util-low)
 	 (rts number)
 	 (rts lize)	  ; Rationalize
-	 (rts syntax-rules-data)
-	 (rts syntax-rules-apply))
+	 )
   (optimize auto-integrate))
 
+(define-structure syntax-rules-apply syntax-rules-apply-interface
+  (open scheme-level-1x
+	syntax-rules-data)
+  (files (rts syntax-rules-apply))
+  (optimize auto-integrate))
+
+(define-structure syntax-rules-transform (export (syntax-rules :syntax))
+  (open scheme-level-1x
+	code-quotation syntax-transformers
+	syntax-rules-data syntax-rules-apply)
+  (usual-transforms syntax-rules))
+
+(define-structure scheme-level-1 scheme-level-1-interface
+  (open scheme-level-1x
+	(for syntax-rules-transform expand))
+  (files (rts promise))) ; maybe put those in their own package?
+
+(define-structure util util-interface
+  (open scheme-level-1
+	util-low
+	(subset primitives (unspecific)))
+  (files (rts util))
+  (optimize auto-integrate))
 
 ; "Level 2"
 
@@ -47,6 +70,7 @@
 	loopholes
 	low-proposals	;provisional-checked-record-{ref|set!}
 	primitives)	;unspecific, record-type<=?
+  (for-syntax (open scheme))
   (files (rts jar-defrecord)))
 
 (define-structures ((methods methods-interface)
@@ -56,6 +80,7 @@
 	records record-types records-internal
 	bitwise util primitives
 	low-exceptions)
+  (for-syntax (open scheme))
   (files (rts method)
 	 (rts method-er))
   (optimize auto-integrate))
@@ -271,10 +296,12 @@
 
 (define-structure enumerated enumerated-interface
   (open scheme-level-1 low-exceptions)
+  (for-syntax (open scheme))
   (files (rts defenum scm)))
 
 (define-structure architecture vm-architecture-interface
   (open scheme-level-1 low-exceptions enumerated platform)
+  (for-syntax (open scheme))
   (files (vm/interp arch)))
 
 (define-structure vm-data vm-data-interface

@@ -314,6 +314,7 @@
 	    session-data
 	    syntax-rules-data
 	    syntax-rules-apply
+	    syntax-rules-transform
 	    threads-internal
 	    vm-exceptions
 	    usual-resumer

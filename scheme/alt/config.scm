@@ -66,7 +66,11 @@
 			file-name clauses name)
   (vector '<a-package>
 	  (delay
-	    (apply append (map (lambda (open) (open)) opens)))
+	    (apply append (map (lambda (open)
+				 (if (pair? open)
+				     ((cdr open))
+				     (open)))
+			       opens)))
 	  (delay (accesses-thunk))
 	  file-name
 	  clauses
