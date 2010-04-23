@@ -468,6 +468,7 @@
 	  (if (and (binding? b)
 		   (binding-static b)) ; (structure? ...)
 	      (expander (generate-name (desyntaxify (caddr form))
+				       0
 				       (binding-static b)
 				       (node-form struct-node))
 			env)

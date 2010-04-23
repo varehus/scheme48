@@ -1085,6 +1085,7 @@
 	  generated?
 
 	  generated-name
+	  generated-level
 	  generated-token
 	  generated-env
 	  generated-parent-name
@@ -1176,7 +1177,7 @@
 	  comp-env-define!
 	  
 	  comp-env-phase
-	  comp-env-next-phase
+	  comp-env-next-phase comp-env-bump-phase
 
 	  comp-env-package)) ; temporary
 
@@ -1470,6 +1471,7 @@
 	  package-ensure-open-loaded set-package-ensure-open-loaded!
 	  force-suspension
 	  package-zap-macro-opens!
+	  env-bump-phase
 	  ))
 
 (define-interface scan-package-interface

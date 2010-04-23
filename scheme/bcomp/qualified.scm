@@ -11,20 +11,23 @@
 
 ; These can't be records because they are included in linked images.
 
-(define (make-qualified transform-name sym uid)
-  (vector '>> transform-name sym uid))
+(define (make-qualified transform-name level sym uid)
+  (vector '>> transform-name level sym uid))
 
 (define (qualified? thing)
   (and (vector? thing)
-       (= (vector-length thing) 4)
+       (= (vector-length thing) 5)
        (eq? (vector-ref thing 0) '>>)))
 
 (define (qualified-parent-name q) (vector-ref q 1))
-(define (qualified-symbol q) (vector-ref q 2))
-(define (qualified-uid q) (vector-ref q 3))
+; phase difference between parent name and symbol
+(define (qualified-level q) (vector-ref q 2))
+(define (qualified-symbol q) (vector-ref q 3))
+(define (qualified-uid q) (vector-ref q 4))
 
 ; Convert an alias (generated name) to S-expression form ("qualified name").
 
+; We expect the generated name's name (not the parent name) to be bound in env.
 (define (name->qualified name env)
   (cond ((not (generated? name))
 	 name)
@@ -33,10 +36,13 @@
 	   (and d0 d1 (same-denotation? d0 d1)))
 	 (generated-name name))   ;+++
 	(else
-	 (make-qualified (qualify-parent (generated-parent-name name)
-					 env)
-			 (generated-name name)
-			 (generated-uid name)))))
+	 (let ((level (generated-level name)))
+	   ;; since name is bound in env, we need to shift down to find the parent
+	   (make-qualified (qualify-parent (generated-parent-name name)
+					   (env-bump-phase env (- level)))
+			   level
+			   (generated-name name)
+			   (generated-uid name))))))
 
 ; As an optimization, we elide intermediate steps in the lookup path
 ; when possible.  E.g.
@@ -46,13 +52,16 @@
 ; is replaced with
 ;     #(>> define-record-type record-ref)
 
+; We expect the generated name's name (not the parent name) to be bound in env.
 (define (qualify-parent name env)
   (let recur ((name name) (env env))
     (if (generated? name)
-	(let ((parent (generated-parent-name name)))
+	(let ((parent (generated-parent-name name))
+	      (level (generated-level name)))
 	  (if (and (environment-stable? env) 
 		   (let ((b1 (generic-lookup env name))
-			 (b2 (generic-lookup env parent)))
+			 ;; see comment in `name->qualified'
+			 (b2 (generic-lookup (env-bump-phase env (- level)) parent)))
 		     (and b1
 			  b2
 			  (or (same-denotation? b1 b2)
@@ -70,6 +79,7 @@
 						   (macro-transform-env (contents (binding-place b2))))))))))))
 	      (recur parent env)	;+++
 	      (make-qualified (recur parent (generated-env name))
+			      level
 			      (generated-name name)
 			      (generated-uid name))))
 	name)))
@@ -81,15 +91,20 @@
 ; preserve identity.
 
 (define (qualified->name qualified env)
-  (let recur ((name qualified))
+  (let recur ((name qualified)
+	      (env env))
     (if (qualified? name)
-	(let ((parent (recur (qualified-parent-name name))))
+	(let* ((level (qualified-level name))
+	       (parent (recur (qualified-parent-name name)
+			      (env-bump-phase env (- level)))))
 	  (generate-name-with-uid (qualified-symbol name)
-				  (get-qualified-env (generated-env parent)
+				  level
+				  (get-qualified-env (env-bump-phase (generated-env parent)
+								     (generated-level parent))
 						     (generated-name parent))
 				  parent
 				  (qualified-uid name)))
-	(generate-name name env #f))))
+	(generate-name name 0 env #f))))
 
 (define (get-qualified-env env parent)
   (let ((binding (generic-lookup env parent)))

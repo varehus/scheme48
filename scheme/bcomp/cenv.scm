@@ -107,12 +107,20 @@
 (define (comp-env-phase cenv)
   (compiler-specials-phase (compiler-env-specials cenv)))
 
-(define (comp-env-next-phase cenv)
+(define (comp-env-bump-phase cenv n)
+  (if (zero? n)
+      cenv
+      (really-comp-env-bump-phase cenv n)))
+
+(define (really-comp-env-bump-phase cenv n)
   (let ((specials (compiler-env-specials cenv)))
     (really-make-compiler-env (make-compiler-specials
 			       (compiler-specials-lookup specials)
 			       (compiler-specials-define! specials)
 			       (compiler-specials-package specials)
-			       (+ 1 (compiler-specials-phase specials))
+			       (+ n (compiler-specials-phase specials))
 			       (compiler-specials-source-file-name specials))
 			      '())))
+
+(define (comp-env-next-phase cenv)
+  (comp-env-bump-phase cenv 1))

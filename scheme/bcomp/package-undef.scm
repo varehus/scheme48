@@ -104,9 +104,9 @@
 	    => (lambda (name)
 		 (recur env name phase)))
 	   (else
-	    (recur (generated-env name)
+	    (recur genv
 		   (generated-name name)
-		   #f)))))
+		   (generated-level name))))))
        (else
 	(receive (struct struct-phase base-name type)
 	    (package-lookup-in-opens package name phase)

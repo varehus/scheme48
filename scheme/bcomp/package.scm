@@ -491,6 +491,12 @@
 					     syntax-type
 					     name)))))
 
+(define (env-bump-phase env level)
+  (let ((env (if (package? env)
+		 (package->environment env)
+		 env)))
+    (comp-env-bump-phase env level)))
+
 (define (package-define! package name type place static)
   (cond
    ((table-ref (package-definitions package) name)
@@ -547,7 +553,7 @@
 		  (forget-integration probe))))
 	((generated? name)
 	 ;; Access path is (generated-parent-name name)
-	 (generic-lookup (generated-env name)
+	 (generic-lookup (env-bump-phase (generated-env name) (generated-level name))
 			 (generated-name name)))
 	((search-opens (package-opens-really package) name phase integrate?))
 	(else

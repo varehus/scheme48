@@ -133,12 +133,16 @@
 
 (define (make-name-generator env token parent-name)
   (let ((alist '()))			;list of (symbol . generated)
-    (lambda (name)
+    (lambda (name . maybe-level)
       (if (name? name)
 	  (let ((probe (assq name alist)))
 	    (if probe
 		(cdr probe)
-		(let ((new-name (make-generated name token env parent-name)))
+		(let ((new-name (make-generated name
+						(if (pair? maybe-level)
+						    (car maybe-level)
+						    0)
+						token env parent-name)))
 		  (set! alist (cons (cons name new-name)
 				    alist))
 		  new-name)))
