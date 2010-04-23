@@ -87,18 +87,26 @@
 (define-syntax define-type-name-keyword
   (lambda (form0 rename0 compare0)
     (let ((%define-syntax (rename0 'define-syntax))
-	  (%lambda (rename0 'lambda))
-	  (%desyntaxify (rename0 'desyntaxify))
-	  (%code-quote (rename0 'code-quote))
-	  (%quote (rename0 'quote)))
+	  (%lambda1 (rename0 'lambda 1))
+	  (%let1 (rename0 'let 1))
+	  (%cond1 (rename0 'cond 1))
+	  (%else1 (rename0 'else 1))
+	  (%car1 (rename0 'car 1))
+	  (%cdr1 (rename0 'cdr 1))
+	  (%cadr1 (rename0 'cadr 1))
+	  (%eq?1 (rename0 'eq? 1))
+	  (%null?1 (rename0 'null? 1))
+	  (%list1 (rename0 'list 1))
+	  (%quote1 (rename0 'quote 1)))
+      
     `(,%define-syntax ,(cadr form0)
-       (,%lambda (form rename compare)
-	 (let ((id (,%desyntaxify (cadr form))))
-	   (let loop ((members ',(cddr form0)))
-	     (cond
-	      ((null? members) form)
-	      ((eq? (car members) id) (list (,%code-quote ,%quote) id))
-	      (else (loop (cdr members)))))))))))
+       (,%lambda1 (form rename compare)
+	 (,%let1 ((id (,%cadr1 form)))
+	   (,%let1 loop ((members (,%quote1 ,(cddr form0))))
+	     (,%cond1
+	      ((,%null?1 members) form)
+	      ((,%eq?1 (,%car1 members) id) (,%list1 (rename (,%quote1 quote)) id))
+	      (,%else1 (loop (,%cdr1 members)))))))))))
 
 (define-syntax define-enumeration
   (syntax-rules ()

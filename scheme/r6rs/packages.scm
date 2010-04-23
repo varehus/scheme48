@@ -245,9 +245,8 @@
 	(modify enum-sets (prefix big:))
 	(modify enum-sets-internal (prefix big:))
 	constant-tables
-	(subset tables (symbol-hash))
-	(subset names (desyntaxify))
-	code-quotation)
+	(subset tables (symbol-hash)))
+  (for-syntax (open scheme))
   (files enum))
 
 (define-interface r6rs-sorting-interface
