@@ -395,6 +395,15 @@
 (define (package-zap-macro-opens! p)
   (set-package-macro-opens-table! p (make-integer-table)))
 
+(define (package-macro-opens->alist p)
+  (let ((alist '()))
+    (table-walk (lambda (phase susp)
+		  (set! alist
+			(cons (cons phase (force-suspension susp values))
+			      alist)))
+		(package-macro-opens-table p))
+    alist))
+
 ; Two tables that we add lazily.
 
 (define (lazy-table-accessor slot-ref slot-set!)

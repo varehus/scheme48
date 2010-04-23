@@ -18,7 +18,12 @@
 			 ;; procedure that maps the reified-structure alist
 			 ;; to the startup procedure:
 			 `(start ',(map car structures-to-open))
-			 (list (list 1 scheme)) ; default opens
+			 (lambda (opens-alist)
+			   (map (lambda (p)
+				  (case (car p)
+				    ((1) (list 1 scheme)) ; replace macro opens by scheme
+				    (else p)))
+				opens-alist))
 			 ;; Structures to open for evaluating that
 			 ;; expression and the expression that
 			 ;; evaluates to the reified-structure alist:

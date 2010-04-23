@@ -8,7 +8,12 @@
     (link-reified-system structures-to-open
 			 'revised^5
 			 `(start ',(map car structures-to-open))
-			 '()
+			 (lambda (alist)  ; dubious
+			   (map (lambda (p)
+				  (case (car p)
+				    ((0) p)
+				    (else (list (car p)))))
+				alist))
 			 initial-system
 			 for-reification
 			 ;; Extra stuff (from more-packages.scm)

@@ -86,7 +86,12 @@
 			     (cons 'command mini-command))
 		       '(scheme/debug mini)
 		       'start
-		       '()
+		       (lambda (alist)
+			 (map (lambda (p)
+				(case (car p)
+				  ((0) p)
+				  (else (list (car p)))))
+			      alist))
 		       mini-system mini-for-reification))
 
 
@@ -135,7 +140,12 @@
 	(link-reified-system structs
 			     '(scheme/debug medium)
 			     `(start ',(map car structs))
-			     '()
+			     (lambda (alist)
+			       (map (lambda (p)
+				      (case (car p)
+					((0) p)
+					(else (list (car p)))))
+				    alist))
 			     medium-system for-reification)))))
 
 ;;; load this into a Scheme implementation you trust, call TEST-ALL

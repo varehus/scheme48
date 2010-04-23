@@ -1470,7 +1470,7 @@
 	  package-macro-opens-table
 	  package-ensure-open-loaded set-package-ensure-open-loaded!
 	  force-suspension
-	  package-zap-macro-opens!
+	  package-macro-opens->alist
 	  env-bump-phase
 	  ))
 

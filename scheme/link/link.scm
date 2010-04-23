@@ -7,26 +7,34 @@
 ;   (lambda (arg i-port i-port-encoding o-port o-port-encoding ...) ...)
 
 (define (link-simple-system filename resumer-exp . structs)
-  (link-system structs (lambda () resumer-exp) '() filename))
+  (link-system structs
+	       (lambda () resumer-exp)
+	       (lambda (alist) ; zap everything in phases other than 0
+		 (map (lambda (p)
+			(case (car p)
+			  ((0) p)
+			  (else (list (car p)))))
+		      alist))
+	       filename))
 
 
 ; resumer-exp should evaluate to a procedure
 ;   (lambda (structs-thunk) ... (lambda (arg i-port i-port-encoding o-port o-port-encoding ...) ...))
 
-; `default-opens' is a list of (pair phase (list structure))
+; `update-macro-opens' is a procedure accepting and producing an alist phase |-> (list structure)
 
-(define (link-reified-system some filename make-resumer-exp default-opens . structs)
+(define (link-reified-system some filename make-resumer-exp update-macro-opens . structs)
   (link-system (append structs (map cdr some))
 	       (lambda ()
 		 `(,make-resumer-exp
 		   (lambda ()
 		     ,(call-with-values
-			  (lambda () (reify-structures some default-opens))
+			  (lambda () (reify-structures some update-macro-opens))
 			(lambda (exp locs least-uid)
 			  `(,exp (lambda (i)
 				   (vector-ref ,(strange-quotation locs)
 					       (- i ,least-uid)))))))))
-	       default-opens
+	       update-macro-opens
 	       filename))
 
 ; The compiler doesn't like to see unusual objects quoted, but this will
@@ -42,17 +50,17 @@
 ;   (lambda (locs) ... (lambda (arg i-port i-port-encoding o-port o-port-encoding ...) ...))
 
 (define (link-semireified-system some filename
-				 make-resumer-exp default-opens . structs)
+				 make-resumer-exp update-macro-opens . structs)
   (let ((loser #f))
     (link-system (append structs (map cdr some))
 		 (lambda ()
 		   (call-with-values (lambda ()
-				       (reify-structures some default-opens))
+				       (reify-structures some update-macro-opens))
 		     (lambda (exp locs least)
 		       (set! loser exp)
 		       `(,make-resumer-exp ,(strange-quotation locs)
 					   ,least))))
-		 default-opens
+		 update-macro-opens
 		 filename)
     (let ((f (namestring filename #f 'env)))
       (call-with-output-file f
@@ -67,16 +75,16 @@
 		 port))))))
 
 
-; (link-system structs make-resumer default-opens filename)
+; (link-system structs make-resumer update-macro-opens filename)
 ;    structs is a list of structures to be compiled (which should
-;    include packages-internal, if there are default-opens),
+;    include packages-internal, if there are update-macro-opens),
 ;    make-resumer is a thunk which should return an expression, to be
 ;      evaluated in a package that opens the given structures, that
 ;      evaluates to the procedure to be called after all
 ;      initializations are run, and
 ;    filename is the name of the file to which the image should be written.
 
-(define (link-system structs make-resumer default-opens filename)
+(define (link-system structs make-resumer update-macro-opens filename)
   (with-fresh-compiler-state
    (if *debug-linker?* 100000 0)    ;Location uid
    (lambda ()
@@ -85,7 +93,7 @@
 	    (generator (make-location-generator location-info
 						(if *debug-linker?* 10000 0)))
 	    (templates (compile-structures structs
-					   default-opens
+					   update-macro-opens
 					   generator
 					   package->environment))
 	    (package (make-simple-package structs #f #f))
@@ -115,7 +123,7 @@
 (define *loser* #f)
 (define *debug-linker?* #f)
 
-(define (compile-structures structs default-opens generator package->env)
+(define (compile-structures structs update-macro-opens generator package->env)
   (let ((packages (collect-packages structs (lambda (package) #t)))
 	(out (current-noise-port)))
     (for-each (lambda (package)
@@ -137,13 +145,14 @@
 		     linked))
 		 packages)
 	    (map (lambda (package)
-		   (let ((template (package-visit-template package)))
+		   (let ((template (package-visit-template package))
+			 (macro-opens-alist (package-macro-opens->alist package)))
 		     ;; we don't want to link against the phony link-time package
 		     (package-zap-macro-opens! package)
 		     (for-each (lambda (p)
 				 (package-add-opens! package (car p)
 						     (lambda () (cdr p))))
-			       (reverse default-opens))
+			       (update-macro-opens macro-opens-alist))
 		     ;; ditto, also make sure the syntax definitions
 		     ;; are re-linked against the new macro opens
 		     (let ((env (comp-env-next-phase (package->environment package))))
