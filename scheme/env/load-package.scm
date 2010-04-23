@@ -15,7 +15,8 @@
 		(newline out))
 	      (collect-packages structs
 				(lambda (package)
-				  (not (package-loaded? package)))))))
+				  (not (package-loaded? package)))
+				(lambda (struct phase) #t)))))
 
 (define (invoke-package package)
   (invoke-package-template package package (package-invoke-template package)))

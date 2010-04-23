@@ -5,10 +5,11 @@
 ; Utility for compile-structures (link/link.scm) and
 ; ensure-loaded (env/load-package.scm).
 ;
-; Returns a list of all packages reachable from STRUCTS that answer true to
-; INCLUDE-THIS-PACKAGE?.
+; Returns a list of all packages reachable from STRUCTS that answer
+; true to INCLUDE-THIS-PACKAGE?.  INCLUDE-MACRO-OPEN? decides whether
+; a macro open should be followed: it's passed a structure and a phase.
 
-(define (collect-packages structs include-this-package?)
+(define (collect-packages structs include-this-package? include-macro-open?)
   (let ((package-seen '())
 	(structure-seen '())
 	(packages '()))
@@ -32,6 +33,13 @@
 				    (for-each (lambda (name+struct)
 						(recur (cdr name+struct) visited))
 					      (package-accesses package))
+				    (for-each (lambda (phase+structs)
+						(let ((phase (car phase+structs)))
+						  (for-each (lambda (struct)
+							      (if (include-macro-open? struct phase)
+								  (recur struct visited)))
+							    (cdr phase+structs))))
+					      (package-macro-opens->alist package))
 				    (set! packages (cons package packages))))))))))))
       (for-each (lambda (struct)
 		  (recur struct '()))

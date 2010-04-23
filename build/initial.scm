@@ -24,6 +24,7 @@
 				    ((1) (list 1 scheme)) ; replace macro opens by scheme
 				    (else p)))
 				opens-alist))
+			 (lambda (struct phase) #f)
 			 ;; Structures to open for evaluating that
 			 ;; expression and the expression that
 			 ;; evaluates to the reified-structure alist:

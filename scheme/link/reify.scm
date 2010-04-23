@@ -124,7 +124,9 @@
 					(let ((structs (list ,@(map reify-object (cdr p)))))
 					  (lambda () structs))))
 				    (update-macro-opens (package-macro-opens->alist package))))
-			     (collect-packages (map cdr alist) (lambda (p) #t))))
+			     (collect-packages (map cdr alist)
+					       (lambda (p) #t)
+					       (lambda (struct phase) #f))))
 	       (let ((structs ,result-form))
 		 (set! the-objects #f)	;SO IT CAN BE GC'D
 		 (set! get-location #f)

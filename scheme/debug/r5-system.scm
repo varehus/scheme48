@@ -14,6 +14,7 @@
 				    ((0) p)
 				    (else (list (car p)))))
 				alist))
+			 (lambda (struct phase) #f)
 			 initial-system
 			 for-reification
 			 ;; Extra stuff (from more-packages.scm)

@@ -15,6 +15,7 @@
 			  ((0) p)
 			  (else (list (car p)))))
 		      alist))
+	       (lambda (struct phase) #f)
 	       filename))
 
 
@@ -23,7 +24,12 @@
 
 ; `update-macro-opens' is a procedure accepting and producing an alist phase |-> (list structure)
 
-(define (link-reified-system some filename make-resumer-exp update-macro-opens . structs)
+; `follow-macro-open?' takes a struct and a phase (!= 0), and returns
+; #t if this open should be followed in the dependency analysis,
+; i.e. if this structure should be compiled before those that open it
+; at expand time.
+
+(define (link-reified-system some filename make-resumer-exp update-macro-opens follow-macro-open? . structs)
   (link-system (append structs (map cdr some))
 	       (lambda ()
 		 `(,make-resumer-exp
@@ -35,6 +41,7 @@
 				   (vector-ref ,(strange-quotation locs)
 					       (- i ,least-uid)))))))))
 	       update-macro-opens
+	       follow-macro-open?
 	       filename))
 
 ; The compiler doesn't like to see unusual objects quoted, but this will
@@ -50,7 +57,7 @@
 ;   (lambda (locs) ... (lambda (arg i-port i-port-encoding o-port o-port-encoding ...) ...))
 
 (define (link-semireified-system some filename
-				 make-resumer-exp update-macro-opens . structs)
+				 make-resumer-exp update-macro-opens follow-macro-open? . structs)
   (let ((loser #f))
     (link-system (append structs (map cdr some))
 		 (lambda ()
@@ -61,6 +68,7 @@
 		       `(,make-resumer-exp ,(strange-quotation locs)
 					   ,least))))
 		 update-macro-opens
+		 follow-macro-open?
 		 filename)
     (let ((f (namestring filename #f 'env)))
       (call-with-output-file f
@@ -84,7 +92,7 @@
 ;      initializations are run, and
 ;    filename is the name of the file to which the image should be written.
 
-(define (link-system structs make-resumer update-macro-opens filename)
+(define (link-system structs make-resumer update-macro-opens follow-macro-open? filename)
   (with-fresh-compiler-state
    (if *debug-linker?* 100000 0)    ;Location uid
    (lambda ()
@@ -94,6 +102,7 @@
 						(if *debug-linker?* 10000 0)))
 	    (templates (compile-structures structs
 					   update-macro-opens
+					   follow-macro-open?
 					   generator
 					   package->environment))
 	    (package (make-simple-package structs #f #f))
@@ -123,8 +132,8 @@
 (define *loser* #f)
 (define *debug-linker?* #f)
 
-(define (compile-structures structs update-macro-opens generator package->env)
-  (let ((packages (collect-packages structs (lambda (package) #t)))
+(define (compile-structures structs update-macro-opens follow-macro-open? generator package->env)
+  (let ((packages (collect-packages structs (lambda (package) #t) follow-macro-open?))
 	(out (current-noise-port)))
     (for-each (lambda (package)
 		(set-package-get-location! package generator))

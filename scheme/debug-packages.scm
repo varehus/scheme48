@@ -92,6 +92,7 @@
 				  ((0) p)
 				  (else (list (car p)))))
 			      alist))
+		       (lambda (struct phase) #f)
 		       mini-system mini-for-reification))
 
 
@@ -146,6 +147,7 @@
 					((0) p)
 					(else (list (car p)))))
 				    alist))
+			     (lambda (struct phase) #f)
 			     medium-system for-reification)))))
 
 ;;; load this into a Scheme implementation you trust, call TEST-ALL
