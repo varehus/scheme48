@@ -264,13 +264,10 @@
 
 (define (process-exports struct p-form)
   (let* ((package (structure-package struct))
-	 (info (package-info package))
-	 (process-name
-	  (lambda (name . _)
-	    (if (not (process-one-binding name package info p-form))
-		(warning 'process-exports "undefined export" name package)))))
-    (for-each-definition process-name package)
-    (for-each-export process-name struct)))
+	 (info (package-info package)))
+    (for-each-definition (lambda (name place)
+			   (process-one-binding name package info p-form))
+			 package)))
 
 ; Packages...
 
