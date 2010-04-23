@@ -17,7 +17,7 @@
 ;
 ; Clients are structures and packages that import the structure's bindings.
 
-(define-record-type structure :structure-type ; avoid name conflict with :STRUCTURE type
+(define-record-type structure :structure
   (really-make-structure package interface-thunk interface client-alist name)
   structure?
   (interface-thunk structure-interface-thunk)
@@ -27,7 +27,7 @@
   (client-alist structure-client-alist set-structure-client-alist!)
   (name	     structure-name set-structure-name!))
 
-(define-record-discloser :structure-type
+(define-record-discloser :structure
   (lambda (structure)
     (list 'structure
 	  (package-uid (structure-package structure))
