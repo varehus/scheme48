@@ -271,7 +271,13 @@
 (define (make-user-envs commands built-in meta-structs)
   (let* ((tower (make-syntactic-tower
 		      compile-syntax-node
-		      ensure-loaded
+		      (lambda (package)
+			(letrec ((lookup
+				  (lambda (package-0 phase)
+				    (if (not (eq? package package-0))
+					(ensure-instantiated phase #t #t lookup package-0))
+				    package-0)))
+			  lookup))
 		      '()
 		      'user))
 	 (user (make-user-package built-in tower))
@@ -313,7 +319,8 @@
     (set-syntactic-tower-maker!
      config
      (lambda (for-syntax-alist id)
-       (vector compile-syntax-node quietly-ensure-loaded
+       (vector compile-syntax-node
+	       (make-lookup-package-maker ensure-instantiated)
 	       (and for-syntax-alist
 		    (map (lambda (p)
 			   (cons (car p)

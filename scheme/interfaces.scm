@@ -1454,6 +1454,7 @@
 	  structure-name
 
 	  ;; For compiler
+	  call-with-lookup-package
 	  check-package-for-duplicates!
 
 	  ;; For package mutation
@@ -1479,7 +1480,7 @@
 	  ;; For linker
 	  package-generated-names
 	  package-macro-opens-table
-	  package-ensure-open-loaded set-package-ensure-open-loaded!
+	  package-make-lookup-package set-package-make-lookup-package!
 	  force-suspension
 	  package-macro-opens->alist
 	  env-bump-phase
@@ -1538,6 +1539,7 @@
 	  environment-set!
 	  interaction-environment
 	  make-syntactic-tower
+	  make-lookup-package-maker
 	  scheme-report-environment
 	  null-environment
 	  set-interaction-environment!

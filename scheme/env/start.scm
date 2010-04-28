@@ -64,6 +64,6 @@
 
 (define (make-tower built-in-structures id)
   (make-syntactic-tower compile-syntax-node
-			ensure-loaded
+			(make-lookup-package-maker ensure-instantiated)
 			'()
 			id))

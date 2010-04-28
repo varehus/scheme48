@@ -2,22 +2,25 @@
 
 (define (compile-package package)
   (check-package-for-duplicates! package)
-  (receive (expanded for-syntax) (expand-package package)
-    (walk-population check-structure
-		     (package-clients package))
-    (let ((name (package-name package))
-	  (uid (package-uid package)))
-      (set-package-invoke-template! package
-				    (compile-forms ((get-optimizer 
-						     (if (package-integrate? package)
-							 (package-optimizers package)
-							 '()))
-						    expanded
-						    package)
-						   name uid))
-      (set-package-visit-template! package
-				   (compile-syntax-forms for-syntax name uid))
-      (set-package-visited?! package #t))))
+  (call-with-lookup-package
+   ((package-make-lookup-package package) package)
+   (lambda ()
+     (receive (expanded for-syntax) (expand-package package)
+       (walk-population check-structure
+			(package-clients package))
+       (let ((name (package-name package))
+	     (uid (package-uid package)))
+	 (set-package-invoke-template! package
+				       (compile-forms ((get-optimizer 
+							(if (package-integrate? package)
+							    (package-optimizers package)
+							    '()))
+						       expanded
+						       package)
+						      name uid))
+	 (set-package-visit-template! package
+				      (compile-syntax-forms for-syntax name uid))
+	 (set-package-visited?! package #t))))))
 
 ; First we map down the FORMS+FILES, adding the filenames to ENV and
 ; scanning the forms.  Then we walk down the list of scanned forms and

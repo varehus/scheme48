@@ -257,7 +257,7 @@
 	       ((table-ref table phase-level)
 		=> (lambda (susp)
 		     (receive (struct base-name type)
-			 (search-opens-export (force-suspension susp (package-ensure-open-loaded package))
+			 (search-opens-export (force-suspension susp values)
 					      name
 					      (- phase phase-level))
 		       (if struct

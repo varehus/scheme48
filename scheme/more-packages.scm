@@ -8,6 +8,7 @@
 ; Things to load into initial.image to make scheme48.image.
 
 (define-structure usual-features (export )  ;No exports
+  (declare no-state no-syntax)
   (open analysis		;auto-integration
         command-processor
         debuginfo
@@ -38,6 +39,7 @@
 	(subset vm-exceptions (extend-opcode!))
 	util
         number-i/o)
+  (declare no-state no-syntax)
   (files (rts xnum)))
 
 (define-structure innums (export )    ;inexact numbers
@@ -45,6 +47,7 @@
         extended-numbers
         methods exceptions
         number-i/o)             ;string->integer
+  (declare no-state no-syntax)
   (files (rts innum)))
 
 (define-structure ratnums (export )    ;No exports
@@ -52,6 +55,7 @@
         extended-numbers
         methods exceptions
         number-i/o)             ;string->integer
+  (declare no-state no-syntax)
   (files (rts ratnum)))
 
 (define-structure recnums (export )    ;No exports
@@ -59,6 +63,7 @@
         extended-numbers
         methods exceptions
         number-i/o)             ;really-number->string
+  (declare no-state no-syntax)
   (files (rts recnum)))
 
 (define-structure floatnums
@@ -71,6 +76,7 @@
 	loopholes
 	more-types		;<double>
         primitives)             ;vm-extension double?
+  (declare no-state no-syntax)
   (files (rts floatnum))
   (optimize auto-integrate))
 
@@ -82,12 +88,14 @@
 	define-record-types
 	tables
 	bitwise)
+  (declare no-state)
   (files (env unicode-category)
 	 (env unicode-info)
 	 (env unicode-charmap)))
 
 (define-structure time time-interface
   (open scheme-level-1 primitives architecture enumerated)
+  (declare no-state no-syntax)
   (begin
     (define (real-time)
       (time (enum time-option real-time) #f))
@@ -102,6 +110,7 @@
 	interrupts
 	exceptions)
   (files (big placeholder))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 (define-structure locks locks-interface
@@ -120,12 +129,14 @@
 	ports
 	i/o
 	text-codecs)
+  (declare no-state no-syntax)
   (files (big text-codec-util)))
 
 (define-structure unicode-normalizations unicode-normalizations-interface
   (open scheme
 	unicode
 	bitwise)
+  (declare no-state no-syntax)
   (files (big unicode-normalization-info)
 	 (big unicode-normalization)))
 
@@ -134,6 +145,7 @@
 
 (define-structure tconc-queues tconc-queues-interface
   (open scheme-level-1 exceptions)
+  (declare no-state no-syntax)
   (files (big tconc-queue))
   (optimize auto-integrate))
 
@@ -154,6 +166,7 @@
                               memory-status))
         (subset architecture (memory-status-option))
         enumerated)
+  (declare no-state no-syntax)
   (files (big tlc-table))
   (optimize auto-integrate))
 
@@ -161,6 +174,7 @@
 ; Standards 
 
 (define-structure r5rs r5rs-interface
+  (declare no-state no-syntax)
   (open scheme))
 
 ;----------------
@@ -169,11 +183,13 @@
 (define-structure random (export make-random)
   (open scheme-level-2 bitwise
 	exceptions)
+  (declare no-state no-syntax)
   (files (big random)))
 
 (define-structure sort (export sort-list sort-list!)
   (open scheme-level-2
 	vector-heap-sort list-merge-sort)
+  (declare no-state no-syntax)
   (begin
     (define (sort-list l obj-<)
       (let ((v (list->vector l)))
@@ -186,11 +202,13 @@
   (open scheme-level-2
         tables
         (subset methods (disclose)))
+  (declare no-state no-syntax)
   (files (big pp)))
 
 (define-structure formats (export format)
   (open scheme-level-2 ascii exceptions
 	extended-ports)
+  (declare no-state no-syntax)
   (files (big format)))
 
 (define-structure extended-ports extended-ports-interface
@@ -206,15 +224,18 @@
 	encodings
 	(subset text-codecs
 		(set-port-text-codec! utf-8-codec define-text-codec)))
+  (declare no-state no-syntax)
   (files (big more-port)))
 
 (define-structure destructuring (export (destructure :syntax))
   (open scheme-level-2)
   (for-syntax (open scheme))
+  (declare no-state)
   (files (big destructure)))
 
 (define-structure mvlet (export ((mvlet mvlet*) :syntax))
   (open scheme-level-2)
+  (declare no-state)
   (files (big mvlet)))
 
 (define-structure reduce (export ((reduce iterate)
@@ -233,18 +254,22 @@
   (open scheme-level-2
 	bitwise
 	exceptions)
+  (declare no-state)
   (files (big iterate)))
 
 (define-structure arrays arrays-interface
   (open scheme-level-2 define-record-types exceptions)
+  (declare no-state no-syntax)
   (files (big array)))
 
 (define-structure lu-decompositions lu-decompositions-interface
   (open scheme receiving arrays floatnums exceptions)
+  (declare no-state no-syntax)
   (files (big lu-decomp)))
 
 (define-structure compact-tables compact-tables-interface
   (open scheme)
+  (declare no-state no-syntax)
   (files (big compact-table)))
 
 (define-structure inversion-lists inversion-lists-interface
@@ -252,22 +277,26 @@
 	bitwise
 	define-record-types
 	exceptions)
+  (declare no-state no-syntax)
   (files (big inversion-list)))
 
 (define-structure constant-tables constant-tables-interface
   (open scheme
 	bitwise
 	define-record-types)
+  (declare no-state no-syntax)
   (files (big constant-table)))
 
 (define-structure receiving (export (receive :syntax))
   (open scheme-level-2
-	util))
+	util)
+  (declare no-state no-syntax))
 
 (define-structure defrecord defrecord-interface
   (open scheme-level-1 records record-types loopholes
 	primitives)			; unspecific, low-level record ops
   (for-syntax (open scheme))
+  (declare no-state)
   (files (big defrecord)))
 
 (define-structures ((masks masks-interface)
@@ -277,6 +306,7 @@
 	util			; every
 	number-i/o		; number->string
 	exceptions)		; assertion-violation
+  (declare no-state no-syntax)
   (files (big mask)))
 
 (define-structures ((enum-sets enum-sets-interface)
@@ -288,6 +318,7 @@
 	exceptions
 	external-calls)
   (for-syntax (open scheme))
+  (declare no-state)
   (optimize auto-integrate)
   (files (big enum-set)))
 
@@ -304,6 +335,7 @@
 		                (expose breakpoint))
 	(subset primitives	(copy-bytes!))
 	(subset util (filter)))
+  (declare no-state)
   (files (big big-util)))
 
 (define-structure big-scheme big-scheme-interface
@@ -318,7 +350,8 @@
 	big-util
         tables
         destructuring
-        receiving))
+        receiving)
+  (declare no-state))
 
 ; Things needed for connecting with external code.
 
@@ -348,6 +381,7 @@
 	(subset record-types		(define-record-resumer))
 	(subset records-internal	(:record-type)))
   (for-syntax (open scheme))
+  (declare no-state)
   (files (big import-def)
 	 (big callback)))
 
@@ -357,6 +391,7 @@
 	exceptions
 	external-calls
 	os-strings text-codecs)
+  (declare no-state no-syntax)
   (files (big shared-object)))
 
 (define-structure load-dynamic-externals load-dynamic-externals-interface
@@ -367,10 +402,12 @@
 	(subset big-util (delq delete any))
 	filenames
 	(subset exceptions (assertion-violation)))
+  (declare no-state no-syntax)
   (files (big dynamic-external)))
 
 (define-structure c-system-function (export have-system? system)
   (open scheme-level-2 byte-vectors os-strings external-calls exceptions)
+  (declare no-state no-syntax)
   (begin
     (import-lambda-definition-2 s48-system (string) "s48_system_2")
 
@@ -397,6 +434,7 @@
         bitwise
         (subset methods (disclose))
         templates)              ;template-info
+  (declare no-state no-syntax)
   (files (big dump)))
 
 ; Pipes containing values.
@@ -407,6 +445,7 @@
         threads-internal
 	exceptions)		;assertion-violation
   (optimize auto-integrate)
+  (declare no-state no-syntax)
   (files (big value-pipe)))
 
 ; Heap traverser
@@ -421,6 +460,7 @@
         features                ; string-hash
         low-level               ; vector-unassigned?
 	more-types loopholes)
+  (declare no-state no-syntax)
   (files (env traverse)))
 
 ; Reinitializing upon image resumption
@@ -429,6 +469,7 @@
   (open scheme-level-2
 	define-record-types
 	(subset record-types (define-record-resumer)))
+  (declare no-state no-syntax)
   (files (big reinitializer)))
 
 ; Profiler.
@@ -504,6 +545,7 @@
 (define-structure search-trees search-trees-interface
   (open scheme-level-2 define-record-types)
   (optimize auto-integrate)
+  (declare no-state no-syntax)
   (files (big search-tree)))
 
 ; vectors that grow as large as they need to
@@ -512,12 +554,14 @@
   (open scheme
 	bitwise
 	define-record-types)
+  (declare no-state no-syntax)
   (files (big hilbert)))
 
 ; utilities for dealing with variable argument lists
 
 (define-structure variable-argument-lists variable-argument-lists-interface
   (open scheme-level-2)
+  (declare no-state)
   (files (big vararg)))
 
 ; record types with a fixed number of instances
@@ -527,6 +571,7 @@
   (open scheme-level-2 code-quotation define-record-types
 	enumerated
 	features)		; make-immutable
+  (declare no-state)
   (for-syntax (open scheme))
   (files (big finite-type)))
 
@@ -539,6 +584,7 @@
 	fluids cells
 	exceptions
 	(subset exceptions (error)))
+  (declare no-state)
   (files (big either)))
 
 ; test suites
@@ -547,6 +593,7 @@
   (open scheme
 	define-record-types
 	big-util)
+  (declare no-state no-syntax)
   (files (big matcher)))
 
 (define-structure test-suites test-suites-interface
@@ -562,6 +609,7 @@
 	(subset i/o (current-error-port))
         (subset i/o-internal (output-port-forcers))
 	fluids)
+  (declare no-state)
   (files (big test-suite)))
 
 (define-structure libscheme48 (export dump-libscheme48-image)
@@ -589,6 +637,7 @@
   (open scheme-level-2
 	signal-conditions
 	conditions)
+  (declare no-state no-syntax)
   (files (big signal)))
 
 ; ... end of package definitions.

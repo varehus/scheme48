@@ -41,7 +41,7 @@
 	(subset threads          (thread? thread-uid))
 	(subset threads-internal (thread-continuation))
 	(subset continuations    (continuation?)))
-
+  (declare no-state no-syntax)
   (files (env version-info)
 	 (env command)
 	 (env read-command)))
@@ -73,7 +73,7 @@
 	root-scheduler          ; call-when-deadlocked!
 	conditions)
   (for-syntax (open scheme))
-
+  (declare no-state no-syntax)
   (files (env user)
 	 (env command-level)))
 
@@ -89,11 +89,13 @@
 	root-scheduler		; scheme-exit-now
 	i/o			; silently
 	)
+  (declare no-state no-syntax)
   (files (env basic-command)))
 
 ; Usual command set
                
 (define-structure usual-commands usual-commands-interface
+  (declare no-state no-syntax)
   (open basic-commands
         build-commands
         package-commands
@@ -122,6 +124,7 @@
 	i/o			; current-error-port
         write-images
  	os-strings)
+  (declare no-state no-syntax)
   (files (env build)))
 
 ; Package commands.
@@ -150,6 +153,7 @@
 	os-strings
         fluids
 	(subset evaluation (compile-syntax-node)))
+  (declare no-state no-syntax)
   (files (env pacman)
 	 (env reflective-tower) ; for backwards compatibility with PreScheme compiler
 	 ))
@@ -178,6 +182,7 @@
 	low-level		; cell-unassigned?
         templates continuations channels
         architecture)
+  (declare no-state no-syntax)
   (files (env disclosers)))
 
 (define-structure more-vm-exceptions (export construct-vm-exception)
@@ -190,6 +195,7 @@
 	disclosers
 	(subset primitives (os-error-message))
 	os-strings)
+  (declare no-state no-syntax)
   (files (env vm-exception)))
 
 ; For printing procedures with their names, etc.
@@ -204,6 +210,7 @@
         names			; generated?
 	features
 	weak)
+  (declare no-state no-syntax)
   (files (env debuginfo)))
 
 ; Utility for displaying error messages
@@ -214,6 +221,7 @@
 	methods
 	conditions
 	handle)	;ignore-errors
+  (declare no-state no-syntax)
   (files (env dispcond)))
 
 ; Most of the debugging commands.
@@ -264,6 +272,7 @@
 		                (expose expand expand-form))
         (modify primitives      (prefix primitives:)
 		                (expose collect time memory-status)))
+  (declare no-state no-syntax)
   (files (env debug)))
 
 (define-structure menus menus-interface
@@ -295,6 +304,7 @@
 				 transport-link-cell-value
 				 transport-link-cell-tconc
 				 transport-link-cell-next)))
+  (declare no-state no-syntax)
   (files (env menu)))
 
 ; Inspector
@@ -318,6 +328,7 @@
 	debug-messages		; for debugging
         debugging               ; command-loop-continuation
 	evaluation)		; eval
+  (declare no-state no-syntax)
   (files (env inspect)))
 
 ; Package and interface mutation.
@@ -337,6 +348,7 @@
         handle
 	debug-messages
         tables fluids weak exceptions)
+  (declare no-state no-syntax)
   (files (env pedit)))
 
 ; The following hooks the compiler up with a VM exception handler for
@@ -353,6 +365,7 @@
 	conditions
 	debug-messages
         architecture)   ;(enum op global)
+  (declare no-state no-syntax)
   (files (env shadow)))     ;Exception handler to support package system
 
 (define-structure parse-bytecode parse-bytecode-interface
@@ -370,6 +383,7 @@
         (subset disclosers (template-debug-data))
         continuations
         define-record-types)
+  (declare no-state no-syntax)
   (files (env parse-bytecode)))
 
 ; Disassembler
@@ -393,6 +407,7 @@
         closures
         architecture
         exceptions)
+  (declare no-state no-syntax)
   (files (env disasm)))
 
 ; Assembler.
@@ -411,6 +426,7 @@
         exceptions
         enumerated              ;name->enumerand
         code-vectors)
+  (declare no-state no-syntax)
   (files (env assem)))
 
 ; Foo
@@ -418,6 +434,7 @@
 (define-structure assembler (export (lap :syntax))
   (open scheme-level-2)
   (for-syntax (open scheme-level-2 nodes meta-types assembling))
+  (declare no-state)
   (begin
     (define-syntax lap
       (lambda (e r c)

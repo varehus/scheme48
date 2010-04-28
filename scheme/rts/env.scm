@@ -93,10 +93,47 @@
 ; structs should be a non-null list of structures that should be
 ; opened at level 1 of the tower.
 
-(define (make-syntactic-tower compile-syntax-node ensure-loaded structs id)
+(define (make-syntactic-tower compile-syntax-node make-lookup-package structs id)
   (vector compile-syntax-node
-	  ensure-loaded
+	  make-lookup-package
 	  (list (cons 1 (lambda () structs)))))
+
+(define (package-declarations package)
+  (cond
+   ((assq 'declare (package-clauses package))
+    => cdr)
+   (else '())))
+
+; This helps create the make-lookup-package argument for `make-syntactic-tower'.
+
+; The `ensure-instantiated' argument is pretty much always
+; `ensure-instantiated' from load-package.scm, but the dependencies
+; force us to parameterize.
+
+; This one looks at `no-syntax' and `no-state' declarations:
+; `no-state' means that re-instantiation isn't necessary at phase-0.
+; `no-syntax' means no macros are exported (it's fine if macros are
+; used internally) - both combined means the package never needs to be
+; re-instantiated.
+
+(define (make-lookup-package-maker ensure-instantiated)
+  (lambda (package)
+    (let ((alist '()))
+      (lambda (package-0 phase)
+	(let ((p (cons package-0 phase))
+	      (decls (package-declarations package-0)))
+	  (cond
+	   ((eq? package package-0) package-0)
+	   ((and (memq 'no-state decls)
+		 (or (zero? phase)
+		     (memq 'no-syntax decls)))
+	    package-0)
+	   ((assoc p alist) => cdr)
+	   (else
+	    (let ((new (copy-package package-0 phase)))
+	      (set! alist (cons (cons p new) alist))
+	      (ensure-instantiated new phase #t (positive? phase))
+	      new))))))))
 
 ; (set-syntactic-tower-maker! p (lambda (for-syntax-alist id) ...))
 ; where for-syntaxes is an alist mapping phase levels to promises yielding lists

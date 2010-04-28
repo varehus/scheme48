@@ -6,6 +6,6 @@
 (define (make-reflective-tower _eval structs id)
   (assert (eq? _eval eval))
   (vector compile-syntax-node
-	  ensure-loaded
+	  (make-lookup-package-maker ensure-instantiated)
 	  (list (cons 1 (delay structs)))))
 

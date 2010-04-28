@@ -104,12 +104,13 @@
 		   (set-package-reader! package 
 					(contents
 					 (binding-place
-					  (package-lookup-at-phase package (cadr clause) 1)))))
+					  (package-lookup-at-phase package 0 (cadr clause) 1)))))
 		  ((expander)
 		   (set-package-expander! package
 					  (contents
 					   (binding-place
-					    (package-lookup-at-phase package (cadr clause) 1)))))
+					    (package-lookup-at-phase package 0 (cadr clause) 1)))))
+		  ((declare) (values)) ; #### handled elsewhere for now
 		  (else
 		   (assertion-violation 'package-source
 					"unrecognized define-structure keyword"

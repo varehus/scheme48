@@ -23,11 +23,11 @@
     (set-package-all-operators?! new (package-all-operators? old))
     
     (for-each-definition (lambda (name binding)
-			   (let ((name (if (generated? name)
-					   (qualified->name (name->qualified name old) new)
-					   name))
+			   (let ((new-name (if (generated? name)
+					       (qualified->name (name->qualified name old) new)
+					       name))
 				 (static (binding-static binding)))
-			     (package-define! new name (binding-type binding) #f 
+			     (package-define! new new-name (binding-type binding) #f 
 					      (cond
 					       ((inline-transform? static)
 						(copy-inline-transform static new))

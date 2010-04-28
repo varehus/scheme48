@@ -143,10 +143,11 @@
 ; Map PROC down the the [name phase type binding] triples provided by STRUCT.
 
 (define (for-each-export proc struct)
-  (let ((int (structure-interface struct)))
+  (let ((int (structure-interface struct))
+	(package (structure-package struct)))
     (for-each-declaration
         (lambda (name base-name phase want-type)
-	  (let ((binding (real-structure-lookup struct phase base-name want-type #t)))
+	  (let ((binding (real-structure-lookup struct package 0 base-name phase want-type #t)))
 	    (proc name
 		  phase
 		  (if (and (binding? binding)
@@ -175,7 +176,7 @@
 		       unstable?
 		       integrate?
 		       file-name reader expander clauses all-operators? usual-transforms optimizers
-		       macro-compile-syntax-node ensure-open-loaded default-opens ; tower
+		       macro-compile-syntax-node make-lookup-package default-opens ; tower
 		       macro-opens-table
 		       invoke-template
 		       visit-template
@@ -205,7 +206,7 @@
   (macro-compile-syntax-node package-macro-compile-syntax-node)
   ;; #1 of tower
   ;; procedure that loads a structure
-  (ensure-open-loaded package-ensure-open-loaded set-package-ensure-open-loaded!)
+  (make-lookup-package package-make-lookup-package set-package-make-lookup-package!)
   ;; #2 of tower
   (default-opens package-default-opens)
   ;; phase -> :suspension, created from default opens
@@ -361,7 +362,7 @@
 
 (define (really-package->environment package tower)
   (make-compiler-env (lambda (name phase)
-		       (package-lookup-at-phase package name phase))
+		       (package-lookup-at-phase package 0 name phase))
 		     (lambda (name type . maybe-static)
 		       (cond
 			((and (symbol? name) ; generated names are hopefully of no interest here
@@ -573,16 +574,31 @@
 ; --------------------
 ; Lookup
 
+; This is a compile-time environment to support the proper
+; implementation of phases.
+
+; lookup-package : package-0 phase |-> package
+; package-0 is the package at phase 0
+
+(define $lookup-package (make-fluid (lambda (package-0 phase) package-0)))
+
+(define (call-with-lookup-package lookup thunk)
+  (let-fluid $lookup-package
+	     lookup
+	     thunk))
+
 ; Look up a name in a package.  Returns a binding if bound or #F if not.
 
 (define (package-lookup package name)
-  (really-package-lookup package name 0 (package-integrate? package)))
+  (really-package-lookup package 0 name 0 (package-integrate? package)))
 
-(define (package-lookup-at-phase package name phase)
-  (really-package-lookup package name phase (package-integrate? package)))
+(define (package-lookup-at-phase package package-phase name name-phase)
+  (really-package-lookup package package-phase name name-phase (package-integrate? package)))
 
-(define (really-package-lookup package name phase integrate?)
-  (cond ((and (zero? phase)
+; package-phase is absolute
+; name-phase is relative to package-phase
+(define (really-package-lookup package package-phase name name-phase integrate?)
+  (cond ((and (zero? name-phase)
 	      (package-definition package name))
 	 => (lambda (probe)
 	      (if integrate?
@@ -592,59 +608,64 @@
 	 ;; Access path is (generated-parent-name name)
 	 (generic-lookup (env-bump-phase (generated-env name) (generated-level name))
 			 (generated-name name)))
-	((search-opens (package-opens-really package) name phase integrate?))
+	((search-opens (package-opens package) package-phase name name-phase integrate?))
 	(else
-	 (search-macro-opens package name phase integrate?))))
+	 (search-macro-opens package package-phase name name-phase integrate?))))
 
 ; Look for name in macro opens for PACKAGE
 ; phase != 0
-(define (search-macro-opens package name phase integrate?)
+(define (search-macro-opens package package-phase name name-phase integrate?)
   (let ((table (package-macro-opens-table package)))
     (let loop ((search-phase 1))
       (cond
-       ((> search-phase phase) #f)
+       ((> search-phase name-phase) #f)
        ((table-ref table search-phase)
 	=> (lambda (susp)
 	     (let ((opens
 		    (force-suspension susp
-				      (let ((ensure-open (package-ensure-open-loaded package)))
-					(lambda (struct)
-					  (ensure-open struct)
-					  (if (structure-unstable? struct)
-					      (add-structure-client! struct package search-phase)))))))
+				      (lambda (struct)
+					(if (structure-unstable? struct)
+					    (add-structure-client! struct package search-phase))))))
 	       (or (search-opens opens
+				 (+ package-phase search-phase)
 				 name
-				 (- phase search-phase)
+				 (- name-phase search-phase)
 				 integrate?)
 		   (loop (+ search-phase 1))))))
        (else (loop (+ search-phase 1)))))))
 
 ; Look for NAME in structures OPENS.
 
-(define (search-opens opens name phase integrate?)
+(define (search-opens opens package-phase name name-phase integrate?)
   (let loop ((opens opens))
     (if (null? opens)
 	#f
-	(or (structure-lookup-at-phase (car opens) name phase integrate?)
-	    (loop (cdr opens))))))
+	(let* ((open (car opens))
+	       (package ((fluid $lookup-package) (structure-package open) package-phase)))
+	  (or (real-structure-lookup-at-phase open package package-phase name name-phase integrate?)
+	      (loop (cdr opens)))))))
 
 (define (structure-lookup struct name integrate?)
-  (structure-lookup-at-phase struct name 0 integrate?))
+  (structure-lookup-at-phase struct 0 name 0 integrate?))
 
-(define (structure-lookup-at-phase struct name phase integrate?)
+(define (structure-lookup-at-phase struct struct-phase name name-phase integrate?)
+  (real-structure-lookup-at-phase struct (structure-package struct) struct-phase name name-phase integrate?))
+
+; `package' may be different from (structure-package struct) because
+; of the lookup in `search-opens'.
+(define (real-structure-lookup-at-phase struct package package-phase name name-phase integrate?)
   (call-with-values
       (lambda ()
-	(interface-ref (structure-interface struct) name phase))
+	(interface-ref (structure-interface struct) name name-phase))
     (lambda (base-name type)
       (if type
-	  (real-structure-lookup struct phase base-name type integrate?)
+	  (real-structure-lookup struct package package-phase base-name name-phase type integrate?)
 	  #f))))
 
-(define (real-structure-lookup struct name phase type integrate?)
+(define (real-structure-lookup struct package package-phase name name-phase type integrate?)
   (impose-type type
-	       (really-package-lookup (structure-package struct)
-				      phase
-				      name
+	       (really-package-lookup package package-phase
+				      name name-phase
 				      integrate?)
 	       integrate?))
 
@@ -732,7 +753,7 @@
 
 (define (package-syntactic-tower package)
   (vector (package-macro-compile-syntax-node package)
-	  (package-ensure-open-loaded package)
+	  (package-make-lookup-package package)
 	  (package-default-opens package)))
 
 ; --------------------

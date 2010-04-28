@@ -8,12 +8,12 @@
 ; a DEFINE-STRUCTURE form is evaluated.
 
 (define-syntactic-tower-maker
-  (let ((package-syntactic-tower
-	 (*structure-ref packages 'package-syntactic-tower))
+  (let ((compile-syntax-node (*structure-ref evaluation 'compile-syntax-node))
+	(ensure-instantiated (*structure-ref load-packages 'ensure-instantiated))
 	(package (interaction-environment)))
     (lambda (for-syntax-alist id)
-	(vector (*structure-ref evaluation 'compile-syntax-node)
-		(*structure-ref load-packages 'ensure-loaded)		  
+	(vector compile-syntax-node
+		(make-lookup-package-maker ensure-instantiated)
 		(and for-syntax-alist
 		     (map (lambda (p)
 			    (cons (car p)

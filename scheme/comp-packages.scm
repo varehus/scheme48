@@ -10,6 +10,7 @@
 	features ;make-immutable!
 	util low-exceptions)
   (files (bcomp mtype))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 ; Bindings
@@ -20,6 +21,7 @@
 	meta-types
 	locations)
   (files (bcomp binding))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 ; Names & Transforms
@@ -37,6 +39,7 @@
 	compiler-envs)
   (files (bcomp name)
 	 (bcomp transform))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 (define-structure name+phase-tables name+phase-tables-interface
@@ -44,11 +47,13 @@
 	util
 	tables)
   (files (bcomp name-phase-table))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 (define-structure thingies thingies-interface
   (open scheme-level-2 define-record-types)
   (optimize auto-integrate)
+  (declare no-state no-syntax)
   (files (bcomp thingie)))
 
 ; Nodes
@@ -58,6 +63,7 @@
 	meta-types bindings
 	(subset util (filter)))
   (files (bcomp cenv))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 (define-structure nodes nodes-interface
@@ -70,6 +76,7 @@
 	util)
   (files (bcomp node)
 	 (bcomp schemify))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 ;--------------------------------
@@ -86,10 +93,12 @@
         code-vectors
 	features)		;make-immutable!
   (files (bcomp syntax))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 (define-structure syntax-rules-compiler (export compile-rules)
   (open scheme-level-2 (subset util (receive)) names syntax-rules-data)
+  (declare no-state no-syntax)
   (files (bcomp syntax-rules-compiler)))
 
 (define-structure usual-macros usual-macros-interface
@@ -106,6 +115,7 @@
 	tables 
 	low-exceptions
 	syntax-transformers)
+  (declare no-state no-syntax)
   (files (bcomp usual)
 	 (bcomp syntax-rules)))
 
@@ -116,6 +126,7 @@
 					normalize-formals
 					number-of-required-args)
   (open scheme-level-2)
+  (declare no-state no-syntax)
   (files (bcomp var-util))) ; can't use (BEGIN ...) because this is flatloaded
 
 ;--------------------------------
@@ -133,6 +144,7 @@
 	features)		;make-immutable!
   (files (bcomp ddata)
 	 (bcomp state))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 ; Determining stack usage.  No longer used.
@@ -155,6 +167,7 @@
 	debug-data debug-data-internal
 	frames)
   (files (bcomp segment))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 ; Primops
@@ -164,6 +177,7 @@
 	meta-types
 	low-exceptions)
   (files (bcomp primop))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 ; Type reconstruction.
@@ -175,6 +189,7 @@
 	var-utilities		;n-ary?
 	util			;last
 	low-exceptions)
+  (declare no-state no-syntax)
   (files (bcomp recon)))
 
 ; The compiler itself.
@@ -200,6 +215,7 @@
 	 (bcomp comp-lambda)
 	 (bcomp comp-prim)
 	 (bcomp comp))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 (define-structure frames frames-interface
@@ -212,6 +228,7 @@
 	low-exceptions			; error
 	thingies)
   (files (bcomp frame))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 ;----------------
@@ -225,6 +242,7 @@
 	low-exceptions          ;error
 	(subset packages-internal (package-reader))
 	)
+  (declare no-state no-syntax)
   (files (bcomp read-form)))
 
 ;----------------
@@ -235,6 +253,7 @@
 	optimizer primops
 	util			;every
 	var-utilities)
+  (declare no-state no-syntax)
   (files (bcomp flatten)))
 
 ;----------------
@@ -249,6 +268,7 @@
 	weak			;populations
 	meta-types)
   (files (bcomp interface))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 (define-structures ((packages packages-interface)
@@ -263,6 +283,7 @@
 	compiler-envs
 	templates)
   (files (bcomp package))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 (define-structures ((dynamic-linker dynamic-linker-interface)
@@ -280,6 +301,7 @@
 	locations
 	templates thingies
 	usual-macros)
+  (declare no-state no-syntax)
   (files (bcomp package-undef)))
 
 (define-structure qualified-names qualified-names-interface
@@ -291,6 +313,7 @@
 	compiler-envs
 	bindings)
   (files (bcomp qualified))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 (define-structure scan-package scan-package-interface
@@ -304,6 +327,7 @@
 	low-exceptions
 	features		;current-noise-port force-output
 	)
+  (declare no-state no-syntax)
   (files (bcomp scan-package)))
 
 (define-structure optimizer optimizer-interface
@@ -328,6 +352,7 @@
 	locations
 	meta-types		;for usual-transforms and define-all-operators
 	(subset weak (walk-population)))
+  (declare no-state no-syntax)
   (files (bcomp comp-package)))
 
 ;----------------
@@ -343,17 +368,20 @@
 	low-exceptions		;error
 	tables)
   (for-syntax (open scheme))
+  (declare no-state)
   (files (bcomp module-language)
 	 (bcomp config)))
 
 (define-structure types types-interface  ;Typing language
   (open scheme-level-2 meta-types syntactic loopholes)
   (files (bcomp type))
+  (declare no-state no-syntax)
   ;; (optimize auto-integrate)  - doesn't work
   )
 
 (define-structure module-system (compound-interface defpackage-interface
 						    types-interface)
+  (declare no-state)
   (open defpackage types))
 
 (define-structure copy-packages copy-packages-interface
@@ -366,6 +394,7 @@
 	transforms
 	usual-macros
 	inline)
+  (declare no-state no-syntax)
   (files (bcomp copy-package)))
 
 ;----------------
@@ -380,6 +409,7 @@
 	var-utilities
 	define-record-types
 	util low-exceptions tables strong)
+  (declare no-state no-syntax)
   (files (opt usage)
          (opt sort)))
 
@@ -398,6 +428,7 @@
 	features		;force-output
 	optimizer		;set-optimizer!
 	util)
+  (declare no-state no-syntax)
   (files (opt analyze)))
 
 (define-structure inline inline-interface
@@ -409,10 +440,12 @@
 	packages
 	usages
 	low-exceptions)
+  (declare no-state no-syntax)
   (files (opt inline)))
 
 (define-structure strong (export strongly-connected-components)
   (open scheme-level-2 define-record-types low-exceptions)
+  (declare no-state no-syntax)
   (files (big strong))) ;!
 
 
@@ -424,9 +457,11 @@
 	define-record-types
 	low-exceptions
 	features)    ; string-hash, make-immutable!
+  (declare no-state no-syntax)
   (files (big general-table))
   (optimize auto-integrate))
 
 (define-structure filenames filenames-interface
   (open scheme-level-1 low-exceptions fluids cells)
+  (declare no-state no-syntax)
   (files (big filename)))

@@ -36,6 +36,7 @@
 		    (structure-refs (export (structure-ref :syntax))))
   (define-all-operators)		; Primitive Scheme, in the LSC paper
   (usual-transforms and cond do let let* or)
+  (declare no-state no-syntax) ; #### no-syntax is a lie
   (files (rts low)
 	 (rts low-exception)
 	 (rts low-syntax))

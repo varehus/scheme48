@@ -248,7 +248,11 @@
 	     (not (equal? for-syntax-alist '((1 scheme)))))
 	(warn "a FOR-SYNTAX clause appears in a package being linked by the cross-linker"
 	      for-syntax-alist))
-    (vector compile-transformer values ; our for-expansion structure doesn't need loading
+    (vector compile-transformer 
+	    (lambda (_)
+	      (lambda (package-0 phase)
+		;; our for-expansion structure doesn't need loading
+		package-0))
 	    (if (null? for-syntax-alist)
 		'()
 		(list (cons 1 (lambda () (list static-scheme))))))))

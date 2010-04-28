@@ -2,6 +2,7 @@
 
 (define-structure syntax-rules-data syntax-rules-data-interface
   (open scheme-level-0)
+  (declare no-state no-syntax)
   (files (rts syntax-rules-data)))
 
 (define-structures ((scheme-level-1x scheme-level-1x-interface)
@@ -13,6 +14,7 @@
         bitwise
 	debug-messages)
   (usual-transforms case quasiquote)
+  (declare no-state no-syntax) ; #### no-syntax is a lie for now
   (files (rts charmap)
 	 (rts base)
 	 (rts util-low)
@@ -24,6 +26,7 @@
 (define-structure syntax-rules-apply syntax-rules-apply-interface
   (open scheme-level-1x
 	syntax-rules-data)
+  (declare no-state no-syntax)
   (files (rts syntax-rules-apply))
   (optimize auto-integrate))
 
@@ -31,11 +34,13 @@
   (open scheme-level-1x
 	code-quotation syntax-transformers
 	syntax-rules-data syntax-rules-apply)
+  (declare no-state)
   (usual-transforms syntax-rules))
 
 (define-structure scheme-level-1 scheme-level-1-interface
   (open scheme-level-1x
 	(for syntax-rules-transform expand))
+  (declare no-state)
   (files (rts promise))) ; maybe put those in their own package?
 
 (define-structure util util-interface
@@ -43,6 +48,7 @@
 	util-low
 	(subset primitives (unspecific)))
   (files (rts util))
+  (declare no-state)
   (optimize auto-integrate))
 
 ; "Level 2"
@@ -53,12 +59,14 @@
 	primitives
 	architecture enumerated)
   (files (rts record))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 ; The external code needs this to check the types of records.
 
 (define-structure export-the-record-type (export)
   (open scheme-level-1 records-internal shared-bindings)
+  (declare no-state no-syntax)
   (begin
     (define-exported-binding "s48-the-record-type" :record-type)))
 
@@ -71,6 +79,7 @@
 	low-proposals	;provisional-checked-record-{ref|set!}
 	primitives)	;unspecific, record-type<=?
   (for-syntax (open scheme))
+  (declare no-state)
   (files (rts jar-defrecord)))
 
 (define-structures ((methods methods-interface)
@@ -81,17 +90,20 @@
 	bitwise util primitives
 	low-exceptions)
   (for-syntax (open scheme))
+  (declare no-state)
   (files (rts method)
 	 (rts method-er))
   (optimize auto-integrate))
 
 (define-structure number-i/o number-i/o-interface
   (open scheme-level-1 methods low-exceptions ascii)
+  (declare no-state no-syntax)
   (files (rts numio)))
 
 (define-structures ((fluids fluids-interface)
 		    (fluids-internal fluids-internal-interface))
   (open scheme-level-1 define-record-types primitives cells)
+  (declare no-state no-syntax)
   (files (rts fluid))
   (optimize auto-integrate))
 
@@ -100,6 +112,7 @@
 	fluids fluids-internal
 	low-proposals
 	escapes)
+  (declare no-state no-syntax)
   (files (rts wind))
   (optimize auto-integrate))
 
@@ -109,6 +122,7 @@
 				       session-data-set!)
   (open scheme-level-1
 	primitives)
+  (declare no-state no-syntax)
   (files (rts session))
   (optimize auto-integrate))
 
@@ -121,6 +135,7 @@
 	(subset primitives (char->utf utf->char))
 	(subset architecture (text-encoding-option))
 	enumerated enum-case)
+  (declare no-state)
   (files (rts text-codec))
   (optimize auto-integrate))
 
@@ -136,6 +151,7 @@
 	proposals
 	(subset silly (reverse-list->string)))
   (optimize auto-integrate)
+  (declare no-state)
   (files (rts encoding)))
 
 (define-structures ((os-strings os-strings-interface)
@@ -149,6 +165,7 @@
 	text-codecs encodings
 	enumerated
 	fluids)
+  (declare no-state no-syntax)
   (files (rts os-string)))
 
 (define-structures ((i/o i/o-interface)
@@ -170,6 +187,7 @@
 	text-codecs
 	handle		; report-errors-as-warnings
 	vm-exceptions)     ; wrong-number-of-args stuff
+  (declare no-state no-syntax)
   (files (rts port)
 	 (rts port-buffer)
 	 (rts current-port))
@@ -189,6 +207,7 @@
 	architecture
 	session-data
 	debug-messages)	; for error messages
+  (declare no-state no-syntax)
   (files (rts channel)))
 
 (define-structure channel-ports channel-ports-interface
@@ -206,6 +225,7 @@
 	debug-messages		; for error messages
 	(subset util		(unspecific))
 	(subset primitives	(add-finalizer! os-error-message)))
+  (declare no-state no-syntax)
   (files (rts channel-port)))
 
 (define-structure conditions conditions-interface
@@ -213,6 +233,7 @@
 	define-record-types
 	record-types
 	(subset records (record-type)))
+  (declare no-state no-syntax)
   (files (rts condition)))
 
 (define-structure writing writing-interface
@@ -226,6 +247,7 @@
 	exceptions
 	(subset channels	(channel? channel-id))
 	(subset code-vectors	(code-vector?)))
+  (declare no-state no-syntax)
   (files (rts write)))
 	 
 (define-structure reading reading-interface
@@ -238,6 +260,7 @@
 	exceptions      ;raise
 	primitives	;make-immutable!
 	silly)		;reverse-list->string
+  (declare no-state no-syntax)
   (files (rts read)
 	 (rts syntax-info))
   (optimize auto-integrate))
@@ -249,16 +272,19 @@
 	reading
 	wind
 	i/o
-	channel-ports))
+	channel-ports)
+  (declare no-state))
 
 (define-structure features features-interface
-  (open primitives i/o))
+  (open primitives i/o)
+  (declare no-state no-syntax))
 
 ; Hairier stuff now.
 
 (define-structure templates templates-interface
   (open scheme-level-1 primitives)
   (files (rts template))
+  (declare no-state no-syntax)
   (optimize auto-integrate))
 
 (define-structure continuations continuations-interface
@@ -266,6 +292,7 @@
 	architecture code-vectors
 	templates closures all-operators
 	methods)
+  (declare no-state no-syntax)
   (files (rts continuation))
   (optimize auto-integrate))
 
@@ -275,6 +302,7 @@
   (open scheme-level-1 methods
 	closures code-vectors locations cells templates channels ports
 	primitives shared-bindings)
+  (declare no-state no-syntax)
   (begin (define-simple-type <closure>     (<value>) closure?)
 	 (define-simple-type <code-vector> (<value>) code-vector?)
 	 (define-simple-type <location>    (<value>) location?)
@@ -297,16 +325,19 @@
 (define-structure enumerated enumerated-interface
   (open scheme-level-1 low-exceptions)
   (for-syntax (open scheme))
+  (declare no-state)
   (files (rts defenum scm)))
 
 (define-structure architecture vm-architecture-interface
   (open scheme-level-1 low-exceptions enumerated platform)
   (for-syntax (open scheme))
+  (declare no-state)
   (files (vm/interp arch)))
 
 (define-structure vm-data vm-data-interface
   (open scheme-level-1 enumerated bitwise ascii
         architecture platform)
+  (declare no-state)
   (begin
     ; Scheme/Pre-Scheme differences
     (define (arithmetic-shift-right n k)
@@ -342,6 +373,7 @@
 	architecture
 	locations
 	(subset primitives (set-exception-handlers! unspecific)))
+  (declare no-state no-syntax)
   (files (rts vm-exception)))
 
 (define-structures ((exceptions exceptions-interface)
@@ -367,6 +399,7 @@
 	locations	  ;location?, location-id
 	closures	  ;closure-template
 	number-i/o)       ; number->string, for backtrace
+  (declare no-state no-syntax)
   (files (rts exception)))  ; Needs generic, arch
 
 (define-structure interrupts interrupts-interface
@@ -378,6 +411,7 @@
 	session-data
 	primitives
 	architecture)
+  (declare no-state no-syntax)
   (files (rts interrupt))
   (optimize auto-integrate)) ;mostly for threads package...
 
@@ -388,6 +422,7 @@
 	condvars condvars-internal proposals
 	session-data
 	interrupts)
+  (declare no-state no-syntax)
   (files (rts external-event)))
 
 (define-structures ((threads threads-interface)
@@ -416,6 +451,7 @@
 				 collect
 				 time)))
   (optimize auto-integrate)
+  (declare no-state no-syntax)
   (files (rts thread)
 	 (rts sleep)))
 
@@ -424,12 +460,14 @@
         util
 	define-record-types define-sync-record-types
 	primitives)		 ;unspecific
+  (declare no-state no-syntax)
   (files (rts proposal)))
 
 (define-structure scheduler scheduler-interface
   (open scheme-level-1 threads threads-internal enumerated enum-case queues
 	debug-messages
 	exceptions)       		;error
+  (declare no-state no-syntax)
   (files (rts scheduler)))
 
 (define-structure root-scheduler (export root-scheduler
@@ -455,10 +493,12 @@
 				 initialize-channel-i/o!
 				 abort-unwanted-reads!))
 	(modify primitives      (expose wait unspecific)))
+  (declare no-state no-syntax)
   (files (rts root-scheduler)))
 
 (define-structure enum-case (export (enum-case :syntax))
   (open scheme-level-1 enumerated util)
+  (declare no-state)
   (begin
     (define-syntax enum-case
       (syntax-rules (else)
@@ -481,6 +521,7 @@
         proposals
         cells
         exceptions)
+  (declare no-state no-syntax)
   (files (big queue))
   (optimize auto-integrate))
 
@@ -498,6 +539,7 @@
   (open scheme-level-1 queues
 	proposals
 	threads threads-internal)
+  (declare no-state no-syntax)
   (optimize auto-integrate)
   (files (rts condvar)))
 
@@ -523,6 +565,7 @@
 	debug-messages	 ;warn about undefined bindings 
 	threads-internal ;start threads
 	root-scheduler)  ;start a scheduler
+  (declare no-state no-syntax)
   (files (rts init)))
 
 ; Weak pointers & populations
@@ -530,6 +573,7 @@
 (define-structure weak weak-interface
   (open scheme-level-1 exceptions
 	primitives)	;Open primitives instead of loading (alt weak)
+  (declare no-state no-syntax)
   (files ;;(alt weak)   ;Only needed if VM's weak pointers are buggy
 	 (rts population)))
 

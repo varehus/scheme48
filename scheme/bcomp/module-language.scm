@@ -339,8 +339,8 @@
 ;   phases to lists of structure name. The second argument is some
 ;   identifying information (no semantic content).
 ;
-;   The procedure should return a "reflective tower", which is a a
-;   vector #(<compile-syntax-node-proc> <ensure-loaded-proc> <alist>).
+;   The procedure should return a "syntactic tower", which is a a
+;   vector #(<compile-syntax-node-proc> <make-lookup-package> <alist>).
 ;   The <alist> maps phase levels to thunks yielding lists of
 ;   structures.  To evaluate the right-hand side of a DEFINE-SYNTAX
 ;   (LET-SYNTAX, etc.) form, <compile-syntax-node-proc> is called on
@@ -353,12 +353,17 @@
 ;   compiled code (or #f during linking), and a thunk running the
 ;   compiled code.
 
-;   The <ensure-loaded-proc> procedure accepts a structure
-;   (from the alist) and makes sure the structure is fully loaded.
+;   The <make-lookup-package> procedure is procedure that accepts a
+;   package and returns a procedure
+;   lookup : package phase -> phase
+;   This lookup procedure represents a compile-time environment that
+;   maps a phase-0 package to its instantiation at the specified
+;   phase.  <make-lookup-package> will be called once for the
+;   compilation of a package and get passed that package.
 ;
-;   <compile-syntax-node-proc> and <ensure-loaded-proc> are different for the
-;   building of the initial.image (where there's no way to run
-;   bytecode) and an actual running system.
+;   <compile-syntax-node-proc> and <make-lookup-package>> are
+;   different for the building of the initial.image (where there's no
+;   way to run bytecode) and an actual running system.
 ;
 ; Got that?
 
