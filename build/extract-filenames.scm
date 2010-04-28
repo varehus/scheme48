@@ -52,7 +52,7 @@
     (open ;; Cf. initial.scm
 	  (make-initial-system scheme (make-mini-command scheme))
 	  module-system
-	  load-packages
+	  load-packages copy-packages
 	  for-reification))) ;foo...
 
 (define i-f (all-file-names initial-system))

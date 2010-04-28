@@ -332,6 +332,7 @@
 	    compiler
 	    compiler-envs
 	    compile-packages
+	    copy-packages
 	    debug-data
 	    debug-data-internal
 	    defpackage

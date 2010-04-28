@@ -9,6 +9,9 @@
 		(compile-package package)
 		(invoke-package package)
 		(set-package-loaded?! package #t)
+		;; do this lazily?
+		(freeze-template! (package-visit-template package) package)
+		(freeze-template! (package-invoke-template package) package)
 		(walk-population check-structure
 				 (package-clients package))
 		(display #\] out)

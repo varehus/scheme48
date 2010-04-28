@@ -36,22 +36,6 @@
 	 `((#f . ,(define-primitives env))
 	   . ,forms+files)
 	 forms+files))))
-		    
-; NAME is the name of one of the usual Scheme macros (AND, OR, COND, and so
-; forth).  This adds the appropriate transform to PACKAGE.
-
-(define (define-usual-transform package name)
-  (let ((loc (package-define! package name syntax-type #f 'syntax)))
-    (set-contents! loc
-		   (make-transform/macro (usual-transform name)
-					 package
-					 syntax-type
-					 name))))
-
-(define (define-usual-transforms package)
-  (for-each (lambda (name)
-	      (define-usual-transform package name))
- 	    (package-usual-transforms package)))
 
 ; This adds definitions of all operators to ENV and returns a list of forms
 ; that define the closed-compiled versions of those operators that have such.

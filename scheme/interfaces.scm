@@ -1016,7 +1016,8 @@
 ; Beginning of compiler interfaces
 
 (define-interface usual-macros-interface
-  (export usual-transform))
+  (export usual-transform
+	  define-usual-transforms))
 
 (define-interface meta-types-interface
   (export ; same-type? ; conflicts with `same-type?' from methods
@@ -1481,6 +1482,7 @@
 	  force-suspension
 	  package-macro-opens->alist
 	  env-bump-phase
+	  package-recreate-opens
 	  ))
 
 (define-interface scan-package-interface
@@ -1494,9 +1496,7 @@
 
 (define-interface compile-packages-interface
   (export compile-package
-	  define-operators
-	  define-usual-transform
-	  define-usual-transforms))
+	  define-operators))
 
 (define-interface dynamic-linker-interface
   (export link link!
@@ -1516,7 +1516,8 @@
 
 (define-interface inline-interface
   (export make-inline-transform
-	  reflect-inline-transform))		;bcomp/for-reify.scm
+	  reflect-inline-transform		;bcomp/for-reify.scm
+	  copy-inline-transform))
 
 (define-interface usages-interface
   (export find-usages
@@ -1602,6 +1603,9 @@
 (define-interface load-packages-interface
   (export ensure-loaded
 	  invoke-package visit-package))
+
+(define-interface copy-packages-interface
+  (export copy-package))
 
 ; Bindings needed by the form composed by REIFY-STRUCTURES.
 

@@ -16,6 +16,22 @@
   (or (table-ref the-usual-transforms name)
       (assertion-violation 'usual-transform  "no such transform" name)))
 
+; NAME is the name of one of the usual Scheme macros (AND, OR, COND, and so
+; forth).  This adds the appropriate transform to PACKAGE.
+
+(define (define-usual-transform package name)
+  (let ((loc (package-define! package name syntax-type #f 'syntax)))
+    (set-contents! loc
+		   (make-transform/macro (usual-transform name)
+					 package
+					 syntax-type
+					 name))))
+
+(define (define-usual-transforms package)
+  (for-each (lambda (name)
+	      (define-usual-transform package name))
+ 	    (package-usual-transforms package)))
+
 ; Ordinarily we would write #f instead of ,#f below.  However, it is
 ; useful (although decreasingly so) to be able compile Scheme 48
 ; images using a Scheme system that does not distinguish #f from ().

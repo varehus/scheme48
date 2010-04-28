@@ -131,7 +131,7 @@
     (note-caching! env name place)
     place)))
 
-; Freeze the thingies for transportation by the static linker
+; Freeze the thingies for transportation or relinking
 
 (define (freeze-template! template env)
   (let recur ((template template))
@@ -309,6 +309,8 @@
 		      struct-phase
 		      #f))
 	  (get-undefined package name)))))
+
+
 
 ;----------------
 ; Maintain and display a list of undefined names.

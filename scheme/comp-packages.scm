@@ -95,6 +95,10 @@
 (define-structure usual-macros usual-macros-interface
   (open scheme-level-2
 	names		;name?
+	locations 
+	packages 
+	(subset packages-internal (package-usual-transforms))
+	meta-types transforms
 	fluids		;used in definition of %file-name%
 	code-quotation
 	syntax-rules-compiler
@@ -274,7 +278,8 @@
 	compiler-envs
 	tables
 	locations
-	templates thingies)
+	templates thingies
+	usual-macros)
   (files (bcomp package-undef)))
 
 (define-structure qualified-names qualified-names-interface
@@ -349,6 +354,17 @@
 (define-structure module-system (compound-interface defpackage-interface
 						    types-interface)
   (open defpackage types))
+
+(define-structure copy-packages copy-packages-interface
+  (open scheme-level-2
+	packages packages-internal
+	dynamic-linker
+	qualified-names
+	names bindings
+	transforms
+	usual-macros
+	inline)
+  (files (bcomp copy-package)))
 
 ;----------------
 ; Code analysis and inlining

@@ -157,6 +157,15 @@
 			 st
 			 name))
 
+(define (copy-inline-transform tr env)
+  (let ((src (inline-transform-source tr)))
+    (make-transform/inline (inline-transform (restore-bindings src env))
+			   (inline-transform-aux-names tr)
+			   (inline-transform-env tr)
+			   (inline-transform-type tr)
+			   src
+			   (inline-transform-id tr))))
+
 (define (restore-bindings st env)
   (let label ((st st))
     (cond ((symbol? st) st)

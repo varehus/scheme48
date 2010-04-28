@@ -285,7 +285,9 @@
 		  '()			;optimizers
 		  (and tower (vector-ref tower 0))
 		  (and tower (vector-ref tower 1))
-		  (and tower (vector-ref tower 2))
+		  (if tower
+		      (vector-ref tower 2)
+		      '())
 		  macro-opens-table
 		  #f			;invoke-template
 		  #f			;visit-template
@@ -331,6 +333,17 @@
 					       (thunk))
 					     phase-0))))
 	      table))))
+
+(define (package-recreate-opens p)
+  (let ((phase-0 (package-opens p))
+	(nonzero '()))
+    (table-walk (lambda (phase susp)
+		  (let ((opens (force-suspension susp values)))
+		    (set! nonzero
+			  (cons (cons phase (lambda () opens))
+				nonzero))))
+		(package-macro-opens-table p))
+    (cons (lambda () phase-0) nonzero)))
 
 (define (really-package->environment package tower)
   (make-compiler-env (lambda (name phase)
@@ -691,6 +704,9 @@
 ; --------------------
 ; For implementation of INTEGRATE-ALL-PRIMITIVES! in scanner, etc.
 
+;; #### should probably iterate over a separate, immutable set of
+;; names created by the expander, as in unstable package, this table
+;; includes the "volatile" definitions made afterwards
 (define (for-each-definition proc package)
   (table-walk (lambda (name binding)
 		(proc name (maybe-fix-place! binding)))
