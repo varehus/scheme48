@@ -5,45 +5,59 @@
 ; Utility for compile-structures (link/link.scm) and
 ; ensure-loaded (env/load-package.scm).
 ;
-; Returns a list of all packages reachable from STRUCTS that answer
-; true to INCLUDE-THIS-PACKAGE?.  INCLUDE-MACRO-OPEN? decides whether
-; a macro open should be followed: it's passed a structure and a phase.
+; Returns a list of all package-phase pairs reachable from
+; STRUCTS-OR-PACKAGES that answer true to INCLUDE-THIS-PACKAGE?.
+; INCLUDE-MACRO-OPEN? decides whether a macro open should be followed:
+; it's passed a structure and a phase.
 
-(define (collect-packages structs include-this-package? include-macro-open?)
+(define (collect-packages structs-or-packages phase include-this-package? include-macro-open?)
+  ;; these are all (list (pair ... phase))
   (let ((package-seen '())
 	(structure-seen '())
 	(packages '()))
-    (letrec ((recur
-	      (lambda (structure visited)
-		(if (memq (structure-package structure) visited)
-		    (warning 'collect-packages "cycle in structures dependencies"
-			     structure visited))
-		(if (not (memq structure structure-seen))
-		    (begin
-		      (set! structure-seen (cons structure structure-seen))
-		      (let ((package (structure-package structure)))
-			(if (not (memq package package-seen))
-			    (begin
-			      (set! package-seen (cons package package-seen))
-			      (if (include-this-package? package)
-				  (let ((visited (cons package visited)))
-				    (for-each (lambda (struct)
-						(recur struct visited))
-					      (package-opens package))
-				    (for-each (lambda (name+struct)
-						(recur (cdr name+struct) visited))
-					      (package-accesses package))
-				    (for-each (lambda (phase+structs)
-						(let ((phase (car phase+structs)))
-						  (for-each (lambda (struct)
-							      (if (include-macro-open? struct phase)
-								  (recur struct visited)))
-							    (cdr phase+structs))))
-					      (package-macro-opens->alist package))
-				    (set! packages (cons package packages))))))))))))
-      (for-each (lambda (struct)
-		  (recur struct '()))
-		structs)
+    (letrec ((recur-structure
+	      (lambda (structure phase visited)
+		(let ((package (structure-package structure)))
+		  (if (memq package visited)
+		      (warning 'collect-packages "cycle in structures dependencies"
+			       structure phase visited))
+		  (let ((structure+phase (cons structure phase)))
+		    (if (not (member structure+phase structure-seen))
+			(begin
+			  (set! structure-seen (cons structure+phase structure-seen))
+			  (recur-package package phase visited)))))))
+	     (recur-package
+	      (lambda (package phase visited)
+		(let ((package+phase (cons package phase)))
+		  (if (not (member package+phase package-seen))
+		      (begin
+			(set! package-seen (cons package+phase package-seen))
+			(if (include-this-package? package phase)
+			    (let ((visited (cons package visited)))
+			      (for-each (lambda (struct)
+					  (recur-structure struct phase visited))
+					(package-opens package))
+			      (for-each (lambda (name+struct)
+					  (recur-structure (cdr name+struct) phase visited))
+					(package-accesses package))
+			      (for-each (lambda (phase+structs)
+					  (let ((open-phase (car phase+structs)))
+					    (for-each (lambda (struct)
+							(if (include-macro-open? struct open-phase)
+							    (recur-structure struct (+ phase open-phase) visited)))
+						      (cdr phase+structs))))
+					(package-macro-opens->alist package))
+			      (set! packages (cons package+phase packages))))))))))
+	      
+      (for-each (lambda (thing)
+		  (cond
+		   ((structure? thing)
+		    (recur-structure thing phase '()))
+		   ((package? thing)
+		    (recur-package thing phase '()))
+		   (else
+		    (assertion-violation 'collect-packages "not a structure or package" thing))))
+		structs-or-packages)
       (reverse packages))))
 
 ; Walk through PACKAGE's clauses to find the source code.  The relevant

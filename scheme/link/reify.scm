@@ -116,16 +116,18 @@
 	       ;; correct macro opens once all the package objects
 	       ;; have been constructed.
 	       ,@(apply append
-			(map (lambda (package)
-			       (map (lambda (p)
-				      `(package-add-opens!
-					,(reify-package package)
-					,(car p)
-					(let ((structs (list ,@(map reify-object (cdr p)))))
-					  (lambda () structs))))
-				    (update-macro-opens (package-macro-opens->alist package))))
+			(map (lambda (package+phase)
+			       (let ((package (car package+phase)))
+				 (map (lambda (p)
+					`(package-add-opens!
+					  ,(reify-package package)
+					  ,(car p)
+					  (let ((structs (list ,@(map reify-object (cdr p)))))
+					    (lambda () structs))))
+				      (update-macro-opens (package-macro-opens->alist package)))))
 			     (collect-packages (map cdr alist)
-					       (lambda (p) #t)
+					       0
+					       (lambda (package phase) #t)
 					       (lambda (struct phase) #f))))
 	       (let ((structs ,result-form))
 		 (set! the-objects #f)	;SO IT CAN BE GC'D

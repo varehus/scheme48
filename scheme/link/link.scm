@@ -133,7 +133,9 @@
 (define *debug-linker?* #f)
 
 (define (compile-structures structs update-macro-opens follow-macro-open? generator package->env)
-  (let ((packages (collect-packages structs (lambda (package) #t) follow-macro-open?))
+  (let ((packages 
+	 (map car ; collect-packages returns (list (pair package phase))
+	      (collect-packages structs 0 (lambda (package phase) #t) follow-macro-open?)))
 	(out (current-noise-port)))
     (for-each (lambda (package)
 		(set-package-get-location! package generator))

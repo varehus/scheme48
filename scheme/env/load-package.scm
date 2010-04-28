@@ -3,30 +3,32 @@
 (define (ensure-loaded . structs)
   (force-output (current-output-port))		; avoid interleaved output
   (let ((out (current-noise-port)))
-    (for-each (lambda (package)
+    (for-each (lambda (package+phase)
 		(display #\[ out)
-		(display (package-name package) out)
-		(let ((post
-		       (cond
-			((package-visit-template package)
-			 (visit-package package)
-			 values)
-			(else
-			 (compile-package package)
-			 (lambda ()
-			   ;; do this lazily?
-			   (freeze-template! (package-visit-template package) package)
-			   (freeze-template! (package-invoke-template package) package))))))
-		  (set-package-visited?! package #t)
-		  (invoke-package package) ; benefit from cheap linking
-		  (set-package-invoked?! package #t)
-		  (post)
+		(let ((package (car package+phase)))
+		  (display (package-name package) out)
+		  (let ((post
+			 (cond
+			  ((package-visit-template package)
+			   (visit-package package)
+			   values)
+			  (else
+			   (compile-package package)
+			   (lambda ()
+			     ;; do this lazily?
+			     (freeze-template! (package-visit-template package) package)
+			     (freeze-template! (package-invoke-template package) package))))))
+		    (set-package-visited?! package #t)
+		    (invoke-package package) ; benefit from cheap linking
+		    (set-package-invoked?! package #t)
+		    (post))
 		  (walk-population check-structure
-				   (package-clients package))
-		  (display #\] out)
-		  (newline out)))
+				   (package-clients package)))
+		(display #\] out)
+		(newline out))
 	      (collect-packages structs
-				(lambda (package)
+				0
+				(lambda (package phase)
 				  (or (not (package-visit-template package))
 				      (not (package-visited? package))
 				      (not (package-invoked? package))))
