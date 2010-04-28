@@ -23,10 +23,11 @@
 
 (define (package names locs opens get-location uid 
 		 invoke-template-in-a-list 
-		 visit-template-in-a-list usual-transforms)
+		 visit-template-in-a-list 
+		 usual-transforms clauses)
   (let ((end (vector-length names))
 	(p (make-package (list (lambda () opens)) list ;(lambda () '())
-			 #f #f "" '()
+			 #f #f "" clauses
 			 uid #f)))
     (set-package-visited?! p #t)
     (set-package-invoked?! p #t)

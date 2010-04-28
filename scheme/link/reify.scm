@@ -226,7 +226,8 @@
 			    ;; We assume the templates have been frozen by the linker.
 			    ,(strange-quotation (list (package-invoke-template thing)))
 			    ,(strange-quotation (list (package-visit-template thing)))
-			    ',(package-usual-transforms thing))))
+			    ',(package-usual-transforms thing)
+			    ',(package-clauses thing))))
 		      (lambda ()
 			(table-set! *package-table*
 				    thing
