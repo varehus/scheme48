@@ -21,9 +21,7 @@
 		    (set-package-visited?! package #t)
 		    (invoke-package package) ; benefit from cheap linking
 		    (set-package-invoked?! package #t)
-		    (post))
-		  (walk-population check-structure
-				   (package-clients package)))
+		    (post)))
 		(display #\] out)
 		(newline out))
 	      (collect-packages structs

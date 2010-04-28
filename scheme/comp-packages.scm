@@ -326,7 +326,8 @@
 	usual-macros		;for usual-transforms
 	transforms		;for usual-transforms
 	locations
-	meta-types)		;for usual-transforms and define-all-operators
+	meta-types		;for usual-transforms and define-all-operators
+	(subset weak (walk-population)))
   (files (bcomp comp-package)))
 
 ;----------------

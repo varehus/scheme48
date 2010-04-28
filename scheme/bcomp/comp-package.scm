@@ -3,6 +3,8 @@
 (define (compile-package package)
   (check-package-for-duplicates! package)
   (receive (expanded for-syntax) (expand-package package)
+    (walk-population check-structure
+		     (package-clients package))
     (let ((name (package-name package))
 	  (uid (package-uid package)))
       (set-package-invoke-template! package
