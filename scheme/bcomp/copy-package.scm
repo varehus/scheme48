@@ -2,7 +2,7 @@
 
 ; For package re-instantiation
 
-(define (copy-package old)
+(define (copy-package old phase)
   (let ((new (make-package (package-recreate-opens old)
 			   (let ((accesses (package-accesses old)))
 			     (lambda () accesses))
@@ -12,6 +12,7 @@
 			   (package-clauses old)
 			   #f
 			   (package-name old))))
+    (set-package-phase! new phase)
     (set-package-invoke-template! new (package-invoke-template old))
     (set-package-visit-template! new (package-visit-template old))
     (set-package-usual-transforms! new (package-usual-transforms old))

@@ -179,6 +179,7 @@
 		       macro-opens-table
 		       invoke-template
 		       visit-template
+		       phase
 		       loaded?)
   package?
   (uid	           package-uid)
@@ -240,14 +241,25 @@
   (invoke-template package-invoke-template set-package-invoke-template!)
   ;; ditto for the expand-time part of the package
   (visit-template package-visit-template set-package-visit-template!)
+
+  ;; absolute phase at which the package is instantiated
+  (phase package-phase set-package-phase!)
   )
 
 (define-record-discloser :package
   (lambda (package)
-    (let ((name (package-name package)))
-      (if name
-	  (list 'package (package-uid package) name)
-	  (list 'package (package-uid package))))))
+    (let* ((d (list 'package (package-uid package)))
+	   (d
+	    (cond
+	     ((package-name package)
+	      => (lambda (name)
+		   (append d (list name))))
+	     (else d)))
+	   (d
+	    (if (zero? (package-phase package))
+		d
+		(append d (list (package-phase package))))))
+      d)))
 
 ; questionable
 (define (package-opens-really package)
@@ -291,6 +303,7 @@
 		  macro-opens-table
 		  #f			;invoke-template
 		  #f			;visit-template
+		  0			;phase
 		  #f)))			;loaded?
 	(note-package-name! new name)
 	(set-package->environment! new (really-package->environment new tower))

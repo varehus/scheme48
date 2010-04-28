@@ -1430,6 +1430,7 @@
 	  package-all-operators? set-package-all-operators?!
 	  package-usual-transforms set-package-usual-transforms!
 	  package-optimizers set-package-optimizers!
+	  package-phase set-package-phase!
 	  package-name
 	  flush-location-names
 	  package-name-table		;debuginfo
@@ -1440,7 +1441,7 @@
 	  package-integrate?		;env/debug.scm
 	  package-add-static!		;opt/analyze.scm
 	  package-refine-type!		;opt/usage.scm
-	  
+
 	  ;; For scanner
 	  for-each-export
 	  package-accesses
