@@ -1602,7 +1602,7 @@
 	  current-load-filename))
 
 (define-interface load-packages-interface
-  (export ensure-loaded
+  (export ensure-instantiated ensure-loaded
 	  invoke-package visit-package))
 
 (define-interface copy-packages-interface
