@@ -13,7 +13,7 @@
   (id	     macro-transform-id))
 
 (define-record-discloser :macro-transform
-  (lambda (m) (list 'inline-transform (macro-transform-id m))))
+  (lambda (m) (list 'macro-transform (macro-transform-id m))))
 
 (define (make-transform/macro thing env type id)
   (let ((type (if (or (pair? type)
@@ -54,7 +54,7 @@
   (id	     inline-transform-id))
 
 (define-record-discloser :inline-transform
-  (lambda (m) (list 'inline-transform (macro-transform-id m))))
+  (lambda (m) (list 'inline-transform (inline-transform-id m))))
 
 (define (make-transform/inline xformer aux-names env type source id)
   (make-immutable!
