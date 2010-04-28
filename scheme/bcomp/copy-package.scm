@@ -3,6 +3,8 @@
 ; For package re-instantiation
 
 (define (copy-package old phase)
+  (if (not (package-visit-template old))
+      (assertion-violation 'copy-package "cannot copy uncompiled package"))
   (let ((new (make-package (package-recreate-opens old)
 			   (let ((accesses (package-accesses old)))
 			     (lambda () accesses))

@@ -357,6 +357,7 @@
 
 (define-structure copy-packages copy-packages-interface
   (open scheme-level-2
+	low-exceptions
 	packages packages-internal
 	dynamic-linker
 	qualified-names

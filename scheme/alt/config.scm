@@ -74,14 +74,16 @@
 	  (delay (accesses-thunk))
 	  file-name
 	  clauses
-	  #f))
+	  #f #f))
 
 (define (package-opens p)     (force (vector-ref p 1)))
 (define (package-accesses p)  (force (vector-ref p 2)))
 (define (package-file-name p) (vector-ref p 3))
 (define (package-clauses p)   (vector-ref p 4))
-(define (package-loaded? p) (vector-ref p 5))
-(define (set-package-loaded?! p ?) (vector-set! p 5 ?))
+(define (package-visited? p) (vector-ref p 5))
+(define (set-package-visited?! p ?) (vector-set! p 5 ?))
+(define (package-invoked? p) (vector-ref p 6))
+(define (set-package-invoked?! p ?) (vector-set! p 6 ?))
 
 (define (initialize-package! p) 'lose)
 

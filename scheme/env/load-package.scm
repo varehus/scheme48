@@ -6,19 +6,30 @@
     (for-each (lambda (package)
 		(display #\[ out)
 		(display (package-name package) out)
-		(compile-package package)
-		(invoke-package package)
-		(set-package-loaded?! package #t)
-		;; do this lazily?
-		(freeze-template! (package-visit-template package) package)
-		(freeze-template! (package-invoke-template package) package)
-		(walk-population check-structure
-				 (package-clients package))
-		(display #\] out)
-		(newline out))
+		(let ((post
+		       (cond
+			((package-visit-template package)
+			 (visit-package package)
+			 values)
+			(else
+			 (compile-package package)
+			 (lambda ()
+			   ;; do this lazily?
+			   (freeze-template! (package-visit-template package) package)
+			   (freeze-template! (package-invoke-template package) package))))))
+		  (set-package-visited?! package #t)
+		  (invoke-package package) ; benefit from cheap linking
+		  (set-package-invoked?! package #t)
+		  (post)
+		  (walk-population check-structure
+				   (package-clients package))
+		  (display #\] out)
+		  (newline out)))
 	      (collect-packages structs
 				(lambda (package)
-				  (not (package-loaded? package)))
+				  (or (not (package-visit-template package))
+				      (not (package-visited? package))
+				      (not (package-invoked? package))))
 				(lambda (struct phase) #t)))))
 
 (define (invoke-package package)

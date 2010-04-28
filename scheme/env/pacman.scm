@@ -68,7 +68,8 @@
   (let ((s (get-structure name)))
     (if (not (package-unstable? (structure-package s)))
 	(assertion-violation 'reload-package "read-only structure" s))
-    (set-package-loaded?! (structure-package s) #f)
+    (set-package-invoked?! (structure-package s) #f)
+    (set-package-visited?! (structure-package s) #f)
     (quietly-ensure-loaded s)))
 
 (define-command-syntax 'structure "<name> <interface>"
@@ -109,11 +110,11 @@
 
 (define (ensure-loaded-query struct)
   (let ((p (structure-package struct)))
-    (cond ((or (package-loaded? p)
+    (cond ((or (package-invoked? p)
 	       (and (null? (package-clauses p))
 		    (every (lambda (struct)
-			     (package-loaded? (structure-package struct)))
-			   (package-opens p))))
+			     (package-invoked? (structure-package struct)))
+			   (package-opens p)))) ; #### what about macro opens?
 	   #t)
 	  ((or (batch-mode?)
 	       (not (ask-before-loading?))

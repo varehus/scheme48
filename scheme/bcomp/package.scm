@@ -179,8 +179,8 @@
 		       macro-opens-table
 		       invoke-template
 		       visit-template
-		       phase
-		       loaded?)
+		       visited? invoked?
+		       phase)
   package?
   (uid	           package-uid)
   (opens-suspension package-opens-suspension)
@@ -217,7 +217,8 @@
   (usual-transforms package-usual-transforms set-package-usual-transforms!)
   ;; names of optimizers
   (optimizers      package-optimizers set-package-optimizers!)
-  (loaded?         package-loaded? set-package-loaded?!)
+  (visited? package-visited? set-package-visited?!)
+  (invoked? package-invoked? set-package-invoked?!)
   ;; compiler environment
   (env             package->environment set-package->environment!)
 
@@ -303,8 +304,8 @@
 		  macro-opens-table
 		  #f			;invoke-template
 		  #f			;visit-template
-		  0			;phase
-		  #f)))			;loaded?
+		  #f #f			;visited? invoked?
+		  0)))			;phase
 	(note-package-name! new name)
 	(set-package->environment! new (really-package->environment new tower))
 	new))))
@@ -496,7 +497,8 @@
 			       (if (null? name-option)
 				   #f
 				   (car name-option)))))
-    (set-package-loaded?! package #t)
+    (set-package-visited?! package #t)
+    (set-package-invoked?! package #t)
     package))
 
 ; --------------------

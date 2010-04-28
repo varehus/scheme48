@@ -1423,8 +1423,8 @@
 	  ))
 
 (define-interface packages-internal-interface
-  (export package-loaded?		;env/load-package.scm
-	  set-package-loaded?!		;env/load-package.scm
+  (export package-visited? set-package-visited?!
+	  package-invoked? set-package-invoked?!
 	  package-invoke-template set-package-invoke-template! ;env/load-package.scm
 	  package-visit-template set-package-visit-template!
 	  package-all-operators? set-package-all-operators?!

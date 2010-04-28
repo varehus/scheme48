@@ -84,7 +84,7 @@
   (open scheme-level-2
 	features		;current-noise-port
 	packages		;package-uid package-clients
-	packages-internal	;package-loaded? set-package-loaded?!
+	packages-internal	;package-visited? package-invoked?
 	scan-package		;collect-packages check-structure
 	compile-packages	;compile-package
 	dynamic-linker

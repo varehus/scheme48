@@ -14,7 +14,8 @@
 						    package)
 						   name uid))
       (set-package-visit-template! package
-				   (compile-syntax-forms for-syntax name uid)))))
+				   (compile-syntax-forms for-syntax name uid))
+      (set-package-visited?! package #t))))
 
 ; First we map down the FORMS+FILES, adding the filenames to ENV and
 ; scanning the forms.  Then we walk down the list of scanned forms and
