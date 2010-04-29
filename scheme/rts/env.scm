@@ -130,7 +130,10 @@
 	    package-0)
 	   ((assoc p alist) => cdr)
 	   (else
-	    (let ((new (copy-package package-0 phase)))
+	    (let ((new (copy-package package-0 phase
+				     ;; make sure the run-time references of `new' get
+				     ;; pointed back to `package-0'.
+				     (zero? phase))))
 	      (set! alist (cons (cons p new) alist))
 	      (ensure-instantiated new phase #t (positive? phase))
 	      new))))))))

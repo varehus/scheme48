@@ -2,9 +2,9 @@
 
 ; For package re-instantiation
 
-(define (copy-package old phase)
+(define (copy-package old phase copy-values?)
   (if (not (package-visit-template old))
-      (assertion-violation 'copy-package "cannot copy uncompiled package"))
+      (assertion-violation 'copy-package "cannot copy uncompiled package" old phase copy-values?))
   (let ((new (make-package (package-recreate-opens old)
 			   (let ((accesses (package-accesses old)))
 			     (lambda () accesses))
@@ -22,16 +22,23 @@
     (set-package-optimizers! new (package-optimizers old))
     (set-package-all-operators?! new (package-all-operators? old))
     
-    (for-each-definition (lambda (name binding)
-			   (let ((new-name (if (generated? name)
-					       (qualified->name (name->qualified name old) new)
-					       name))
-				 (static (binding-static binding)))
-			     (package-define! new new-name (binding-type binding) #f 
-					      (cond
-					       ((inline-transform? static)
-						(copy-inline-transform static new))
-					       (else static)))))
-			 old)
+    (for-each-definition
+     (lambda (name binding)
+       (let ((new-name (if (generated? name)
+			   (qualified->name (name->qualified name old) new)
+			   name))
+	     (static (binding-static binding)))
+	 (package-define! new new-name (binding-type binding) 
+			  ;; this is for phase-0 visited packages,
+			  ;; where we want the run-time references to
+			  ;; point back to the original package
+			  (if (and (not static) copy-values?)
+			      (binding-place binding)
+			      #f)
+			  (cond
+			   ((inline-transform? static)
+			    (copy-inline-transform static new))
+			   (else static)))))
+     old)
     (define-usual-transforms new)
     new))
