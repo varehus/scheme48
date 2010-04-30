@@ -147,7 +147,10 @@
 
 ; essentially the inverse to compute-location
 (define (thingie->placecard thingie env)
-  (make-placecard (type->sexp (binding-type (thingie-binding thingie)) #t)
+  (make-placecard (let ((binding (thingie-binding thingie)))
+		    (if (binding? binding)
+			(type->sexp (binding-type binding) #t)
+			undeclared-type))
 		  (name->qualified (thingie-name thingie) env)
 		  (thingie-assigned? thingie)))
 
