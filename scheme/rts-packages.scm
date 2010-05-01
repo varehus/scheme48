@@ -326,7 +326,8 @@
   (open scheme-level-1 low-exceptions)
   (for-syntax (open scheme))
   (declare no-state)
-  (files (rts defenum scm)))
+  (files (rts defenum-er)
+	 (rts defenum-common)))
 
 (define-structure architecture vm-architecture-interface
   (open scheme-level-1 low-exceptions enumerated platform)

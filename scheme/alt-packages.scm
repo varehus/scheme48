@@ -61,7 +61,8 @@
 
 (define-structure enumerated enumerated-interface
   (open scheme-level-1 low-exceptions)
-  (files (alt defenum-r5rs)))
+  (files (alt defenum-r5rs)
+	 (rts defenum-common)))
 
 (define-structure fluids fluids-interface
   (open scheme-level-1 low-exceptions)
