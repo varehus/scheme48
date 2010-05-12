@@ -372,7 +372,7 @@
      (maybe-apply-macro-transform transform
 				  form
 				  (node-form (car form))
-				  env-of-use))
+				  env-of-use (env-phase env-of-use)))
    (lambda (new-form new-env)
      (if (eq? new-form form)
 	 (syntax-violation (schemify (car form) env-of-use)

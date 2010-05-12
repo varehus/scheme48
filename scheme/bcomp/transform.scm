@@ -62,19 +62,20 @@
 
 ; See also: Rees, "Implementing Lexically Scoped Macros",
 ; Lisp Pointers VI(1), January-March 1993
-(define (maybe-apply-macro-transform transform exp parent-name env-of-use)
+(define (maybe-apply-macro-transform transform exp parent-name env-of-use env-of-use-phase)
   (let* ((token (cons #f #f))
 	 (new-env (bind-aliases token transform env-of-use))
 	 (rename (make-name-generator (macro-transform-env transform)
 				      token
-				      parent-name))
+				      parent-name
+				      env-of-use-phase))
 	 (compare (make-keyword-comparator new-env)))
     (values ((macro-transform-procedure transform) exp name? rename compare)
 	    new-env)))
 
 (define (apply-inline-transform transform exp parent-name)
   (let* ((env (inline-transform-env transform))
-	 (rename (make-name-generator env (cons #f #f) parent-name)))
+	 (rename (make-name-generator env (cons #f #f) parent-name 0)))
     ((inline-transform-procedure transform) exp env rename)))
 
 ; Two keywords are the same if:
@@ -131,22 +132,20 @@
 ; The names are cached to preserve identity if they are bound.  TOKEN
 ; is used to identify names made by this generator.
 
-(define (make-name-generator env token parent-name)
+(define (make-name-generator env token parent-name parent-phase)
   (let ((alist '()))			;list of (symbol . generated)
-    (lambda (name . maybe-level)
+    (lambda (name)
       (if (name? name)
 	  (let ((probe (assq name alist)))
 	    (if probe
 		(cdr probe)
 		(let ((new-name (make-generated name
-						(if (pair? maybe-level)
-						    (car maybe-level)
-						    0)
+						parent-phase
 						token env parent-name)))
 		  (set! alist (cons (cons name new-name)
 				    alist))
 		  new-name)))
 	  (assertion-violation 'make-name-generator
 			       "non-name argument to rename procedure"
-			       name parent-name)))))
+			       name parent-name parent-phase)))))
 

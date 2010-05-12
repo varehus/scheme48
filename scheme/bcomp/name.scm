@@ -19,12 +19,11 @@
 ; environment in which M is *used*.
 
 (define-record-type generated :generated
-  (make-generated name level token env parent-name)
+  (make-generated name parent-phase token env parent-name)
   generated?
   (name        generated-name)
-  ;; phase difference between parent name and name, parent-name is
-  ;; sitting in env
-  (level       generated-level) 
+  ;; phase at which generated-parent-name was looked up
+  (parent-phase generated-parent-phase) 
   (token       generated-token)
   (env	       generated-env)
   (parent-name generated-parent-name))
@@ -33,15 +32,15 @@
   (lambda (name)
     (list 'generated
 	  (generated-name name)
-	  (generated-level name)
+	  (generated-parent-phase name)
 	  (generated-uid name) (generated-env name)
 	  (generated-parent-name name))))
 
-(define (generate-name name level env parent-name)
-  (make-generated name level (cons #f #f) env parent-name))
+(define (generate-name name parent-phase env parent-name)
+  (make-generated name parent-phase (cons #f #f) env parent-name))
 
-(define (generate-name-with-uid name level env parent-name uid) ;for bcomp/qualified.scm
-  (make-generated name level (cons uid #f) env parent-name))
+(define (generate-name-with-uid name parent-phase env parent-name uid) ;for bcomp/qualified.scm
+  (make-generated name parent-phase (cons uid #f) env parent-name))
 
 (define (generated-uid generated-name)
   (let ((token (generated-token generated-name)))

@@ -22,7 +22,10 @@
 ; Just like a generated name, a qualified name can also simply a symbol.
 
 ; `path' is a list of pairs of phase delta, name
-; The phase is the phase difference from the previous element to this one.
+
+; The phase is absolute; typically the last element has a phase that's
+; irrelevant (and thus #f) - it's phase is determined through resolution.
+
 ; We follow the name to the path forward along the list.
 (define (make-qualified path)
   (vector '>> path))
@@ -33,13 +36,13 @@
 
 (define (qualified-path q) (vector-ref q 1))
 
-(define (path-element-phase-delta el) (vector-ref el 0))
+(define (path-element-phase el) (vector-ref el 0))
 (define (path-element-name el) (vector-ref el 1))
 (define (path-element-uid el) (vector-ref el 2))
 
 ; uid may be #f
-(define (make-path-element phase-delta name uid)
-  (vector phase-delta name uid))
+(define (make-path-element phase name uid)
+  (vector phase name uid))
 
 (define (qualified-root-name q)
   (if (qualified? q)
@@ -58,7 +61,7 @@
 	 (generated-name name))   ;+++
 	(else
 	 ;; since name is bound in env, we need to shift down to find the parent
-	 (make-qualified (generated->path name env '())))))
+	 (make-qualified (generated->path name env)))))
 
 ; As an optimization, we elide intermediate steps in the lookup path
 ; when possible.  E.g.
@@ -67,34 +70,34 @@
 ;     #(>> (define-record-type record-ref))
 
 ; We expect the generated name's name (not the parent name) to be bound in env.
-(define (generated->path name env path)
-  (if (generated? name)
-      (let ((parent (generated-parent-name name))
-	    (level (generated-level name)))
-	(if (and (environment-stable? env) 
-		 (let ((b1 (generic-lookup env name))
-		       ;; see comment in `name->qualified'
-		       (b2 (generic-lookup (env-bump-phase env (- level)) parent)))
-		   (and b1
-			b2
-			(or (same-denotation? b1 b2)
-			    (and (binding? b1)
-				 (binding? b2)
-				 (let ((s1 (binding-static b1))
-				       (s2 (binding-static b2)))
-				   (or (and (inline-transform? s1)
-					    (inline-transform? s2)
-					    (eq? (inline-transform-env s1)
-						 (inline-transform-env s2)))
-				       (and (eq? s1 'syntax)
-					    (eq? s2 'syntax)
-					    (eq? (macro-transform-env (contents (binding-place b1)))
-						 (macro-transform-env (contents (binding-place b2))))))))))))
-	    (generated->path parent env path) ;+++
-	    (generated->path parent (generated-env name)
-			     (cons (make-path-element level (generated-name name) (generated-uid name))
-				   path))))
-      (cons (make-path-element 0 name #f) path)))
+(define (generated->path name env)
+  (let loop ((name name) (env env) (phase (env-phase env)) (path '()))
+    (if (generated? name)
+	(let ((parent (generated-parent-name name))
+	      (parent-phase (generated-parent-phase name)))
+	  (if (and (environment-stable? env) 
+		   (let ((b1 (generic-lookup env name))
+			 (b2 (generic-lookup env parent)))
+		     (and b1
+			  b2
+			  (or (same-denotation? b1 b2)
+			      (and (binding? b1)
+				   (binding? b2)
+				   (let ((s1 (binding-static b1))
+					 (s2 (binding-static b2)))
+				     (or (and (inline-transform? s1)
+					      (inline-transform? s2)
+					      (eq? (inline-transform-env s1)
+						   (inline-transform-env s2)))
+					 (and (eq? s1 'syntax)
+					      (eq? s2 'syntax)
+					      (eq? (macro-transform-env (contents (binding-place b1)))
+						   (macro-transform-env (contents (binding-place b2))))))))))))
+	      (loop parent env phase path) ;+++
+	      (loop parent (generated-env name) (generated-parent-phase name)
+		    (cons (make-path-element phase (generated-name name) (generated-uid name))
+			  path))))
+	(cons (make-path-element phase name #f) path))))
 
 ; --------------------
 ; Convert a qualified name to an alias.
@@ -105,21 +108,29 @@
 (define (qualified->name qualified env)
   (if (not (qualified? qualified))
       qualified
-      (let recur ((path (reverse (qualified-path qualified))) ; can't be empty
-		  (env env))
-	(let ((el (car path)))
-	  (let ((name (path-element-name el))
-		(level (path-element-phase-delta el))
-		(uid (path-element-uid el)))
-	    (if (null? (cdr path))
-		(generate-name-with-uid name level env #f uid)
-		(let ((parent (recur (cdr path)
-				     (env-bump-phase env (- level)))))
-		  (generate-name-with-uid name level
-					  (get-qualified-env (env-bump-phase (generated-env parent)
-									     (generated-level parent))
-							     (generated-name parent))
-					  parent uid))))))))
+      (let* ((path (qualified-path qualified))
+	     (first (car path)))	; can't be empty
+	(let loop ((path (cdr path))	
+		   (env env)
+		   (generated 
+		    (cond
+		     ((path-element-uid first)
+		      => (lambda (uid)
+			   (generate-name-with-uid (path-element-name first)
+						   (path-element-phase first)
+						   env #f uid)))
+		     (else (path-element-name first))))
+		   (phase (path-element-phase first)))
+	  (if (null? path)
+	      generated
+	      (let ((el (car path))
+		    (env (get-qualified-env (env-bump-phase env (- phase (env-phase env)))
+					    generated)))
+		(loop (cdr path)
+		      env
+		      (generate-name-with-uid (path-element-name el) phase env generated 
+					      (path-element-uid el))
+		      (path-element-phase el))))))))
 
 (define (get-qualified-env env parent)
   (let ((binding (generic-lookup env parent)))
@@ -136,7 +147,4 @@
 				      env parent static))))
 	(assertion-violation 'get-qualified-env "invalid qualified reference"
 			     env parent binding))))
-
-  
-
 

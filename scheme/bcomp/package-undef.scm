@@ -96,31 +96,28 @@
       (get-location-for-undefined env name location-for-reference)))))
 
 (define (compute-binding env name)
-  (let recur ((env env)
+  (let recur ((package (env->package env))
 	      (name name)
-	      (phase #f))
-    (let ((package (env->package env))
-	  (phase (or phase
-		     (env-phase env))))
-      (cond
-       ((and (zero? phase)
-	     (table-ref (package-definitions package) name)))
-       ((generated? name)
-	(let ((genv (generated-env name)))
-	  (cond
-	   ((and (eq? env genv)
-		 (generated-name-table-ref (package-generated-names package) name))
-	    => (lambda (name)
-		 (recur env name phase)))
-	   (else
-	    (recur genv
-		   (generated-name name)
-		   (generated-level name))))))
-       (else
-	(receive (struct struct-phase base-name type)
-	    (package-lookup-in-opens package name phase)
-	  (and struct
-	       (recur (structure-package struct) base-name struct-phase))))))))
+	      (phase (env-phase env)))
+    (cond
+     ((and (zero? phase)
+	   (table-ref (package-definitions package) name)))
+     ((generated? name)
+      (let ((genv (generated-env name)))
+	(cond
+	 ((and (eq? package genv)
+	       (generated-name-table-ref (package-generated-names package) name))
+	  => (lambda (name)
+	       (recur package name phase)))
+	 (else
+	  (package-lookup-at-phase (generated-env name)
+				   (generated-parent-phase name) (generated-name name) 
+				   (- phase (generated-parent-phase name)))))))
+     (else
+      (receive (struct struct-phase base-name type)
+	  (package-lookup-in-opens package name phase)
+	(and struct
+	     (recur (structure-package struct) base-name struct-phase)))))))
 
 (define (note-location! env name place type assigned?)
   (cond
@@ -278,24 +275,6 @@
 	       (else (loop (+ phase-level 1)))))))))
 
 (define $note-undefined (make-fluid (lambda (env name) (values))))
-
-; Because of generated names ENV may not be an actual compile-env
-
-(define (env->package env)
-  (cond ((compiler-env? env)
-         ;; This returns #f if package is stable (static linking).
-         (comp-env-package env))
-        ((package? env) env)
-	((structure? env) (structure-package env))
-	(else
-	 (assertion-violation 'env->package "can't be coerced to a package" env))))
-
-(define (env-phase env)
-  (cond ((compiler-env? env) (comp-env-phase env))
-        ((package? env) 0)
-        ((structure? env) 0)
-	(else
-	 (assertion-violation 'env-phase "can't be coerced to a package" env))))
 
 ; Exported for env/pedit.scm.
 

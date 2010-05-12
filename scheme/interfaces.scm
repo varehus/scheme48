@@ -1095,7 +1095,7 @@
 	  generated?
 
 	  generated-name
-	  generated-level
+	  generated-parent-phase
 	  generated-token
 	  generated-env
 	  generated-parent-name
@@ -1519,6 +1519,8 @@
 	  force-suspension
 	  package-macro-opens->alist
 	  env-bump-phase
+	  env->package
+	  env-phase
 	  package-recreate-opens
 	  ))
 

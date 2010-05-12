@@ -529,12 +529,6 @@
 					     syntax-type
 					     name)))))
 
-(define (env-bump-phase env level)
-  (let ((env (if (package? env)
-		 (package->environment env)
-		 env)))
-    (comp-env-bump-phase env level)))
-
 (define (package-define! package name type place static)
   (cond
    ((table-ref (package-definitions package) name)
@@ -605,9 +599,11 @@
 		  probe
 		  (forget-integration probe))))
 	((generated? name)
-	 ;; Access path is (generated-parent-name name)
-	 (generic-lookup (env-bump-phase (generated-env name) (generated-level name))
-			 (generated-name name)))
+	 (let ((parent-phase (generated-parent-phase name)))
+	   (really-package-lookup (env->package (generated-env name)) parent-phase
+				  (generated-name name) 
+				  (- name-phase parent-phase)
+				  integrate?)))
 	((search-opens (package-opens package) package-phase name name-phase integrate?))
 	(else
 	 (search-macro-opens package package-phase name name-phase integrate?))))
@@ -681,6 +677,31 @@
 	 (lookup env name))
 	(else
 	 (assertion-violation 'generic-lookup "invalid environment" env name))))
+
+; --------------------
+; Treating packages and compile-time environments interchangeably
+
+(define (env-bump-phase env level)
+  (let ((env (if (package? env)
+		 (package->environment env)
+		 env)))
+    (comp-env-bump-phase env level)))
+
+(define (env->package env)
+  (cond ((compiler-env? env)
+         ;; This returns #f if package is stable (static linking).
+         (comp-env-package env))
+        ((package? env) env)
+	((structure? env) (structure-package env))
+	(else
+	 (assertion-violation 'env->package "can't be coerced to a package" env))))
+
+(define (env-phase env)
+  (cond ((compiler-env? env) (comp-env-phase env))
+        ((package? env) 0)
+        ((structure? env) 0)
+	(else
+	 (assertion-violation 'env-phase "can't be coerced to a package" env))))
 
 ; --------------------
 ; Package initialization

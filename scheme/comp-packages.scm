@@ -98,7 +98,7 @@
   (open scheme-level-2 util
 	meta-types names bindings locations
 	nodes compiler-envs
-	packages
+	packages (subset packages-internal (env-phase))
 	low-exceptions tables fluids
 	var-utilities
 	transforms
