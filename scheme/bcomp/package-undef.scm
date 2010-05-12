@@ -2,40 +2,46 @@
 
 ; The entry point for all this.
 
-(define (link! template env noise?)
+; The phase says how much to phase-shift the package's code, i.e. its
+; syntax objects.
+
+(define (link! template env phase noise?)
+  (if (not (zero? phase))
+      ;; sorry ...
+      (assertion-violation 'link! "can't link in-place with a phase shift" template env phase noise?))
   (if noise?
       (noting-undefined-variables (env->package env)
 				  (lambda ()
-				    (really-link! template env)))
-      (really-link! template env)))
+				    (really-link! template phase env)))
+      (really-link! template phase env)))
 
-(define (really-link! template env)  
+(define (really-link! template phase env)  
   (let recur ((template template))
     (do ((size (template-length template))
 	 (i 0 (+ i 1)))
 	((= i size) template)
       (template-set! template i
-		     (link-one (template-ref template i) env recur)))))
+		     (link-one (template-ref template i) env phase recur)))))
 
 ; The same thing, but persistent.
 
-(define (link template package noise?)
+(define (link template package phase noise?)
   (if noise?
       (noting-undefined-variables package
 				  (lambda ()
-				    (really-link template package)))
-      (really-link template package)))
+				    (really-link template phase package)))
+      (really-link template phase package)))
 
-(define (really-link template env)  
+(define (really-link template phase env)  
   (let recur ((template template))
     (do ((new (make-template (template-length template) 0))
 	 (size (template-length template))
 	 (i 0 (+ i 1)))
 	((= i size) new)
       (template-set! new i
-		     (link-one (template-ref template i) env recur)))))
+		     (link-one (template-ref template i) env phase recur)))))
 
-(define (link-one x env recur)
+(define (link-one x env phase recur)
   (cond ((thingie? x)
 	 (get-location (thingie-binding x)
 		       env
@@ -46,6 +52,9 @@
 			   (placecard-qualified-name x)
 			   (sexp->type (placecard-type-sexp x) #t)
 			   (placecard-assigned? x))) 
+
+	((syntax? x)
+	 (add-phase-shift x phase))
 	((template? x)
 	 (recur x))
 	(else x)))

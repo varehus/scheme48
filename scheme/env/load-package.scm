@@ -4,20 +4,20 @@
   (let ((post
 	 (cond
 	  ((not (package-visit-template package))
-	   (compile-package package)
+	   (compile-package package) ; #### should make sure to do this only in the original package
 	   (lambda ()
 	     ;; do this lazily?
 	     (freeze-template! (package-visit-template package) package)
 	     (freeze-template! (package-invoke-template package) package)))
 	  (visit?
-	   (visit-package package)
+	   (visit-package package phase)
 	   values)
 	  (else values))))
     (set-package-visited?! package #t)
     (if (or invoke?
 	    (positive? phase))
 	(begin
-	  (invoke-package package)	; benefit from cheap linking
+	  (invoke-package package phase)	; benefit from cheap linking
 	  (set-package-invoked?! package #t)))
     (post)))
 
@@ -40,20 +40,23 @@
 				      (not (package-invoked? package))))
 				(lambda (struct phase) #t)))))
 
-(define (invoke-package package)
-  (invoke-package-template package package (package-invoke-template package)))
+(define (invoke-package package phase)
+  (invoke-package-template package package 
+			   phase
+			   (package-invoke-template package)))
 
-(define (visit-package package)
+(define (visit-package package phase)
   (invoke-package-template package 
 			   (comp-env-next-phase (package->environment package))
+			   phase
 			   (package-visit-template package)))
 
-(define (invoke-package-template package env template)
+(define (invoke-package-template package env phase template)
   (with-interaction-environment 
    package
    (lambda ()
      (invoke-closure
       (make-closure
        ;; #t means warn about undefined variables
-       (link template env #t)
+       (link template env phase #t)
        (package-uid package))))))

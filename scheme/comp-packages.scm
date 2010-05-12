@@ -306,7 +306,9 @@
 	low-exceptions
 	meta-types
 	interfaces
-	names qualified-names bindings
+	names qualified-names 
+	syntax-objects syntax-objects-internal
+	bindings
 	packages packages-internal
 	compiler-envs
 	tables

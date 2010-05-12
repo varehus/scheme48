@@ -126,7 +126,7 @@
     (let ((template (compile-forms expanded
 				   #f	;filename
 				   (package-uid package))))
-      (link! template package #t)
+      (link! template package 0 #t)
       template)))
 
 (define *loser* #f)
@@ -151,7 +151,7 @@
 		   ;; make template amenable to transportation, but link before we do that to
 		   ;; avoid problems with generated names
 		   (let* ((template (package-invoke-template package))
-			  (linked (link template package #t)))
+			  (linked (link template package 0 #t)))
 		     (freeze-template! template package)
 		     linked))
 		 packages)
@@ -168,7 +168,7 @@
 		     ;; are re-linked against the new macro opens
 		     (let ((env (comp-env-next-phase (package->environment package))))
 		       (freeze-template! template env)
-		       (link template env #t))))
+		       (link template env 0 #t))))
 		 packages))))
 
 ; Locations in new image will have their own sequence of unique id's.

@@ -33,7 +33,7 @@
 		      env))
 	 (uid (package-uid package))
 	 (template (compile-rhs name node uid))
-	 (linked (link template env #t)))
+	 (linked (link template env 0 #t)))
     (values template
 	    (lambda ()
 	      (invoke-closure
@@ -66,7 +66,7 @@
       (lambda (nodes for-syntax)
 	(let* ((uid (package-uid package))
 	       (template (compile-forms nodes maybe-filename uid)))
-	  (link! template env note-undefined?)
+	  (link! template env 0 note-undefined?)
 	  (with-load-filename maybe-filename
 			      (lambda ()
 				(invoke-closure
