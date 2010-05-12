@@ -1190,9 +1190,8 @@
 
 (define-interface qualified-names-interface
   (export make-qualified qualified?
-	  qualified-parent-name qualified-symbol qualified-uid
-	  name->qualified qualified->name
-	  get-qualified-env))
+	  qualified-root-name
+	  name->qualified qualified->name))
 
 (define-interface thingies-interface
   (export make-thingie

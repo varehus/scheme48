@@ -14,9 +14,7 @@
 			      free)))
     (let ((form (clean-node node '()))
 	  (aux-names (map (lambda (pair)
-			    (do ((name (cdr pair) (qualified-parent-name name)))
-				((not (qualified? name))
-				 name)))
+			    (qualified-root-name (cdr pair)))
 			  qualified-free)))
       (make-transform/inline (inline-transform form)
 			     aux-names
