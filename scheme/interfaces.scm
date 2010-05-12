@@ -1110,6 +1110,42 @@
           desyntaxify
 	  ))
 
+(define-interface syntax-objects-internal-interface
+  (export make-syntax-object
+	  syntax-object-context syntax-object-expr
+	  make-syntax
+	  add-mark mark?
+	  mark-identifier mark-lookup-env
+	  marks-of
+	  add-rename rename?
+	  rename-from-name rename-from-marks rename-to-name rename-to-phase
+	  add-definition-context
+	  definition-context?
+	  definition-context-resolved-table definition-context-renames
+	  add-phase-shift
+	  phase-shift?
+	  phase-shift-delta
+	  package-context? package-context-package))
+
+(define-interface syntax-objects-interface
+  (export syntax?
+	  syntax-e
+	  add-context
+	  identifier?
+	  syntax->list
+	  syntax->datum
+	  identifier
+	  label?
+	  generate-temporary generate-temporaries
+	  syntaxify
+	  syntax->list
+	  stx-null? stx-pair? stx-list?
+	  stx-car stx-cdr stx-cadr
+	  stx->list
+	  stx-2list?
+	  stx-this-long? stx-at-least-this-long?
+	  stx-vector))
+
 (define-interface transforms-interface
   (export make-transform/macro
 	  make-transform/inline

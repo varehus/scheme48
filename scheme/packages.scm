@@ -356,6 +356,7 @@
 	    segments
 	    scan-package
 	    syntactic
+	    syntax-objects
 	    strong
 	    tables
 	    transforms

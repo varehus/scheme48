@@ -24,6 +24,18 @@
   (declare no-state no-syntax)
   (optimize auto-integrate))
 
+; Syntax objects
+
+(define-structures ((syntax-objects syntax-objects-interface)
+		    (syntax-objects-internal syntax-objects-internal-interface))
+  (open scheme-level-2
+	low-exceptions
+	define-record-types
+	tables
+	proposals)
+  (declare no-state no-macros)
+  (files (bcomp syntax-object)))
+
 ; Names & Transforms
 
 (define-structures ((names names-interface)
@@ -309,6 +321,7 @@
 	low-exceptions
 	locations
 	names transforms
+	syntax-objects
 	packages packages-internal
 	compiler-envs
 	bindings)

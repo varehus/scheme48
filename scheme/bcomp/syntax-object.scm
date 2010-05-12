@@ -1,0 +1,518 @@
+; Copyright (c) 1993-2008 by Richard Kelsey and Jonathan Rees. See file COPYING.
+
+; Syntax objects
+
+(define-record-type :syntax-object
+  (make-syntax-object expr context lazy-count)
+  syntax?
+  (expr syntax-object-expr)
+  (context syntax-object-context)
+  ;; says how long the prefix of the context is that hasn't been
+  ;; propagated to the sub-exprs yet
+  (lazy-count syntax-object-lazy-count))
+
+(define (make-syntax thing stx)
+  (make-syntax-object thing
+		      (syntax-object-context stx)
+		      0))
+
+; Terminology:
+; - a symbol is a Scheme symbol
+; - a name is a symbol or a sym (Dybvig calls it a label)
+; - an identifier is a syntax object for which `syntax-e' returns a name
+
+(define (syntax-e stx)
+  (let ((expr (syntax-object-expr stx))
+	(ctx (syntax-object-context stx))
+	(lazy-count (syntax-object-lazy-count stx)))
+    (cond
+     ((null? expr) expr)
+     ((pair? expr)
+      (let ((propagate (list-take lazy-count ctx)))
+	(list-like-map (lambda (stx)
+			 (add-context stx propagate))
+		       expr)))
+     ((vector? stx)
+      (let ((propagate (list-take lazy-count ctx)))
+	(list->vector (map (lambda (stx)
+			     (add-context stx propagate))
+			   (vector->list expr)))))
+     (else expr))))
+
+(define-record-discloser :syntax-object
+  (lambda (r)
+    (list 'syntax
+	  (syntax-e r)
+	  (syntax-object-context r))))
+
+; Note we don't cancel marks on application, because the adjustment of
+; the lazy count would be tricky.  `marks-of' does that job.
+(define (add-context thing ctx)
+  (cond
+   ((null? ctx) thing)
+   ((syntax? thing)
+    (let ((e (syntax-object-expr thing))
+	  (sctx (syntax-object-context thing)))
+      (if (atomic? e) ; +++
+	  (make-syntax-object e
+			      (join-contexts ctx sctx)
+			      0)
+	  (make-syntax-object e
+			      (append ctx sctx)
+			      (+ (length ctx)
+				 (syntax-object-lazy-count thing))))))
+   (else
+    (make-syntax-object thing ctx (length ctx)))))
+
+(define (atomic? thing)
+  (not (or (pair? thing)
+	   (vector? thing))))
+
+; this cancels out marks:
+; ctx1 may not be simplified, ctx2 is
+(define (join-contexts ctx1 ctx2)
+  (if (null? ctx1)
+      ctx2
+      (let ((c (car ctx1)))
+	(cond
+	 ((null? (cdr ctx1))
+	  (cond
+	   ((null? ctx2) ctx1)
+	   ((and (mark? c)
+		 (eq? c (car ctx2)))
+	    (cdr ctx2))
+	   (else (cons c ctx2))))
+	 ((and (mark? c)
+	       (eq? c (cadr ctx1)))
+	  (join-contexts (cddr ctx1) ctx2))
+	 (else
+	  (cons c
+		(join-contexts (cdr ctx1) ctx2)))))))
+
+(define-record-type :mark
+  (make-mark identifier lookup-env)
+  mark?
+  ;; identifier that the macro was bound to whose application created this mark
+  (identifier mark-identifier)
+  ;; compile-time environment in which the identifier was looked up
+  (lookup-env mark-lookup-env))
+
+(define-record-discloser :mark
+  (lambda (r)
+    (list 'mark
+	  (mark-identifier r)
+	  (mark-lookup-env r))))
+
+;; Phase shift <<_>>p from Flatt 2002
+(define-record-type :phase-shift
+  (make-phase-shift delta)
+  phase-shift?
+  (delta phase-shift-delta))
+
+(define-record-discloser :phase-shift
+  (lambda (r)
+    (list 'phase-shift
+	  (phase-shift-delta r))))
+
+; ctx = (list ctxe)
+; ctxe ::= rename | mark | definition-context | phase-shift
+
+(define-record-type :rename
+  (really-make-rename from-name from-marks to-name to-phase)
+  rename?
+  (from-name rename-from-name)        ;name (see below); identifier to be renamed
+  (from-marks rename-from-marks)    ;list of marks; marks of id. to be renamed
+  (to-name rename-to-name)            ;sym (see below); what matching idents. are
+				    ; renamed to
+  (to-phase rename-to-phase))       ;integer; the phase in which TO-NAME is
+                                    ; bound
+
+(define (make-rename id sym phase definition-context)
+  ;; #### DEFINITION-CONTEXT is unused and should be removed
+  (really-make-rename (syntax-object-expr id)
+		      (marks-of (syntax-object-context id))
+		      sym
+		      phase))
+
+(define-record-discloser :rename
+  (lambda (r)
+    (list 'rename
+	  (rename-from-name r)
+	  (rename-from-marks r)
+	  (rename-to-name r)
+	  (rename-to-phase r))))
+
+; A definition context can also be #f
+(define-record-type :definition-context
+  (really-make-definition-context uid renames resolved-table)
+  definition-context?
+  (uid definition-context-uid)                ;for debugging
+  (renames definition-context-renames
+	   set-definition-context-renames!)
+  ;; RESOLVED-TABLE is either #F or a table, which records all
+  ;; identifiers that have been resolved or defined within this
+  ;; definition context.
+  (resolved-table definition-context-resolved-table
+		  set-definition-context-resolved-table!))
+
+(define (hash-combine/2 x y)
+  (+ (* x 33) y))
+
+(define make-definition-context-resolved-table
+  (make-table-maker
+   (lambda (p1 p2)
+     (and (eq? (car p1) (car p2))	;name
+	  (equal? (cdr p1) (cdr p2))))	;marks
+   (lambda (p)
+     (let ((name (car p))
+	   (marks (cdr p)))
+       (hash-combine/2 (cond
+			((and (pair? marks)
+			      (mark-identifier (car marks)))
+			 => (lambda (id)
+			      (symbol-hash (syntax-object-expr id))))
+			(else 0))
+		       (if (symbol? name)
+			   (symbol-hash name)
+			   (sym-uid name)))))))
+
+(define *next-definition-context-uid* 1)
+(define (make-definition-context renames)
+  (let ((uid *next-definition-context-uid*))
+    (set! *next-definition-context-uid* (+ uid 1))
+    (really-make-definition-context uid renames
+				    (make-definition-context-resolved-table))))
+
+(define (seal-definition-context! dctx)
+  ;; #### optimization: could turn RENAMES into an immutable hash
+  ;;      table here as well
+  (set-definition-context-resolved-table! dctx #f))
+
+(define-record-discloser :definition-context
+  ;; It would be nice to disclose the list of renames here, but that
+  ;; would cause WRITE to diverge.
+  (lambda (r)
+    (list 'definition-context
+	  (definition-context-uid r))))
+
+(define-record-type :package-context
+  (make-package-context package phase)
+  package-context?
+  (package package-context-package)
+  (phase package-context-phase))
+
+(define-record-discloser :package-context
+  (lambda (r)
+    (list 'package-context
+	  (package-context-package r)
+	  (package-context-phase r))))
+
+; for use in syntaxify
+(define (package-reference-syntax package phase)
+  (make-syntax-object '<danger>
+		      (list (make-package-context package phase))
+		      0))
+
+; #### top-mark: later
+
+; effectively a generated symbol
+; #### rename this to generated once it's all integrated
+(define-record-type :sym
+  (really-make-sym token name)
+  sym?
+  ;; pair whose car becomes a uid
+  (token sym-token)
+  (name sym-name)
+  ;; for use by parse->node
+  (node sym-node set-sym-node!))
+
+(define (sym->symbol sym)
+  (string->symbol (string-append "##" 
+				 (symbol->string (sym-name sym))
+				 "-"
+				 (number->string (sym-uid sym)))))
+
+(define-record-discloser :sym
+  (lambda (r)
+    (list 'sym
+	  (sym-uid r)
+	  (sym-name r))))
+
+(define (make-sym name)
+  (really-make-sym (cons #f #f)
+		   (cond
+		    ((symbol? name) name)
+		    ((sym? name) (sym-name name))
+		    (else
+		     (assertion-violation 'make-sym "invalid sym name" name)))))
+
+(define (sym-uid sym)
+  (let ((token (sym-token sym)))
+    (or (car token)
+	(atomically
+	 (let ((uid (provisional-car *generated-uid*)))
+	   (provisional-set-car! *generated-uid* (+ uid 1))
+	   (set-car! token uid)
+	   uid)))))
+
+(define *generated-uid* (list 0))
+
+(define (marks-of ctx)
+  (if (null? ctx)
+      '()
+      (let ((ctxe (car ctx)))
+	(if (mark? ctxe)
+	    (adjoin-mark ctxe (marks-of (cdr ctx)))
+	    (marks-of (cdr ctx))))))
+
+(define (adjoin-mark mark marks)
+  (cond
+   ((null? marks) (list mark))
+   ((eq? mark (car marks)) (cdr marks))
+   (else (cons mark marks))))
+
+(define (add-mark stx mrk)
+  (add-context stx (list mrk)))
+
+(define (add-rename stx id sym phase)
+  (add-context stx (list (make-rename id sym phase #f))))
+
+(define (add-definition-context stx dctx)
+  (if dctx
+      (add-context stx (list dctx))
+      stx))
+
+(define (add-phase-shift stx delta)
+  (if (zero? delta)
+      stx
+      (add-context stx (list (make-phase-shift delta)))))
+
+; Manipulating syntax objects
+
+(define (strip thing)
+  (cond
+   ((syntax? thing)
+    ;; #### top-mark is missing, see Dybvig 2007
+    (strip (syntax-object-expr thing)))
+   ((pair? thing)
+    (let ((a (strip (car thing)))
+	  (d (strip (cdr thing))))
+      (if (and (eq? a (car thing)) ; preserve sharing
+	       (eq? d (cdr thing)))
+	  thing
+	  (cons a d))))
+   ((vector? thing)
+    (let* ((els (vector->list thing))
+	   (stripped (map strip els)))
+      (if (equal? els stripped) ; #### for-all eq?
+	  thing
+	  (list->vector stripped))))
+   (else thing)))
+
+(define (syntax->datum stx)
+  (strip stx))
+ 
+(define (identifier thing)
+  (and (syntax? thing)
+       (let ((e (syntax-object-expr thing)))
+	 (if (label? e)
+	     e
+	     #f))))
+
+;; #### clashes with name? in name.scm; rename to name? later
+(define (label? thing)
+  (or (symbol? thing)
+      (sym? thing)))
+
+(define (identifier? thing)
+  (and (identifier thing) #t))
+
+(define (generate-temporary thing)
+  (let* ((thing
+          (if (syntax? thing)
+              (syntax-object-expr thing)
+              thing))
+         (name
+          (cond
+           ((symbol? thing)
+            thing)
+           ((sym? thing)
+            thing)
+           ((string? thing)
+            (string->symbol thing))
+           (else 'temp))))
+    ; make-sym is semantically unnecessary, but will ensure the temporaries
+    ; are visibly different from their namesakes (even if/when syntax wraps
+    ; are stripped before printing).
+    (make-syntax-object (make-sym name) (list (make-mark)) 0)))
+(define (generate-temporaries lis)
+  (map generate-temporary
+       (if (syntax? lis)
+	   (syntax-object-expr lis)
+	   lis)))
+
+(define (self-quoting? thing)
+  (or (boolean? thing)
+      (number? thing)
+      (char? thing)
+      (string? thing))) ; #### (byte-vector? thing)
+
+
+(define (syntaxify package datum)
+  (datum->syntax (package-reference-syntax package 0)
+		 datum))
+
+(define (datum->syntax stx datum)
+  (let ((ctx (if stx (syntax-object-context stx) '())))
+    (let recur ((datum datum))
+      (cond
+       ((syntax? datum) datum)
+       ((or (null? datum)
+	    (label? datum)
+	    (self-quoting? datum))
+	(make-syntax-object datum ctx 0))
+       ((vector? datum)
+	(make-syntax-object (list->vector (map recur (vector->list datum))) ctx 0))
+       ((pair? datum)
+	(make-syntax-object (list-like-map recur datum) ctx 0))
+       (else
+	(assertion-violation 'datum->syntax
+			     "invalid datum" datum))))))
+
+; A syntax pair is a pair containing a syntax object as its first
+; element, and either the empty list, a syntax pair, or a syntax
+; object as its second element.
+
+; optimization: sharing of e and the return value
+(define (syntax->list stx)
+  (let loop ((e (syntax-e stx))
+	     (els '()))
+    (cond
+     ((null? e)
+      (reverse els))
+     ((pair? e)
+      (loop (cdr e)
+	    (cons (car e) els)))
+     ((syntax? e)
+      (loop (syntax-e e) els))
+     (else
+      #f))))
+
+(define (stx-null? thing)
+  (or (null? thing)
+      (and (syntax? thing) 
+	   (null? (syntax-e thing)))))
+
+(define (stx-pair? thing)
+  (or (pair? thing)
+      (and (syntax? thing)
+	   (pair? (syntax-e thing)))))
+	  
+(define (stx-list? thing)
+  (or (list? thing)
+      (if (syntax? thing) 
+	  (or (list? (syntax-e thing))
+	      (let loop ((l (syntax-e thing)))
+		(if (pair? l)
+		    (loop (cdr l))
+		    (stx-list? l))))
+	  (and (pair? thing)
+	       (stx-list? (cdr thing))))))
+
+(define (stx-car thing)
+  (if (pair? thing)
+      (car thing)
+      (car (syntax-e thing))))
+
+(define (stx-cdr thing)
+  (if (pair? thing)
+      (cdr thing)
+      (cdr (syntax-e thing))))
+
+; particularly common
+(define (stx-cadr x) (stx-car (stx-cdr x)))
+
+(define (stx->list e)
+  (if (syntax? e)
+      (syntax->list e)
+      (let ((flat-end
+	     (let loop ((l e))
+	       (cond
+		((null? l) #f)
+		((pair? l)
+		 (loop (cdr l)))
+		((syntax? l) 
+		 (syntax->list l))
+		(else #f)))))
+	(if flat-end
+	    ;; flatten
+	    (let loop ((l e))
+	      (cond ((null? l) '())
+		    ((pair? l) 
+		     (cons (car l) (loop (cdr l))))
+		    ((syntax? l) flat-end)
+		    (else #f)))
+	    e))))
+
+(define (stx-this-long? l n)
+  (cond ((stx-null? l)
+	 (= n 0))
+	((stx-pair? l)
+	 (list-this-long? (stx-cdr l) (- n 1)))
+	(else
+	 #f)))
+
+(define (stx-at-least-this-long? l n)
+  (cond ((stx-null? l)
+	 (<= n 0))
+	((stx-pair? l)
+	 (list-at-least-this-long? (stx-cdr l) (- n 1)))
+	(else
+	 #f)))
+
+(define (stx-vector thing)
+  (cond
+   ((vector? thing) thing)
+   ((and (syntax? thing)
+	 (let ((e (syntax-e thing)))
+	   (and (vector? e)
+		e))))
+   (else #f)))
+
+(define (stx-2list? x)
+  (and (stx-pair? x)
+       (stx-pair? (stx-cdr x))
+       (stx-null? (stx-cdr (stx-cdr x)))))
+
+; --------------------
+; Utilities
+
+; works on dotted pairs
+(define (list-like-map proc lis)
+  (cond
+   ((null? lis) '())
+   ((pair? lis)
+    (cons (proc (car lis))
+	  (list-like-map proc (cdr lis))))
+   (else (proc lis))))
+
+(define (list-take n lis)
+  (if (zero? n)
+      '()
+      (cons (car lis) (list-take (- n 1) (cdr lis)))))
+
+(define (list-this-long? l n)
+  (cond ((null? l)
+	 (= n 0))
+	((pair? l)
+	 (list-this-long? (cdr l) (- n 1)))
+	(else
+	 #f)))
+
+(define (list-at-least-this-long? l n)
+  (cond ((null? l)
+	 (<= n 0))
+	((pair? l)
+	 (list-at-least-this-long? (cdr l) (- n 1)))
+	(else
+	 #f)))
