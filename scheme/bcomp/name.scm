@@ -25,6 +25,7 @@
   ;; phase at which generated-parent-name was looked up
   (parent-phase generated-parent-phase) 
   (token       generated-token)
+  ;; this is the definition environment of the parent
   (env	       generated-env)
   (parent-name generated-parent-name))
 

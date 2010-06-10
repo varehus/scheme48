@@ -14,12 +14,11 @@
 ; expressions, are bound to phase-0 identifiers.  See comments in
 ; package-undef.scm for details.)
 
-; Each path element also contains a phase difference to its parent,
-; and an optional uid.
+; Each path element also contains a phase, and an optional uid.
 
 ; These can't be records because they the linker produces literals of them.
 
-; Just like a generated name, a qualified name can also simply a symbol.
+; Just like a generated name, a qualified name can also simply be a symbol.
 
 ; `path' is a list of pairs of phase delta, name
 
@@ -73,8 +72,7 @@
 (define (generated->path name env)
   (let loop ((name name) (env env) (phase (env-phase env)) (path '()))
     (if (generated? name)
-	(let ((parent (generated-parent-name name))
-	      (parent-phase (generated-parent-phase name)))
+	(let ((parent (generated-parent-name name)))
 	  (if (and (environment-stable? env) 
 		   (let ((b1 (generic-lookup env name))
 			 (b2 (generic-lookup env parent)))
