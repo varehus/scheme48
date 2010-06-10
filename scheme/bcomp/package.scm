@@ -493,7 +493,7 @@
 			       unstable?
 			       tower
 			       ""	;file containing DEFINE-STRUCTURE form
-			       '()	;clauses
+			       '((declare no-syntax no-state))	;clauses
 			       #f	;uid
 			       (if (null? name-option)
 				   #f
