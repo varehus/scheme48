@@ -21,15 +21,7 @@
   (define (recur name env trail)
     (let ((b (generic-lookup env name)))
       (if (binding? b)
-	  (begin
-	    (note-location! (binding-place b))
-	    (let ((t (binding-static b)))
-	      (if (and (inline-transform? t) (not (member t trail)))
-		  (let ((trail (cons t trail))
-			(env (inline-transform-env t)))
-		    (for-each (lambda (name)
-				(recur name env trail))
-			      (inline-transform-aux-names (binding-static b))))))))))
+	  (note-location! (binding-place b)))))
   (for-each-declaration (lambda (name package-name phase type) ; #### phase
 			  (recur package-name s '())) 
 			(structure-interface s)))

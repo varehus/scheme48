@@ -1146,7 +1146,6 @@
 	  inline-transform-env
 	  macro-transform-env
 	  ;; These are used to reify transforms.
-	  inline-transform-aux-names
 	  inline-transform-source
 	  inline-transform-id macro-transform-id
 
@@ -1179,7 +1178,6 @@
 
 (define-interface qualified-names-interface
   (export make-qualified qualified?
-	  qualified-root-name
 	  name->qualified qualified->name))
 
 (define-interface thingies-interface

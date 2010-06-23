@@ -27,15 +27,6 @@
 (define (make-path-element phase name uid)
   (vector phase name uid))
 
-; for opt/inline.scm
-(define (qualified-root-name q)
-  (if (qualified? q)
-      (let ((path (qualified-path q)))
-	(if (null? path)
-	    (qualified-symbol q)
-	    (qualified-root-name (path-element-name (car (qualified-path q))))))
-      q))
-
 ; We expect the generated name's name (not the parent name) to be bound in env.
 
 (define (name->qualified name)

@@ -1,32 +1,31 @@
 ; Copyright (c) 1993-2008 by Richard Kelsey and Jonathan Rees. See file COPYING.
 
-; Returns the a list of compiled rules and a list of the names that are
-; free in the templates.  'ellipsis?' is a predicate that matches ellipses.
-; Both values are #F if an error is found.
+; Returns the a list of compiled rules.  'ellipsis?' is a predicate
+; that matches ellipses.  Returns #F if an error is found.
 
 (define (compile-rules form ellipsis?)
   (let ((subkeywords (cadr form)))
-    (let loop ((rules (cddr form)) (compiled '()) (inserted '()))
+    (let loop ((rules (cddr form)) (compiled '()))
       (if (null? rules)
-          (values (reverse compiled) inserted)
-          (receive (c inserted)
-              (compile-rule (car rules) subkeywords ellipsis? inserted)
-            (if c
-                (loop (cdr rules) (cons c compiled) inserted)
-                (values #f #f)))))))
+          (reverse compiled)
+	  (cond
+	   ((compile-rule (car rules) subkeywords ellipsis?)
+	    => (lambda (c)
+		 (loop (cdr rules) (cons c compiled))))
+	   (else #f))))))
 
-(define (compile-rule rule subkeywords ellipsis? inserted)
+(define (compile-rule rule subkeywords ellipsis?)
   (let ((pattern (cdar rule))
         (template (cadr rule)))
     (receive (pattern vars)
         (compile-pattern pattern subkeywords ellipsis?)
       (if pattern
-          (receive (template inserted referenced)
-              (compile-template template vars ellipsis? inserted)
-            (if inserted ; template may legitimately be #f
-                (values (cons pattern template) inserted)
-                (values #f #f)))
-          (values #f #f)))))
+          (receive (template referenced)
+              (compile-template template vars ellipsis?)
+            (if referenced ; template may legitimately be #f
+                (cons pattern template)
+                #f))
+	  #f))))
                         
 (define (compile-pattern pattern subkeywords ellipsis?)
   (let label ((pattern pattern) (vars '()) (rank 0))
@@ -59,45 +58,37 @@
           (else
            (values #f '())))))
 
-(define (compile-template template vars ellipsis? inserted)
+(define (compile-template template vars ellipsis?)
   (call-with-current-continuation
     (lambda (quit)
       (let label ((template template)
                   (rank 0)
-                  (inserted inserted)       ; free identifiers
                   (referenced '()))         ; pattern variables referenced
         (cond ((name? template)
                (let ((x (lookup-pattern-variable template vars)))
                  (cond ((not x)
-                        (values template
-                                (if (memq x inserted)
-                                    inserted
-                                    (cons template inserted))
-                                referenced))
+                        (values template referenced))
                        ((<= (pattern-variable-rank x)
                             rank)
-                        (values x inserted (cons x referenced)))
+                        (values x (cons x referenced)))
                        (else
-                        (quit #f #f #f)))))
+                        (quit #f #f)))))
               ((vector? template)
-               (receive (templates inserted referenced)
-                   (label (vector->list template) rank inserted referenced)
+               (receive (templates referenced)
+                   (label (vector->list template) rank referenced)
                  (values (make-vector-marker templates)
-                         inserted
                          referenced)))
               ((not (pair? template))
-               (values template inserted referenced))
+               (values template referenced))
               (else
                (let ((count (count-ellipsis (cdr template) ellipsis?)))
-                 (receive (head inserted head-referenced)
+                 (receive (head head-referenced)
                      (label (car template)
                             (+ rank count)
-                            inserted
                             '())
-                   (receive (tail inserted referenced)
+                   (receive (tail referenced)
                        (label (list-tail (cdr template) count)
                               rank
-                              inserted
                               (union head-referenced referenced))
                      (values (cons (make-ellipsis-template head
                                                            count
@@ -105,7 +96,6 @@
                                                            rank
                                                            quit)
                                    tail)
-                             inserted
                              referenced))))))))))
 
 ; Utilities

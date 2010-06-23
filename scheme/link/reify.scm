@@ -336,26 +336,15 @@
 	(assertion-violation 'process-transform
 			     "transform environment must be a package"))
     (let ((name (inline-transform-id transform))
-	  (env-form (reify-package env))
-	  (aux-names (inline-transform-aux-names transform)))
+	  (env-form (reify-package env)))
       (process-one-object
        transform
        (lambda ()
 	 `(reflect-inline-transform ',(inline-transform-source transform)
-				    ',aux-names
 				    ,env-form
 				    ',(type->sexp (inline-transform-type transform) #t) ;type
 				    ',name))
-       (lambda ()
-	 (let ((info (package-info env)))
-	   (for-each (lambda (name)
-		       (process-one-binding name env info env-form))
-		     (or aux-names	; () must be true
-			 (begin
-			   (warning 'process-transform
-				    "reified macro's auxiliary bindings are unknown"
-				    name)
-			   '())))))))))
+       values))))
 
 (define (interface-expression struct)
   (let ((names '())

@@ -12,12 +12,8 @@
 				(cons name
 				      (name->qualified name)))
 			      free)))
-    (let ((form (clean-node node '()))
-	  (aux-names (map (lambda (pair)
-			    (qualified-root-name (cdr pair)))
-			  qualified-free)))
+    (let ((form (clean-node node '())))
       (make-transform/inline (inline-transform form)
-			     aux-names
 			     package
 			     type
 			     (remove-bindings form qualified-free)
@@ -147,9 +143,8 @@
 	    (else (rename name))))))
 
 ; undo reification
-(define (reflect-inline-transform st aux-names env type-sexp name)
+(define (reflect-inline-transform st env type-sexp name)
   (make-transform/inline (inline-transform (restore-bindings st env))
-			 aux-names
 			 env
 			 (sexp->type type-sexp #t)
 			 st
@@ -158,7 +153,6 @@
 (define (copy-inline-transform tr env)
   (let ((src (inline-transform-source tr)))
     (make-transform/inline (inline-transform (restore-bindings src env))
-			   (inline-transform-aux-names tr)
 			   (inline-transform-env tr)
 			   (inline-transform-type tr)
 			   src

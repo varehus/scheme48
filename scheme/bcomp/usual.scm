@@ -7,10 +7,10 @@
 
 (define the-usual-transforms (make-table))
 
-(define (define-usual-macro name proc aux-names)
+(define (define-usual-macro name proc)
   (table-set! the-usual-transforms
 	      name
-	      (cons proc aux-names)))
+	      proc))
 
 (define (usual-transform name)
   (or (table-ref the-usual-transforms name)
@@ -47,8 +47,7 @@
 	    ((null? (cdr conjuncts)) (car conjuncts))
 	    (else `(,(r 'if) ,(car conjuncts)
 		       (,(r 'and) ,@(cdr conjuncts))
-		       ,#f)))))
-  '(if and))
+		       ,#f))))))
 
 ; Tortuously crafted so as to avoid the need for an (unspecific)
 ; procedure.  Unspecific values come from IF forms.
@@ -83,8 +82,7 @@
 			      (else
 			       `(,(r 'if) ,(car clause)
 					  (,(r 'begin) ,@(cdr clause))
-					  ,@more)))))))))))
-  '(or cond begin let if begin))
+					  ,@more))))))))))))
 
 (define-usual-macro 'do
   (lambda (exp r c)
@@ -112,8 +110,7 @@
 							   specs)))))))
 			 (,%loop ,@(map cadr specs)))
 	      exp))
-	exp))
-  '(letrec lambda cond))
+	exp)))
 
 (define (do-spec? s)
   (and (pair? s)
@@ -144,8 +141,7 @@
 		  `((,%lambda ,(map car specs) ,@body)
 		    ,@(map cadr specs))
 		  exp)))
-	exp))
-  '(lambda letrec))
+	exp)))
 
 (define-usual-macro 'let*
   (lambda (exp r c)
@@ -159,8 +155,7 @@
 		  `(,(r 'let) (,(car specs))
 			      (,(r 'let*) ,(cdr specs) ,@body)))
 	      exp))
-	exp))
-  '(let let*))
+	exp)))
 
 (define (specs? x)
   (or (null? x)
@@ -186,8 +181,7 @@
 	       `(,(r 'let) ((,temp ,(car disjuncts)))
 		  (,(r 'if) ,temp
 			    ,temp
-			    (,(r 'or) ,@(cdr disjuncts)))))))))
-  '(let if or))
+			    (,(r 'or) ,@(cdr disjuncts))))))))))
 
 ; CASE needs auxiliary MEMV.
 
@@ -221,8 +215,7 @@
 				`(,%memv ,temp (,%quote ,(car clause)))))
 			,@(cdr clause)))
 		    clauses))))
-	exp))
-  '(let cond eqv? eq? memv quote))
+	exp)))
 
 (define (case-clause? c compare %else)
   (and (list? c)
@@ -329,9 +322,7 @@
     (if (and (pair? (cdr exp))
 	     (null? (cddr exp)))
 	(expand-quasiquote (cadr exp) 0)
-	exp))
-  '(append cons list->vector quasiquote unquote unquote-splicing))
-
+	exp)))
 
 ;(define (tst e)
 ;  (let ((probe (usual-transform (car e))))

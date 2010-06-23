@@ -12,15 +12,13 @@
 		 (rules (cddr exp)))
 	     (if (and (list? subkeywords)
 		      (every name? subkeywords))
-		 (receive (code inserted)
-		     (process-rules exp name? r c)
-		   (if code
-		       `(,%cons (,%make-explicit-renaming-transformer/4 ,code)
-				(,%quote ,inserted)) ; should this be code-quote?
-		       exp))
+		 (cond
+		  ((process-rules exp name? r c)
+		   => (lambda (code)
+			`(,%make-explicit-renaming-transformer/4 ,code)))
+		  (else exp))
 		 exp))
-	   exp))))
-  '(cons lambda code-quote make-explicit-renaming-transformer/4 apply-rules))
+	   exp)))))
 
 (define (process-rules exp name? r c)
   (let ((%quote        (r 'quote))
@@ -34,18 +32,18 @@
 	(%name?	       (r 'name?))
 	(%rename       (r 'rename))
 	(%compare      (r 'compare)))
-    (receive (compiled inserted)
-	(compile-rules exp
-		       (lambda (n)
-			 (and (name? n)
-			      (c n (r '...)))))
-      (if compiled
-	  (values `(,%lambda (,%input ,%name? ,%rename ,%compare)
-		     (,%apply-rules ,%input
-				    (,%code-quote ,compiled)
-				    ,%name?
-				    ,%rename
-				    ,%compare))
-		  inserted)
-	  (values #f #f)))))
+    (cond
+     ((compile-rules exp
+		     (lambda (n)
+		       (and (name? n)
+			    (c n (r '...)))))
+      => (lambda (compiled)
+	   `(,%lambda (,%input ,%name? ,%rename ,%compare)
+		      (,%apply-rules ,%input
+				     (,%code-quote ,compiled)
+				     ,%name?
+				     ,%rename
+				     ,%compare))))
+     (else #f))))
+
 

@@ -44,21 +44,20 @@
   (make-transform/macro thing env syntax-type id))
 
 (define-record-type inline-transform :inline-transform
-  (really-make-inline-transform xformer env type aux-names source id)
+  (really-make-inline-transform xformer env type source id)
   inline-transform?
   (xformer   inline-transform-procedure)
   (env	     inline-transform-env)
   (type	     inline-transform-type)
-  (aux-names inline-transform-aux-names) ;for reification
   (source    inline-transform-source)    ;for reification
   (id	     inline-transform-id))
 
 (define-record-discloser :inline-transform
   (lambda (m) (list 'inline-transform (inline-transform-id m))))
 
-(define (make-transform/inline xformer aux-names env type source id)
+(define (make-transform/inline xformer env type source id)
   (make-immutable!
-   (really-make-inline-transform xformer env type aux-names source id)))
+   (really-make-inline-transform xformer env type source id)))
 
 ; See also: Rees, "Implementing Lexically Scoped Macros",
 ; Lisp Pointers VI(1), January-March 1993
