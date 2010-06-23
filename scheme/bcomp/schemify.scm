@@ -56,8 +56,7 @@
 (define-schemifier 'name 'leaf
   (lambda (node env)
     (if env
-	(name->qualified (node-form node)
-			 env)
+	(name->qualified (node-form node))
 	(let ((form (node-form node)))
           (if (or #f (node? form))
               (schemify-node form env)

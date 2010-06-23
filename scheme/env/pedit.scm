@@ -142,7 +142,7 @@
 			     package-or-structure
 			     (structure-package package-or-structure))))
 	    (if (and (not (memq package losers))
-		     (not (table-ref (package-definitions package) name)))
+		     (not (package-lookup-definition package name)))
 		(begin (set! losers (cons package losers))
 		       (walk-population
 			(lambda (struct)
@@ -275,12 +275,11 @@
   (if *debug?*
       (begin (write `(verify undefineds ,p)) (newline)))
   (let ((newly-defined '())
-        (defs (package-definitions p))
         (undefs (package-undefineds p)))
     (table-walk (lambda (name prev)
 		  (if *debug?*
 		      (begin (write `(verify undefined ,name ,prev)) (newline)))
-                  (if (table-ref defs name)
+                  (if (package-lookup-definition p name)
 		      (assertion-violation 'verify-package-undefineds
 					   "lossage" p name))
 		  (let ((binding (package-lookup p name)))
@@ -391,17 +390,19 @@
 ;
 
 (define (package-undefine! p name)
-  (let ((probe (table-ref (package-definitions p) name)))
-    (if probe
-	(begin (table-set! (package-definitions p) name #f)
-	       (set-location-defined?! (binding-place probe) #f)
-	       (set-location-forward!
-		 (binding-place probe)
-		 (let ((new (package-lookup p name)))
-		   (if (binding? new)
-		       (binding-place new)
-		       (location-for-reference p name 0)))
-		 name p))
-	(warning 'package-undefine!
-		 "can't undefine - binding is inherited"
-		 p name))))
+  (cond
+   ((package-lookup-definition p name)
+    => (lambda (probe)
+	 (package-remove-definition! p name)
+	 (set-location-defined?! (binding-place probe) #f)
+	 (set-location-forward!
+	  (binding-place probe)
+	  (let ((new (package-lookup p name)))
+	    (if (binding? new)
+		(binding-place new)
+		(location-for-reference p name 0)))
+	  name p)))
+   (else
+    (warning 'package-undefine!
+	     "can't undefine - binding is inherited"
+	     p name))))

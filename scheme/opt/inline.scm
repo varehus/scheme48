@@ -10,7 +10,7 @@
 	 (env (package->environment package))
 	 (qualified-free (map (lambda (name)
 				(cons name
-				      (name->qualified name env)))
+				      (name->qualified name)))
 			      free)))
     (let ((form (clean-node node '()))
 	  (aux-names (map (lambda (pair)
@@ -170,7 +170,7 @@
 	  ((qualified? st)
 	   (let ((name (qualified->name st env)))
 	     (cond
-	      ((compute-binding env name)
+	      ((generic-lookup env name)
 	       => (lambda (binding)
 		    `(package-name ,name ,binding)))
 	      (else

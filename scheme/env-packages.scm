@@ -207,7 +207,7 @@
         debug-data-internal	; debug-data-table make-debug-data
         ;; packages
         packages-internal	; package-name-table
-        names			; generated?
+        (subset names (name->symbol name?))
 	features
 	weak)
   (declare no-state no-syntax)

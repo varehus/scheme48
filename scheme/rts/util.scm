@@ -15,6 +15,15 @@
 	  '()
 	  lst))
 
+(define (first pred list)
+  (let loop ((list list))
+    (cond ((null? list)
+	   #f)
+          ((pred (car list))
+	   (car list))
+          (else
+	   (loop (cdr list))))))
+
 ; Position of an object within a list
 
 (define (pos pred)

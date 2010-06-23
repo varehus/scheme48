@@ -167,7 +167,7 @@
   (really-make-package uid
 		       opens-suspension accesses-thunk
 		       definitions
-		       generated-names
+		       generated-definitions
 		       undefineds
 		       undefined-but-assigneds
 		       get-location
@@ -185,12 +185,13 @@
   package?
   (uid	           package-uid)
   (opens-suspension package-opens-suspension)
-  ;; name-table name -> binding
+  ;; The `definitions' and `generated-definitions' tables together contain the package's global bindings: 
+  ;; - `definitions' contains the vanilla bindings to names that are symbols
+  ;; - `generated-definitions' contains the bindings to generated names
+  ;; symbol-table name -> binding
   (definitions     package-definitions)
-  ;; generated-names-table, mapping to generated names
-  ;; Needed to retrieve generated names whose identity has gotten
-  ;; lost through name->qualified  
-  (generated-names package-generated-names)
+  ;; other half of definitions: symbol -> (cell (alist (list mark) -> binding))
+  (generated-definitions package-generated-definitions)
   (unstable?       package-unstable?)
   ;; value of integrate clause; use integration in this packages
   (integrate?      package-integrate? set-package-integrate?!)
@@ -280,8 +281,8 @@
 		      (new-package-uid))
 		  opens-suspension
 		  accesses-thunk	;thunk returning alist
-		  (make-name-table)	;definitions
-		  (make-generated-name-table) ;generated-names
+		  (make-symbol-table)	;definitions
+		  (make-symbol-table)   ;generated-definitions
 		  #f			;undefineds
 		  #f			;undefined-but-assigned
 		  (fluid-cell-ref $get-location)
@@ -505,17 +506,17 @@
 ; --------------------
 ; The definitions table
 
-; Each entry in the package-definitions table is a binding.
+; Returns a binding or #f.
 
 (define (package-definition package name)
   (initialize-package-if-necessary! package)
-  (let ((probe (table-ref (package-definitions package) name)))
-    (if probe
-	(begin
-	  (maybe-fix-place! probe)
-	  (maybe-fix-transform! package name probe)
-	  probe)
-	#f)))
+  (cond
+   ((package-lookup-definition package name)
+    => (lambda (probe)
+	 (maybe-fix-place! probe)
+	 (maybe-fix-transform! package name probe)
+	 probe))
+   (else #f)))
 
 ; kludge: (re-)visiting a package doesn't create transforms, only the
 ; transformation procedures; fix that up
@@ -531,39 +532,71 @@
 
 (define (package-define! package name type place static)
   (cond
-   ((table-ref (package-definitions package) name)
+   ((package-lookup-definition package name)
     => (lambda (probe)
 	 (clobber-binding! probe type place static)
 	 (binding-place (maybe-fix-place! probe))))
    (else
-    (let ((place (or place (get-new-location package name))))
-      (table-set! (package-definitions package)
-		  name
-		  (make-binding type place static))
-      (if (generated? name)
-	  (generated-name-table-set! (package-generated-names package)
-				     name name))
+    (let* ((place (or place (get-new-location package name)))
+	   (binding (make-binding type place static)))
+      (cond
+       ((symbol? name)
+	(table-set! (package-definitions package) name binding))
+       ((syntax? name)
+	(let ((symbol (syntax-object-expr name))
+	      (entry (cons (syntax-object-marks name) binding))
+	      (generated-definitions (package-generated-definitions package)))
+	  (cond
+	   ((table-ref generated-definitions symbol)
+	    => (lambda (cell)
+		 ;; we know this entry isn't there
+		 (cell-set! cell (cons entry (cell-ref cell)))))
+	   (else
+	    (table-set! generated-definitions symbol
+			(make-cell (list entry)))))))
+       (else
+	(assertion-violation 'package-define! "invalid name" package name)))
       place))))
 
+(define (package-remove-definition! package name)
+  (cond
+   ((symbol? name)
+    (table-set! (package-definitions package) name #f))
+   ((syntax? name)
+    (cond
+     ((table-ref (package-generated-definitions package) (syntax-object-expr name))
+      => (lambda (cell)
+	   (let ((marks (syntax-object-marks name)))
+	     (cell-set! cell
+			(filter (lambda (p)
+				  (not (marks=? marks (car p))))
+				(cell-ref cell))))))))
+   (else
+    (assertion-violation 'package-remove-definition! "invalid name" package name))))
+
 (define (package-add-static! package name static)
-  (let ((probe (table-ref (package-definitions package) name)))
-    (if probe
-	(clobber-binding! probe
-			  (binding-type probe)
-			  (binding-place probe)
-			  static)
-	(assertion-violation 'package-add-static!
-			     "internal error: name not bound" package name))))
+  (cond
+   ((package-lookup-definition package name)
+    => (lambda (probe)
+	 (clobber-binding! probe
+			   (binding-type probe)
+			   (binding-place probe)
+			   static)))
+   (else
+    (assertion-violation 'package-add-static!
+			 "internal error: name not bound" package name))))
 
 (define (package-refine-type! package name type)
-  (let ((probe (table-ref (package-definitions package) name)))
-    (if probe
-	(clobber-binding! probe
-			  type
-			  (binding-place probe)
-			  (binding-static probe))
-	(assertion-violation 'package-refine-type!
-			     "internal error: name not bound" package name))))
+  (cond
+   ((package-lookup-definition package name)
+    => (lambda (probe)
+	 (clobber-binding! probe
+			   type
+			   (binding-place probe)
+			   (binding-static probe))))
+   (else
+    (assertion-violation 'package-refine-type!
+			 "internal error: name not bound" package name))))
 
 ; --------------------
 ; Lookup
@@ -584,10 +617,49 @@
 ; Look up a name in a package.  Returns a binding if bound or #F if not.
 
 (define (package-lookup package name)
-  (really-package-lookup package 0 name 0 (package-integrate? package)))
+  (package-lookup-at-phase package 0 name 0))
 
 (define (package-lookup-at-phase package package-phase name name-phase)
-  (really-package-lookup package package-phase name name-phase (package-integrate? package)))
+  (let ((integrate? (package-integrate? package)))
+    (cond
+     ((symbol? name)
+      (really-package-lookup package package-phase name name-phase integrate?))
+     ((syntax? name)
+      (let ((symbol (syntax-object-expr name)))
+	(let loop ((marks (syntax-object-marks name))
+		   (env package)
+		   (name-phase name-phase))
+	  (cond
+	   ((pair? marks)
+	    (cond
+	     ((and (zero? name-phase)
+		   (table-ref (package-generated-definitions (env->package env)) symbol))
+	      => (lambda (cell)
+		   (cond
+		    ((first (lambda (p)
+			      (marks=? marks (car p)))
+			    (cell-ref cell))
+		     => (lambda (p)
+			  (if integrate?
+			      (cdr p)
+			      (forget-integration (cdr p)))))
+		    (else 
+		     (let ((mrk (car marks)))
+		       (loop (cdr marks)
+			     (mark-transform-env mrk)
+			     (- name-phase (mark-phase mrk))))))))
+	     (else
+	      (let ((mrk (car marks)))
+		(loop (cdr marks)
+		      (mark-transform-env mrk)
+		      (- name-phase (mark-phase mrk)))))))
+	   ((package? env)
+	    (really-package-lookup env package-phase symbol name-phase integrate?))
+	   (else 
+	    ;; #### kludge: as package-lookup is being abused to do local lookup
+	    (lookup env symbol))))))
+     (else
+      (assertion-violation 'package-lookup-at-phase "invalid name" package name)))))
 
 ; package-phase is absolute
 ; name-phase is relative to package-phase
@@ -598,12 +670,6 @@
 	      (if integrate?
 		  probe
 		  (forget-integration probe))))
-	((generated? name)
-	 (let ((parent-phase (generated-parent-phase name)))
-	   (really-package-lookup (env->package (generated-env name)) parent-phase
-				  (generated-name name) 
-				  (- name-phase parent-phase)
-				  integrate?)))
 	((search-opens (package-opens package) package-phase name name-phase integrate?))
 	(else
 	 (search-macro-opens package package-phase name name-phase integrate?))))
@@ -677,6 +743,22 @@
 	 (lookup env name))
 	(else
 	 (assertion-violation 'generic-lookup "invalid environment" env name))))
+
+(define (package-lookup-definition package name)
+  (cond
+   ((symbol? name)
+    (table-ref (package-definitions package) name))
+   ((syntax? name)
+    (cond
+     ((table-ref (package-generated-definitions package) (syntax-object-expr name))
+      => (lambda (cell)
+	   (cond
+	    ((assoc (syntax-object-marks name) (cell-ref cell)) => cdr)
+	    (else #f))))
+     (else #f)))
+   (else
+    (assertion-violation 'package-lookup-definition "invalid name" package name))))
+	     
 
 ; --------------------
 ; Treating packages and compile-time environments interchangeably
@@ -767,7 +849,12 @@
 (define (for-each-definition proc package)
   (table-walk (lambda (name binding)
 		(proc name (maybe-fix-place! binding)))
-	      (package-definitions package)))
+	      (package-definitions package))
+  (table-walk (lambda (name cell)
+		(for-each (lambda (p)
+			    (proc name (maybe-fix-place! (cdr p))))
+			  (cell-ref cell)))
+	      (package-generated-definitions package)))
 
 ; --------------------
 ; Utilities for phases

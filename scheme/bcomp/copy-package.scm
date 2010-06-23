@@ -24,9 +24,10 @@
     
     (for-each-definition
      (lambda (name binding)
-       (let ((new-name (if (generated? name)
-			   (qualified->name (name->qualified name old) new)
-			   name))
+       ;; The use of `qualified->name' is slightly problematic, as it
+       ;; may involve lookup of the name, which we're only defining
+       ;; below.
+       (let ((new-name (qualified->name (name->qualified name) new))
 	     (static (binding-static binding)))
 	 (package-define! new new-name (binding-type binding) 
 			  ;; this is for phase-0 visited packages,

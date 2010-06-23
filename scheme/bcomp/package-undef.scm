@@ -85,7 +85,7 @@
 		  env))
 	 (name (qualified->name qualified env)))
     (cond
-     ((compute-binding env name)
+     ((generic-lookup env name)
       => (lambda (binding) 
 	   (note-location! env name (binding-place binding) type assigned?)))
      (assigned?
@@ -94,30 +94,6 @@
      (else
       (warning 'compute-location "undefined" env qualified name)
       (get-location-for-undefined env name location-for-reference)))))
-
-(define (compute-binding env name)
-  (let recur ((package (env->package env))
-	      (name name)
-	      (phase (env-phase env)))
-    (cond
-     ((and (zero? phase)
-	   (table-ref (package-definitions package) name)))
-     ((generated? name)
-      (let ((genv (generated-env name)))
-	(cond
-	 ((and (eq? package genv)
-	       (generated-name-table-ref (package-generated-names package) name))
-	  => (lambda (name)
-	       (recur package name phase)))
-	 (else
-	  (package-lookup-at-phase (generated-env name)
-				   (generated-parent-phase name) (generated-name name) 
-				   (- phase (generated-parent-phase name)))))))
-     (else
-      (receive (struct struct-phase base-name type)
-	  (package-lookup-in-opens package name phase)
-	(and struct
-	     (recur (structure-package struct) base-name struct-phase)))))))
 
 (define (note-location! env name place type assigned?)
   (cond
@@ -153,12 +129,14 @@
 
 ; essentially the inverse to compute-location
 (define (thingie->placecard thingie env)
-  (make-placecard (let ((binding (thingie-binding thingie)))
-		    (if (binding? binding)
-			(type->sexp (binding-type binding) #t)
-			undeclared-type))
-		  (name->qualified (thingie-name thingie) env)
-		  (thingie-assigned? thingie)))
+  (let* ((binding (thingie-binding thingie))
+	 (type (and (binding? binding)
+		    (binding-type binding))))
+    (make-placecard (if type
+			(type->sexp type #t)
+			undeclared-type)
+		    (name->qualified (thingie-name thingie))
+		    (thingie-assigned? thingie))))
 
 ; Packages have three tables used by env/pedit.scm:
 ;   undefineds
@@ -191,7 +169,7 @@
 (define (package-note-caching! package name phase place)
   (if (and (package-unstable? package)
 	   (or (not (zero? phase))
-	       (not (table-ref (package-definitions package) name))))
+	       (not (package-lookup-definition package name))))
       (receive (struct struct-phase internal-name type)
 	  (package-lookup-in-opens package name phase)
 	(if internal-name
@@ -232,10 +210,17 @@
 	(make-undefined-location name))))
 
 (define (resolve-generated-name env name)
-  (let recur ((env env) (name name) (phase (env-phase env)))
-    (if (generated? name)
-	(recur (generated-env name) (generated-name name) 0)
-	(values (env->package env) name phase))))
+  (if (identifier? name)
+      (let recur ((env env) (ctx (syntax-object-context name)) (phase (env-phase env)))
+	(cond
+	 ((null? ctx)
+	  (values (env->package env) (identifier name) phase))
+	 ((mark? (car ctx))
+	  (recur (mark-transform-env (car ctx)) (cdr ctx) (mark-phase (car ctx))))
+	 (else ; #### need to do real real resolution at some point
+	  (recur env (cdr ctx) phase))))
+      (values (env->package env) name (env-phase env))))
+
 
 ; returns struct, base-name, type
 ; cf search-opens, structure-lookup-at-phase
@@ -311,59 +296,36 @@
 ; out the name of the current package unnecessarily.  CURRENT-PACKAGE may be #f.
 
 (define (noting-undefined-variables current-package thunk)
-  (let* ((losers '())
-	 (add-name (lambda (env name)
-		     (let ((probe (assq env losers)))
-		       (if probe
-			   (if (not (member name (cdr probe)))
-			       (set-cdr! probe (cons name (cdr probe))))
-			   (set! losers (cons (list env name) losers)))))))
+  (let ((losers '()))
     (let-fluid $note-undefined
         (lambda (env name)
-	  (if (generated? name)
-	      (add-name (generated-env name)
-			(generated-name name))
-	      (add-name env name)))
+	  (receive (package name phase) (resolve-generated-name env name)
+	    (let ((probe (assoc (cons package phase) losers)))
+	      (if probe
+		  (if (not (member name (cdr probe)))
+		      (set-cdr! probe (cons name (cdr probe))))
+		  (set! losers (cons (list (cons package phase) name) losers))))))
       (lambda ()
 	(dynamic-wind
 	 (lambda () #f)
 	 thunk
 	 (lambda ()
-	   (for-each (lambda (env+names)
-		       (print-undefined-names (car env+names)
-					      (cdr env+names)
+	   (for-each (lambda (package/phase+names)
+		       (print-undefined-names (caar package/phase+names)
+					      (cdar package/phase+names)
+					      (cdr package/phase+names)
 					      current-package))
 		     losers)))))))
 
-(define (print-undefined-names env names current-package)
+(define (print-undefined-names package phase names current-package)
   (let ((names (filter (lambda (name)
 			 ;; Keep the ones that are still unbound.
-			 (not (generic-lookup env name)))
+			 (not (package-lookup-at-phase package 0 name phase)))
 		       names)))
-    (if (not (null? names))
-	(let ((names (map (lambda (name)
-			    (if (generated? name)
-				(generated-name name)
-				name))
-			  (reverse names))))
-	  (apply warning
-		 'print-undefined-names
-		 "undefined variables"
-		 env
-		 names)))))
-	      
-;        (let ((out (current-noise-port)))
-;          (newline out)
-;          (display "Undefined" out)
-;          (if (and current-package
-;                   (not (eq? env current-package)))
-;              (begin (display " in " out)
-;                     (write env out)))
-;          (display ": " out)
-;          (write (map (lambda (name)
-;                        (if (generated? name)
-;                            (generated-name name)
-;                            name))
-;                      (reverse names))
-;                 out)
-;          (newline out)))))
+    (if (pair? names)
+	(apply warning
+	       'print-undefined-names
+	       "undefined variables"
+	       package
+	       phase
+	       names))))

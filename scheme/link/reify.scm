@@ -308,7 +308,7 @@
 	      (begin (really-process-one-binding name info binding 
 						 ;; Only include a package-define! if the binding
 						 ;; is really sitting in this package.
-						 (and (table-ref (package-definitions package) name)
+						 (and (package-lookup-definition package name)
 						      p-form))
 		     #t)
 	      #f)))))

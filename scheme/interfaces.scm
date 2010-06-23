@@ -410,6 +410,7 @@
 	  filter
 	  fold fold->2 fold->3
 	  last
+	  first
 	  posq
 	  posv
 	  posqual
@@ -1091,21 +1092,8 @@
 
 	  make-name-generator
 	  generate-name
-	  generate-name-with-uid
-	  generated?
-
-	  generated-name
-	  generated-parent-phase
-	  generated-token
-	  generated-env
-	  generated-parent-name
-	  generated-uid
 
 	  make-name-table
-
-	  make-generated-name-table
-	  generated-name-table-set!
-	  generated-name-table-ref
 
           desyntaxify
 	  ))
@@ -1114,9 +1102,11 @@
   (export make-syntax-object
 	  syntax-object-context syntax-object-expr
 	  make-syntax
-	  add-mark mark?
-	  mark-identifier mark-lookup-env
-	  marks-of
+	  sym? sym-name sym-uid
+	  make-mark make-mark-with-uid
+	  add-mark mark? 
+	  mark-token mark-phase mark-transform-env mark-identifier mark-uid
+	  syntax-object-marks marks-of marks=?
 	  add-rename rename?
 	  rename-from-name rename-from-marks rename-to-name rename-to-phase
 	  add-definition-context
@@ -1135,7 +1125,6 @@
 	  syntax->list
 	  syntax->datum
 	  identifier
-	  label?
 	  generate-temporary generate-temporaries
 	  syntaxify
 	  syntax->list
@@ -1467,6 +1456,7 @@
 	  package-optimizers set-package-optimizers!
 	  package-phase set-package-phase!
 	  package-name
+	  package-lookup-definition
 	  flush-location-names
 	  package-name-table		;debuginfo
 	  location-info-table		;debuginfo, disclosers
@@ -1507,13 +1497,12 @@
 	  set-package-get-location!
 	  initialize-structure!
 	  initialize-package!
+	  package-remove-definition!
 
 	  package-cached
-	  package-definitions
 	  package-clients
 
 	  ;; For linker
-	  package-generated-names
 	  package-macro-opens-table
 	  package-make-lookup-package set-package-make-lookup-package!
 	  force-suspension
@@ -1522,6 +1511,7 @@
 	  env->package
 	  env-phase
 	  package-recreate-opens
+	  package-definitions package-generated-definitions
 	  ))
 
 (define-interface scan-package-interface
@@ -1542,8 +1532,7 @@
 	  location-for-reference
 	  search-opens-export
 	  package-note-caching!
-	  freeze-template!
-	  compute-binding))
+	  freeze-template!))
 
 (define-interface undefined-interface
   (export noting-undefined-variables

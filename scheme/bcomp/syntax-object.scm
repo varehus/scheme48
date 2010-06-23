@@ -18,8 +18,10 @@
 
 ; Terminology:
 ; - a symbol is a Scheme symbol
-; - a name is a symbol or a sym (Dybvig calls it a label)
-; - an identifier is a syntax object for which `syntax-e' returns a name
+; - a name is an identifier or a symbol
+; - an identifier is a syntax object for which `syntax-e' returns a
+;   symbol
+; - a label is a sym or a symbol
 
 (define (syntax-e stx)
   (let ((expr (syntax-object-expr stx))
@@ -90,18 +92,40 @@
 		(join-contexts (cdr ctx1) ctx2)))))))
 
 (define-record-type :mark
-  (make-mark identifier lookup-env)
+  (really-make-mark token identifier phase transform-env)
   mark?
+  ;; pair whose car will be #f at first, uid to be filled in
+  (token mark-token)
   ;; identifier that the macro was bound to whose application created this mark
   (identifier mark-identifier)
-  ;; compile-time environment in which the identifier was looked up
-  (lookup-env mark-lookup-env))
+  ;; phase in which the identifier was looked up
+  (phase mark-phase)
+  ;; transform environment of the macro
+  (transform-env mark-transform-env))
+
+(define (make-mark identifier phase transform-env)
+  (really-make-mark (cons #f #f) identifier phase transform-env))
+
+; #### temporary
+(define (make-mark-with-uid identifier phase transform-env uid)
+  (really-make-mark (cons uid #f) identifier phase transform-env))
+
+(define (mark-uid mark)
+  (let ((token (mark-token mark)))
+    (or (car token)
+	(atomically
+	 (let ((uid (provisional-car *generated-uid*)))
+	   (provisional-set-car! *generated-uid* (+ uid 1))
+	   (set-car! token uid)
+	   uid)))))
 
 (define-record-discloser :mark
   (lambda (r)
     (list 'mark
+	  (mark-uid r)
 	  (mark-identifier r)
-	  (mark-lookup-env r))))
+	  (mark-phase r)
+	  (mark-transform-env r))))
 
 ;; Phase shift <<_>>p from Flatt 2002
 (define-record-type :phase-shift
@@ -120,6 +144,7 @@
 (define-record-type :rename
   (really-make-rename from-name from-marks to-name to-phase)
   rename?
+  ; #### the "name" terminology here should be revised
   (from-name rename-from-name)        ;name (see below); identifier to be renamed
   (from-marks rename-from-marks)    ;list of marks; marks of id. to be renamed
   (to-name rename-to-name)            ;sym (see below); what matching idents. are
@@ -130,7 +155,7 @@
 (define (make-rename id sym phase definition-context)
   ;; #### DEFINITION-CONTEXT is unused and should be removed
   (really-make-rename (syntax-object-expr id)
-		      (marks-of (syntax-object-context id))
+		      (syntax-object-marks id)
 		      sym
 		      phase))
 
@@ -257,6 +282,9 @@
 
 (define *generated-uid* (list 0))
 
+(define (syntax-object-marks stx)
+  (marks-of (syntax-object-context stx)))
+
 (define (marks-of ctx)
   (if (null? ctx)
       '()
@@ -264,6 +292,14 @@
 	(if (mark? ctxe)
 	    (adjoin-mark ctxe (marks-of (cdr ctx)))
 	    (marks-of (cdr ctx))))))
+
+(define (marks=? mrks1 mrks2)
+  (cond
+   ((null? mrks1) (null? mrks2))
+   ((null? mrks2) #f)
+   ((eq? (car mrks1) (car mrks2))
+    (marks=? (cdr mrks1) (cdr mrks2)))
+   (else #f)))
 
 (define (adjoin-mark mark marks)
   (cond
@@ -315,14 +351,9 @@
 (define (identifier thing)
   (and (syntax? thing)
        (let ((e (syntax-object-expr thing)))
-	 (if (label? e)
+	 (if (symbol? e)
 	     e
 	     #f))))
-
-;; #### clashes with name? in name.scm; rename to name? later
-(define (label? thing)
-  (or (symbol? thing)
-      (sym? thing)))
 
 (define (identifier? thing)
   (and (identifier thing) #t))
@@ -336,15 +367,13 @@
           (cond
            ((symbol? thing)
             thing)
-           ((sym? thing)
-            thing)
            ((string? thing)
             (string->symbol thing))
            (else 'temp))))
-    ; make-sym is semantically unnecessary, but will ensure the temporaries
-    ; are visibly different from their namesakes (even if/when syntax wraps
-    ; are stripped before printing).
-    (make-syntax-object (make-sym name) (list (make-mark)) 0)))
+    ;; #### should do something to make them visibly distinct: get a uid for the mark
+    ;; We don't use a sym because syms are intended purely as the target of renames
+    (make-syntax-object name (list (make-mark #f #f #f)) 0)))
+
 (define (generate-temporaries lis)
   (map generate-temporary
        (if (syntax? lis)
@@ -368,7 +397,7 @@
       (cond
        ((syntax? datum) datum)
        ((or (null? datum)
-	    (label? datum)
+	    (symbol? datum)
 	    (self-quoting? datum))
 	(make-syntax-object datum ctx 0))
        ((vector? datum)

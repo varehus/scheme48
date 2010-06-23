@@ -47,6 +47,7 @@
 	meta-types	;sexp->type
 	bindings	;same-denotation?
 	features	;make-immutable! string-hash
+	syntax-objects syntax-objects-internal
 	syntax-transformers
 	compiler-envs)
   (files (bcomp name)
@@ -290,6 +291,7 @@
 	util features locations weak
         meta-types interfaces
 	names transforms
+	syntax-objects syntax-objects-internal
 	bindings
 	name+phase-tables
 	compiler-envs
@@ -323,7 +325,7 @@
 	low-exceptions
 	locations
 	names transforms
-	syntax-objects
+	syntax-objects syntax-objects-internal
 	packages packages-internal
 	compiler-envs
 	bindings)
@@ -449,7 +451,6 @@
 (define-structure inline inline-interface
   (open scheme-level-2 util var-utilities
 	meta-types names qualified-names bindings locations nodes
-	(subset dynamic-linker (compute-binding))
 	compiler-envs
 	transforms
 	packages

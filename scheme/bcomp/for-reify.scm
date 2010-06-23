@@ -47,6 +47,7 @@
     (set-package-usual-transforms! p usual-transforms)
     (define-usual-transforms p)
     (make-table-immutable! (package-definitions p))
+    (make-table-immutable! (package-generated-definitions p))
     p))
 
 (define (package-define-static! package name static)

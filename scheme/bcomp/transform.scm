@@ -63,19 +63,15 @@
 ; See also: Rees, "Implementing Lexically Scoped Macros",
 ; Lisp Pointers VI(1), January-March 1993
 (define (maybe-apply-macro-transform transform exp parent-name env-of-use env-of-use-phase)
-  (let* ((token (cons #f #f))
-	 (new-env (bind-aliases token transform env-of-use))
-	 (rename (make-name-generator (macro-transform-env transform)
-				      token
-				      parent-name
-				      env-of-use-phase))
-	 (compare (make-keyword-comparator new-env)))
+  (let* ((mrk (make-mark parent-name env-of-use-phase (macro-transform-env transform)))
+	 (rename (make-name-generator mrk))
+	 (compare (make-keyword-comparator env-of-use)))
     (values ((macro-transform-procedure transform) exp name? rename compare)
-	    new-env)))
+	    env-of-use)))
 
 (define (apply-inline-transform transform exp parent-name)
   (let* ((env (inline-transform-env transform))
-	 (rename (make-name-generator env (cons #f #f) parent-name 0)))
+	 (rename (make-name-generator (make-mark parent-name 0 env))))
     ((inline-transform-procedure transform) exp env rename)))
 
 ; Two keywords are the same if:
@@ -93,59 +89,25 @@
 	       (if v1
 		   (and v2 (same-denotation? v1 v2))
 		   (and (not v2)
-			(equal? (name->source-name name1)
-				(name->source-name name2)))))))))
+			(eq? (name->source-name name1)
+			     (name->source-name name2)))))))))
 
-; Get the name that appeared in the source.
+; Generate names for bindings reached in MARK's ENV reached via MARK's
+; IDENTIFIER.  The names are cached to preserve identity if they are
+; bound.  MARK is used to identify names made by this generator.
 
-(define (name->source-name name)
-  (if (generated? name)
-      (name->source-name (generated-name name))
-      name))
-				       
-; The env-of-definition for macros defined at top-level is a package,
-; and the package system will take care of looking up the generated
-; names.
-
-(define (bind-aliases token transform env-of-use)
-  (let ((env-of-definition (macro-transform-env transform)))
-    (if (compiler-env? env-of-definition)
-	(let ((phase-of-use (comp-env-phase env-of-use)))
-	  (if (not (= phase-of-use (comp-env-phase env-of-definition)))
-	      (assertion-violation 'bind-aliases "phase mismatch" env-of-use env-of-definition))
-	  (make-compiler-env
-	   (lambda (name phase)
-	     (if (not (= phase phase-of-use))
-		 (assertion-violation 'bind-aliases "lookup phase mismatch" env-of-use env-of-definition phase))
-	     (if (and (generated? name)
-		      (eq? (generated-token name)
-			   token))
-		 (lookup env-of-definition (generated-name name))
-		 (lookup env-of-use name)))
-	   (lambda (name type . rest)
-	     (assertion-violation 'bind-aliases "no definitions allowed" name))
-	   #f
-	   phase-of-use))
-	env-of-use)))
-
-; Generate names for bindings reached in ENV reached via PARENT-NAME.
-; The names are cached to preserve identity if they are bound.  TOKEN
-; is used to identify names made by this generator.
-
-(define (make-name-generator env token parent-name parent-phase)
+(define (make-name-generator mark)
   (let ((alist '()))			;list of (symbol . generated)
     (lambda (name)
       (if (name? name)
 	  (let ((probe (assq name alist)))
 	    (if probe
 		(cdr probe)
-		(let ((new-name (make-generated name
-						parent-phase
-						token env parent-name)))
+		(let ((new-name (add-mark name mark)))
 		  (set! alist (cons (cons name new-name)
 				    alist))
 		  new-name)))
 	  (assertion-violation 'make-name-generator
 			       "non-name argument to rename procedure"
-			       name parent-name parent-phase)))))
+			       mark)))))
 

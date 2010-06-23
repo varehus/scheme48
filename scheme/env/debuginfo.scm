@@ -25,7 +25,7 @@
 		    ;; Fields: (uid name parent env-maps jump-back-dests source)
 		    (write (list id
 				 (let ((name (debug-data-name data)))
-				   (if (generated? name)
+				   (if (name? name)
 				       (name->symbol name)
 				       name))
 				 (let ((p (debug-data-parent data)))
