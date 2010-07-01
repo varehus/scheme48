@@ -41,6 +41,9 @@
     (define host-architecture
       (external "S48_HOST_ARCHITECTURE" (^ char)))
 
+    (define randomize-string!
+      (external "s48_randomize_string" (=> (integer) null)))
+
     (define s48-call-native-procedure
       (external "s48_call_native_procedure" (=> (integer integer) integer)))
     (define s48-invoke-native-continuation

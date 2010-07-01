@@ -639,3 +639,8 @@
 ; in the usual way.
 ; For more on pclsring see `Pclsring: Keeping Process State Modular' by Alan
 ; Bawden (ftp.ai.mit.edu:pub/alan/pclsr.memo).
+
+; Also for the sake of speed.
+(define-primitive randomize-string! (string->)
+  randomize-string!
+  return-unspecific)

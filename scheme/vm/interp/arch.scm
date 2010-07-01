@@ -314,6 +314,8 @@
 
   (os-error-message 1)
 
+  (randomize-string! 1)
+
   ;; For writing informative messages when debugging
   (message 1)
   )

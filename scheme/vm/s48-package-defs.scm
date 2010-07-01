@@ -14,9 +14,10 @@
     ))
 
 (define-structure external external-interface
-  (open scheme bitwise ps-memory)
+  (open scheme bitwise ps-memory srfi-27)
   (for-syntax (open scheme)) ; for error
-  (files (util external)))
+  (files (util external)
+	 "../alt/randomize-string.scm"))
 
 (define-structures ((channel-io channel-interface)
 		    (events event-interface))

@@ -30,7 +30,7 @@
 		    (low-exceptions-internal low-exceptions-internal-interface)
 		    (signal-conditions signal-conditions-interface)
 		    (debug-messages (export debug-message))
-		    (silly (export reverse-list->string))
+		    (silly (export reverse-list->string randomize-string!))
 		    (code-quotation (export (code-quote :syntax)))
 		    (syntax-transformers syntax-transformers-interface)
 		    (structure-refs (export (structure-ref :syntax))))

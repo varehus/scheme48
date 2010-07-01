@@ -409,7 +409,9 @@
 
 	  get-os-string-encoding
 	  host-architecture
-
+	  
+	  randomize-string!
+	  
  	  external-bignum-make-cached-constants
  	  external-bignum-add
  	  external-bignum-subtract

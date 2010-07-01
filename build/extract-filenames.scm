@@ -18,6 +18,7 @@
 (define tables     (structure (make-simple-interface 'tables     '())))
 (define cells      (structure (make-simple-interface 'cells      '())))
 (define platform   (structure (make-simple-interface 'structure  '())))
+(define srfi-27    (structure (make-simple-interface 'srfi-27    '())))
 
 ; The following loads are unnecessary; they only serve to suppress
 ; annoying "undefined" warnings for interfaces.

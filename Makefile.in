@@ -112,7 +112,7 @@ LINKER_WRITEBYTE = ,open (subset i/o (write-byte)) (subset ports (set-port-crlf?
 START_LINKER-32 = echo ',batch';				\
 	       echo ',bench on';				\
 	       echo ',open signals features code-quote';	\
-	       echo ',open bitwise ascii code-vectors';		\
+	       echo ',open bitwise ascii code-vectors srfi-27';	\
 	       echo '$(LINKER_WRITEBYTE)';			\
 	       echo ',config ,load scheme/platform-interfaces.scm'; \
 	       echo ',config ,load scheme/rts-packages-32.scm'; \
@@ -125,7 +125,7 @@ START_LINKER-32 = echo ',batch';				\
 START_LINKER-64 = echo ',batch';				\
 	       echo ',bench on';				\
 	       echo ',open signals features code-quote';	\
-	       echo ',open bitwise ascii code-vectors';		\
+	       echo ',open bitwise ascii code-vectors srfi-27';	\
 	       echo '$(LINKER_WRITEBYTE)';			\
 	       echo ',config ,load scheme/platform-interfaces.scm'; \
 	       echo ',config ,load scheme/rts-packages-64.scm'; \
@@ -150,7 +150,7 @@ FFI_TEST_EXTERNAL = c/ffi-test.so
 EXTERNALS = $(POSIX_EXTERNAL) $(SRFI_27_EXTERNAL) $(FFI_TEST_EXTERNAL) $(ADDITIONAL_EXTERNALS)
 UNIX_OBJS = c/unix/misc.o c/unix/io.o c/unix/fd-io.o c/unix/event.o
 OBJS =	c/scheme48vm-$(BIT_SUFFIX).o \
-	c/extension.o c/free.o c/double_to_string.o c/bignum.o c/ffi.o \
+	c/extension.o c/free.o c/double_to_string.o c/random.o c/bignum.o c/ffi.o \
 	c/external.o c/external-lib.o c/external-init.o c/init.o
 
 FAKEHS	= c/fake/dlfcn.h c/fake/sigact.h c/fake/strerror.h \

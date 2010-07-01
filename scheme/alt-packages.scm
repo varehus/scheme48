@@ -30,9 +30,10 @@
   (open scheme-level-2)
   (files (alt loophole)))
 
-(define-structure silly (export reverse-list->string)
-  (open scheme-level-1)
-  (files (alt silly)))
+(define-structure silly (export reverse-list->string randomize-string!)
+  (open scheme-level-2 srfi-27)
+  (files (alt silly)
+	 (alt randomize-string)))
 
 (define-structure write-images (export write-image)
   (open scheme-level-2
