@@ -26,14 +26,23 @@
 
 ; Syntax objects
 
+(define-structure syms syms-interface
+  (open scheme-level-2
+	proposals define-record-types
+	(subset silly (randomize-string!))
+	exceptions)
+  (declare no-state no-syntax)
+  (files (bcomp sym)))
+
 (define-structures ((syntax-objects syntax-objects-interface)
 		    (syntax-objects-internal syntax-objects-internal-interface))
   (open scheme-level-2
 	low-exceptions
 	define-record-types
+	syms
 	tables
 	proposals)
-  (declare no-state no-macros)
+  (declare no-state no-syntax)
   (files (bcomp syntax-object)))
 
 ; Names & Transforms

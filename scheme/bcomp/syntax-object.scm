@@ -110,6 +110,8 @@
 (define (make-mark-with-uid identifier phase transform-env uid)
   (really-make-mark (cons uid #f) identifier phase transform-env))
 
+(define *generated-uid* (list 0))
+
 (define (mark-uid mark)
   (let ((token (mark-token mark)))
     (or (car token)
@@ -199,7 +201,7 @@
 			(else 0))
 		       (if (symbol? name)
 			   (symbol-hash name)
-			   (sym-uid name)))))))
+			   (string-hash (sym-unique-string name))))))))
 
 (define *next-definition-context-uid* 1)
 (define (make-definition-context renames)
@@ -239,48 +241,6 @@
 		      0))
 
 ; #### top-mark: later
-
-; effectively a generated symbol
-; #### rename this to generated once it's all integrated
-(define-record-type :sym
-  (really-make-sym token name)
-  sym?
-  ;; pair whose car becomes a uid
-  (token sym-token)
-  (name sym-name)
-  ;; for use by parse->node
-  (node sym-node set-sym-node!))
-
-(define (sym->symbol sym)
-  (string->symbol (string-append "##" 
-				 (symbol->string (sym-name sym))
-				 "-"
-				 (number->string (sym-uid sym)))))
-
-(define-record-discloser :sym
-  (lambda (r)
-    (list 'sym
-	  (sym-uid r)
-	  (sym-name r))))
-
-(define (make-sym name)
-  (really-make-sym (cons #f #f)
-		   (cond
-		    ((symbol? name) name)
-		    ((sym? name) (sym-name name))
-		    (else
-		     (assertion-violation 'make-sym "invalid sym name" name)))))
-
-(define (sym-uid sym)
-  (let ((token (sym-token sym)))
-    (or (car token)
-	(atomically
-	 (let ((uid (provisional-car *generated-uid*)))
-	   (provisional-set-car! *generated-uid* (+ uid 1))
-	   (set-car! token uid)
-	   uid)))))
-
-(define *generated-uid* (list 0))
 
 (define (syntax-object-marks stx)
   (marks-of (syntax-object-context stx)))

@@ -1098,11 +1098,14 @@
           desyntaxify
 	  ))
 
+(define-interface syms-interface
+  (export make-sym sym?
+	  sym-pretty-string sym-unique-string))
+
 (define-interface syntax-objects-internal-interface
   (export make-syntax-object
 	  syntax-object-context syntax-object-expr
 	  make-syntax
-	  sym? sym-name sym-uid
 	  make-mark make-mark-with-uid
 	  add-mark mark? 
 	  mark-token mark-phase mark-transform-env mark-identifier mark-uid
