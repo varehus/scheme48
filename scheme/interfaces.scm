@@ -1297,7 +1297,6 @@
 	  operator/define
 	  operator/define-syntax
 	  operator/primitive-procedure
-	  operator/structure-ref
 	  ))
 
 ;----------------
@@ -1470,7 +1469,6 @@
 
 	  ;; For scanner
 	  for-each-export
-	  package-accesses
 	  package-clauses
 	  package-file-name
 	  package-reader set-package-reader!

@@ -175,5 +175,4 @@
 (define operator/define-syntax (get-operator 'define-syntax syntax-type))
 (define operator/primitive-procedure
   (get-operator 'primitive-procedure syntax-type))
-(define operator/structure-ref (get-operator 'structure-ref syntax-type))
 

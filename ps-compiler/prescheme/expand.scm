@@ -33,8 +33,6 @@
 		      (cons var value)))
 		  definitions))))
 
-(define package->environment (structure-ref packages package->environment))
-
 (define define-node? (node-predicate 'define))
 
 (define (eval-define node cenv)

@@ -32,8 +32,7 @@
 		    (debug-messages (export debug-message))
 		    (silly (export reverse-list->string randomize-string!))
 		    (code-quotation (export (code-quote :syntax)))
-		    (syntax-transformers syntax-transformers-interface)
-		    (structure-refs (export (structure-ref :syntax))))
+		    (syntax-transformers syntax-transformers-interface))
   (define-all-operators)		; Primitive Scheme, in the LSC paper
   (usual-transforms and cond do let let* or)
   (declare no-state no-syntax) ; #### no-syntax is a lie

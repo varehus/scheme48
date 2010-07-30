@@ -55,7 +55,7 @@
        (append definitions
 	       (shared-values->definitions shared))))
 
-(define variable-set!? (structure-ref forms variable-set!?))
+(define variable-set!? forms:variable-set!?)
 
 (define (shared-values->definitions shared)
   (do ((shared shared (cdr shared))
@@ -76,7 +76,7 @@
 		    value
 		    (shared-variable shared)))
 	 (clean (clean-value! value)))
-    ((structure-ref forms make-form)
+    (forms:make-form
        var
        (if (or (node? clean)
 	       (variable? clean))

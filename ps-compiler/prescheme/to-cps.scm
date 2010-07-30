@@ -174,7 +174,7 @@
 	   (bug "name node ~S has neither variable nor binding" node)))))
   
 (define (make-global-ref var)
-  ((structure-ref node let-nodes)
+  (node:let-nodes
      ((call (global-ref 0 (* var))))
    call))
 
@@ -205,7 +205,7 @@
       (maybe-add-name! value name)
       (let ((cont (make-lambda-node 'c 'cont '()))
 	    (var (name-node->variable name)))
-	((structure-ref node let-nodes)
+	(node:let-nodes
 	 ((call (global-set! 1 cont (* var) value)))
 	 (values (splice!->first first-call last-lambda call)
 		 cont))))))
@@ -557,7 +557,7 @@
 		       value))
 		   (cadr form)))
 	(cont (make-lambda-node 'c 'cont '())))
-    ((structure-ref node let-nodes)
+    (node:let-nodes
        ((top (letrec1 1 l1))
         (l1 ((x #f) . vars) call2)
         (call2 (letrec2 1 cont (* x) . vals)))
@@ -586,8 +586,8 @@
 		    ((not first)
 		     (values next next))
 		    (else
-		     (if (and ((structure-ref node lambda-node?) last)
-			      ((structure-ref node call-node?) next))
+		     (if (and (node:lambda-node? last)
+			      (node:call-node? next))
 			 (attach-body last next))
 		     (values first next))))
 	  (loop (cdr stuff) first last)))))
@@ -603,24 +603,24 @@
     last))
 
 ; Stuff for making CPS nodes
-(define make-reference-node (structure-ref node make-reference-node))
-(define make-lambda-node    (structure-ref node make-lambda-node))
-(define make-literal-node   (structure-ref node make-literal-node))
-(define make-call-node      (structure-ref node make-call-node))
-(define attach              (structure-ref node attach))
-(define detach              (structure-ref node detach))
-(define attach-body         (structure-ref node attach-body))
-(define attach-call-args    (structure-ref node attach-call-args))
-(define call-args           (structure-ref node call-args))
+(define make-reference-node node:make-reference-node)
+(define make-lambda-node    node:make-lambda-node)
+(define make-literal-node   node:make-literal-node)
+(define make-call-node      node:make-call-node)
+(define attach              node:attach)
+(define detach              node:detach)
+(define attach-body         node:attach-body)
+(define attach-call-args    node:attach-call-args)
+(define call-args           node:call-args)
 
 ; Adding names to lambda nodes for debugging help.
 
 (define (maybe-add-argument-name! call index name)
-  (maybe-add-name! ((structure-ref node call-arg) call index) name))
+  (maybe-add-name! (node:call-arg call index) name))
 
 (define (maybe-add-name! value name)
-  (if ((structure-ref node lambda-node?) value)
-      ((structure-ref node set-lambda-name!) value (schemify name))))
+  (if (node:lambda-node? value)
+      (node:set-lambda-name! value (schemify name))))
 
 ; Getting symbols for use as variable names.
 

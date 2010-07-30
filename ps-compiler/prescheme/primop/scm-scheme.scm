@@ -400,6 +400,6 @@
     node))
 
 (define (var->name-node var)
-  (make-reference-node ((structure-ref variable variable-name) var)
+  (make-reference-node (variable-name var)
 		       (make-binding #f var #f)))
 

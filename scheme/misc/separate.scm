@@ -73,7 +73,6 @@
 		 (dump thing write-char -1))))
     (dump *level*)
     (dump (map structure-name (package-opens p)))  ;lose
-    (dump (map car (package-accesses p)))
     (table-walk (lambda (loc qname+type)
 		  (dump (location-id loc))
 		  (dump qname+type))
@@ -97,13 +96,7 @@
 	    (warn "format revision level disagreement - try recompiling"
 		  `(file: ,level current: ,*level*)))
 	(let* ((open-names (restore))
-	       (access-names (restore))
 	       (p (make-package (list (lambda () (map name->structure open-names)))
-				(lambda ()
-				  (map (lambda (name)
-					 (cons name
-					       (name->structure name)))
-				       access-names))
 				#f #f filename '()
 				#f	;uid
 				#f)))	;name

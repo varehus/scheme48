@@ -31,8 +31,8 @@
 		      value))))))
 
 (define (test id files)
-  ((structure-ref node reset-node-id))
-  ((structure-ref record-types reset-record-data!))
+  (reset-node-id)
+  (reset-record-data!)
   (prescheme-front-end id files '() '() '()))
 
 (define (annotate-forms! package-id lookup exports copy no-copy shadow)
@@ -94,7 +94,7 @@
   (let* ((value (form-value form))
 	 (var (form-var form))
 	 (name (form-name form))
-	 (value-type (cond (((structure-ref nodes node?) value)
+	 (value-type (cond ((nodes:node? value)
 			    (infer-definition-type value (source-proc form)))
 			   ((variable? value)
 			    (get-package-variable-type value))
@@ -129,5 +129,4 @@
 		    (lambda (port)
 		      (format port "~S = ~S"
 			      (form-name form)
-			      ((structure-ref nodes schemify)
-			         (form-value form)))))))
+			      (nodes:schemify (form-value form)))))))

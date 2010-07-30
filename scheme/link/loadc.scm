@@ -12,10 +12,3 @@
 (define (%file-name%) *source-file-name*)
 (define *source-file-name* "")
 
-
-; ?
-
-(define-syntax structure-ref
-  (syntax-rules ()
-    ((structure-ref ?struct ?name)
-     (*structure-ref ?struct '?name))))

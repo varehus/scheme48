@@ -255,7 +255,6 @@
 	    signal-conditions
 	    silly
 	    source-file-names
-	    structure-refs
 	    debug-messages
 	    syntax-transformers
 	    unicode
@@ -319,7 +318,6 @@
 	    vm-exceptions
 	    usual-resumer
 	    ;; silly
-	    ;; structure-refs
 	    ;; vm-exposure
 	    wind
 	    writing)

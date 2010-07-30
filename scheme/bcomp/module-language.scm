@@ -172,7 +172,6 @@
 
     (define (parse-package-clauses form clauses rename compare)
       (let ((%open (rename 'open))
-	    (%access (rename 'access))
 	    (%for-syntax (rename 'for-syntax))
 	    (%no-default-opens (rename 'no-default-opens))
 	    (%for (rename 'for))
@@ -250,18 +249,17 @@
 
 	(let loop ((clauses clauses)
 		   (opens '())
-		   (accesses '())
 		   (for-syntax-alist '())
 		   (no-default-opens? #f)
 		   (others '()))
 	  (cond ((null? clauses)
-		 (values opens accesses for-syntax-alist no-default-opens? (reverse others)))
+		 (values opens for-syntax-alist no-default-opens? (reverse others)))
 		((not (list? (car clauses)))
 		 (display "Ignoring invalid define-structures clause")
 		 (newline)
 		 (write (car clauses)) (newline)
 		 (loop (cdr clauses)
-		       opens accesses
+		       opens
 		       for-syntax-alist no-default-opens?
 		       others))
 		(else
@@ -269,31 +267,23 @@
 		   (cond ((compare keyword %open)
 			  (loop (cdr clauses)
 				(append opens (parse-open (car clauses) rename compare))
-				accesses
-				for-syntax-alist no-default-opens?
-				others))
-			 ((compare keyword %access)
-			  (loop (cdr clauses)
-				opens
-				(append (cdar clauses) accesses)
 				for-syntax-alist no-default-opens?
 				others))
 			 ((compare keyword %for-syntax)
 			  (loop (cdr clauses)
-				opens accesses
+				opens
 				(parse-for-syntax form for-syntax-alist (car clauses) rename compare)
 				#f
 				others))
 			 ((compare keyword %no-default-opens)
 			  (loop (cdr clauses)
-				opens accesses
+				opens
 				'()
 				#t
 				others))
 			 (else
 			  (loop (cdr clauses)
 				opens
-				accesses
 				for-syntax-alist no-default-opens?
 				(cons (car clauses) others))))))))))
 
@@ -302,7 +292,7 @@
 	    (clauses (cddr form)))
 	(call-with-values (lambda ()
 			    (parse-package-clauses form clauses rename compare))
-	  (lambda (opens accesses for-syntax-alist no-default-opens? others)
+	  (lambda (opens for-syntax-alist no-default-opens? others)
 	    (let ((%make (rename 'make-a-package))
 		  (%lambda (rename 'lambda))
 		  (%cons (rename 'cons))
@@ -311,10 +301,6 @@
 		  (%a-package (rename 'a-package))
 		  (%file-name (rename '%file-name%)))
 	      `(,%make (,%list ,@opens)
-		       (,%lambda ()
-			   (,%list ,@(map (lambda (a)
-					    `(,%cons (,%quote ,a) ,a))
-					  accesses)))
 		       (,(string->symbol ".make-syntactic-tower.")
 			,(if no-default-opens?
 			     #f

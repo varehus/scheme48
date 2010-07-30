@@ -202,22 +202,6 @@ The modifiers are applied from right to left.  Thus
 \end{example}
  makes \code{car} available as \code{foo/bus}.
 
-% Use modify instead of structure-ref.
-%
-%An {\tt access} clause specifies which bindings of names to structures
-%will be visible inside the package body for use in {\tt structure-ref}
-%forms.  {\tt structure-\ok{}ref} has the following syntax:
-%\begin{tabbing}
-%\qquad \syn{expression} \goesto{}~
-%   \tt(structure-ref \syn{struct-name} \syn{name})
-%\end{tabbing}
-%The \syn{struct-name} must be the name of an {\tt access}ed structure,
-%and \syn{name} must be something that the structure exports.  Only
-%structures listed in an {\tt access} clause are valid in a {\tt
-%structure-ref}.  If a package accesses any structures, it should
-%probably open the {\tt structure-refs} structure so that the {\tt
-%structure-ref} operator itself will be available.
-
 The package's body is specified by {\tt begin} and/or {\tt files}
 clauses.  {\tt begin} and {\tt files} have the same semantics, except
 that for {\tt begin} the text is given directly in the package

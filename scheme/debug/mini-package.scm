@@ -55,8 +55,6 @@
 (define (usual-transform . rest)
   (cons 'usual-transform rest))
 
-(define (transform-for-structure-ref . rest)
-  (cons 'transform-for-structure-ref rest))
 (define (inline-transform . rest)
   (cons 'inline-transform rest))
 (define (primop . rest)

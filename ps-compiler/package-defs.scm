@@ -55,8 +55,8 @@
   (open scheme 
 	(modify big-scheme (hide table->entry-list))
 	comp-util
-	node structure-refs)
-  (access i/o)  ; force-output
+	node
+	(subset i/o (force-output)))
   (files (node pp-cps)))
 
 ; Expander for LET-NODES, a macro for creating interconnected nodes.
@@ -198,9 +198,8 @@
 	(modify big-scheme (hide table->entry-list))
 	(modify defrecord (prefix rk:))
 	define-record-types
-	structure-refs expanding-vectors)
+	expanding-vectors)
   (for-syntax (open scheme big-scheme))
-  (access primitives features)
   (files (util syntax)        ; macro for defining subrecords
 	 (util util)))        ; random utilities
 

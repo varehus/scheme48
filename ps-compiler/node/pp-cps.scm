@@ -73,7 +73,7 @@
           (else
            (write-node-value node port)))
     (newline port)
-    ((structure-ref i/o force-output) port)))
+    (force-output port)))
 
 (define (rereadable-pp-cps node port)
   (set! *rereadable?* #t)

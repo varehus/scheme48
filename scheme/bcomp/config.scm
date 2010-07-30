@@ -3,10 +3,10 @@
 
 ; For DEFINE-STRUCTURE macro
 
-(define (make-a-package opens accesses-thunk tower reader
+(define (make-a-package opens tower reader
 			dir clauses name)
   (let ((package
-	 (make-package opens accesses-thunk
+	 (make-package opens
 		       #t    ;unstable
 		       tower
 		       dir

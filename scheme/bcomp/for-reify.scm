@@ -26,7 +26,7 @@
 		 visit-template-in-a-list 
 		 usual-transforms clauses)
   (let ((end (vector-length names))
-	(p (make-package (list (lambda () opens)) list ;(lambda () '())
+	(p (make-package (list (lambda () opens))
 			 #f #f "" clauses
 			 uid #f)))
     (set-package-visited?! p #t)

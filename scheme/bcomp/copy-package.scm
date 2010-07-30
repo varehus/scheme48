@@ -6,8 +6,6 @@
   (if (not (package-visit-template old))
       (assertion-violation 'copy-package "cannot copy uncompiled package" old phase copy-values?))
   (let ((new (make-package (package-recreate-opens old)
-			   (let ((accesses (package-accesses old)))
-			     (lambda () accesses))
 			   (package-unstable? old)
 			   (package-syntactic-tower old)
 			   (package-file-name old)

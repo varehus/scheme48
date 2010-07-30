@@ -164,8 +164,6 @@
 			((eq? s 'syntax)
 			 (expand-macro-application
 			  (contents (binding-place probe)) (cons op (cdr form)) env expand-head))
-			((eq? (binding-static probe) operator/structure-ref)
-			 (expand-structure-ref form env expand-head))
 			(else 
 			 (cons op (cdr form)))))))
 	       
@@ -448,32 +446,6 @@
 
 (define (unspecific-node)
   (make-node operator/unspecific '(unspecific)))
-
-; For the module system:
-
-(define-expander 'structure-ref
-  (lambda (op op-node form env)
-    (expand-structure-ref form env expand)))
-
-; This is also called by EXPAND-HEAD, which passes in a different expander.
-
-(define (expand-structure-ref form env expander)
-  (let ((struct-node (expand (cadr form) env))
-	(lose (lambda ()
-		(syntax-violation 'structure-ref "invalid structure reference" form))))
-    (if (and (this-long? form 3)
-	     (name? (caddr form))
-	     (name-node? struct-node))
-	(let ((b (node-ref struct-node 'binding)))
-	  (if (and (binding? b)
-		   (binding-static b)) ; (structure? ...)
-	      (expander (generate-name (desyntaxify (caddr form))
-				       0
-				       (binding-static b)
-				       (node-form struct-node))
-			env)
-	      (lose)))
-	(lose))))
 
 ; Scheme 48 internal special form principally for use by the
 ; DEFINE-STRUCTURES macro.

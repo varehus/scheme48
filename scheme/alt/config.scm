@@ -62,7 +62,7 @@
 
 ; Packages are not what they appear to be.
 
-(define (make-a-package opens accesses-thunk tower reader
+(define (make-a-package opens tower reader
 			file-name clauses name)
   (vector '<a-package>
 	  (delay
@@ -71,19 +71,17 @@
 				     ((cdr open))
 				     (open)))
 			       opens)))
-	  (delay (accesses-thunk))
 	  file-name
 	  clauses
 	  #f #f))
 
 (define (package-opens p)     (force (vector-ref p 1)))
-(define (package-accesses p)  (force (vector-ref p 2)))
-(define (package-file-name p) (vector-ref p 3))
-(define (package-clauses p)   (vector-ref p 4))
-(define (package-visited? p) (vector-ref p 5))
-(define (set-package-visited?! p ?) (vector-set! p 5 ?))
-(define (package-invoked? p) (vector-ref p 6))
-(define (set-package-invoked?! p ?) (vector-set! p 6 ?))
+(define (package-file-name p) (vector-ref p 2))
+(define (package-clauses p)   (vector-ref p 3))
+(define (package-visited? p) (vector-ref p 4))
+(define (set-package-visited?! p ?) (vector-set! p 4 ?))
+(define (package-invoked? p) (vector-ref p 5))
+(define (set-package-invoked?! p ?) (vector-set! p 5 ?))
 
 (define (initialize-package! p) 'lose)
 
@@ -133,7 +131,7 @@
   (register-package! package))
 
 (define dummy-package
-  (make-a-package '() (lambda () '()) #f #f "" '() #f))
+  (make-a-package '() #f #f "" '() #f))
 (define dummy-interface
   (make-simple-interface 'dummy-interface '())) 
 	 

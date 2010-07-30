@@ -30,7 +30,7 @@
   (let ((binding (structure-lookup struct name #f)))
     (if binding
 	(carefully binding contents struct name)
-	(assertion-violation 'structure-ref "name not exported" struct name))))
+	(assertion-violation '*structure-ref "name not exported" struct name))))
 
 (define (carefully binding action env name)
   (cond ((not binding)

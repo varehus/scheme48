@@ -64,7 +64,6 @@
 	    (let ((package (structure-package struct)))
 	      (set! seen (cons struct seen))
 	      (for-each visit (package-opens package))
-	      (for-each visit (package-accesses package))
 	      ;; In principle, we should include opens at higher
 	      ;; phases, but there's typically only the link-time
 	      ;; bogus package there, which we can't reify anyway.

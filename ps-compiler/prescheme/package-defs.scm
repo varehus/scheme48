@@ -7,7 +7,7 @@
 (define-structures ((prescheme-compiler (export)))
   (open scheme
 	(modify big-scheme (hide table->entry-list))
-	conditions comp-util structure-refs
+	conditions comp-util
 	prescheme-front-end prescheme-display
 	(subset parameters (determine-lambda-protocol))
 	node
@@ -15,7 +15,6 @@
 	ps-types
 	type-variables
 	c
-	structure-refs
 	primop-data
 	c-primop-data
 	jump                 ;find-jump-procs procs->jumps 
@@ -28,15 +27,14 @@
 (define-structures ((prescheme-display (export display-forms-as-scheme)))
   (open scheme 
 	(modify big-scheme (hide table->entry-list))
-	structure-refs
 	(modify names (hide name->symbol))
 	bindings		;binding-place
 	;; their literal-node? is equivalent, but wasn't exported until 2007
 	(modify nodes (hide literal-node? schemify))
 	variable primop external-values ps-primitives
 	flatten-internal	;generated-top-variable?
-	external-constants)
-  (access forms)		;form-value form-var
+	external-constants
+	(subset forms (form-value form-var)))
   (files display))
 
 (define-structures ((protocol (export normal-protocol
@@ -50,17 +48,17 @@
 (define-structures ((prescheme-front-end (export prescheme-front-end)))
   (open scheme
 	(modify big-scheme (hide table->entry-list))
-	comp-util structure-refs
+	comp-util
 	linking expand flatten forms
 	ps-types inference
 	variable
 	primitive-data
 	primop-data
 	inference-internal  ; unify!
-	type-variables)     ; reset-type-vars!
-  (access nodes		    ; node? schemify
-	  node              ; reset-node-id
-	  record-types)     ; reset-record-types!    
+	type-variables      ; reset-type-vars!
+	(modify nodes (prefix nodes:))
+	(subset node (reset-node-id))
+	(subset record-types (reset-record-data!)))
   (files front-end))
 
 (define-structures ((forms form-interface))
@@ -68,15 +66,14 @@
 	(modify big-scheme (hide table->entry-list))
 	comp-util node expand defrecord
 	node-vector queues to-cps
-	structure-refs
 	eval-node         ; closure stuff
 	ps-primops        ; get-prescheme-primop
 	simplify-internal ; simplify-node simplify-args
 	front             ; simplify-all
 	ps-types          ; type/undetermined
 	type-variables    ; maybe-follow-uvar
-	node-types)       ; instantiate-type&value
-  (access nodes)          ; node-predicate
+	node-types        ; instantiate-type&value
+	(modify nodes (prefix nodes:)))
   (files form))
 
 ; Translating Scheme into evaluated nodes
@@ -84,7 +81,7 @@
 (define-structures ((expand (export scan-packages)))
   (open scheme 
 	(modify big-scheme (hide table->entry-list))
-	comp-util structure-refs
+	comp-util
 	variable
 	bindings 
 	(modify nodes (hide define-node?)) ; we'd shadow this
@@ -93,8 +90,8 @@
 	scan-package	;package-source
 	locations
 	(subset util (fold))
-	syntactic)
-  (access packages)     ;package->environment
+	syntactic
+	(subset packages (package->environment)))
   (files expand))
 
 ; Eval and type information on Pre-Scheme primitives
@@ -119,7 +116,7 @@
 	bindings 
 	;; ours is equivalent, but theirs wasn't exported until 2007
 	(modify nodes (hide lambda-node?))
-	ascii structure-refs
+	ascii
 	ps-primops		;get-prescheme-primop
 	linking			;define-prescheme!
 	inference-internal	;check-arg-type
@@ -133,8 +130,8 @@
 	ps-types external-constants external-values
 	floatnums		;floatnum?
 	locations
-	eval-node)  ; closure?  (to keep them from being made immutable)
-  (access variable)   ; variable-name
+	eval-node  ; closure?  (to keep them from being made immutable)
+	(subset variable (variable-name)))
   (files (primop scm-scheme)
 	 (primop scm-arith)
 	 (primop scm-memory)
@@ -163,7 +160,6 @@
   (open scheme 
 	(modify big-scheme (hide table->entry-list))
 	comp-util defrecord
-	structure-refs
 	bindings 
 	;; ours are equivalent, but theirs weren't exported until 2007
 	(modify nodes (hide name-node? lambda-node?
@@ -177,8 +173,8 @@
 	strong
 	external-values
 	locations
-	features)	;immutable?
-  (access forms)	;avoid name conflict with NODE-FORM in nodes
+	features	;immutable?
+	(modify forms (prefix forms:)))
   (files flatten substitute))
 
 (define-structures ((to-cps (export x->cps)))
@@ -189,16 +185,16 @@
 	names bindings 
 	;; ours are equivalent, but theirs weren't exported until 2007
 	(modify nodes (hide lambda-node?
-			    literal-node?))
+			    literal-node?
+			    call-node?))
 	primop
-	structure-refs
 	cps-util enumerated
 	ps-primops 	;get-prescheme-primop
 	ps-types 	;type/unknown
 	inference	;node-type lambda-node-return-type
 	ps-primitives	;primitive-expander
-	protocol)	;goto-protocol normal-protocol
-  (access node)
+	protocol	;goto-protocol normal-protocol
+	(modify node (prefix node:)))
   (files to-cps))
 	
 ; Processing interface and package definitions
@@ -206,7 +202,7 @@
 (define-structures ((linking linking-interface))
   (open scheme
 	(modify big-scheme (hide table->entry-list))
-	structure-refs comp-util
+	comp-util
 	interfaces packages environments usual-macros
 	defpackage types ;for making interfaces
         reflective-tower-maker
@@ -217,15 +213,15 @@
 	nodes		 ;get-operator
 	transforms       ;make-transform
 	locations       ;contents
-	package-commands-internal) ; make-reflective-tower on newer Scheme 48
-  (access meta-types           		;syntax-type usual-variable-type
-	  variable             		;make-global-variable
-	  ps-types             		;type/unknown
-	  reading-forms			;$note-file-package
-	  packages-internal    		;$get-location
-	  package-commands-internal	;config-package
-	  prescheme            		;we need this loaded
-	  built-in-structures) 		;defpackage structure-refs
+	package-commands-internal ; make-reflective-tower on newer Scheme 48
+	(subset meta-types (syntax-type usual-variable-type))
+	(subset variable (make-global-variable))
+	(subset ps-types (type/unknown))
+	(subset reading-forms ($note-file-package))
+	(subset packages-internal ($get-location))
+	(subset package-commands-internal (config-package))
+	(modify prescheme (prefix prescheme:))            		;we need this loaded
+	(subset built-in-structures (defpackage scheme)))
   (files linking))
 
 ;----------------------------------------------------------------
@@ -255,12 +251,11 @@
 	(modify nodes (hide name-node?
 			    lambda-node?
 			    literal-node?))
-	structure-refs
 	ps-primitives
 	ps-primops    ; get-prescheme-primop
 	external-values external-constants
-	locations)    ; for imported constants
-  (access eval-node)  ; unspecific?
+	locations    ; for imported constants
+	(modify eval-node (prefix eval-node:)))
   (for-syntax (open scheme big-scheme))
   (files inference infer-early))
 
@@ -316,7 +311,6 @@
 	ps-types ps-primops ps-c-primops
 	platform
 	front
-	structure-refs
 	c-internal
 	ps-types type-variables inference-internal
 	(subset inference (get-variable-type))
@@ -324,7 +318,6 @@
 	compiler-byte-vectors
 	record-types
 	eval-node)         ; unspecific?
-  (access ps-primitives prescheme)
   (files (primop c-base)
 	 (primop c-arith)
 	 (primop c-io)

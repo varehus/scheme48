@@ -124,8 +124,7 @@
 	   (binding (node-ref name 'binding)))
       (if (not (binding? binding))
 	  (user-error "SET! on local variable ~S" (node-form (cadr exp))))
-      ((structure-ref forms note-variable-set!!)
-        (binding-place binding))
+      (forms:note-variable-set!! (binding-place binding))
       (note-binding-use! binding)
       (make-similar-node node
 			 (list (car exp)

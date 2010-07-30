@@ -6,9 +6,6 @@
 ; When a variable is shadowed by a variable, split the existing shared
 ; location into two replacement locations.
 
-; name (structure-ref p name) (define name ...) within a single template
-; will lose big.
-
 ;(define *replaced-locations* '()) ;alist of (old rep ((uid ...) . new))
 
 (define (shadow-location! old p-uids new replacement)

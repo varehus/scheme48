@@ -116,7 +116,7 @@
 	 type/float)
 	((string? value)
 	 type/string)
-	(((structure-ref eval-node unspecific?) value)
+	((eval-node:unspecific? value)
 	 type/unit)			; was type/null
 	((input-port? value)
 	 type/input-port)

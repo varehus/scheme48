@@ -236,10 +236,9 @@
 	       f))))
 
 (define scheme-literal-node? 
-  ((structure-ref nodes node-predicate) 'literal))
+  (nodes:node-predicate 'literal))
 
-(define scheme-node? 
-  (structure-ref nodes node?))
+(define scheme-node? nodes:node?)
 
 ;----------------------------------------------------------------
 

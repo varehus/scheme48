@@ -13,8 +13,7 @@
   (files (alt escape)))
 
 (define-structures ((low-level low-level-interface)
-		    (source-file-names (export (%file-name% :syntax)))
-		    (structure-refs (export (structure-ref :syntax))))
+		    (source-file-names (export (%file-name% :syntax))))
   (open scheme-level-2 low-exceptions)
   (files (alt low)))
 

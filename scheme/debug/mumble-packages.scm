@@ -47,8 +47,7 @@
   (files linker))
 
 ; Copied from link-packages.scm
-(define-structure loadc (export load-configuration
-				(structure-ref :syntax))
+(define-structure loadc (export load-configuration)
   (open scheme
 	environments		; *structure-ref
 	fluids)
@@ -64,10 +63,9 @@
 	defpackage
 	types
 	analysis
-	structure-refs    ;the real one
-	loadc		  ;defines structure-ref, but not the one we want
+	loadc
 	flatloading
 	load-packages
-	interfaces)
-  (access built-in-structures)
+	interfaces
+	(modify built-in-structures (prefix built-in-structures:)))
   (begin 0))

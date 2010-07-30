@@ -16,9 +16,6 @@
 		(display-data-form-as-scheme f out))
 	      data)))
 
-(define form-value (structure-ref forms form-value))
-(define form-var   (structure-ref forms form-var))
-
 (define literal-node? (node-predicate 'literal #f))
 
 (define (display-form-as-scheme f value out)

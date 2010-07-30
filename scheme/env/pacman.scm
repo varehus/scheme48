@@ -40,7 +40,6 @@
               (lambda ()
                 (list (get-structure 'scheme)))))
          (p (make-package (list opens-thunk)
-                          (lambda () '())
                           #t    ;unstable?
                           (package-syntactic-tower (user-environment))
                           ""    ;file containing DEFINE-STRUCTURE form

@@ -72,7 +72,6 @@
   (files (env flatload)))
 
 (define-structure loadc (export load-configuration
-				;; (structure-ref :syntax)
 				)
   (open scheme
 	environments		; *structure-ref

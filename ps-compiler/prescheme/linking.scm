@@ -10,7 +10,6 @@
 ;   - a Pre-Scheme structure (called PRESCHEME)
 ;   - a ps-memory structure
 ;   - a ps-receive structure
-;   - the STRUCTURE-REFS structure
 ; We then return:
 ;   1. a list of the packages required to implement the named structures
 ;   2. a list of the names exported by the named structures
@@ -19,20 +18,17 @@
 
 (define (package-specs->packages+exports struct-names files)
   (let ((config (make-very-simple-package 'config (list defpackage)))
-	(old-config ((structure-ref package-commands-internal config-package))))
+	(old-config (config-package)))
     (environment-define! config 'prescheme prescheme)
     (environment-define! config 'ps-memory ps-memory)
     (environment-define! config 'ps-receive ps-receive)
     (environment-define! config 'ps-flonums ps-flonums)
     (environment-define! config 'ps-unsigned-integers ps-unsigned-integers)
     (environment-define! config 'ps-record-types ps-record-types)
-    (environment-define! config 'structure-refs structure-refs)
-    (environment-define! config ':syntax (structure-ref meta-types syntax-type))
+    (environment-define! config ':syntax syntax-type)
     (set-reflective-tower-maker! config (get-reflective-tower-maker old-config))
-    (let-fluids (structure-ref packages-internal $get-location)
-		(make-cell get-variable)
-		(structure-ref reading-forms $note-file-package)
-		(make-cell (lambda (filename package) (values)))
+    (let-fluids $get-location (make-cell get-variable)
+		$note-file-package (make-cell (lambda (filename package) (values)))
       (lambda () 
 	(for-each (lambda (file)
 		    (load file config))
@@ -61,9 +57,7 @@
 
 (define (get-variable package name)
   ;(format #t "Making variable ~S for ~S~%" name package)
-  ((structure-ref variable make-global-variable)
-     name
-     (structure-ref ps-types type/unknown)))
+  (make-global-variable name type/unknown))
 
 ; Return something that will find the binding of ID in the package belonging
 ; to the structure PACKAGE-ID in the CONFIG package.
@@ -84,10 +78,6 @@
 	       
 ;----------------------------------------------------------------
 ; Handy packages and package making stuff.
-
-(define defpackage     (structure-ref built-in-structures defpackage))
-(define structure-refs (structure-ref built-in-structures structure-refs))
-(define scheme         (structure-ref built-in-structures scheme))
 
 (define (make-env-for-syntax-promise . structures)
   (make-reflective-tower eval structures 'prescheme-linking))
@@ -119,7 +109,7 @@
     (set-contents! loc value)
     (package-define! defrecord-for-syntax-package
 		     id
-		     (structure-ref meta-types usual-variable-type)
+		     usual-variable-type
 		     loc
 		     #f)))
 
@@ -132,7 +122,7 @@
   (bug "~S has no binding in package ~S" name package))
 
 (define base-package
-;  (let-fluid (structure-ref packages-internal $get-location) prescheme-unbound
+;  (let-fluid $get-location prescheme-unbound
 ;    (lambda () ))
   (make-simple-package '()
 		       #t
@@ -143,56 +133,53 @@
 
 ; Add the operators.
 
-(let ((syntax-type (structure-ref meta-types syntax-type)))
-  (for-each (lambda (id)
-	      (package-define! base-package
-			       id
-			       syntax-type
-			       #f
-			       (get-operator id syntax-type)))
-	    '(if begin lambda letrec quote set!
-		 define define-syntax let-syntax letrec-syntax
-		 ; the rest are special for Prescheme
-		 goto type-case real-external)))
+(for-each (lambda (id)
+	    (package-define! base-package
+			     id
+			     syntax-type
+			     #f
+			     (get-operator id syntax-type)))
+	  '(if begin lambda letrec quote set!
+	       define define-syntax let-syntax letrec-syntax
+					; the rest are special for Prescheme
+	       goto type-case real-external))
 
 ; Add the usual macros.
 
-(let ((syntax-type (structure-ref meta-types syntax-type)))
-  (for-each (lambda (name)
-	      (package-define! base-package
-			       name
-			       syntax-type
-			       #f
-			       (make-transform
-			         (usual-transform name)
-				 base-package
-				 (structure-ref meta-types syntax-type)
-				 `(usual-transform ',name)
-				 name)))
-	    '(and cond do let let* or quasiquote))) ; delay
+(for-each (lambda (name)
+	    (package-define! base-package
+			     name
+			     syntax-type
+			     #f
+			     (make-transform
+			      (usual-transform name)
+			      base-package
+			      syntax-type
+			      `(usual-transform ',name)
+			      name)))
+	  '(and cond do let let* or quasiquote)) ; delay
 
 ; Plus whatever primitives are wanted.
 
 (define (define-prescheme! name location static)
   (package-define! base-package
 		   name
-		   (structure-ref meta-types usual-variable-type)
+		   usual-variable-type
 		   location
 		   static))
 
 ; Copy over the enumeration macros and the ERRORS enumeration.
 
 (define (import-syntax! package-id name)
-  (let ((config ((structure-ref package-commands-internal config-package)))
-	(syntax-type (structure-ref meta-types syntax-type)))
-    (let ((binding (structure-lookup (environment-ref config package-id)
-				     name
-				     #t)))
-      (package-define! base-package
-		       name
-		       syntax-type
-		       (binding-place binding)
-		       (binding-static binding)))))
+  (let* ((config (config-package))
+	 (binding (structure-lookup (environment-ref config package-id)
+				    name
+				    #t)))
+    (package-define! base-package
+		     name
+		     syntax-type
+		     (binding-place binding)
+		     (binding-static binding))))
 
 (import-syntax! 'enumerated 'define-enumeration)
 (import-syntax! 'enumerated 'enum)
@@ -216,8 +203,7 @@
 ; Make the Pre-Scheme structure and related structures
 
 (define (get-interface name)
-  (environment-ref ((structure-ref package-commands-internal config-package))
-		   name))
+  (environment-ref (config-package) name))
 
 (define prescheme
   (make-structure base-package

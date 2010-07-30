@@ -165,7 +165,7 @@
 
 (define-record-type package :package
   (really-make-package uid
-		       opens-suspension accesses-thunk
+		       opens-suspension
 		       definitions
 		       generated-definitions
 		       undefineds
@@ -224,8 +224,6 @@
   ;; compiler environment
   (env             package->environment set-package->environment!)
 
-  ;; thunk -> (list (pair name struct))
-  (accesses-thunk  package-accesses-thunk)
   ;; locations introduced for missing values
   ;; name-table name -> location
   (undefineds      package-real-undefineds set-package-undefineds!)
@@ -268,7 +266,7 @@
 (define (package-opens-really package)
   (suspension-structures (package-opens-suspension package)))
 
-(define (make-package opens accesses-thunk unstable? tower file clauses
+(define (make-package opens unstable? tower file clauses
 		      uid name)
   (call-with-values
       (lambda () (process-opens opens (if tower (vector-ref tower 2) '())))
@@ -280,7 +278,6 @@
 			     uid)
 		      (new-package-uid))
 		  opens-suspension
-		  accesses-thunk	;thunk returning alist
 		  (make-symbol-table)	;definitions
 		  (make-symbol-table)   ;generated-definitions
 		  #f			;undefineds
@@ -480,9 +477,6 @@
   (if (not (package-initialized? package))
       (initialize-package! package)))
 
-(define (package-accesses package)		;=> alist
-  ((package-accesses-thunk package)))
-
 ; --------------------
 ; A simple package has no opens at phases != 0, ACCESSes or other far-out clauses.
 
@@ -490,7 +484,6 @@
   (if (not (list? opens))
       (assertion-violation 'make-simple-package "invalid package opens list" opens))
   (let ((package (make-package (list (lambda () opens))
-			       (lambda () '()) ;accesses-thunk
 			       unstable?
 			       tower
 			       ""	;file containing DEFINE-STRUCTURE form
@@ -796,15 +789,7 @@
     (for-each (lambda (struct)
 		(if (structure-unstable? struct)
 		    (add-structure-client! struct package 0)))
-	      opens))
-  (for-each (lambda (name+struct)
-	      ;; Cf. CLASSIFY method for STRUCTURE-REF
-	      (package-define! package 
-			       (car name+struct)
-			       structure-type
-			       #f
-			       (cdr name+struct)))
-	    (package-accesses package)))
+	      opens)))
 
 (define (check-package-for-duplicates! package)
   (let ((imported-names (make-name+phase-table)) ; maps name+phase to pair of first binding, list of structures
