@@ -214,5 +214,5 @@
 (define interface-of structure-interface)
 
 (define-syntactic-tower-maker list)
-(define-reader read)
+(define-reader list)
 

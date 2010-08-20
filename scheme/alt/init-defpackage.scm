@@ -257,5 +257,5 @@
 		'()
 		(list (cons 1 (lambda () (list static-scheme))))))))
 
-(define-reader read)
+(define-reader vanilla-read-forms)
 

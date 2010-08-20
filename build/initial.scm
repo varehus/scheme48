@@ -21,7 +21,8 @@
 		      module-system
 		      load-packages
 		      packages
-		      packages-internal)))  ; package-for-syntax
+		      packages-internal  ; package-for-syntax
+		      vanilla-reader)))
     (link-reified-system (append (desirable-structures)
 				 structures-to-open)
 			 '(build initial)

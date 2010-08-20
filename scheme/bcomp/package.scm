@@ -289,7 +289,7 @@
 		  unstable?		;unstable (suitable for EVAL)?
 		  #t			;integrate?
 		  file		;file containing DEFINE-STRUCTURE form
-		  read 
+		  vanilla-read-forms
 		  #f			;expander
 		  clauses		;misc. DEFINE-STRUCTURE clauses
 		  #f			;all-operators?

@@ -23,5 +23,5 @@
 				    (cdr p)))))
 			  for-syntax-alist))))))
 
-(define-reader read)
+(define-reader vanilla-read-forms)
 

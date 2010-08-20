@@ -312,6 +312,19 @@
 		       (,%quote ,names))))))))
   (cons lambda list make-a-package quote make-syntactic-tower %file-name%))
 
+
+; This takes a procedure that accepts three arguments:
+; - an optional filename
+; - a port
+; - a mode
+; The mode is one of:
+; 'datum
+; 'script
+; 'all
+; Where 'script is like 'all, except it skips the first line
+; If mode is 'datum, a single datum is returned, otherwise a list of
+; datums is returned.
+
 (define-syntax define-reader
   (lambda (e r c)
     `(,(r 'define) ,(string->symbol ".reader.") ,(cadr e)))

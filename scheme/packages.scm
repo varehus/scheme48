@@ -360,7 +360,8 @@
 	    transforms
 	    types
 	    undefined
-	    usual-macros)
+	    usual-macros
+	    vanilla-reader)
 	   :structure)))
 
 (define-interface initial-structures-interface

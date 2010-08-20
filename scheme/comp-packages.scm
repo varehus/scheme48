@@ -267,6 +267,11 @@
   (declare no-state no-syntax)
   (files (bcomp read-form)))
 
+(define-structure vanilla-reader (export vanilla-read-forms)
+  (open scheme-level-2)
+  (declare no-state no-syntax)
+  (files (bcomp vanilla-reader)))
+
 ;----------------
 ; Live-variable analysis for closures.
 
@@ -300,6 +305,7 @@
 	util features locations weak
         meta-types interfaces
 	names transforms
+	vanilla-reader
 	syntax-objects syntax-objects-internal
 	bindings
 	name+phase-tables
