@@ -114,7 +114,8 @@
 	    (call-with-values
 		(lambda () (resolve+lookup id2 env))
 	      (lambda (lbl2 l2)
-		(or (eq? l1 l2)
+		(or (and (eq? l1 l2)
+			 (or l1 (eq? lbl1 lbl2)))
 		    (and (binding? l1)
 			 (binding? l2)
 			 (same-denotation? l1 l2))))))))))
