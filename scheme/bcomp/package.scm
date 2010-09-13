@@ -306,7 +306,7 @@
 		  #f #f			;visited? invoked?
 		  0)))			;phase
 	(note-package-name! new name)
-	(set-package->environment! new (really-package->environment new tower))
+	(set-package->environment! new (really-package->environment new))
 	new))))
 
 ; both arguments are:
@@ -358,7 +358,7 @@
 		(package-macro-opens-table p))
     (cons (lambda () phase-0) nonzero)))
 
-(define (really-package->environment package tower)
+(define (really-package->environment package)
   (make-compiler-env (lambda (name phase)
 		       (package-lookup-at-phase package 0 name phase))
 		     (lambda (name type . maybe-static)
@@ -537,16 +537,19 @@
 	(table-set! (package-definitions package) name binding))
        ((syntax? name)
 	(let ((symbol (syntax-object-expr name))
-	      (entry (cons (syntax-object-marks name) binding))
-	      (generated-definitions (package-generated-definitions package)))
-	  (cond
-	   ((table-ref generated-definitions symbol)
-	    => (lambda (cell)
-		 ;; we know this entry isn't there
-		 (cell-set! cell (cons entry (cell-ref cell)))))
-	   (else
-	    (table-set! generated-definitions symbol
-			(make-cell (list entry)))))))
+	      (marks (syntax-object-marks name)))
+	  (if (null? marks)
+	      (table-set! (package-definitions package) symbol binding)
+	      (let ((entry (cons marks binding))
+		    (generated-definitions (package-generated-definitions package)))
+		(cond
+		 ((table-ref generated-definitions symbol)
+		  => (lambda (cell)
+		       ;; we know this entry isn't there
+		       (cell-set! cell (cons entry (cell-ref cell)))))
+		 (else
+		  (table-set! generated-definitions symbol
+			      (make-cell (list entry)))))))))
        (else
 	(assertion-violation 'package-define! "invalid name" package name)))
       place))))
@@ -618,41 +621,50 @@
      ((symbol? name)
       (really-package-lookup package package-phase name name-phase integrate?))
      ((syntax? name)
-      (let ((symbol (syntax-object-expr name)))
-	(let loop ((marks (syntax-object-marks name))
-		   (env package)
-		   (name-phase name-phase))
-	  (cond
-	   ((pair? marks)
-	    (cond
-	     ((and (zero? name-phase)
-		   (table-ref (package-generated-definitions (env->package env)) symbol))
-	      => (lambda (cell)
-		   (cond
-		    ((first (lambda (p)
-			      (marks=? marks (car p)))
-			    (cell-ref cell))
-		     => (lambda (p)
-			  (if integrate?
-			      (cdr p)
-			      (forget-integration (cdr p)))))
-		    (else 
-		     (let ((mrk (car marks)))
-		       (loop (cdr marks)
-			     (mark-transform-env mrk)
-			     (- name-phase (mark-phase mrk))))))))
-	     (else
-	      (let ((mrk (car marks)))
-		(loop (cdr marks)
-		      (mark-transform-env mrk)
-		      (- name-phase (mark-phase mrk)))))))
-	   ((package? env)
-	    (really-package-lookup env package-phase symbol name-phase integrate?))
-	   (else 
-	    ;; #### kludge: as package-lookup is being abused to do local lookup
-	    (lookup env symbol))))))
+      (package-lookup-generated-name-at-phase package package-phase name name-phase integrate?))
      (else
       (assertion-violation 'package-lookup-at-phase "invalid name" package name)))))
+
+; Only for generated names: Here, package may be #f, as the name
+; carries a link path.
+(define (package-lookup-generated-name-at-phase package package-phase name name-phase integrate?)
+  (let ((symbol (syntax-object-expr name)))
+    (let loop ((marks (syntax-object-marks name))
+	       (env package)
+	       (name-phase name-phase))
+      (cond
+       ((pair? marks)
+	(cond
+	 ((not (mark-identifier (car marks)))
+	  (loop (cdr marks) env name-phase))
+	 ((and package
+	       (zero? name-phase)
+	       (table-ref (package-generated-definitions (env->package env)) symbol))
+	  => (lambda (cell)
+	       (cond
+		((first (lambda (p)
+			  (marks=? marks (car p)))
+			(cell-ref cell))
+		 => (lambda (p)
+		      (if integrate?
+			  (cdr p)
+			  (forget-integration (cdr p)))))
+		(else 
+		 (let ((mrk (car marks)))
+		   (loop (cdr marks)
+			 (mark-transform-env mrk)
+			 (- name-phase (mark-phase mrk))))))))
+	 (else
+	  (let ((mrk (car marks)))
+	    (loop (cdr marks)
+		  (mark-transform-env mrk)
+		  (- name-phase (mark-phase mrk)))))))
+       ((package? env)
+	(really-package-lookup env package-phase symbol name-phase integrate?))
+       (package
+	;; #### kludge: as package-lookup is being abused to do local lookup
+	(lookup env symbol))
+       (else #f)))))
 
 ; package-phase is absolute
 ; name-phase is relative to package-phase

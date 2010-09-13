@@ -29,7 +29,8 @@
 			   (analyze form
 				    '()
 				    (lambda (node)
-				      (table-ref usages (node-form node))))))
+				      (and (node-ref node 'binding) ; only look at globals
+					   (table-ref usages (node-form node)))))))
 	      forms)
     (for-each (lambda (form)
 		(if (define-node? form)

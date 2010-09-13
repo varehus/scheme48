@@ -44,27 +44,27 @@
 (define-record-discloser :syntax-object
   (lambda (r)
     (list 'syntax
-	  (syntax-e r)
+	  (syntax-object-expr r)
 	  (syntax-object-context r))))
 
 ; Note we don't cancel marks on application, because the adjustment of
 ; the lazy count would be tricky.  `marks-of' does that job.
 (define (add-context thing ctx)
   (cond
+   ((not (syntax? thing))
+    (make-syntax-object thing ctx (length ctx)))
    ((null? ctx) thing)
-   ((syntax? thing)
-    (let ((e (syntax-object-expr thing))
-	  (sctx (syntax-object-context thing)))
-      (if (atomic? e) ; +++
-	  (make-syntax-object e
-			      (join-contexts ctx sctx)
-			      0)
-	  (make-syntax-object e
-			      (append ctx sctx)
-			      (+ (length ctx)
-				 (syntax-object-lazy-count thing))))))
    (else
-    (make-syntax-object thing ctx (length ctx)))))
+    (let ((e (syntax-object-expr thing))
+	      (sctx (syntax-object-context thing)))
+	  (if (atomic? e)		; +++
+	      (make-syntax-object e
+				  (join-contexts ctx sctx)
+				  0)
+	      (make-syntax-object e
+				  (append ctx sctx)
+				  (+ (length ctx)
+				     (syntax-object-lazy-count thing))))))))
 
 (define (atomic? thing)
   (not (or (pair? thing)
@@ -140,8 +140,30 @@
     (list 'phase-shift
 	  (phase-shift-delta r))))
 
+;; Only context element to syntax objects that are operators, set in stone
+(define-record-type :operator-context
+  (make-operator-context op)
+  operator-context?
+  (op operator-context-ref))
+
+(define-record-discloser :operator-context
+  (lambda (r)
+    (list 'operator
+	  (operator-context-ref r))))
+
+(define (make-operator-syntax name)
+  (let ((op (get-operator name)))
+    (make-syntax-object name (list (make-operator-context op)) 0)))
+
+(define (operator-syntax stx)
+  (and (identifier? stx)
+       (let ((ctx (syntax-object-context stx)))
+	 (and (pair? ctx)
+	      (operator-context? (car ctx))
+	      (operator-context-ref (car ctx))))))
+
 ; ctx = (list ctxe)
-; ctxe ::= rename | mark | definition-context | phase-shift
+; ctxe ::= rename | mark | definition-context | phase-shift | operator-context
 
 (define-record-type :rename
   (really-make-rename from-name from-marks to-name to-phase)
@@ -233,6 +255,11 @@
     (list 'package-context
 	  (package-context-package r)
 	  (package-context-phase r))))
+
+(define (in-package-context package phase e)
+  (make-syntax-object e
+		      (list (make-package-context package phase))
+		      0))
 
 ; for use in syntaxify
 (define (package-reference-syntax package phase)
@@ -367,6 +394,13 @@
        (else
 	(assertion-violation 'datum->syntax
 			     "invalid datum" datum))))))
+
+(define (bound-identifier=? id1 id2)
+  ;; (assert (identifier? id1))
+  ;; (assert (identifier? id2))
+  (and (eq? (syntax-object-expr id1) (syntax-object-expr id2))
+       (equal? (marks-of (syntax-object-context id1))
+	       (marks-of (syntax-object-context id2)))))
 
 ; A syntax pair is a pair containing a syntax object as its first
 ; element, and either the empty list, a syntax pair, or a syntax

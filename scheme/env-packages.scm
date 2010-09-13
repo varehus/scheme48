@@ -268,7 +268,7 @@
 	debug-data-internal	;  yucko
 	(modify filenames       (prefix filenames:)
 		                (expose translate))
-	(modify syntactic       (prefix syntactic:)
+	(modify syntax-expand   (prefix syntactic:)
 		                (expose expand expand-form))
         (modify primitives      (prefix primitives:)
 		                (expose collect time memory-status)))

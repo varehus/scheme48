@@ -36,6 +36,3 @@
       (lambda (e r c)
 	e)))) ; this version should never get called
 
-(define-structure syntax-transformers syntax-transformers-interface
-  (open scheme-level-2)
-  (files "../rts/low-syntax"))

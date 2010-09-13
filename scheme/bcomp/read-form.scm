@@ -24,7 +24,7 @@
        (let ((o-port (current-noise-port)))
 	 (display truename o-port)
 	 (force-output o-port)
-	 (reader filename port (if script? 'script 'all))))
+	 (reader package filename port (if script? 'script 'all))))
      (lambda ()
        (close-input-port port)
        (set! port #f)))))

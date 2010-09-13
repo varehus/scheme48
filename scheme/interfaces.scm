@@ -128,11 +128,6 @@
 	  char->utf
 	  utf->char))
 
-(define-interface syntax-transformers-interface
-  (export make-explicit-renaming-transformer/4
-	  explicit-renaming-transformer/4?
-	  explicit-renaming-transformer/4-proc))
-
 (define-interface bitwise-interface
   (export arithmetic-shift
 	  bitwise-not
@@ -1100,7 +1095,7 @@
 
 (define-interface syms-interface
   (export make-sym sym?
-	  sym-pretty-string sym-unique-string))
+	  sym-pretty-string sym-unique-string sym-hash))
 
 (define-interface syntax-objects-internal-interface
   (export make-syntax-object
@@ -1110,21 +1105,31 @@
 	  add-mark mark? 
 	  mark-token mark-phase mark-transform-env mark-identifier mark-uid
 	  syntax-object-marks marks-of marks=?
-	  add-rename rename?
+	  make-rename add-rename rename?
 	  rename-from-name rename-from-marks rename-to-name rename-to-phase
 	  add-definition-context
+	  really-make-definition-context
 	  definition-context?
-	  definition-context-resolved-table definition-context-renames
+	  definition-context-resolved-table
+	  definition-context-renames set-definition-context-renames!
+	  in-package-context
 	  add-phase-shift
 	  phase-shift?
 	  phase-shift-delta
-	  package-context? package-context-package))
+	  package-context? package-context-package package-context-phase
+	  package-reference-syntax
+	  make-operator-syntax
+	  operator-context? operator-context-ref
+	  operator-syntax
+	  self-quoting?))
 
 (define-interface syntax-objects-interface
   (export syntax?
 	  syntax-e
+	  datum->syntax
 	  add-context
 	  identifier?
+	  bound-identifier=?
 	  syntax->list
 	  syntax->datum
 	  identifier
@@ -1138,10 +1143,44 @@
 	  stx-this-long? stx-at-least-this-long?
 	  stx-vector))
 
+(define-interface syntax-object-utils-interface
+  (export syntax/call syntax/lambda syntax/begin syntax/quote syntax/code-quote 
+	  syntax/let-syntax syntax/if syntax/set! syntax/pure-letrec
+	  syntax/define syntax/define-syntax
+	  syntax/primitive-procedure
+	  syntax/unspecific
+	  kernel-form-identifier-list
+	  scan-let-like
+	  id-in-list?
+	  check-duplicates
+	  formals->identifiers
+	  body->expression))
+
+(define-interface syntax-resolution-interface
+  (export free-identifier=?
+	  resolve
+	  resolve+lookup
+	  resolve+label
+	  $expand-time-environment
+	  current-expand-time-environment
+	  transform-current-expand-time-environment!
+	  current-phase))
+
+(define-interface syntax-expand-interface
+  (export expand-forms 
+	  expand-form
+	  static-value
+	  syntax-local-introduce
+	  syntax-local-value
+	  syntax-local-bind-syntaxes
+	  local-expand
+	  syntax-local-make-definition-context))
+
 (define-interface transforms-interface
   (export make-transform/macro
 	  make-transform/inline
 	  maybe-apply-macro-transform
+	  macro-transform-procedure
 	  apply-inline-transform
 	  macro-transform? inline-transform?
 	  inline-transform-type
@@ -1199,14 +1238,14 @@
 ; Syntactic interfaces
 
 (define-interface compiler-envs-interface
-  (export make-compiler-env	; re-exported by syntactic
+  (export make-compiler-env
 	  compiler-env?
 	  lookup
 	  bind1 bind
 
 	  comp-env-filter
 
-	  bind-source-file-name	; re-exported by syntactic
+	  bind-source-file-name
 	  source-file-name
 
 	  comp-env-define!
@@ -1215,16 +1254,6 @@
 	  comp-env-next-phase comp-env-bump-phase
 
 	  comp-env-package)) ; temporary
-
-(define-interface syntactic-interface
-  (export expand
-	  expand-form
-	  expand-forms
-	  scan-forms
-	  expand-scanned-form
-	  static-value
-	  make-compiler-env
-	  bind-source-file-name))
 
 (define-interface syntax-rules-data-interface
   (export make-pattern-variable
@@ -1242,7 +1271,7 @@
           vector-marker-contents))
 
 (define-interface syntax-rules-apply-interface
-  (export apply-rules))
+  (export make-pattern-env match? rewrite))
 
 (define-interface nodes-interface
   (export make-node
@@ -1430,6 +1459,7 @@
 	  package-define!
 	  package-lookup
 	  package-lookup-at-phase
+	  package-lookup-generated-name-at-phase
 	  package?			;command.scm
 	  structure-lookup		;env.scm
 	  generic-lookup		;inline.scm

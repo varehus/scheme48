@@ -13,11 +13,12 @@
 (define *sym-unique-size* 16)
 
 (define-synchronized-record-type sym :sym
-  (really-make-sym pretty-string unique-string)
+  (really-make-sym pretty-string unique-string hash)
   (unique-string)
   sym?
   (pretty-string sym-pretty-string)
-  (unique-string really-sym-unique-string set-sym-unique-string!))
+  (unique-string really-sym-unique-string set-sym-unique-string!)
+  (hash really-sym-hash set-sym-hash!))
 
 (define-record-discloser :sym
   (lambda (r)
@@ -29,7 +30,8 @@
 		    ((string? name) name)
 		    ((sym? name) (sym-pretty-string name))
 		    (else
-		     (assertion-violation 'make-sym "invalid pretty name" name)))))
+		     (assertion-violation 'make-sym "invalid pretty name" name)))
+		   #f #f))
 
 (define (sym-unique-string sym)
   (atomically
@@ -39,6 +41,8 @@
 	 (set-sym-unique-string! sym unique)
 	 unique))))
 
-
-
-
+(define (sym-hash sym)
+  (or (really-sym-hash sym)
+      (let ((hash (string-hash (sym-pretty-string sym))))
+	(set-sym-hash! sym hash)
+	hash)))

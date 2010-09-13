@@ -50,7 +50,7 @@
 	debug-data
 	packages
 	packages-internal
-	syntactic
+	syntax-expand
 	segments	;debug-data-table
 	features)       ;make-immutable!
   (files (env debuginfo)))
@@ -75,7 +75,7 @@
 				)
   (open scheme
 	environments		; *structure-ref
-	syntactic		; $source-file-name
+	syntax-expand		; $source-file-name
 	fluids)
   (files (link loadc)))
 

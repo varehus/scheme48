@@ -106,7 +106,7 @@
 	packages        	;package-uid package->environment link
 	compiler-envs		;bind-source-filename
 	reading-forms		;read-forms $note-file-package
-	syntactic		;expand-forms
+	syntax-expand		;expand-forms
 	locations
 	nodes
 	bindings

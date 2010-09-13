@@ -183,7 +183,7 @@
 			       (make-message-condition message))))
 
 (define (read-datum port)
-  ((package-reader (interaction-environment)) #f port 'datum))
+  ((package-reader (interaction-environment)) #f #f port 'datum))
 
 ; Utilities.
 

@@ -55,50 +55,45 @@
 
   (comp-env-define! env 'all-operators vector-type)
   
-  (let ((all-operators-node (expand 'all-operators env))
-	(vector-set!-node (make-node operator/literal (get-primop 'vector-set!)))
-	(procs '())
-	(index 0))
+  (let ((p (comp-env-package env)))
 
-    (define (make-define-primitive-node name env)
-      (make-node operator/define
-		 `(define ,(expand name env)
-		    ,(make-node operator/primitive-procedure
-				`(primitive-procedure ,name)))))
+    (define (wrap e)
+      (in-package-context p 0 e))
 
-    (define (make-register-primitive name index env)
-      (make-node operator/call
-		 (cons vector-set!-node
-		       (list all-operators-node
-			     (make-node operator/literal index)
-			     (expand name env)))))
+    (let ((vector-set!-stx (make-node operator/literal (get-primop 'vector-set!)))
+	  (procs '())
+	  (index 0))
 
-    (walk-primops (lambda (name type primop)
-		    (comp-env-define! env name type primop)
-		    (set! procs
-			  (cons (make-define-primitive-node name env)
-				(cons
-				 (make-register-primitive name index env)
-				 procs)))
-		    (set! index (+ 1 index))))
+      (define (make-define-primitive-node name env)
+	(wrap `(,syntax/define ,name
+			       (,syntax/primitive-procedure ,name))))
 
-    (set! procs
-	  (cons
-	   (make-node
-	    operator/define
-	    `(define ,all-operators-node
-	       ,(make-node operator/call
-			   (cons (make-node operator/literal 
-					    (get-primop 'make-vector))
-				 (list (make-node operator/literal
-						  index))))))
-	   procs))
+      (define (make-register-primitive name index env)
+	(wrap `((,syntax/code-quote ,(get-primop 'vector-set!)) ; hack
+		all-operators
+		,index
+		,name)))
+		
+      (walk-primops (lambda (name type primop)
+		      (comp-env-define! env name type primop)
+		      (set! procs
+			    (cons (make-define-primitive-node name env)
+				  (cons
+				   (make-register-primitive name index env)
+				   procs)))
+		      (set! index (+ 1 index))))
 
-    procs))
+      (cons
+       (wrap
+	`(,syntax/define all-operators
+			 ((,syntax/code-quote ,(get-primop 'make-vector))
+			  ,index)))
+       procs))))
 
 (define (define-operators env)
   (table-walk (lambda (name op)
 		(let ((type (operator-type op)))
-		  (if (not (eq? (operator-type op) 'leaf))
+		  (if (and (not (eq? (operator-type op) 'leaf))
+			   (not (lookup env name))) ; there might be a usual-macro already sitting there
 		      (comp-env-define! env name (operator-type op) op))))
 	      operators-table))

@@ -56,7 +56,7 @@
   (let* ((exp (node-form node))
 	 (formals (cadr exp))
 	 (env (fold (lambda (name-node env)
-		      `((,name-node . , (unused-name env (node-form name-node)))
+		      `((,name-node . , (make-sym (node-form name-node)))
 			. ,env))
 		    (normalize-formals formals)
 		    env)))
@@ -77,19 +77,6 @@
 	`(package-name ,(node-form node) ,binding)
 	(cdr (assq node env)))))
   
-; I'm aware that this is pedantic.
-
-(define (unused-name env name)
-  (let ((sym (name->symbol name)))
-    (do ((i 0 (+ i 1))
-	 (name sym
-	       (string->symbol (string-append (symbol->string sym)
-					      (number->string i)))))
-	((every (lambda (pair)
-		  (not (eq? name (cdr pair))))
-		env)
-	 name))))
-
 ; We need to remove the binding records from the form that will be used for
 ; reification.  A better alternative might be for packages to provide dumpable
 ; names as stand-ins for bound generated names.  The problem is that packages

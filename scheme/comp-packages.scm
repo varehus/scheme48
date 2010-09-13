@@ -24,6 +24,15 @@
   (declare no-state no-syntax)
   (optimize auto-integrate))
 
+(define-structure syntax-object-utils syntax-object-utils-interface
+  (open scheme-level-2
+	low-exceptions
+	nodes
+	syntax-objects 
+	(subset syntax-objects-internal (make-syntax-object)))
+  (declare no-state no-syntax)
+  (files (bcomp syntax-object-util)))
+	
 ; Syntax objects
 
 (define-structure syms syms-interface
@@ -57,7 +66,6 @@
 	bindings	;same-denotation?
 	features	;make-immutable! string-hash
 	syntax-objects syntax-objects-internal
-	syntax-transformers
 	compiler-envs)
   (files (bcomp name)
 	 (bcomp transform))
@@ -104,42 +112,70 @@
 ;--------------------------------
 ; Macros
 
-(define-structure syntactic syntactic-interface
-  (open scheme-level-2 util
-	meta-types names bindings locations
-	nodes compiler-envs
-	packages (subset packages-internal (env-phase))
-	low-exceptions tables fluids
-	var-utilities
+(define-structure syntax-resolution syntax-resolution-interface
+  (open scheme-level-2
+	tables cells fluids
+	syntax-objects syntax-objects-internal
+	bindings
+	compiler-envs
+	packages
+	(subset packages-internal (env-phase)))
+  (files (bcomp syntax-resolve))
+  (declare no-state no-syntax))
+  
+(define-structure syntax-expand syntax-expand-interface
+  (open scheme-level-2 
+	(subset util (receive fold fold->2))
+	tables cells fluids
+	syms
 	transforms
-        code-vectors
-	features)		;make-immutable!
-  (files (bcomp syntax))
-  (declare no-state no-syntax)
-  (optimize auto-integrate))
-
-(define-structure syntax-rules-compiler (export compile-rules)
-  (open scheme-level-2 (subset util (receive)) names syntax-rules-data)
-  (declare no-state no-syntax)
-  (files (bcomp syntax-rules-compiler)))
+	locations
+	compiler-envs
+	low-exceptions
+	syntax-objects syntax-objects-internal
+	syntax-object-utils
+	syntax-resolution
+	(subset meta-types (syntax-type usual-variable-type))
+	nodes
+	packages
+	(subset packages-internal (env-phase))
+	bindings)
+  (files (bcomp syntax-expand)
+	 (bcomp syntax-parse)))
 
 (define-structure usual-macros usual-macros-interface
   (open scheme-level-2
-	names		;name?
-	locations 
 	packages 
 	(subset packages-internal (package-usual-transforms))
-	meta-types transforms
-	fluids		;used in definition of %file-name%
-	code-quotation
-	syntax-rules-compiler
-	util
-	tables 
+	meta-types
+	locations
+	transforms
 	low-exceptions
-	syntax-transformers)
+	(subset util (receive filter every first))
+	syntax-rules-data
+	syntax-objects syntax-objects-internal
+	syntax-object-utils
+	syntax-resolution
+	real-syntax-rules-apply
+	(subset syntax-expand (syntax-local-introduce
+			       syntax-local-value
+			       syntax-local-bind-syntaxes
+			       local-expand
+			       syntax-local-make-definition-context))
+	tables)
   (declare no-state no-syntax)
   (files (bcomp usual)
-	 (bcomp syntax-rules)))
+	 (bcomp syntax-rules-compiler)))
+
+; loading this populates `syntax-rules-apply' from rts-packages.scm
+(define-structure real-syntax-rules-apply syntax-rules-apply-interface
+  (open scheme-level-2
+	low-exceptions
+	syntax-objects
+	syntax-resolution
+	syntax-rules-apply-internal)
+  (declare no-state no-syntax)
+  (files (bcomp syntax-rules-apply)))
 
 ; Little utilities to be phased out by changing the format of lambda var lists
 ; in nodes.
@@ -268,7 +304,8 @@
   (files (bcomp read-form)))
 
 (define-structure vanilla-reader (export vanilla-read-forms)
-  (open scheme-level-2)
+  (open scheme-level-2
+	(subset syntax-objects (in-package-context)))
   (declare no-state no-syntax)
   (files (bcomp vanilla-reader)))
 
@@ -370,7 +407,7 @@
 
 (define-structure compile-packages compile-packages-interface
   (open scheme-level-2 util tables
-	syntactic
+	syntax-expand
 	packages
 	packages-internal	;package-name
 	optimizer
@@ -405,7 +442,7 @@
 	 (bcomp config)))
 
 (define-structure types types-interface  ;Typing language
-  (open scheme-level-2 meta-types syntactic loopholes)
+  (open scheme-level-2 meta-types syntax-expand loopholes)
   (files (bcomp type))
   (declare no-state no-syntax)
   ;; (optimize auto-integrate)  - doesn't work
@@ -454,7 +491,7 @@
 	reconstruction
 	var-utilities
 	transforms
-	syntactic               ;static-value
+	syntax-expand               ;static-value
 	packages
 	low-exceptions
 	features		;force-output
@@ -465,6 +502,7 @@
 
 (define-structure inline inline-interface
   (open scheme-level-2 util var-utilities
+	syms
 	meta-types names qualified-names bindings locations nodes
 	compiler-envs
 	transforms

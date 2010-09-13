@@ -23,19 +23,21 @@
 	 )
   (optimize auto-integrate))
 
-(define-structure syntax-rules-apply syntax-rules-apply-interface
-  (open scheme-level-1x
-	syntax-rules-data)
+(define-structures ((syntax-rules-apply syntax-rules-apply-interface)
+		    (syntax-rules-apply-internal (export parachute-syntax-rules!)))
+  (open scheme-level-1x)
   (declare no-state no-syntax)
-  (files (rts syntax-rules-apply))
-  (optimize auto-integrate))
+  (files (rts syntax-rules-apply)))
 
 (define-structure syntax-rules-transform (export (syntax-rules :syntax))
   (open scheme-level-1x
-	code-quotation syntax-transformers
-	syntax-rules-data syntax-rules-apply)
+	(for syntax-rules-data expand)
+	(for code-quotation expand)
+	syntax-rules-apply)
   (declare no-state)
-  (usual-transforms syntax-rules))
+  (usual-transforms syntax-rules syntax))
+
+; end of Syntax
 
 (define-structure scheme-level-1 scheme-level-1-interface
   (open scheme-level-1x

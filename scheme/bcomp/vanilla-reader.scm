@@ -2,7 +2,7 @@
 
 ; Vanilla package reader
 
-(define (vanilla-read-forms filename port mode)
+(define (vanilla-read-forms package filename port mode)
   (if (eq? mode 'script)
       (skip-line port))
   (if (eq? mode 'datum)
@@ -11,7 +11,7 @@
 	(let ((form (read port)))
 	  (if (eof-object? form)
 	      (reverse forms)
-	      (loop (cons form forms)))))))
+	      (loop (cons (in-package-context package 0 form) forms)))))))
 
 (define (skip-line port)
   (let loop ()

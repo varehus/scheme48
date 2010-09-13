@@ -27,7 +27,7 @@
 	environments		;package-for-load
 	compiler-envs		;bind-source-filename
 	reading-forms		;read-forms $note-file-package
-	syntactic		;expand-forms
+	syntax-expand		;expand-forms
 	compiler		;compile-forms
 	dynamic-linker
 	closures		;make-closure

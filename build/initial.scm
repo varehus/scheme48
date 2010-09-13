@@ -5,15 +5,13 @@
 (define (link-initial-system)
 
   ;; populate the packages needed for macro expansion
-  (populate-structure! syntax-transformers
-		       `((make-explicit-renaming-transformer/4 . ,make-explicit-renaming-transformer/4)
-			 (explicit-renaming-transformer/4? . ,explicit-renaming-transformer/4?)
-			 (explicit-renaming-transformer/4-proc . ,explicit-renaming-transformer/4-proc)))
   (populate-structure! syntax-rules-apply
-		       `((apply-rules . ,apply-rules)))
-  ;; kludge: `syntax-rules' expands into call to `cons', so we need that
-  (populate-structure! scheme-level-0
-		       `((cons . ,cons)))
+		       `((make-pattern-env . ,make-pattern-env)
+			 (match? . ,match?)
+			 (rewrite . ,rewrite)))
+  ;; kludge: what `syntax-rules' expands into
+  (populate-structure! syntax-rules-data
+		       `((make-pattern-variable . ,make-pattern-variable)))
   (let ((structures-to-open		;Structures to open for the initial
 	 (struct-list scheme		;system's read-eval-print loop.
 		      platform

@@ -26,18 +26,8 @@
 	      (values (car thing) (cdr thing))
 	      (values thing #f)))
       (lambda (transformer aux-names)
-	;; The usual old-style transformers take 3 args: exp rename compare.
-	;; However, syntax-rules-generated transformers need a 4th arg, name?.
-	;; Distinguish between the two kinds.
-	(let ((proc
-	       (cond
-		((explicit-renaming-transformer/4? transformer)
-		 (explicit-renaming-transformer/4-proc transformer))
-		(else ; standard explicit-renaming transformers take only 3 args
-		 (lambda (exp name? rename compare)
-		   (transformer exp rename compare))))))
-	  (make-immutable!
-	   (really-make-macro-transform proc env id)))))))
+	(make-immutable!
+	 (really-make-macro-transform transformer env id))))))
 
 ; for backwards compatibility with the PreScheme compiler
 (define (make-transform thing env type source id)
@@ -59,6 +49,7 @@
   (make-immutable!
    (really-make-inline-transform xformer env type source id)))
 
+; #### obsolete
 ; See also: Rees, "Implementing Lexically Scoped Macros",
 ; Lisp Pointers VI(1), January-March 1993
 (define (maybe-apply-macro-transform transform exp parent-name env-of-use env-of-use-phase)

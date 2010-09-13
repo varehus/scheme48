@@ -256,7 +256,6 @@
 	    silly
 	    source-file-names
 	    debug-messages
-	    syntax-transformers
 	    unicode
 	    vm-exposure
 	    write-images)
@@ -311,6 +310,7 @@
 	    records-internal
 	    root-scheduler
 	    session-data
+	    syntax-objects
 	    syntax-rules-data
 	    syntax-rules-apply
 	    syntax-rules-transform
@@ -353,8 +353,9 @@
 	    reconstruction
 	    segments
 	    scan-package
-	    syntactic
 	    syntax-objects
+	    syntax-resolution
+	    syntax-expand
 	    strong
 	    tables
 	    transforms

@@ -86,11 +86,21 @@
 	util-low)
   (files (rts util)))
 
+(define-structure syms syms-interface
+  (open scheme-level-1)
+  (files (bcomp sym)))
+
+(define-structures ((syntax-objects syntax-objects-interface)
+		    (syntax-objects-internal syntax-objects-internal-interface))
+  (open scheme-level-1)
+  (files (bcomp syntax-object)))
+
 (define-structure syntax-rules-data syntax-rules-data-interface
   (open scheme-level-1)
   (files (rts syntax-rules-data)))
 
-(define-structure syntax-rules-apply syntax-rules-apply-interface
+(define-structures ((syntax-rules-apply syntax-rules-apply-interface)
+		    (syntax-rules-apply-internal (export parachute-syntax-rules!)))
   (open scheme-level-1)
   (files (rts syntax-rules-apply)))
 

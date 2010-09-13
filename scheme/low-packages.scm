@@ -31,13 +31,11 @@
 		    (signal-conditions signal-conditions-interface)
 		    (debug-messages (export debug-message))
 		    (silly (export reverse-list->string randomize-string!))
-		    (code-quotation (export (code-quote :syntax)))
-		    (syntax-transformers syntax-transformers-interface))
+		    (code-quotation (export (code-quote :syntax))))
   (define-all-operators)		; Primitive Scheme, in the LSC paper
-  (usual-transforms and cond do let let* or)
+  (usual-transforms define lambda body and cond do let let* or letrec)
   (declare no-state no-syntax) ; #### no-syntax is a lie
   (files (rts low)
-	 (rts low-exception)
-	 (rts low-syntax))
+	 (rts low-exception))
   (optimize auto-integrate))
 
