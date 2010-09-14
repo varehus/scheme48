@@ -34,6 +34,7 @@
 	(for syntax-rules-data expand)
 	(for code-quotation expand)
 	syntax-rules-apply)
+  (for-syntax (open scheme))
   (declare no-state)
   (usual-transforms syntax-rules syntax))
 

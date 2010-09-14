@@ -20,8 +20,8 @@
 			     (values
 			      (fold (lambda (form expanded)
 				      ;; #### zap this
-				      (write (parse (expand form env) (env-phase env)))
-				      (newline)
+				      ;; (write (parse (expand form env) (env-phase env)))
+				      ;; (newline)
 				      ;; this avoids keeping the entire expanded source code around: 
 				      ;; top-level forms are expanded as they are compiled
 				      (cons (delay (parse->node (expand form env) env))

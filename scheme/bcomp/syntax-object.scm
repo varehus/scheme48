@@ -98,7 +98,7 @@
   (token mark-token)
   ;; identifier that the macro was bound to whose application created this mark
   (identifier mark-identifier)
-  ;; phase in which the identifier was looked up
+  ;; phase the expander was in when the identifier was looked up
   (phase mark-phase)
   ;; transform environment of the macro
   (transform-env mark-transform-env))

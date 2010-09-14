@@ -631,12 +631,13 @@
   (let ((symbol (syntax-object-expr name)))
     (let loop ((marks (syntax-object-marks name))
 	       (env package)
+	       (package-phase package-phase)
 	       (name-phase name-phase))
       (cond
        ((pair? marks)
 	(cond
 	 ((not (mark-identifier (car marks)))
-	  (loop (cdr marks) env name-phase))
+	  (loop (cdr marks) env package-phase name-phase))
 	 ((and package
 	       (zero? name-phase)
 	       (table-ref (package-generated-definitions (env->package env)) symbol))
@@ -653,11 +654,13 @@
 		 (let ((mrk (car marks)))
 		   (loop (cdr marks)
 			 (mark-transform-env mrk)
+			 (mark-phase mrk)
 			 (- name-phase (mark-phase mrk))))))))
 	 (else
 	  (let ((mrk (car marks)))
 	    (loop (cdr marks)
 		  (mark-transform-env mrk)
+		  (mark-phase mrk)
 		  (- name-phase (mark-phase mrk)))))))
        ((package? env)
 	(really-package-lookup env package-phase symbol name-phase integrate?))
