@@ -218,7 +218,7 @@
       (define-operators env)
       (for-each (lambda (name)
 		  (define-usual-transform p name))
-		'(and or cond do let let* case quasiquote))
+		'(and or cond do let let* letrec case quasiquote define lambda body))
       ;; most of `scheme'
       (for-each (lambda (pair)
 		  (let ((loc (package-define! p (car pair) value-type #f #f)))
