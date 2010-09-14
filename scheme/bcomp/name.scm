@@ -73,6 +73,8 @@
 	 (make-immutable! thing))
 	((syntax? thing)
 	 (desyntaxify (syntax-object-expr thing)))
+	((sym? thing)
+	 (string->symbol (sym-pretty-string thing)))
 	((pair? thing)
 	 (make-immutable!
 	  (cons (desyntaxify (car thing))

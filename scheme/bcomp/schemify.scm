@@ -58,7 +58,7 @@
     (if env
 	(name->qualified (node-form node))
 	(let ((form (node-form node)))
-          (if (or #f (node? form))
+          (if (node? form)
               (schemify-node form env)
               (desyntaxify form))))))
 
