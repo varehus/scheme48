@@ -13,9 +13,12 @@
   (populate-structure! syntax-rules-data
 		       `((make-pattern-variable . ,make-pattern-variable)))
   (populate-structure! scheme-level-0
-		       `((cons . ,cons)))
+		       `((cons . ,cons)
+			 (cdr . ,cdr)
+			 (assq . ,assq)))
   (populate-structure! scheme-level-1x
-		       `((list->vector . ,list->vector)))
+		       `((list->vector . ,list->vector)
+			 (list . ,list)))
   (let ((structures-to-open		;Structures to open for the initial
 	 (struct-list scheme		;system's read-eval-print loop.
 		      platform
