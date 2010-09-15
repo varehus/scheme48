@@ -121,7 +121,7 @@
 		(values (make-ellipsis-form compiled 
 					    `(,list-stx ,@(map cdr ellipsis-pattern-env)))
 			(merge-pattern-envs stx ellipsis-pattern-env pattern-env)
-			pattern-env-all
+			ellipsis-pattern-env-all
 			)))
 	     (else
 	      (syntax-violation 'compile-pattern "invalid syntax pattern" the-pattern pattern)))))
