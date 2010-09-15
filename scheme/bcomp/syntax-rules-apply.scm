@@ -124,4 +124,4 @@
 	  (assertion-violation 'syntax-rules "ellipses don't match" template)))))
 
 ; See comment in scheme/rts/syntax-rules-apply.scm
-(parachute-syntax-rules! make-pattern-env match? rewrite)
+(parachute-syntax-rules! stx-cdr make-pattern-env match? rewrite)

@@ -8,7 +8,8 @@
   (populate-structure! syntax-rules-apply
 		       `((make-pattern-env . ,make-pattern-env)
 			 (match? . ,match?)
-			 (rewrite . ,rewrite)))
+			 (rewrite . ,rewrite)
+			 (sr-stx-cdr . , sr-stx-cdr)))
   (populate-structure! syntax-rules-data
 		       `((make-pattern-variable . ,make-pattern-variable)))
   (populate-structure! scheme-level-0

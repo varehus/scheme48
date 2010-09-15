@@ -3,11 +3,13 @@
 ; The real definitions are parachuted in to avoid a circular
 ; dependency between the compiler and the run-time system.
 
+(define sr-stx-cdr 'to-be-parachuted) ; avoid name conflict when flatfloading
 (define make-pattern-env 'to-be-parachuted)
 (define match? 'to-be-parachuted)
 (define rewrite 'to-be-parachuted)
 
-(define (parachute-syntax-rules! the-make-pattern-env the-match? the-rewrite)
+(define (parachute-syntax-rules! the-sr-stx-cdr the-make-pattern-env the-match? the-rewrite)
+  (set! sr-stx-cdr the-sr-stx-cdr)
   (set! make-pattern-env the-make-pattern-env)
   (set! match? the-match?)
   (set! rewrite the-rewrite))

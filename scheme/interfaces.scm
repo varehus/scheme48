@@ -1271,7 +1271,7 @@
           vector-marker-contents))
 
 (define-interface syntax-rules-apply-interface
-  (export make-pattern-env match? rewrite))
+  (export make-pattern-env match? rewrite sr-stx-cdr))
 
 (define-interface nodes-interface
   (export make-node

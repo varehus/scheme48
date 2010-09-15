@@ -10,7 +10,8 @@
 	  (quasiquote-stx (datum->syntax here 'quasiquote))
 	  (ellipsis-stx (datum->syntax here '...))
 	  (list-stx (datum->syntax here 'list))
-	  (stx-cdr-stx (datum->syntax here 'stx-cdr))
+	  ;; avoid name conflict when flatfloading
+	  (stx-cdr-stx (datum->syntax here 'sr-stx-cdr))
 	  (cond-stx (datum->syntax here 'cond))
 	  (match?-stx (datum->syntax here 'match?))
 	  (syntax-stx (datum->syntax here 'syntax))
