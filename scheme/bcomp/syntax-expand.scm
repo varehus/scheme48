@@ -69,7 +69,7 @@
 		    expanded
 		    (cons (scan-define-syntax stx env) expanded-for-syntax)))
 	     ((eq? rator operator/begin)
-	      (loop (append (cdr stx) more-forms)
+	      (loop (append (cdr (syntax-e stx)) more-forms)
 		    expanded expanded-for-syntax))
 	     (else
 	      (loop more-forms (cons stx expanded) expanded-for-syntax))))))))
