@@ -146,7 +146,7 @@
 			      ,@(map (lambda (pattern-name rule)
 				       (let* ((pattern-env (caddr rule))
 					      (matched-names (generate-temporaries (map cdr pattern-env))))
-					 `((,match?-stx free-identifier=? ,pattern-name body)
+					 `((,match?-stx ,pattern-name body)
 					   (,let-stx
 					    ((penv (,make-pattern-env-stx ,pattern-name body)))
 					    (,let-stx
