@@ -21,7 +21,10 @@
     (if (binding? binding)
 	(let ((value (binding-place binding)))
 	  (cond
-	   ((location? value) value)
+	   ((location? value) 
+	    (if (not (location-defined? value))
+		(assertion-violation 'name-location "undefined location" name binding value))
+	    value)
 	   (else
 	    (assertion-violation 'name-location "binding place is not a location" name binding value))))
 	(assertion-violation 'name-location "binding property is not a binding" name binding))))

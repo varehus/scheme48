@@ -26,6 +26,10 @@
 (define (set-location-defined?! loc ?)
   (set-defined?! loc ?)
   (if (not ?)
-      (set-contents! loc '*empty*)))
+      (really-set-contents! loc '*empty*)))
 
-(define set-contents!		(record-modifier location-rtd 'contents))
+(define really-set-contents! (record-modifier location-rtd 'contents))
+
+(define (set-contents! loc thing)
+  (really-set-contents! loc thing)
+  (set-location-defined?! loc (not (eq? thing '*empty*))))
