@@ -9,12 +9,12 @@
 		       `((make-pattern-env . ,make-pattern-env)
 			 (match? . ,match?)
 			 (rewrite . ,rewrite)))
-  ;; kludge: what `syntax-rules' expands into
   (populate-structure! syntax-rules-data
 		       `((make-pattern-variable . ,make-pattern-variable)))
-  ;; kludge: `syntax-rules' expands into calls to these:
   (populate-structure! scheme-level-0
 		       `((cons . ,cons)))
+  (populate-structure! scheme-level-1x
+		       `((list->vector . ,list->vector)))
   (let ((structures-to-open		;Structures to open for the initial
 	 (struct-list scheme		;system's read-eval-print loop.
 		      platform
