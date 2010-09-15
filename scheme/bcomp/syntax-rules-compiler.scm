@@ -26,29 +26,24 @@
 	;; returns
 	;; - (list (list pattern template pattern-env))
 	;; - pattern-env [for everything]
-	;; - inserted identifiers
 	(define (compile-rules)
 	  (let* ((meat (stx-cdr stx))
 		 (subkeywords (stx->list (stx-car meat))))
 	    (let loop ((rules (stx-cdr meat)) 
 		       (compiled '())
-		       (pattern-env '()) ; alist pattern-variable -> name
-		       (inserted '()))
+		       (pattern-env '())) ; alist pattern-variable -> name
 	      (if (null? rules)
-		  (values (reverse compiled) pattern-env inserted)
-		  ;; #### what happens with inserted?
-		  (receive (c pattern-env inserted)
-		      (compile-rule (stx-car rules) subkeywords pattern-env inserted)
+		  (values (reverse compiled) pattern-env)
+		  (receive (c pattern-env)
+		      (compile-rule (stx-car rules) subkeywords pattern-env)
 		    (loop (stx-cdr rules)
 			  (cons c compiled)
-			  pattern-env
-			  inserted))))))
+			  pattern-env))))))
 
 	;; returns:
 	;; - (list pattern template pattern-env)
 	;; - pattern-env [for everything so far]
-	;; - inserted identifiers
-	(define (compile-rule rule subkeywords pattern-env-all inserted)
+	(define (compile-rule rule subkeywords pattern-env-all)
 	  (let ((pattern (stx-cdr (stx-car rule))) ; #### ignores the operator position
 		(template (stx-car (stx-cdr rule))))
 
@@ -58,8 +53,7 @@
 	    (receive (pattern pattern-env pattern-env-all)
 		(compile-pattern pattern subkeywords pattern-env-all)
 	      (values (list pattern template pattern-env) 
-		      pattern-env-all
-		      (template-inserted template pattern-env inserted)))))
+		      pattern-env-all))))
 
 	;; The compiled pattern itself is a regular datum, except at the
 	;; leaves, for identifiers, pattern variables, and ellipsis forms.
@@ -80,9 +74,9 @@
 			 (free-identifier=? pattern (car p)))
 		       subkeywords)
 		(values pattern pattern-env pattern-env-all))
-	       ((lookup-pattern-variable pattern pattern-env)
+	       ((lookup-pattern-variable pattern rank pattern-env)
 		(syntax-violation 'syntax-rules "duplicate pattern variable" stx pattern))
-	       ((lookup-pattern-variable pattern pattern-env-before)
+	       ((lookup-pattern-variable pattern rank pattern-env-before)
 		=> (lambda (p)
 		     (values `(,unquote-stx ,(cdr p)) 
 			     (cons p pattern-env)
@@ -126,30 +120,11 @@
 	     (else
 	      (syntax-violation 'compile-pattern "invalid syntax pattern" the-pattern pattern)))))
 
-	;; this is really only a rough approximation, but should be enough for the reifier
-	(define (template-inserted the-template pattern-env inserted)
-	  (let label ((template the-template)
-		      (inserted inserted)) ; free identifiers
-	    (cond ((identifier? template)
-		   (if (or (lookup-pattern-variable template pattern-env)
-			   (id-in-list? template inserted))
-		       inserted
-		       (cons template inserted)))
-		  ((syntax? template)
-		   (label (syntax-e template) inserted))
-		  ((vector? template)
-		   (label (vector->list template) inserted))
-		  ((not (pair? template))
-		   inserted)
-		  (else
-		   (label (cdr template) 
-			  (label (car template) inserted))))))
-      
 	(define (ellipsis? stx)
 	  (and (identifier? stx)
 	       (free-identifier=? stx ellipsis-stx)))
 
-	(receive (rules pattern-env inserted)
+	(receive (rules pattern-env)
 	    (compile-rules)
 	  (let ((pattern-names (generate-temporaries rules)))
 	    (datum->syntax
@@ -218,7 +193,7 @@
 			 ((<= (pattern-variable-rank patvar)
 			      rank)
 			  (cond
-			   ((lookup-pattern-variable template referenced)
+			   ((lookup-pattern-variable template rank referenced)
 			    => (lambda (p)
 				 (values `(,unquote-stx ,(cdr p)) referenced)))
 			   (else
@@ -226,6 +201,8 @@
 			      (values `(,unquote-stx  ,name)
 				      (cons (cons patvar name) referenced))))))
 			 (else
+			  (write (list patvar rank referenced))
+			  (newline)
 			  (syntax-violation 'compile-template
 					    "invalid pattern variable rank"
 					    the-template template)))))
@@ -309,13 +286,18 @@
 
 ; Utilities
 
+(define (pattern-variable=? v1 v2)
+  (and (= (pattern-variable-rank v1)
+	  (pattern-variable-rank v2))
+       (bound-identifier=? (pattern-variable-name v1)
+			   (pattern-variable-name v2))))
+
 (define (union-pattern-envs x y)
   (cond ((null? x)
          y)
         ((let ((var (caar x)))
 	   (first (lambda (p)
-		    (bound-identifier=? (pattern-variable-name var)
-					(pattern-variable-name (car p))))
+		    (pattern-variable=? var (car p)))
 		  y))
          (union-pattern-envs (cdr x) y))
         (else
@@ -328,14 +310,14 @@
 	y
 	(let ((var (caar x)))
 	  (for-each (lambda (p)
-		      (if (bound-identifier=? (pattern-variable-name var)
-					      (pattern-variable-name (car p)))
+		      (if (pattern-variable=? var (car p))
 			  (syntax-violation 'syntax-rules "duplicate pattern variable" 
 					    stx (pattern-variable-name var))))
 		    y)
 	  (loop (cdr x) (cons (car x) y))))))
 
-(define (lookup-pattern-variable v pattern-env)
+(define (lookup-pattern-variable v rank pattern-env)
   (first (lambda (p)
-	   (bound-identifier=? v (pattern-variable-name (car p))))
+	   (and (= rank (pattern-variable-rank (car p)))
+		(bound-identifier=? v (pattern-variable-name (car p)))))
 	 pattern-env))
