@@ -108,14 +108,15 @@
 	      (check-duplicates x ids)
 	      
 	      (let ((new-body
-		     (map (lambda (stx)
-			    ;; attach dctx
-			    (let ((stx-new (local-expand (datum->syntax #f
-									`(,syntax/quote ,stx))
-							 dctx
-							 (list syntax/quote))))
-			      (stx-cadr stx-new)))
-			  (cons d (stx->list (stx-cdr body))))))
+		     (cons d
+			   (map (lambda (stx)
+				  ;; attach dctx
+				  (let ((stx-new (local-expand (datum->syntax #f
+									      `(,syntax/quote ,stx))
+							       dctx
+							       (list syntax/quote))))
+				    (stx-cadr stx-new)))
+				(stx->list (stx-cdr body))))))
 		(if (pair? defns)
 		    `(letrec ,(map (lambda (defn)
 				     (list (stx-cadr defn)
