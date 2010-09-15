@@ -34,7 +34,7 @@
 	(list-like-map (lambda (stx)
 			 (add-context stx propagate))
 		       expr)))
-     ((vector? stx)
+     ((vector? expr)
       (let ((propagate (list-take lazy-count ctx)))
 	(list->vector (map (lambda (stx)
 			     (add-context stx propagate))
@@ -45,7 +45,8 @@
   (lambda (r)
     (list 'syntax
 	  (syntax-object-expr r)
-	  (syntax-object-context r))))
+	  (syntax-object-context r)
+	  (syntax-object-lazy-count r))))
 
 ; Note we don't cancel marks on application, because the adjustment of
 ; the lazy count would be tricky.  `marks-of' does that job.
@@ -56,15 +57,15 @@
    ((null? ctx) thing)
    (else
     (let ((e (syntax-object-expr thing))
-	      (sctx (syntax-object-context thing)))
-	  (if (atomic? e)		; +++
-	      (make-syntax-object e
-				  (join-contexts ctx sctx)
-				  0)
-	      (make-syntax-object e
-				  (append ctx sctx)
-				  (+ (length ctx)
-				     (syntax-object-lazy-count thing))))))))
+	  (sctx (syntax-object-context thing)))
+      (if (atomic? e)		; +++
+	  (make-syntax-object e
+			      (join-contexts ctx sctx)
+			      0)
+	  (make-syntax-object e
+			      (append ctx sctx)
+			      (+ (length ctx)
+				 (syntax-object-lazy-count thing))))))))
 
 (define (atomic? thing)
   (not (or (pair? thing)
