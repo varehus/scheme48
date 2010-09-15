@@ -114,7 +114,8 @@
 			 pattern-env-all
 			 (+ rank 1))
 		(values (make-ellipsis-form compiled 
-					    `(,list-stx ,@(map cdr ellipsis-pattern-env)))
+					    `(,unquote-stx 
+					      (,list-stx ,@(map cdr ellipsis-pattern-env))))
 			(merge-pattern-envs stx ellipsis-pattern-env pattern-env)
 			ellipsis-pattern-env-all
 			)))
@@ -178,7 +179,6 @@
 	  (cons-stx (datum->syntax here 'cons))
 	  (datum->syntax-stx (datum->syntax here 'datum->syntax))
 	  (rewrite-stx (datum->syntax here 'rewrite)))
-
 
       (define (compile-template the-template)
 	(let label ((template the-template)
@@ -257,8 +257,10 @@
 		  (syntax-violation 'make-ellipsis-template
 				    "invalid ellipsis rank"
 				    template) ; #### more info
-		  (do ((template template (make-ellipsis-form template 
-							      `(,list-stx ,@(map cdr ellipsis-vars))))
+		  (do ((template template 
+				 (make-ellipsis-form template 
+						     `(,unquote-stx
+						       (,list-stx ,@(map cdr ellipsis-vars)))))
 		       (count count (- count 1)))
 		      ((= count 0) 
 		       template))))))
