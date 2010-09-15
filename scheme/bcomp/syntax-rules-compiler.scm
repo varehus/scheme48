@@ -177,7 +177,7 @@
 	  (let-stx (datum->syntax here 'let))
 	  (list-stx (datum->syntax here 'list))
 	  (cons-stx (datum->syntax here 'cons))
-	  (datum->syntax-stx (datum->syntax here 'datum->syntax))
+	  (datum->syntax-stx (datum->syntax here 'sr-datum->syntax))
 	  (rewrite-stx (datum->syntax here 'rewrite)))
 
       (define (compile-template the-template)

@@ -9,7 +9,8 @@
 		       `((make-pattern-env . ,make-pattern-env)
 			 (match? . ,match?)
 			 (rewrite . ,rewrite)
-			 (sr-stx-cdr . , sr-stx-cdr)))
+			 (sr-stx-cdr . ,stx-cdr)
+			 (sr-datum->syntax . ,datum->syntax)))
   (populate-structure! syntax-rules-data
 		       `((make-pattern-variable . ,make-pattern-variable)))
   (populate-structure! scheme-level-0
