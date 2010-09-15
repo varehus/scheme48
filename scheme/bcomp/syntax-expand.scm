@@ -589,9 +589,9 @@
   (receive (lbl val)
       (resolve+lookup (add-mark id (current-mark))
 		      (current-expand-time-environment))
-    (if (binding? val)
-	(binding-static val) ; slight kludge
-	val)))
+    (and (binding? val)
+	 (eq? (binding-static val) 'syntax)
+	 (macro-transform-procedure (contents (binding-place val)))))) ; #### kludge
 
 (define (local-expand stx dctx stop-ids)
   (let ((mrk (current-mark))
