@@ -137,7 +137,7 @@
       (let ((d (syntax->datum stx)))
 	(if (self-quoting? d)
 	    (make-node operator/quote `(quote ,d))
-	    (assertion-violation 'parse "invalid syntax" stx)))))))
+	    (assertion-violation 'parse->node "invalid syntax" stx)))))))
 
 (define (static-value form)
   (if (and (node? form)
