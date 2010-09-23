@@ -45,26 +45,31 @@
 ;  +            - any number of additional arguments are allowed
 
 (define-syntax define-instruction-set
-  (lambda (form rename compare)
-    (let ((data (do ((data (reverse (cdr form)) (cdr data))
-		     (new '() (let ((next (car data)))
-				(if (pair? (car next))
-				    (append (map (lambda (op)
-						   (cons op (cdr next)))
-						 (car next))
-					    new)
-				    (cons next new)))))
-		    ((null? data) new))))
-      `(begin (define-enumeration op
-		,(map car data))
-	      (define opcode-arg-specs
-		'#(,@(map cdr data))))))
-  (define begin define-enumeration quote))
+  (syntax-rules ()
+    ((define-instruction-set ?enum-id ?args-id ?spec ...)
+     (define-instruction-set-helper ?enum-id ?args-id () () ?spec ...))))
+
+(define-syntax define-instruction-set-helper
+  (syntax-rules ()
+    ((define-instruction-set-helper ?enum-id ?args-id ?opcodes ?arg-specs
+       ((?opcode ...) . ?arg-spec) ?rest ...)
+     (define-instruction-set-helper ?enum-id ?args-id ?opcodes ?arg-specs
+       (?opcode . ?arg-spec) ... ?rest ...))
+    ((define-instruction-set-helper ?enum-id ?args-id (?opcodes ...) (?arg-specs ...)
+       (?opcode . ?arg-spec) ?rest ...)
+     (define-instruction-set-helper ?enum-id ?args-id 
+       (?opcodes ... ?opcode) (?arg-specs ... ?arg-spec)
+       ?rest ...))
+    ((define-instruction-set-helper ?enum-id ?args-id
+       ?opcodes (?arg-spec ...))
+     (begin
+       (define-enumeration ?enum-id ?opcodes)
+       (define ?args-id '#(?arg-spec ...))))))
 
 ; Instructions marked *EXP* are experimental and are not normally used by
 ; byte-code compiler.
 
-(define-instruction-set
+(define-instruction-set op opcode-arg-specs
   (protocol       protocol)      ; first opcode in a procedure, never actually
 				 ; executed
 

@@ -359,7 +359,6 @@
 
 (define-structure architecture vm-architecture-interface
   (open scheme-level-1 low-exceptions enumerated platform)
-  (for-syntax (open scheme))
   (declare no-state)
   (files (vm/interp arch)))
 
