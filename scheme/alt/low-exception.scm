@@ -18,7 +18,8 @@
   (apply warn message (cons who irritants)))
 
 (define (syntax-violation who message . irritants)
-  (apply syntax-error message (cons message irritants)))
+  (apply syntax-error message (cons message irritants))
+  (apply assertion-violation who message irritants)) ; make sure we die
 
 (define (note who message . irritants)
   (apply signals:note message (cons message irritants)))

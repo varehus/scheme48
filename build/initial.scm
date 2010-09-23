@@ -23,6 +23,9 @@
 			 (rewrite . ,rewrite)))
   (populate-structure! syntax-rules-data
 		       `((make-pattern-variable . ,make-pattern-variable)))
+  (populate-structure! low-exceptions
+		       `((assertion-violation . ,assertion-violation)
+			 (syntax-violation . ,syntax-violation)))
   (populate-structure! scheme-level-0
 		       `((cons . ,cons)
 			 (cdr . ,cdr)
