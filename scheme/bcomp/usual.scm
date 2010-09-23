@@ -67,10 +67,10 @@
 	(lambda (name bindings body)
 	  (if name
 	      (datum->syntax here
-			     `(letrec ((proc
+			     `(letrec ((,name
 					(lambda ,(map car bindings)
 					  ,@body)))
-				(proc ,@(map cdr bindings))))
+				(,name ,@(map cdr bindings))))
 	      (datum->syntax here
 			     `((lambda ,(map car bindings)
 				 ,@body)
