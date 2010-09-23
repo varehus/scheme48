@@ -91,6 +91,10 @@
 	silly)
   (files (bcomp sym)))
 
+(define-structure syntax-transformers syntax-transformers-interface
+  (open scheme-level-1)
+  (files (bcomp syntax-transformer)))
+
 (define-structures ((syntax-objects syntax-objects-interface)
 		    (syntax-objects-internal syntax-objects-internal-interface))
   (open scheme-level-1)

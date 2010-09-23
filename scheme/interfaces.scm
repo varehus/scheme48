@@ -1179,6 +1179,11 @@
 	  local-expand
 	  syntax-local-make-definition-context))
 
+(define-interface syntax-transformers-interface
+  (export make-transformer/free-identifier=?
+	  transformer/free-identifier=??
+	  transformer/free-identifier=?-proc))
+
 (define-interface transforms-interface
   (export make-transform/macro
 	  make-transform/inline

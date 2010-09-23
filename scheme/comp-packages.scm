@@ -116,6 +116,7 @@
 	syntax-objects syntax-objects-internal
 	syntax-object-utils
 	syntax-resolution
+	syntax-transformers
 	(subset meta-types (syntax-type usual-variable-type))
 	nodes
 	packages

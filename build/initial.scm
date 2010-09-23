@@ -13,6 +13,10 @@
 			 (identifier? . ,identifier?)
 			 (datum->syntax . ,datum->syntax)
 			 (syntax->datum . ,syntax->datum)))
+  (populate-structure! syntax-transformers
+		       `((make-transformer/free-identifier=? . ,make-transformer/free-identifier=?)
+			 (transformer/free-identifier=?? . ,transformer/free-identifier=??)
+			 (transformer/free-identifier=?-proc . ,transformer/free-identifier=?-proc)))
   (populate-structure! syntax-rules-apply
 		       `((make-pattern-env . ,make-pattern-env)
 			 (match? . ,match?)

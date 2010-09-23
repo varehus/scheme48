@@ -313,6 +313,7 @@
 	    syms
 	    syntax-objects
 	    syntax-objects-interface
+	    syntax-transformers
 	    syntax-rules-data
 	    syntax-rules-apply
 	    syntax-rules-transform

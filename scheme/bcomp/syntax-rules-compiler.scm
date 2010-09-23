@@ -19,7 +19,8 @@
 	  (else-stx (datum->syntax here 'else))
 	  (assertion-violation-stx (datum->syntax here 'assertion-violation))
 	  (assq-stx (datum->syntax here 'assq))
-	  (cdr-stx (datum->syntax here 'cdr)))
+	  (cdr-stx (datum->syntax here 'cdr))
+	  (make-transformer/free-identifier=?-stx (datum->syntax here 'make-transformer/free-identifier=?)))
 
       (lambda (stx)
 
@@ -139,32 +140,33 @@
 		  ,(map (lambda (rule pattern-name)
 			  `(,pattern-name (,quasiquote-stx ,(car rule))))
 			rules pattern-names)
-		  (,syntax/lambda 
-		   (input)
-		   (,let-stx ((body (,stx-cdr-stx input)))
-			     (,cond-stx
-			      ,@(map (lambda (pattern-name rule)
-				       (let* ((pattern-env (caddr rule))
-					      (matched-names (generate-temporaries (map cdr pattern-env))))
-					 `((,match?-stx ,pattern-name body)
-					   (,let-stx
-					    ((penv (,make-pattern-env-stx ,pattern-name body)))
+		  (,make-transformer/free-identifier=?-stx
+		   (,syntax/lambda 
+		    (input free-identifier=?)
+		    (,let-stx ((body (,stx-cdr-stx input)))
+			      (,cond-stx
+			       ,@(map (lambda (pattern-name rule)
+					(let* ((pattern-env (caddr rule))
+					       (matched-names (generate-temporaries (map cdr pattern-env))))
+					  `((,match?-stx ,pattern-name body free-identifier=?)
 					    (,let-stx
-					     ,(map (lambda (p name)
-						     `(,name
-						       (,cdr-stx (,assq-stx ,(cdr p) penv))))
-						   pattern-env matched-names)
-					     (,let-syntax-stx 
+					     ((penv (,make-pattern-env-stx ,pattern-name body)))
+					     (,let-stx
 					      ,(map (lambda (p name)
-						      `(,(pattern-variable-name (car p))
-							(,make-pattern-variable-stx (,code-quote-stx ,name)
-										    ,(pattern-variable-rank (car p)))))
+						      `(,name
+							(,cdr-stx (,assq-stx ,(cdr p) penv))))
 						    pattern-env matched-names)
+					      (,let-syntax-stx 
+					       ,(map (lambda (p name)
+						       `(,(pattern-variable-name (car p))
+							 (,make-pattern-variable-stx (,code-quote-stx ,name)
+										     ,(pattern-variable-rank (car p)))))
+						     pattern-env matched-names)
 							    
-					      (,syntax-stx ,(cadr rule))))))))
-				     pattern-names rules)
-			      (,else-stx
-			       (,assertion-violation-stx 'syntax-rules "none of the rules matched" input))))))))))))))
+					       (,syntax-stx ,(cadr rule))))))))
+				      pattern-names rules)
+			       (,else-stx
+				(,assertion-violation-stx 'syntax-rules "none of the rules matched" input)))))))))))))))
 
 
 (define-usual-macro 'syntax

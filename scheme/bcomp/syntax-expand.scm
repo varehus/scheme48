@@ -123,12 +123,25 @@
 		  (let ((expanded 
 			 (let-fluids $expand-time-environment env-cell
 				     $mark mrk
-				     (lambda () ((macro-transform-procedure transform) (add-mark stx mrk))))))
+				     (lambda () 
+				       (apply-transformer (macro-transform-procedure transform)
+							  (add-mark stx mrk))))))
 		    (expand-head (add-mark expanded mrk) env)))))
 	     (else (values #f stx)))))
 	 (else (values #f stx)))))
      (else
       (values #f stx)))))
+
+(define (apply-transformer transformer stx)
+  (cond
+   ((procedure? transformer)
+    (transformer stx))
+   ((transformer/free-identifier=?? transformer)
+    ((transformer/free-identifier=?-proc transformer)
+     stx
+     free-identifier=?))
+   (else
+    (assertion-violation 'apply-transformer "invalid transformer" transformer stx))))
 
 ; This is used by the ,expand command.
 
@@ -171,7 +184,9 @@
 		    (let ((expanded 
 			   (let-fluids $expand-time-environment env-cell
 				       $mark mrk
-				       (lambda () ((macro-transform-procedure transform) (add-mark stx mrk))))))
+				       (lambda ()
+					 (apply-transformer (macro-transform-procedure transform)
+							    (add-mark stx mrk))))))
 		      (expand (add-mark expanded mrk) (cell-ref env-cell))))))
 	       (else
 		;; operator is top-level value binding

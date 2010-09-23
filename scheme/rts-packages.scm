@@ -41,6 +41,11 @@
   (declare no-state no-syntax)
   (files (bcomp syntax-object)))
 
+(define-structure syntax-transformers syntax-transformers-interface
+  (open scheme-level-1x)
+  (declare no-state no-syntax)
+  (files (bcomp syntax-transformer)))
+	
 (define-structure syntax-rules-apply syntax-rules-apply-interface
   (open scheme-level-1x
 	syntax-objects)
@@ -50,6 +55,7 @@
 (define-structure syntax-rules-transform (export (syntax-rules :syntax))
   (open scheme-level-1x
 	(for syntax-rules-data expand)
+	syntax-transformers
 	syntax-objects
 	(for code-quotation expand)
 	syntax-rules-apply)

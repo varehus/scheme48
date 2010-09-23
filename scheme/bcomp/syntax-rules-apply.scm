@@ -21,7 +21,7 @@
 ; This is the expansion part.  All it shares with the definition part
 ; is the format of the patterns and templates.
 
-(define (match? pattern stx)
+(define (match? pattern stx free-identifier=?)
   (let label ((pattern pattern) (stx stx))
     (cond ((pair? pattern)
            (and (stx-pair? stx)

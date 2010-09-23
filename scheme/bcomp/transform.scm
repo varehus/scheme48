@@ -22,7 +22,7 @@
 		  type)))
     (call-with-values
 	(lambda ()
-	  (if (pair? thing)
+	  (if (pair? thing)		; #### obsolete
 	      (values (car thing) (cdr thing))
 	      (values thing #f)))
       (lambda (transformer aux-names)
