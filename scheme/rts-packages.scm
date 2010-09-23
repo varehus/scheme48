@@ -54,6 +54,7 @@
 
 (define-structure syntax-rules-transform (export (syntax-rules :syntax))
   (open scheme-level-1x
+	;; these two are specially populated in build/initial.scm:
 	(for syntax-rules-data expand)
 	syntax-transformers
 	syntax-objects
@@ -351,10 +352,14 @@
 		 (shared-binding-name obj)))))
 
 (define-structure enumerated enumerated-interface
-  (open scheme-level-1 low-exceptions)
+  (open scheme-level-1)
+  (open (for code-quotation expand)
+	(for syntax-objects expand)
+	(for syntax-transformers expand)
+	(for low-exceptions expand))
   (for-syntax (open scheme))
   (declare no-state)
-  (files (rts defenum-er)
+  (files (rts defenum-stx)
 	 (rts defenum-common)))
 
 (define-structure architecture vm-architecture-interface
