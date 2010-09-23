@@ -24,6 +24,8 @@
   (declare no-state no-syntax)
   (optimize auto-integrate))
 
+; Syntax objects
+
 (define-structure syntax-object-utils syntax-object-utils-interface
   (open scheme-level-2
 	low-exceptions
@@ -33,27 +35,6 @@
   (declare no-state no-syntax)
   (files (bcomp syntax-object-util)))
 	
-; Syntax objects
-
-(define-structure syms syms-interface
-  (open scheme-level-2
-	proposals define-record-types
-	(subset silly (randomize-string!))
-	exceptions)
-  (declare no-state no-syntax)
-  (files (bcomp sym)))
-
-(define-structures ((syntax-objects syntax-objects-interface)
-		    (syntax-objects-internal syntax-objects-internal-interface))
-  (open scheme-level-2
-	low-exceptions
-	define-record-types
-	syms
-	tables
-	proposals)
-  (declare no-state no-syntax)
-  (files (bcomp syntax-object)))
-
 ; Names & Transforms
 
 (define-structures ((names names-interface)
@@ -156,7 +137,6 @@
 	syntax-objects syntax-objects-internal
 	syntax-object-utils
 	syntax-resolution
-	real-syntax-rules-apply
 	(subset syntax-expand (syntax-local-introduce
 			       syntax-local-value
 			       syntax-local-bind-syntaxes
@@ -166,16 +146,6 @@
   (declare no-state no-syntax)
   (files (bcomp usual)
 	 (bcomp syntax-rules-compiler)))
-
-; loading this populates `syntax-rules-apply' from rts-packages.scm
-(define-structure real-syntax-rules-apply syntax-rules-apply-interface
-  (open scheme-level-2
-	low-exceptions
-	syntax-objects
-	syntax-resolution
-	syntax-rules-apply-internal)
-  (declare no-state no-syntax)
-  (files (bcomp syntax-rules-apply)))
 
 ; Little utilities to be phased out by changing the format of lambda var lists
 ; in nodes.

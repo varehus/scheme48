@@ -12,14 +12,30 @@
 
 (define *sym-unique-size* 16)
 
-(define-synchronized-record-type sym :sym
-  (really-make-sym pretty-string unique-string hash)
-  (unique-string)
-  sym?
-  (pretty-string sym-pretty-string)
-  (unique-string really-sym-unique-string set-sym-unique-string!)
-  (hash really-sym-hash set-sym-hash!))
-
+; Part of the RTS, so no `define-synchronized-record-type'
+;(define-synchronized-record-type sym :sym
+;  (really-make-sym pretty-string unique-string hash)
+;  (unique-string)
+;  sym?
+;  (pretty-string sym-pretty-string)
+;  (unique-string really-sym-unique-string set-sym-unique-string!)
+;  (hash really-sym-hash set-sym-hash!))
+(define :sym (make-record-type 'sym '(pretty-string unique-string hash)))
+(define (really-make-sym pretty-string unique-string hash)
+  (record :sym pretty-string unique-string hash))
+(define (sym? x)
+  (and (record? x) (eq? (record-ref x 0) :sym)))
+(define (sym-pretty-string s)
+  (checked-record-ref s :sym 1))
+(define (really-sym-unique-string s)
+  (provisional-checked-record-ref s :sym 2))
+(define (set-sym-unique-string! s new)
+  (provisional-checked-record-set! s :sym 2 new))
+(define (really-sym-hash s)
+  (checked-record-ref s :sym 3))
+(define (set-sym-hash! s new)
+  (checked-record-set! s :sym 3 new))
+       
 (define-record-discloser :sym
   (lambda (r)
     (list 'sym (sym-pretty-string r) (sym-unique-string r))))
@@ -34,12 +50,13 @@
 		   #f #f))
 
 (define (sym-unique-string sym)
-  (atomically
-   (or (really-sym-unique-string sym)
-       (let ((unique (make-string *sym-unique-size*)))
-	 (randomize-string! unique)
-	 (set-sym-unique-string! sym unique)
-	 unique))))
+  (call-atomically
+   (lambda ()
+     (or (really-sym-unique-string sym)
+	 (let ((unique (make-string *sym-unique-size*)))
+	   (randomize-string! unique)
+	   (set-sym-unique-string! sym unique)
+	 unique)))))
 
 (define (sym-hash sym)
   (or (really-sym-hash sym)

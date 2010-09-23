@@ -59,12 +59,14 @@
 	     record type-id name)))))
 
   (define (field-index name)
-    (let loop ((l field-names) (i 1))
-      (if (null? l)
-	  (assertion-violation 'field-index "bad field name" name)
-	  (if (eq? name (car l))
-	      i
-	      (loop (cdr l) (+ i 1))))))
+    (if (integer? name)
+	name
+	(let loop ((l field-names) (i 1))
+	  (if (null? l)
+	      (assertion-violation 'field-index "bad field name" name)
+	      (if (eq? name (car l))
+		  i
+		  (loop (cdr l) (+ i 1)))))))
 
   (define the-descriptor
     (lambda (request)
@@ -81,14 +83,25 @@
 (define (record-constructor r-t . names-option)
   (apply (r-t 'constructor) names-option))
 
+(define (record r-t . contents)
+  (apply ((r-t 'constructor)) contents))
+
 (define (record-predicate r-t)
   (r-t 'predicate))
 
 (define (record-accessor r-t field-name)
   ((r-t 'accessor) field-name))
 
+(define (checked-record-ref r r-t field-index)
+  (((r-t 'accessor) field-index) r))
+(define provisional-checked-record-ref checked-record-ref)
+
 (define (record-modifier r-t field-name)
   ((r-t 'modifier) field-name))
+
+(define (checked-record-set! r r-t field-index new)
+  (((r-t 'modifier) field-index) r new))
+(define provisional-checked-record-set! checked-record-set!)
 
 (define (record-type-name r-t) (r-t 'name))
 (define (record-type-field-names r-t) (r-t 'field-names))

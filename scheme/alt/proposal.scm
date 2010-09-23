@@ -2,6 +2,8 @@
 
 ; Just enough to support the linker
 
+(define (call-atomically thunk)
+  (thunk))
 (define atomically values)
 (define provisional-car car)
 (define provisional-set-car! set-car!)

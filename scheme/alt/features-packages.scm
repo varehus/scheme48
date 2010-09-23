@@ -12,7 +12,7 @@
   (open scheme-level-2)
   (files features))
 
-(define-structure records records-interface
+(define-structures records records-interface
   (open scheme-level-2 problems)
   (files record))
 

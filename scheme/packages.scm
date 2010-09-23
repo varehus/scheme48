@@ -310,7 +310,9 @@
 	    records-internal
 	    root-scheduler
 	    session-data
+	    syms
 	    syntax-objects
+	    syntax-objects-interface
 	    syntax-rules-data
 	    syntax-rules-apply
 	    syntax-rules-transform
@@ -353,7 +355,6 @@
 	    reconstruction
 	    segments
 	    scan-package
-	    syntax-objects
 	    syntax-resolution
 	    syntax-expand
 	    strong

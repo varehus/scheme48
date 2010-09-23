@@ -147,8 +147,8 @@
 	  record?
 	  record-type
 	  record-length
-	  record-ref
-	  record-set!))
+	  record-ref checked-record-ref
+	  record-set! checked-record-set!))
 
 (define-interface locations-interface
   (export location?
@@ -275,14 +275,8 @@
   
 	  attempt-copy-bytes!))
 
-(define-interface proposals-interface
-  (export ((ensure-atomicity
-	    ensure-atomicity!
-	    atomically
-	    atomically!
-	    with-new-proposal) :syntax)
-
-	  maybe-commit
+(define-interface proposals-procedures-interface
+  (export maybe-commit
           proposal-active?
 	  remove-current-proposal!
 	  invalidate-current-proposal!
@@ -303,10 +297,20 @@
  	  provisional-byte-vector-ref
  	  provisional-byte-vector-set!
 
-	  (define-synchronized-record-type :syntax)
-	  define-record-discloser	;users are likely to want it
-
 	  attempt-copy-bytes!))
+
+(define-interface proposals-interface
+  (compound-interface
+   proposals-procedures-interface
+   (export ((ensure-atomicity
+	     ensure-atomicity!
+	     atomically
+	     atomically!
+	     with-new-proposal) :syntax)
+	   
+	   (define-synchronized-record-type :syntax)
+	   define-record-discloser	;users are likely to want it
+	   )))
 
 ; Miscellaneous useful procedures used in various random places.
 ; These are used in the byte-code compiler and the linker and so have
@@ -397,26 +401,25 @@
 			      force)))
 
 (define-interface util-low-interface
-  (export reduce any))
+  (export reduce any x->boolean))
 
 (define-interface util-interface
-  (export any
-	  every
-	  filter
-	  fold fold->2 fold->3
-	  last
-	  first
-	  posq
-	  posv
-	  posqual
-	  reduce
-	  sublist
-	  insert
-	  unspecific
-	  symbol-append
-          x->boolean
+  (compound-interface
+   util-low-interface
+   (export every
+	   filter
+	   fold fold->2 fold->3
+	   last
+	   first
+	   posq
+	   posv
+	   posqual
+	   sublist
+	   insert
+	   unspecific
+	   symbol-append
 
-	  (receive :syntax)))
+	   (receive :syntax))))
 
 ; Level 2 consists of harder things built on level 1.
 
@@ -1271,8 +1274,7 @@
           vector-marker-contents))
 
 (define-interface syntax-rules-apply-interface
-  (export sr-stx-cdr sr-datum->syntax
-	  make-pattern-env match? rewrite))
+  (export make-pattern-env match? rewrite))
 
 (define-interface nodes-interface
   (export make-node

@@ -10,8 +10,7 @@
 	  (quasiquote-stx (datum->syntax here 'quasiquote))
 	  (ellipsis-stx (datum->syntax here '...))
 	  (list-stx (datum->syntax here 'list))
-	  ;; avoid name conflict when flatfloading
-	  (stx-cdr-stx (datum->syntax here 'sr-stx-cdr))
+	  (stx-cdr-stx (datum->syntax here 'stx-cdr))
 	  (cond-stx (datum->syntax here 'cond))
 	  (match?-stx (datum->syntax here 'match?))
 	  (syntax-stx (datum->syntax here 'syntax))
@@ -177,7 +176,7 @@
 	  (let-stx (datum->syntax here 'let))
 	  (list-stx (datum->syntax here 'list))
 	  (cons-stx (datum->syntax here 'cons))
-	  (datum->syntax-stx (datum->syntax here 'sr-datum->syntax))
+	  (datum->syntax-stx (datum->syntax here 'datum->syntax))
 	  (rewrite-stx (datum->syntax here 'rewrite)))
 
       (define (compile-template the-template)

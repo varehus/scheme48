@@ -87,7 +87,8 @@
   (files (rts util)))
 
 (define-structure syms syms-interface
-  (open scheme-level-1)
+  (open scheme-level-1
+	silly)
   (files (bcomp sym)))
 
 (define-structures ((syntax-objects syntax-objects-interface)
@@ -99,15 +100,18 @@
   (open scheme-level-1)
   (files (rts syntax-rules-data)))
 
-(define-structures ((syntax-rules-apply syntax-rules-apply-interface)
-		    (syntax-rules-apply-internal (export parachute-syntax-rules!)))
+(define-structure syntax-rules-apply syntax-rules-apply-interface
   (open scheme-level-1)
-  (files (rts syntax-rules-apply)))
+  (files (bcomp syntax-rules-apply)))
 
 (define-structure weak weak-interface
   (open scheme-level-1 low-exceptions)
   (files (alt weak)
 	 (rts population)))
+
+(define-structure proposals-procedures-interface (export call-atomically)
+  (open scheme-level-1)
+  (files (alt proposal)))
 
 (define-structure proposals (export atomically provisional-car provisional-set-car!)
   (open scheme-level-1)

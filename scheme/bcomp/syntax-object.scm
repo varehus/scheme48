@@ -2,14 +2,30 @@
 
 ; Syntax objects
 
-(define-record-type :syntax-object
-  (make-syntax-object expr context lazy-count)
-  syntax?
-  (expr syntax-object-expr)
-  (context syntax-object-context)
-  ;; says how long the prefix of the context is that hasn't been
-  ;; propagated to the sub-exprs yet
-  (lazy-count syntax-object-lazy-count))
+; The record definitions here are all "by hand" because
+; `define-record-type' is defined using macros, which require the code
+; here.
+
+;(define-record-type :syntax-object
+;  (make-syntax-object expr context lazy-count)
+;  syntax?
+;  (expr syntax-object-expr)
+;  (context syntax-object-context)
+;  ;; says how long the prefix of the context is that hasn't been
+;  ;; propagated to the sub-exprs yet
+;  (lazy-count syntax-object-lazy-count))
+(define :syntax-object (make-record-type 'syntax-object '(expr context lazy-count)))
+(define (make-syntax-object expr context lazy-count)
+  (record :syntax-object expr context lazy-count))
+(define (syntax? x)
+  (and (record? x) (eq? (record-ref x 0) :syntax-object)))
+(define (syntax-object-expr so)
+  (checked-record-ref so :syntax-object 1))
+(define (syntax-object-context so)
+  (checked-record-ref so :syntax-object 2))
+(define (syntax-object-lazy-count so)
+  (checked-record-ref so :syntax-object 3))
+
 
 (define (make-syntax thing stx)
   (make-syntax-object thing
@@ -92,17 +108,30 @@
 	  (cons c
 		(join-contexts (cdr ctx1) ctx2)))))))
 
-(define-record-type :mark
-  (really-make-mark token identifier phase transform-env)
-  mark?
-  ;; pair whose car will be #f at first, uid to be filled in
-  (token mark-token)
-  ;; identifier that the macro was bound to whose application created this mark
-  (identifier mark-identifier)
-  ;; phase the expander was in when the identifier was looked up
-  (phase mark-phase)
-  ;; transform environment of the macro
-  (transform-env mark-transform-env))
+;(define-record-type :mark
+;  (really-make-mark token identifier phase transform-env)
+;  mark?
+;  ;; pair whose car will be #f at first, uid to be filled in
+;  (token mark-token)
+;  ;; identifier that the macro was bound to whose application created this mark
+;  (identifier mark-identifier)
+;  ;; phase the expander was in when the identifier was looked up
+;  (phase mark-phase)
+;  ;; transform environment of the macro
+;  (transform-env mark-transform-env))
+(define :mark (make-record-type 'mark '(token identifier phase transform-env)))
+(define (really-make-mark token identifier phase transform-env)
+  (record :mark token identifier phase transform-env))
+(define (mark? x)
+  (and (record? x) (eq? (record-ref x 0) :mark)))
+(define (mark-token m)
+  (checked-record-ref m :mark 1))
+(define (mark-identifier m)
+  (checked-record-ref m :mark 2))
+(define (mark-phase m)
+  (checked-record-ref m :mark 3))
+(define (mark-transform-env m)
+  (checked-record-ref m :mark 4))
 
 (define (make-mark identifier phase transform-env)
   (really-make-mark (cons #f #f) identifier phase transform-env))
@@ -116,11 +145,12 @@
 (define (mark-uid mark)
   (let ((token (mark-token mark)))
     (or (car token)
-	(atomically
-	 (let ((uid (provisional-car *generated-uid*)))
-	   (provisional-set-car! *generated-uid* (+ uid 1))
-	   (set-car! token uid)
-	   uid)))))
+	(call-atomically
+	 (lambda ()
+	   (let ((uid (provisional-car *generated-uid*)))
+	     (provisional-set-car! *generated-uid* (+ uid 1))
+	     (set-car! token uid)
+	     uid))))))
 
 (define-record-discloser :mark
   (lambda (r)
@@ -131,10 +161,17 @@
 	  (mark-transform-env r))))
 
 ;; Phase shift <<_>>p from Flatt 2002
-(define-record-type :phase-shift
-  (make-phase-shift delta)
-  phase-shift?
-  (delta phase-shift-delta))
+;(define-record-type :phase-shift
+;  (make-phase-shift delta)
+;  phase-shift?
+;  (delta phase-shift-delta))
+(define :phase-shift (make-record-type 'phase-shift '(delta)))
+(define (make-phase-shift delta)
+  (record :phase-shift delta))
+(define (phase-shift? x)
+  (and (record? x) (eq? (record-ref x 0) :phase-shift)))
+(define (phase-shift-delta ps)
+  (checked-record-ref ps :phase-shift 1))
 
 (define-record-discloser :phase-shift
   (lambda (r)
@@ -142,10 +179,17 @@
 	  (phase-shift-delta r))))
 
 ;; Only context element to syntax objects that are operators, set in stone
-(define-record-type :operator-context
-  (make-operator-context op)
-  operator-context?
-  (op operator-context-ref))
+;(define-record-type :operator-context
+;  (make-operator-context op)
+;  operator-context?
+;  (op operator-context-ref))
+(define :operator-context (make-record-type 'operator-context '(op)))
+(define (make-operator-context op)
+  (record :operator-context op))
+(define (operator-context? x)
+  (and (record? x) (eq? (record-ref x 0) :operator-context)))
+(define (operator-context-ref oc)
+  (checked-record-ref oc :operator-context 1))
 
 (define-record-discloser :operator-context
   (lambda (r)
@@ -166,16 +210,29 @@
 ; ctx = (list ctxe)
 ; ctxe ::= rename | mark | definition-context | phase-shift | operator-context
 
-(define-record-type :rename
-  (really-make-rename from-name from-marks to-name to-phase)
-  rename?
-  ; #### the "name" terminology here should be revised
-  (from-name rename-from-name)        ;name (see below); identifier to be renamed
-  (from-marks rename-from-marks)    ;list of marks; marks of id. to be renamed
-  (to-name rename-to-name)            ;sym (see below); what matching idents. are
-				    ; renamed to
-  (to-phase rename-to-phase))       ;integer; the phase in which TO-NAME is
-                                    ; bound
+;(define-record-type :rename
+;  (really-make-rename from-name from-marks to-name to-phase)
+;  rename?
+;  ; #### the "name" terminology here should be revised
+;  (from-name rename-from-name)        ;name (see below); identifier to be renamed
+;  (from-marks rename-from-marks)    ;list of marks; marks of id. to be renamed
+;  (to-name rename-to-name)            ;sym (see below); what matching idents. are
+;				    ; renamed to
+;  (to-phase rename-to-phase))       ;integer; the phase in which TO-NAME is
+;                                    ; bound
+(define :rename (make-record-type 'rename '(from-name from-marks to-name to-phase)))
+(define (really-make-rename from-name from-marks to-name to-phase)
+  (record :rename from-name from-marks to-name to-phase))
+(define (rename? x)
+  (and (record? x) (eq? (record-ref x 0) :rename)))
+(define (rename-from-name r)
+  (checked-record-ref r :rename 1))
+(define (rename-from-marks r)
+  (checked-record-ref r :rename 2))
+(define (rename-to-name r)
+  (checked-record-ref r :rename 3))
+(define (rename-to-phase r)
+  (checked-record-ref r :rename 4))
 
 (define (make-rename id sym phase definition-context)
   ;; #### DEFINITION-CONTEXT is unused and should be removed
@@ -193,50 +250,33 @@
 	  (rename-to-phase r))))
 
 ; A definition context can also be #f
-(define-record-type :definition-context
-  (really-make-definition-context uid renames resolved-table)
-  definition-context?
-  (uid definition-context-uid)                ;for debugging
-  (renames definition-context-renames
-	   set-definition-context-renames!)
-  ;; RESOLVED-TABLE is either #F or a table, which records all
-  ;; identifiers that have been resolved or defined within this
-  ;; definition context.
-  (resolved-table definition-context-resolved-table
-		  set-definition-context-resolved-table!))
-
-(define (hash-combine/2 x y)
-  (+ (* x 33) y))
-
-(define make-definition-context-resolved-table
-  (make-table-maker
-   (lambda (p1 p2)
-     (and (eq? (car p1) (car p2))	;name
-	  (equal? (cdr p1) (cdr p2))))	;marks
-   (lambda (p)
-     (let ((name (car p))
-	   (marks (cdr p)))
-       (hash-combine/2 (cond
-			((and (pair? marks)
-			      (mark-identifier (car marks)))
-			 => (lambda (id)
-			      (symbol-hash (syntax-object-expr id))))
-			(else 0))
-		       (if (symbol? name)
-			   (symbol-hash name)
-			   (string-hash (sym-unique-string name))))))))
-
-(define *next-definition-context-uid* 1)
-(define (make-definition-context renames)
-  (let ((uid *next-definition-context-uid*))
-    (set! *next-definition-context-uid* (+ uid 1))
-    (really-make-definition-context uid renames
-				    (make-definition-context-resolved-table))))
-
-(define (seal-definition-context! dctx)
-  ;; #### optimization: could turn RENAMES into an immutable hash
-  ;;      table here as well
-  (set-definition-context-resolved-table! dctx #f))
+;(define-record-type :definition-context
+;  (really-make-definition-context uid renames resolved-table)
+;  definition-context?
+;  (uid definition-context-uid)                ;for debugging
+;  (renames definition-context-renames
+;	   set-definition-context-renames!)
+;  ;; RESOLVED-TABLE is either #F or a table, which records all
+;  ;; identifiers that have been resolved or defined within this
+;  ;; definition context.
+;  (resolved-table definition-context-resolved-table
+;		  set-definition-context-resolved-table!))
+(define :definition-context
+  (make-record-type 'definition-context '(uid renames resolved-table)))
+(define (really-make-definition-context uid renames resolved-table)
+  (record :definition-context uid renames resolved-table))
+(define (definition-context? x)
+  (and (record? x) (eq? (record-ref x 0) :definition-context)))
+(define (definition-context-uid dc)
+  (checked-record-ref dc :definition-context 1))
+(define (definition-context-renames dc)
+  (checked-record-ref dc :definition-context 2))
+(define (set-definition-context-renames! dc new)
+  (checked-record-set! dc :definition-context 2 new))
+(define (definition-context-resolved-table dc)
+  (checked-record-ref dc :definition-context 3))
+(define (set-definition-context-resolved-table! dc new)
+  (checked-record-set! dc :definition-context 3 new))
 
 (define-record-discloser :definition-context
   ;; It would be nice to disclose the list of renames here, but that
@@ -245,11 +285,20 @@
     (list 'definition-context
 	  (definition-context-uid r))))
 
-(define-record-type :package-context
-  (make-package-context package phase)
-  package-context?
-  (package package-context-package)
-  (phase package-context-phase))
+;(define-record-type :package-context
+;  (make-package-context package phase)
+;  package-context?
+;  (package package-context-package)
+;  (phase package-context-phase))
+(define :package-context (make-record-type 'package-context '(package phase)))
+(define (make-package-context package phase)
+  (record :package-context package phase))
+(define (package-context? x)
+  (and (record? x) (eq? (record-ref x 0) :package-context)))
+(define (package-context-package pc)
+  (checked-record-ref pc :package-context 1))
+(define (package-context-phase pc)
+  (checked-record-ref pc :package-context 2))
 
 (define-record-discloser :package-context
   (lambda (r)

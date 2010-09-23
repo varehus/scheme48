@@ -5,12 +5,18 @@
 (define (link-initial-system)
 
   ;; populate the packages needed for macro expansion
+  (populate-structure! syntax-objects
+		       `((stx-car . ,stx-car)
+			 (stx-cdr . ,stx-cdr)
+			 (stx-cadr . ,stx-cadr)
+			 (syntax-e . ,syntax-e)
+			 (identifier? . ,identifier?)
+			 (datum->syntax . ,datum->syntax)
+			 (syntax->datum . ,syntax->datum)))
   (populate-structure! syntax-rules-apply
 		       `((make-pattern-env . ,make-pattern-env)
 			 (match? . ,match?)
-			 (rewrite . ,rewrite)
-			 (sr-stx-cdr . ,stx-cdr)
-			 (sr-datum->syntax . ,datum->syntax)))
+			 (rewrite . ,rewrite)))
   (populate-structure! syntax-rules-data
 		       `((make-pattern-variable . ,make-pattern-variable)))
   (populate-structure! scheme-level-0

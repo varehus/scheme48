@@ -23,15 +23,34 @@
 	 )
   (optimize auto-integrate))
 
-(define-structures ((syntax-rules-apply syntax-rules-apply-interface)
-		    (syntax-rules-apply-internal (export parachute-syntax-rules!)))
-  (open scheme-level-1x)
+(define-structure syms syms-interface
+  (open scheme-level-1x
+	proposals-procedures records
+	(subset silly (randomize-string!))
+	low-exceptions)
+   (declare no-state no-syntax)
+   (files (bcomp sym)))
+
+(define-structures ((syntax-objects syntax-objects-interface)
+		    (syntax-objects-internal syntax-objects-internal-interface))
+  (open scheme-level-1x
+	low-exceptions
+	records
+	syms
+	proposals-procedures)
   (declare no-state no-syntax)
-  (files (rts syntax-rules-apply)))
+  (files (bcomp syntax-object)))
+
+(define-structure syntax-rules-apply syntax-rules-apply-interface
+  (open scheme-level-1x
+	syntax-objects)
+  (declare no-state no-syntax)
+  (files (bcomp syntax-rules-apply)))
 
 (define-structure syntax-rules-transform (export (syntax-rules :syntax))
   (open scheme-level-1x
 	(for syntax-rules-data expand)
+	syntax-objects
 	(for code-quotation expand)
 	syntax-rules-apply)
   (for-syntax (open scheme))
@@ -459,13 +478,19 @@
   (files (rts thread)
 	 (rts sleep)))
 
+; intermediate structure for building `syms' and `syntax-objects'
+(define-structure proposals-procedures proposals-procedures-interface
+  (open scheme-level-1x low-proposals)
+  (declare no-state no-syntax)
+  (files (rts proposal)))
+
 (define-structure proposals proposals-interface
   (open scheme-level-1 low-proposals
         util
-	define-record-types define-sync-record-types
-	primitives)		 ;unspecific
+	(subset primitives (unspecific))
+	proposals-procedures)
   (declare no-state no-syntax)
-  (files (rts proposal)))
+  (files (rts proposal-syntax)))
 
 (define-structure scheduler scheduler-interface
   (open scheme-level-1 threads threads-internal enumerated enum-case queues

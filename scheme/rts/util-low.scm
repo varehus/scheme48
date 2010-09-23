@@ -16,3 +16,7 @@
       #f
       (or (pred (car l))
 	  (any pred (cdr l)))))
+
+(define (x->boolean x)
+  (if x #t #f))
+
