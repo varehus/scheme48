@@ -71,21 +71,19 @@
 ; Checks to see that there is a <field-name> corresponding to every <arg>.
 
 (define-syntax define-constructor
-  (lambda (e r c)
-    (let ((%record (r 'record))
-	  (%begin (r 'begin))
-	  (%lambda (r 'lambda))
-	  (%loophole (r 'loophole))
-	  (%proc (r 'proc))
-	  (%unspecific (r 'unspecific))
-	  (name (cadr e))
-	  (type (caddr e))
-	  (args (map r (map car (cadddr e))))
-	  (arg-types (map cadr (cadddr e)))
-	  (fields (map r (caddr (cddr e)))))
+  (make-transformer/free-identifier=?
+   (lambda (x free-identifier=?)
+     (let ((e (syntax-e x))
+	   (here (code-quote here)))
+
+       (let ((name (cadr e))
+	     (type (caddr e))
+	     (args (map stx-car (cadddr e)))
+	     (arg-types (map stx-cadr (cadddr e)))
+	     (fields (caddr (cddr e))))
       (define (mem? name list)
 	(cond ((null? list)        #f)
-	      ((c name (car list)) #t)
+	      ((free-identifier=? name (car list)) #t)
 	      (else
 	       (mem? name (cdr list)))))
       (define (every? pred list)
@@ -93,43 +91,46 @@
 	      ((pred (car list))
 	       (every? pred (cdr list)))
 	      (else #f)))
-      (if (every? (lambda (arg)
+      (if (not (every? (lambda (arg)
 		    (mem? arg fields))
-		  args)
-	  `(define ,name
-	     (,%loophole (,%proc ,arg-types ,type)
-			 (,%lambda ,args
-			     (,%record ,type . ,(map (lambda (field)
-						       (if (mem? field args)
-							   field
-							   (list %unspecific)))
-						     fields)))))
-	  e)))
-  (record begin lambda loophole proc unspecific))
+		  args))
+	  (syntax-violation 'define-record-type "constructor arg is not a field" x))
+
+      (datum->syntax
+       here
+       `(define ,name
+	  (loophole (proc ,arg-types ,type)
+		    (lambda ,args
+		      (record ,type . ,(map (lambda (field)
+					      (if (mem? field args)
+						  field
+						  '(unspecific)))
+					    fields)))))))))))
 
 (define-syntax define-accessors
-  (lambda (e r c)
-    (let ((%define-accessor (r 'define-accessor))
-	  (%begin (r 'begin))
-	  (type (cadr e))
-	  (sync-fields (caddr e))
-	  (field-specs (cdddr e)))
-      (define (mem? name list)
-	(cond ((null? list)        #f)
-	      ((c name (car list)) #t)
-	      (else
-	       (mem? name (cdr list)))))
-      (do ((i 1 (+ i 1))
-	   (field-specs field-specs (cdr field-specs))
-	   (ds '()
-	       (cons `(,%define-accessor
-		       ,(mem? (caar field-specs)
-			      sync-fields)
-		       ,type ,i ,@(cdar field-specs))
-		     ds)))
-	  ((null? field-specs)
-	   `(,%begin ,@ds)))))
-  (define-accessor begin))
+  (make-transformer/free-identifier=?
+   (lambda (x free-identifier=?)
+     (let ((here (code-quote here))
+	   (e (syntax-e x)))
+       (let ((type (cadr e))
+	     (sync-fields (caddr e))
+	     (field-specs (cdddr e)))
+	 (define (mem? name list)
+	   (cond ((null? list) #f)
+		 ((free-identifier=? name (car list)) #t)
+		 (else (mem? name (cdr list)))))
+	 (do ((i 1 (+ i 1))
+	      (field-specs field-specs (cdr field-specs))
+	      (ds '()
+		  (cons `(define-accessor
+			   ,(mem? (stx-car (car field-specs))
+				  sync-fields)
+			   ,type ,i ,@(stx-cdr (car field-specs)))
+			ds)))
+	     ((null? field-specs)
+	      (datum->syntax
+	       here
+	       `(,%begin ,@ds)))))))))
 
 (define-syntax define-accessor
   (syntax-rules ()

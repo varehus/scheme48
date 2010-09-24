@@ -106,7 +106,11 @@
 	records record-types records-internal
 	loopholes
 	low-proposals	;provisional-checked-record-{ref|set!}
-	primitives)	;unspecific, record-type<=?
+	primitives	;unspecific, record-type<=?
+	(for syntax-objects expand)
+	(for syntax-transformers expand)
+	(for code-quotation expand)
+	(for low-exceptions expand))
   (for-syntax (open scheme))
   (declare no-state)
   (files (rts jar-defrecord)))
