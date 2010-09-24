@@ -184,57 +184,68 @@
       (define (compile-template the-template)
 	(let label ((template the-template)
 		    (rank 0)
-		    (referenced '()))	; pattern variables referenced, like pattern-env
+		    (referenced '())	; pattern variables referenced, 
+					; like pattern-env, goes into ellipsis-template
+		    (pattern-env '())) ; all pattern variables seen so far
 	  (cond ((identifier? template)
 		 (cond
 		  ((syntax-local-value template)
 		   => (lambda (patvar)
 			(cond
 			 ((not (pattern-variable? patvar))
-			  (values template referenced))
+			  (values template referenced pattern-env))
 			 ((<= (pattern-variable-rank patvar)
 			      rank)
 			  (cond
-			   ((lookup-pattern-variable template rank referenced)
+			   ((lookup-pattern-variable (pattern-variable-name patvar) rank pattern-env)
 			    => (lambda (p)
-				 (values `(,unquote-stx ,(cdr p)) referenced)))
+				 (values `(,unquote-stx ,(cdr p))
+					 (if (lookup-pattern-variable (pattern-variable-name patvar)
+								      rank referenced)
+					     referenced
+					     (cons p referenced))
+					 pattern-env)))
 			   (else
-			    (let ((name (car (generate-temporaries (list template)))))
+			    (let* ((name (car (generate-temporaries (list template))))
+				   (p (cons patvar name)))
 			      (values `(,unquote-stx  ,name)
-				      (cons (cons patvar name) referenced))))))
+				      (cons p referenced)
+				      (cons p pattern-env))))))
 			 (else
-			  (write (list patvar rank referenced))
-			  (newline)
 			  (syntax-violation 'compile-template
 					    "invalid pattern variable rank"
 					    the-template template)))))
 		  (else
-		   (values template referenced))))
+		   (values template referenced pattern-env))))
 		((syntax? template)
-		 (label (syntax-e template) rank referenced))
+		 (label (syntax-e template) rank referenced pattern-env))
 		((vector? template)
-		 (receive (templates referenced)
-		     (label (vector->list template) rank referenced)
+		 (receive (templates referenced pattern-env)
+		     (label (vector->list template) rank referenced pattern-env)
 		   (values (make-vector-marker templates)
-			   referenced)))
+			   referenced
+			   pattern-env)))
 		((not (pair? template))
-		 (values template referenced))
+		 (values template referenced pattern-env))
 		(else
 		 (let ((count (count-ellipsis (cdr template) ellipsis?)))
-		   (receive (head head-referenced)
+		   (receive (head head-referenced pattern-env)
 		       (label (car template)
 			      (+ rank count)
-			      '())
-		     (receive (tail referenced)
+			      '()
+			      pattern-env)
+		     (receive (tail referenced pattern-env)
 			 (label (list-tail (stx->list (cdr template)) count)
 				rank
-				(union-pattern-envs head-referenced referenced))
+				(union-pattern-envs head-referenced referenced)
+				pattern-env)
 		       (values (cons (make-ellipsis-template head
 							     count
 							     head-referenced
 							     rank)
 				     tail)
-			       referenced))))))))
+			       referenced
+			       pattern-env))))))))
     
       (define (count-ellipsis template ellipsis?)
 	(let loop ((template template) (count 0))
@@ -269,7 +280,7 @@
       (lambda (stx)
 	(let ((template (stx-cadr stx))) ; #### error checking
 
-	  (receive (compiled referenced)
+	  (receive (compiled referenced pattern-env)
 	      (compile-template template)
 
 	    (datum->syntax
