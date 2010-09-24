@@ -121,11 +121,13 @@
 	define-record-types
 	records record-types records-internal
 	bitwise util primitives
-	low-exceptions)
+	low-exceptions
+	(for syntax-objects expand)
+	(for code-quotation expand))
   (for-syntax (open scheme))
   (declare no-state)
   (files (rts method)
-	 (rts method-er))
+	 (rts method-stx))
   (optimize auto-integrate))
 
 (define-structure number-i/o number-i/o-interface
