@@ -16,7 +16,7 @@
     <!-- TODO:
      - user-definable location for shortcut
    -->
-    <Product Id="5dc91c36-df2e-11d9-817f-00111175eb9e" Name="Scheme 48 1.9" Version="1.9" Manufacturer="The Scheme 48 Maintainers, s48-info@s48.org" Codepage="1252" Language="1033" UpgradeCode="03640C67-8DAA-472d-A141-4DD75DD7B772">
+    <Product Id="444FE3E9-7460-4CD7-AF52-7639921953A1" Name="Scheme 48 1.9" Version="1.9" Manufacturer="The Scheme 48 Maintainers, s48-info@s48.org" Codepage="1252" Language="1033" UpgradeCode="BBF191A9-FEC9-4029-8E3A-230C0348E65C">
         <Package Description="Scheme 48" Comments="Scheme 48 Development System" Manufacturer="The Scheme 48 Maintainers" InstallerVersion="110" Platform="x86" Languages="1033" Compressed="yes" />
         <Condition Message="This software only runs on Windows NT 4.0/2000/XP.">
       VersionNT
@@ -26,7 +26,7 @@
             <Directory Id="ProgramFilesFolder" Name="PFiles">
                 <Directory Id="Scheme48" Name="Scheme 48">
                     <Directory Id="INSTALLDIR" Name="Scheme 48 1.9">
-                        <Component Id="Main" Guid="74a1362f-df2e-11d9-817f-00111175eb9e">
+                        <Component Id="Main" Guid="8CCDB7ED-4BB9-48FA-A25E-E84A68831ABC">
                             <File Id="Scheme48VM" Name="scheme48vm.exe" DiskId="1" Source="scheme48vm.exe" Vital="yes" />
                             <File Id="Scheme48VM.lib" Name="scheme48vm.lib" DiskId="1" Source="scheme48vm.lib" Vital="yes" />
                             <File Id="COPYING" Name="COPYING" DiskId="1" Source="COPYING" Vital="yes" />
@@ -36,20 +36,20 @@
                         </Component>
                         <?include scheme48-files.wxi ?>
                         <Directory Id="include" Name="include">
-                            <Component Id="include_component" Guid="78c33182-df2e-11d9-817f-00111175eb9e">
+                            <Component Id="include_component" Guid="F3D5EB41-E135-4423-BAAB-842BD4D2459B">
                                 <File Id="include_scheme48.h" Name="scheme48.h" Source="c/scheme48.h" DiskId="1" Vital="yes" />
                                 <File Id="include_scheme48write_barrier.h" Name="scheme48write-barrier.h" Source="c/scheme48write-barrier.h" DiskId="1" Vital="yes" />
                                 <File Id="include_scheme48arch.h" Name="scheme48arch.h" Source="c/win32/scheme48arch.h" DiskId="1" Vital="yes" />
                             </Component>
                         </Directory>
                         <Directory Id="external" Name="external">
-                            <Component Id="external_component" Guid="CAAA27A9-D56B-4EE3-AF02-02227F020C75">
+                            <Component Id="external_component" Guid="0610EF36-8C72-4ECA-B953-B8E18DA412F9">
                                 <File Id="external_srfi_27.dll" Name="srfi-27.dll" Source="srfi-27.dll" DiskId="1" Vital="yes" />
                                 <File Id="external_r6rs.dll" Name="r6rs.dll" Source="r6rs.dll" DiskId="1" Vital="yes" />
                             </Component>
                         </Directory>
                         <Directory Id="build" Name="build">
-                            <Component Id="build_component" Guid="7d78a564-df2e-11d9-817f-00111175eb9e">
+                            <Component Id="build_component" Guid="5E0CA4B9-6D91-4C38-AB29-B3CF8F044595">
                                 <File Id="build_initial.image" Name="initial.image-32" DiskId="1" Source="build/initial.image-32" Vital="yes" />
                                 <File Id="build_initial.debug" Name="initial.debug" DiskId="1" Source="build/initial.debug" Vital="yes" />
                                 <File Id="build_initial.scm" Name="initial.scm" DiskId="1" Source="build/initial.scm" Vital="yes" />
@@ -68,7 +68,7 @@
             <Directory Id="DesktopFolder" Name="Desktop" />
         </Directory>
 	<DirectoryRef Id="ProgramMenuDir">
-	    <Component Id="short_cut_component" Guid="4C17374F-37C7-4a09-A7E1-15BAD7CE7120">
+	    <Component Id="short_cut_component" Guid="EF5096B5-127E-4E6A-9C88-194997535BCB">
 	        <Shortcut Id="start_menu_entry" Directory="ProgramMenuDir" Description="Scheme 48 Console" Name="Scheme 48 1.9" Target="[INSTALLDIR]scheme48" WorkingDirectory="INSTALLDIR" Icon="scheme48.ico" IconIndex="0" Show="normal" />
                 <Shortcut Id="doc_html_menu_entry" Directory="ProgramMenuDir" Description="Scheme 48 HTML Documentation" Name="Scheme 48 1.9 HTML Documentation" Target="[#doc_html_manual.html]" Show="normal" />
                 <Shortcut Id="doc_pdf_menu_entry" Directory="ProgramMenuDir" Description="Scheme 48 PDF Documentation" Name="Scheme 48 1.9 PDF Documentation" Target="[#doc_manual.pdf]" Show="normal" />
