@@ -1,0 +1,627 @@
+\begin{theindex}
+
+  \item \texttt  {accessible?}, \hyperpage{138}
+  \item \texttt  {add-signal-queue-signal!}, \hyperpage{133}
+  \item \texttt  {after-time-rv}, \hyperpage{102}
+  \item \texttt  {always-rv}, \hyperpage{99}
+  \item \texttt  {any}, \hyperpage{39}
+  \item \texttt  {any-match?}, \hyperpage{79}
+  \item \texttt  {any?}, \hyperpage{38}
+  \item \texttt  {arithmetic-shift}, \hyperpage{40}
+  \item \texttt  {array}, \hyperpage{43}
+  \item \texttt  {array->vector}, \hyperpage{43}
+  \item \texttt  {array-ref}, \hyperpage{43}
+  \item \texttt  {array-set!}, \hyperpage{43}
+  \item \texttt  {array-shape}, \hyperpage{43}
+  \item \texttt  {array?}, \hyperpage{43}
+  \item \texttt  {ascii-range}, \hyperpage{77}
+  \item \texttt  {ascii-ranges}, \hyperpage{77}
+  \item \texttt  {at-real-time-rv}, \hyperpage{102}
+  \item \texttt  {atom?}, \hyperpage{38}
+  \item \texttt  {atomically!}, \hyperpage{95}
+
+  \indexspace
+
+  \item \texttt  {bit-count}, \hyperpage{40}
+  \item \texttt  {bitwise-and}, \hyperpage{40}
+  \item \texttt  {bitwise-ior}, \hyperpage{40}
+  \item \texttt  {bitwise-not}, \hyperpage{40}
+  \item \texttt  {bitwise-xor}, \hyperpage{40}
+  \item \texttt  {byte-vector}, \hyperpage{40}
+  \item \texttt  {byte-vector->os-string}, \hyperpage{53}
+  \item \texttt  {byte-vector-length}, \hyperpage{40}
+  \item \texttt  {byte-vector-ref}, \hyperpage{40}
+  \item \texttt  {byte-vector-set!}, \hyperpage{40}
+  \item \texttt  {byte-vector=?}, \hyperpage{40}
+  \item \texttt  {byte-vector?}, \hyperpage{40}
+
+  \indexspace
+
+  \item \texttt  {call-atomically}, \hyperpage{95}
+  \item \texttt  {call-atomically!}, \hyperpage{95}
+  \item \texttt  {call-ensuring-atomicity}, \hyperpage{93}
+  \item \texttt  {call-ensuring-atomicity!}, \hyperpage{93}
+  \item \texttt  {call-imported-binding-2}, \hyperpage{108}
+  \item \texttt  {call-with-os-string-text-codec}, \hyperpage{54}
+  \item \texttt  {cell-ref}, \hyperpage{41}
+  \item \texttt  {cell-set!}, \hyperpage{41}
+  \item \texttt  {cell?}, \hyperpage{41}
+  \item \texttt  {channel?}, \hyperpage{100}
+  \item \texttt  {char->scalar-value}, \hyperpage{83}
+  \item \texttt  {char-foldcase}, \hyperpage{86}
+  \item \texttt  {char-general-category}, \hyperpage{85}
+  \item \texttt  {char-titlecase}, \hyperpage{86}
+  \item \texttt  {char-titlecase?}, \hyperpage{86}
+  \item \texttt  {choose}, \hyperpage{99}
+  \item \texttt  {close-all-but}, \hyperpage{144}
+  \item \texttt  {close-directory-stream}, \hyperpage{136}
+  \item \texttt  {close-on-exec?}, \hyperpage{144}
+  \item \texttt  {close-socket}, \hyperpage{55}
+  \item \texttt  {close-syslog-channel}, \hyperpage{149}
+  \item \texttt  {compound-interface}, \hyperpage{29}
+  \item \texttt  {concatenate-symbol}, \hyperpage{39}
+  \item \texttt  {condvar-has-value?}, \hyperpage{96}
+  \item \texttt  {condvar-value}, \hyperpage{96}
+  \item \texttt  {condvar?}, \hyperpage{96}
+  \item \texttt  {copy-array}, \hyperpage{43}
+  \item \texttt  {create-symbolic-link}, \hyperpage{140}
+  \item \texttt  {current-column}, \hyperpage{51}
+  \item \texttt  {current-os-string-text-codec}, \hyperpage{54}
+  \item \texttt  {current-proposal}, \hyperpage{96}
+  \item \texttt  {current-row}, \hyperpage{51}
+  \item \texttt  {current-thread}, \hyperpage{91}
+  \item \texttt  {current-time}, \hyperpage{141}
+
+  \indexspace
+
+  \item \texttt  {date->string}, \hyperpage{142}
+  \item \texttt  {date->time}, \hyperpage{142}
+  \item \texttt  {date-date-dst}, \hyperpage{141}
+  \item \texttt  {date-hour}, \hyperpage{141}
+  \item \texttt  {date-minute}, \hyperpage{141}
+  \item \texttt  {date-month}, \hyperpage{141}
+  \item \texttt  {date-month-day}, \hyperpage{141}
+  \item \texttt  {date-second}, \hyperpage{141}
+  \item \texttt  {date-week-day}, \hyperpage{141}
+  \item \texttt  {date-year}, \hyperpage{141}
+  \item \texttt  {date-year-day}, \hyperpage{141}
+  \item \texttt  {date?}, \hyperpage{141}
+  \item \texttt  {debug-message}, \hyperpage{92}
+  \item \texttt  {default-hash-function}, \hyperpage{50}
+  \item \texttt  {define-exported-binding}, \hyperpage{107}
+  \item \texttt  {define-imported-binding}, \hyperpage{108}
+  \item \texttt  {define-interface}, \hyperpage{28}
+  \item \texttt  {define-record-discloser}, \hyperpage{44}, 
+		\hyperpage{46}
+  \item \texttt  {define-record-resumer}, \hyperpage{46}, 
+		\hyperpage{121}
+  \item \texttt  {define-structure}, \hyperpage{26}
+  \item \texttt  {define-text-codec}, \hyperpage{88}
+  \item \texttt  {delete}, \hyperpage{39}
+  \item \texttt  {delete-from-queue!}, \hyperpage{42}
+  \item \texttt  {delq}, \hyperpage{39}
+  \item \texttt  {delq!}, \hyperpage{39}
+  \item \texttt  {dequeue!}, \hyperpage{42}
+  \item \texttt  {dequeue-or-thunk!}, \hyperpage{42}
+  \item \texttt  {dequeue-or-value!}, \hyperpage{41}
+  \item \texttt  {dequeue-signal!}, \hyperpage{133}
+  \item \texttt  {directory-stream?}, \hyperpage{136}
+  \item \texttt  {dup}, \hyperpage{144}
+  \item \texttt  {dup-switching-mode}, \hyperpage{144}
+  \item \texttt  {dup2}, \hyperpage{144}
+
+  \indexspace
+
+  \item \texttt  {empty-queue!}, \hyperpage{42}
+  \item \texttt  {enqueue!}, \hyperpage{41}
+  \item \texttt  {enqueue-many!}, \hyperpage{41}
+  \item \texttt  {ensure-atomicity!}, \hyperpage{93}
+  \item \texttt  {enum-set->list}, \hyperpage{49}
+  \item \texttt  {enum-set-difference}, \hyperpage{49}
+  \item \texttt  {enum-set-intersection}, \hyperpage{49}
+  \item \texttt  {enum-set-member?}, \hyperpage{49}
+  \item \texttt  {enum-set-negation}, \hyperpage{49}
+  \item \texttt  {enum-set-subset?}, \hyperpage{49}
+  \item \texttt  {enum-set-union}, \hyperpage{49}
+  \item \texttt  {enum-set=?}, \hyperpage{49}
+  \item \texttt  {environment-alist}, \hyperpage{134}
+  \item \texttt  {errno-name}, \hyperpage{150}
+  \item \texttt  {errno-os-number}, \hyperpage{150}
+  \item \texttt  {errno=?}, \hyperpage{150}
+  \item \texttt  {errno?}, \hyperpage{150}
+  \item \texttt  {every?}, \hyperpage{38}
+  \item \texttt  {exact-match?}, \hyperpage{79}
+  \item \texttt  {exec}, \hyperpage{130}
+  \item \texttt  {exec-file}, \hyperpage{130}
+  \item \texttt  {exec-file-with-environment}, \hyperpage{130}
+  \item \texttt  {exec-with-alias}, \hyperpage{130}
+  \item \texttt  {exec-with-environment}, \hyperpage{130}
+  \item \texttt  {exit}, \hyperpage{130}
+
+  \indexspace
+
+  \item \texttt  {fd-port?}, \hyperpage{144}
+  \item \texttt  {file-info-device}, \hyperpage{139}
+  \item \texttt  {file-info-group}, \hyperpage{139}
+  \item \texttt  {file-info-inode}, \hyperpage{139}
+  \item \texttt  {file-info-last-access}, \hyperpage{139}
+  \item \texttt  {file-info-last-modification}, \hyperpage{139}
+  \item \texttt  {file-info-last-status-change}, \hyperpage{139}
+  \item \texttt  {file-info-link-count}, \hyperpage{139}
+  \item \texttt  {file-info-mode}, \hyperpage{139}
+  \item \texttt  {file-info-name}, \hyperpage{138}
+  \item \texttt  {file-info-owner}, \hyperpage{139}
+  \item \texttt  {file-info-size}, \hyperpage{139}
+  \item \texttt  {file-info-type}, \hyperpage{138}
+  \item \texttt  {file-info?}, \hyperpage{138}
+  \item \texttt  {file-mode+}, \hyperpage{139}
+  \item \texttt  {file-mode-}, \hyperpage{139}
+  \item \texttt  {file-mode->integer}, \hyperpage{140}
+  \item \texttt  {file-mode<=?}, \hyperpage{139}
+  \item \texttt  {file-mode=?}, \hyperpage{139}
+  \item \texttt  {file-mode>=?}, \hyperpage{139}
+  \item \texttt  {file-mode?}, \hyperpage{139}
+  \item \texttt  {file-options-on?}, \hyperpage{136}
+  \item \texttt  {file-options-union}, \hyperpage{136}
+  \item \texttt  {file-type-name}, \hyperpage{138}
+  \item \texttt  {file-type?}, \hyperpage{138}
+  \item \texttt  {filter}, \hyperpage{39}
+  \item \texttt  {filter!}, \hyperpage{39}
+  \item \texttt  {filter-map}, \hyperpage{39}
+  \item \texttt  {find-text-codec}, \hyperpage{87}
+  \item \texttt  {first}, \hyperpage{39}
+  \item \texttt  {fluid}, \hyperpage{52}
+  \item \texttt  {fork}, \hyperpage{130}
+  \item \texttt  {fork-and-forget}, \hyperpage{130}
+  \item \texttt  {format-date}, \hyperpage{142}
+  \item \texttt  {fresh-line}, \hyperpage{51}
+
+  \indexspace
+
+  \item \texttt  {general-category-id}, \hyperpage{85}
+  \item \texttt  {general-category-primary-category}, \hyperpage{85}
+  \item \texttt  {general-category?}, \hyperpage{85}
+  \item \texttt  {get-effective-group-id}, \hyperpage{134}
+  \item \texttt  {get-effective-user-id}, \hyperpage{134}
+  \item \texttt  {get-file-info}, \hyperpage{138}
+  \item \texttt  {get-file/link-info}, \hyperpage{138}
+  \item \texttt  {get-group-id}, \hyperpage{134}
+  \item \texttt  {get-groups}, \hyperpage{134}
+  \item \texttt  {get-host-name}, \hyperpage{55}
+  \item \texttt  {get-login-name}, \hyperpage{134}
+  \item \texttt  {get-parent-process-id}, \hyperpage{134}
+  \item \texttt  {get-port-info}, \hyperpage{138}
+  \item \texttt  {get-process-id}, \hyperpage{134}
+  \item \texttt  {get-user-id}, \hyperpage{134}
+  \item \texttt  {group-id->group-info}, \hyperpage{135}
+  \item \texttt  {group-id->integer}, \hyperpage{135}
+  \item \texttt  {group-id=?}, \hyperpage{135}
+  \item \texttt  {group-id?}, \hyperpage{135}
+  \item \texttt  {group-info-id}, \hyperpage{135}
+  \item \texttt  {group-info-members}, \hyperpage{135}
+  \item \texttt  {group-info-name}, \hyperpage{135}
+  \item \texttt  {group-info?}, \hyperpage{135}
+  \item \texttt  {guard}, \hyperpage{99}
+  \item \texttt  {guess-port-text-codec-according-to-bom}, 
+		\hyperpage{87}
+
+  \indexspace
+
+  \item \texttt  {have-system?}, \hyperpage{54}
+
+  \indexspace
+
+  \item \texttt  {i/o-flags}, \hyperpage{144}
+  \item \texttt  {identity}, \hyperpage{38}
+  \item \texttt  {ignore-case}, \hyperpage{78}
+  \item \texttt  {import-definition}, \hyperpage{108}
+  \item \texttt  {import-dynamic-externals}, \hyperpage{110}
+  \item \texttt  {import-lambda-definition-2}, \hyperpage{109}
+  \item \texttt  {integer->errno}, \hyperpage{150}
+  \item \texttt  {integer->file-mode}, \hyperpage{140}
+  \item \texttt  {integer->group-id}, \hyperpage{135}
+  \item \texttt  {integer->process-id}, \hyperpage{130}
+  \item \texttt  {integer->signal}, \hyperpage{131}
+  \item \texttt  {integer->user-id}, \hyperpage{135}
+  \item \texttt  {intersection}, \hyperpage{77}
+  \item \texttt  {invalidate-current-proposal!}, \hyperpage{95}
+
+  \indexspace
+
+  \item \texttt  {jar-put!}, \hyperpage{101}
+  \item \texttt  {jar-take}, \hyperpage{102}
+  \item \texttt  {jar-take-rv}, \hyperpage{102}
+  \item \texttt  {jar?}, \hyperpage{101}
+
+  \indexspace
+
+  \item \texttt  {kill-thread!}, \hyperpage{92}
+
+  \indexspace
+
+  \item \texttt  {latin-1-codec}, \hyperpage{87}
+  \item \texttt  {let-fluid}, \hyperpage{52}
+  \item \texttt  {let-fluids}, \hyperpage{52}
+  \item \texttt  {limit-output}, \hyperpage{51}
+  \item \texttt  {link}, \hyperpage{137}
+  \item \texttt  {list->queue}, \hyperpage{41}
+  \item \texttt  {list-delete-neighbor-dups}, \hyperpage{69}, 
+		\hyperpage{73}
+  \item \texttt  {list-delete-neighbor-dups!}, \hyperpage{73}
+  \item \texttt  {list-directory}, \hyperpage{136}
+  \item \texttt  {list-merge}, \hyperpage{68}, \hyperpage{71}
+  \item \texttt  {list-merge!}, \hyperpage{68}, \hyperpage{71}
+  \item \texttt  {list-merge-sort}, \hyperpage{71}
+  \item \texttt  {list-merge-sort!}, \hyperpage{71}
+  \item \texttt  {list-sort}, \hyperpage{68}
+  \item \texttt  {list-sort!}, \hyperpage{68}
+  \item \texttt  {list-sorted?}, \hyperpage{68}, \hyperpage{71}
+  \item \texttt  {list-stable-sort}, \hyperpage{68}
+  \item \texttt  {list-stable-sort!}, \hyperpage{68}
+  \item \texttt  {load-dynamic-externals}, \hyperpage{110}
+  \item \texttt  {lock?}, \hyperpage{97}
+  \item \texttt  {lookup-environment-variable}, \hyperpage{134}
+  \item \texttt  {lookup-exported-binding}, \hyperpage{108}
+  \item \texttt  {lookup-imported-binding}, \hyperpage{107}
+
+  \indexspace
+
+  \item \texttt  {machine-name}, \hyperpage{135}
+  \item \texttt  {make-array}, \hyperpage{43}
+  \item \texttt  {make-byte-vector}, \hyperpage{40}
+  \item \texttt  {make-cell}, \hyperpage{41}
+  \item \texttt  {make-channel}, \hyperpage{100}
+  \item \texttt  {make-condvar}, \hyperpage{96}
+  \item \texttt  {make-date}, \hyperpage{141}
+  \item \texttt  {make-directory}, \hyperpage{137}
+  \item \texttt  {make-empty-profile-data}, \hyperpage{56}
+  \item \texttt  {make-fifo}, \hyperpage{138}
+  \item \texttt  {make-fluid}, \hyperpage{52}
+  \item \texttt  {make-integer-table}, \hyperpage{50}
+  \item \texttt  {make-jar}, \hyperpage{101}
+  \item \texttt  {make-lock}, \hyperpage{97}
+  \item \texttt  {make-os-string}, \hyperpage{53}
+  \item \texttt  {make-placeholder}, \hyperpage{98}, \hyperpage{101}
+  \item \texttt  {make-proposal}, \hyperpage{96}
+  \item \texttt  {make-queue}, \hyperpage{41}
+  \item \texttt  {make-record}, \hyperpage{45}
+  \item \texttt  {make-record-type}, \hyperpage{46}
+  \item \texttt  {make-regexp}, \hyperpage{145}
+  \item \texttt  {make-shared-array}, \hyperpage{43}
+  \item \texttt  {make-signal-queue}, \hyperpage{133}
+  \item \texttt  {make-sparse-vector}, \hyperpage{41}
+  \item \texttt  {make-string-input-port}, \hyperpage{51}
+  \item \texttt  {make-string-output-port}, \hyperpage{51}
+  \item \texttt  {make-string-table}, \hyperpage{50}
+  \item \texttt  {make-symbol-table}, \hyperpage{50}
+  \item \texttt  {make-syslog-mask}, \hyperpage{148}
+  \item \texttt  {make-syslog-options}, \hyperpage{146}
+  \item \texttt  {make-table}, \hyperpage{50}
+  \item \texttt  {make-table-immutable!}, \hyperpage{50}
+  \item \texttt  {make-table-maker}, \hyperpage{50}
+  \item \texttt  {make-text-codec}, \hyperpage{88}
+  \item \texttt  {make-time}, \hyperpage{141}
+  \item \texttt  {make-tracking-input-port}, \hyperpage{51}
+  \item \texttt  {make-tracking-output-port}, \hyperpage{51}
+  \item \texttt  {match}, \hyperpage{79}
+  \item \texttt  {match-end}, \hyperpage{79}, \hyperpage{145}
+  \item \texttt  {match-start}, \hyperpage{79}, \hyperpage{145}
+  \item \texttt  {match-submatches}, \hyperpage{79}
+  \item \texttt  {match?}, \hyperpage{145}
+  \item \texttt  {maybe-commit}, \hyperpage{95}
+  \item \texttt  {maybe-commit-and-block}, \hyperpage{98}
+  \item \texttt  {maybe-commit-and-block-on-queue}, \hyperpage{98}
+  \item \texttt  {maybe-commit-and-make-ready}, \hyperpage{98}
+  \item \texttt  {maybe-commit-and-set-condvar!}, \hyperpage{96}
+  \item \texttt  {maybe-commit-and-wait-for-condvar}, \hyperpage{96}
+  \item \texttt  {maybe-dequeue!}, \hyperpage{42}
+  \item \texttt  {maybe-dequeue-signal!}, \hyperpage{133}
+  \item \texttt  {maybe-dequeue-thread!}, \hyperpage{98}
+  \item \texttt  {maybe-obtain-lock}, \hyperpage{97}
+  \item \texttt  {maybe-queue-head}, \hyperpage{41}
+  \item \texttt  {memq?}, \hyperpage{38}
+  \item \texttt  {modify}, \hyperpage{27}
+
+  \indexspace
+
+  \item \texttt  {n=}, \hyperpage{38}
+  \item \texttt  {name->errno}, \hyperpage{149}
+  \item \texttt  {name->group-info}, \hyperpage{135}
+  \item \texttt  {name->signal}, \hyperpage{131}
+  \item \texttt  {name->user-info}, \hyperpage{135}
+  \item \texttt  {negate}, \hyperpage{77}
+  \item \texttt  {neq?}, \hyperpage{38}
+  \item \texttt  {never-rv}, \hyperpage{99}
+  \item \texttt  {new-external-event}, \hyperpage{123}
+  \item \texttt  {new-external-event-uid}, \hyperpage{123}
+  \item \texttt  {no-op}, \hyperpage{38}
+  \item \texttt  {no-submatches}, \hyperpage{79}
+  \item \texttt  {null-list?}, \hyperpage{38}
+  \item \texttt  {null-text-codec}, \hyperpage{87}
+
+  \indexspace
+
+  \item \texttt  {obtain-lock}, \hyperpage{97}
+  \item \texttt  {on-queue?}, \hyperpage{42}
+  \item \texttt  {one-of}, \hyperpage{78}
+  \item \texttt  {open-directory-stream}, \hyperpage{136}
+  \item \texttt  {open-file}, \hyperpage{136}
+  \item \texttt  {open-pipe}, \hyperpage{143}
+  \item \texttt  {open-socket}, \hyperpage{55}
+  \item \texttt  {open-syslog-channel}, \hyperpage{149}
+  \item OS string, \hyperpage{53}
+  \item \texttt  {os-name}, \hyperpage{135}
+  \item \texttt  {os-node-name}, \hyperpage{135}
+  \item \texttt  {os-release-name}, \hyperpage{135}
+  \item \texttt  {os-string->byte-vector}, \hyperpage{54}
+  \item \texttt  {os-string->string}, \hyperpage{54}
+  \item \texttt  {os-string-text-codec}, \hyperpage{54}
+  \item \var{os-string-thing}, \hyperpage{53}
+  \item \texttt  {os-string=?}, \hyperpage{54}
+  \item \texttt  {os-string?}, \hyperpage{53}
+  \item \texttt  {os-version-name}, \hyperpage{135}
+
+  \indexspace
+
+  \item \texttt  {p}, \hyperpage{40}
+  \item \texttt  {partition-list}, \hyperpage{39}
+  \item \texttt  {partition-list!}, \hyperpage{39}
+  \item \texttt  {placeholder-set!}, \hyperpage{98}, \hyperpage{101}
+  \item \texttt  {placeholder-value}, \hyperpage{98}, \hyperpage{101}
+  \item \texttt  {placeholder-value-rv}, \hyperpage{101}
+  \item \texttt  {placeholder?}, \hyperpage{98}, \hyperpage{101}
+  \item \texttt  {port->fd}, \hyperpage{144}
+  \item \texttt  {port-is-a-terminal?}, \hyperpage{144}
+  \item \texttt  {port-terminal-name}, \hyperpage{144}
+  \item \texttt  {port-text-codec}, \hyperpage{87}
+  \item \texttt  {prefix}, \hyperpage{27}
+  \item \texttt  {pretty-print}, \hyperpage{40}
+  \item \texttt  {primary-category?}, \hyperpage{85}
+  \item \texttt  {process-id->integer}, \hyperpage{130}
+  \item \texttt  {process-id-exit-status}, \hyperpage{130}
+  \item \texttt  {process-id-terminating-signal}, \hyperpage{130}
+  \item \texttt  {process-id=?}, \hyperpage{130}
+  \item \texttt  {process-id?}, \hyperpage{130}
+  \item \texttt  {profile-data-endtime}, \hyperpage{56}
+  \item \texttt  {profile-data-gcruns}, \hyperpage{56}
+  \item \texttt  {profile-data-interrupttime}, \hyperpage{56}
+  \item \texttt  {profile-data-memoryuse}, \hyperpage{56}
+  \item \texttt  {profile-data-runtime}, \hyperpage{56}
+  \item \texttt  {profile-data-samples}, \hyperpage{56}
+  \item \texttt  {profile-data-starttime}, \hyperpage{56}
+  \item \texttt  {profile-display}, \hyperpage{56}
+  \item \texttt  {profile-display-flat}, \hyperpage{56}
+  \item \texttt  {profile-display-overview}, \hyperpage{56}
+  \item \texttt  {profile-display-tree}, \hyperpage{56}
+  \item \texttt  {profile-function-calls}, \hyperpage{56}
+  \item \texttt  {profile-function-hist}, \hyperpage{57}
+  \item \texttt  {profile-function-memoryuse}, \hyperpage{57}
+  \item \texttt  {profile-function-nonreccalls}, \hyperpage{56}
+  \item \texttt  {profile-function-occurs}, \hyperpage{56}
+  \item \texttt  {profile-function-reccalls}, \hyperpage{56}
+  \item \texttt  {profile-function-time-cumulative}, \hyperpage{57}
+  \item \texttt  {profile-function-time-self}, \hyperpage{57}
+  \item \texttt  {profile-function-timeshare}, \hyperpage{57}
+  \item \texttt  {profile-thunk}, \hyperpage{56}
+  \item \texttt  {proposal-active?}, \hyperpage{95}
+  \item \texttt  {provisional-byte-vector-ref}, \hyperpage{94}
+  \item \texttt  {provisional-byte-vector-set!}, \hyperpage{94}
+  \item \texttt  {provisional-car}, \hyperpage{93}
+  \item \texttt  {provisional-cdr}, \hyperpage{93}
+  \item \texttt  {provisional-cell-ref}, \hyperpage{93}
+  \item \texttt  {provisional-cell-set!}, \hyperpage{94}
+  \item \texttt  {provisional-set-car!}, \hyperpage{93}
+  \item \texttt  {provisional-set-cdr!}, \hyperpage{93}
+  \item \texttt  {provisional-string-ref}, \hyperpage{94}
+  \item \texttt  {provisional-string-set!}, \hyperpage{94}
+  \item \texttt  {provisional-vector-ref}, \hyperpage{94}
+  \item \texttt  {provisional-vector-set!}, \hyperpage{94}
+
+  \indexspace
+
+  \item \texttt  {queue->list}, \hyperpage{42}
+  \item \texttt  {queue-empty?}, \hyperpage{41}
+  \item \texttt  {queue-head}, \hyperpage{41}
+  \item \texttt  {queue-head-or-thunk}, \hyperpage{41}
+  \item \texttt  {queue-head-or-value}, \hyperpage{41}
+  \item \texttt  {queue-length}, \hyperpage{42}
+  \item \texttt  {queue?}, \hyperpage{41}
+
+  \indexspace
+
+  \item \texttt  {range}, \hyperpage{77}
+  \item \texttt  {ranges}, \hyperpage{77}
+  \item \texttt  {read-directory-stream}, \hyperpage{136}
+  \item \texttt  {read-symbolic-link}, \hyperpage{140}
+  \item \texttt  {receive}, \hyperpage{100}
+  \item \texttt  {receive-rv}, \hyperpage{100}
+  \item \texttt  {record}, \hyperpage{45}
+  \item \texttt  {record-accessor}, \hyperpage{46}
+  \item \texttt  {record-constructor}, \hyperpage{46}
+  \item \texttt  {record-length}, \hyperpage{45}
+  \item \texttt  {record-modifier}, \hyperpage{46}
+  \item \texttt  {record-predicate}, \hyperpage{46}
+  \item \texttt  {record-ref}, \hyperpage{45}
+  \item \texttt  {record-set!}, \hyperpage{45}
+  \item \texttt  {record-type}, \hyperpage{45}
+  \item \texttt  {record-type-field-names}, \hyperpage{46}
+  \item \texttt  {record-type-name}, \hyperpage{46}
+  \item \texttt  {record-type?}, \hyperpage{46}
+  \item \texttt  {record?}, \hyperpage{45}
+  \item \texttt  {regexp-match}, \hyperpage{145}
+  \item \texttt  {regexp?}, \hyperpage{76}, \hyperpage{145}
+  \item \texttt  {release-lock}, \hyperpage{97}
+  \item \texttt  {relinquish-timeslice}, \hyperpage{91}
+  \item \texttt  {reload-dynamic-externals}, \hyperpage{110}
+  \item \texttt  {remap-file-descriptors}, \hyperpage{144}
+  \item \texttt  {remove-current-proposal!}, \hyperpage{95}
+  \item \texttt  {remove-directory}, \hyperpage{138}
+  \item \texttt  {remove-duplicates}, \hyperpage{39}
+  \item \texttt  {remove-signal-queue-signal!}, \hyperpage{133}
+  \item \texttt  {rename}, \hyperpage{138}
+  \item \texttt  {repeat}, \hyperpage{78}
+  \item \texttt  {reverse!}, \hyperpage{39}
+
+  \indexspace
+
+  \item \texttt  {scalar-value->char}, \hyperpage{83}
+  \item \texttt  {scalar-value?}, \hyperpage{83}
+  \item \texttt  {select}, \hyperpage{100}
+  \item \texttt  {send}, \hyperpage{100}
+  \item \texttt  {send-rv}, \hyperpage{100}
+  \item \texttt  {sequence}, \hyperpage{78}
+  \item \texttt  {set}, \hyperpage{77}
+  \item \texttt  {set-close-on-exec?!}, \hyperpage{144}
+  \item \texttt  {set-condvar-has-value?!}, \hyperpage{96}
+  \item \texttt  {set-condvar-value!}, \hyperpage{96}
+  \item \texttt  {set-current-proposal!}, \hyperpage{96}
+  \item \texttt  {set-effective-group-id!}, \hyperpage{134}
+  \item \texttt  {set-effective-user-id!}, \hyperpage{134}
+  \item \texttt  {set-environment-variable!}, \hyperpage{134}
+  \item \texttt  {set-file-creation-mask!}, \hyperpage{137}
+  \item \texttt  {set-group-id!}, \hyperpage{134}
+  \item \texttt  {set-i/o-flags!}, \hyperpage{144}
+  \item \texttt  {set-port-text-codec!}, \hyperpage{87}
+  \item \texttt  {set-port-text-codec-according-to-bom!}, 
+		\hyperpage{87}
+  \item \texttt  {set-user-id!}, \hyperpage{134}
+  \item \texttt  {set-working-directory!}, \hyperpage{136}
+  \item \texttt  {shared-binding-is-import?}, \hyperpage{108}
+  \item \texttt  {shared-binding-name}, \hyperpage{108}
+  \item \texttt  {shared-binding-ref}, \hyperpage{107}
+  \item \texttt  {shared-binding-set!}, \hyperpage{108}
+  \item \texttt  {shared-binding?}, \hyperpage{108}
+  \item \texttt  {signal-name}, \hyperpage{131}
+  \item \texttt  {signal-os-number}, \hyperpage{131}
+  \item \texttt  {signal-process}, \hyperpage{133}
+  \item \texttt  {signal-queue-monitored-signals}, \hyperpage{133}
+  \item \texttt  {signal-queue?}, \hyperpage{133}
+  \item \texttt  {signal=?}, \hyperpage{131}
+  \item \texttt  {signal?}, \hyperpage{131}
+  \item \texttt  {sleep}, \hyperpage{91}
+  \item \texttt  {socket-accept}, \hyperpage{55}
+  \item \texttt  {socket-client}, \hyperpage{55}
+  \item \texttt  {socket-port-number}, \hyperpage{55}
+  \item \texttt  {sparse-vector->list}, \hyperpage{41}
+  \item \texttt  {sparse-vector-ref}, \hyperpage{41}
+  \item \texttt  {sparse-vector-set!}, \hyperpage{41}
+  \item \texttt  {spawn}, \hyperpage{91}
+  \item \texttt  {string->os-byte-vector}, \hyperpage{54}
+  \item \texttt  {string->os-string}, \hyperpage{53}
+  \item \texttt  {string-downcase}, \hyperpage{86}
+  \item \texttt  {string-end}, \hyperpage{77}
+  \item \texttt  {string-foldcase}, \hyperpage{86}
+  \item \texttt  {string-hash}, \hyperpage{50}
+  \item \texttt  {string-output-port-output}, \hyperpage{51}
+  \item \texttt  {string-start}, \hyperpage{77}
+  \item \texttt  {string-titlecase}, \hyperpage{86}
+  \item \texttt  {string-upcase}, \hyperpage{86}
+  \item \texttt  {submatch}, \hyperpage{79}
+  \item \texttt  {subset}, \hyperpage{27}
+  \item \texttt  {subtract}, \hyperpage{77}
+  \item \texttt  {symbol-hash}, \hyperpage{50}
+  \item \texttt  {sync}, \hyperpage{100}
+  \item \texttt  {syslog}, \hyperpage{148, 149}
+  \item \texttt  {syslog-facility?}, \hyperpage{147}
+  \item \texttt  {syslog-level?}, \hyperpage{147}
+  \item \texttt  {syslog-mask-all}, \hyperpage{148}
+  \item \texttt  {syslog-mask-upto}, \hyperpage{148}
+  \item \texttt  {syslog-mask?}, \hyperpage{148}
+  \item \texttt  {syslog-option?}, \hyperpage{146}
+  \item \texttt  {syslog-options?}, \hyperpage{146}
+  \item \texttt  {system}, \hyperpage{54}
+
+  \indexspace
+
+  \item \texttt  {table->entry-list}, \hyperpage{50}
+  \item \texttt  {table-ref}, \hyperpage{50}
+  \item \texttt  {table-set!}, \hyperpage{50}
+  \item \texttt  {table-walk}, \hyperpage{50}
+  \item \texttt  {table?}, \hyperpage{50}
+  \item \texttt  {terminate-current-thread}, \hyperpage{91}
+  \item \texttt  {terminate-thread!}, \hyperpage{92}
+  \item \texttt  {text}, \hyperpage{78}
+  \item text codec, \hyperpage{87}
+  \item \texttt  {text-codec-decode-char-proc}, \hyperpage{88}
+  \item \texttt  {text-codec-encode-char-proc}, \hyperpage{88}
+  \item \texttt  {text-codec-names}, \hyperpage{88}
+  \item \texttt  {text-codec?}, \hyperpage{87}
+  \item \texttt  {thread-name}, \hyperpage{92}
+  \item \texttt  {thread-queue-empty?}, \hyperpage{98}
+  \item \texttt  {thread-uid}, \hyperpage{92}
+  \item \texttt  {thread?}, \hyperpage{91}
+  \item \texttt  {time->local-date}, \hyperpage{142}
+  \item \texttt  {time->string}, \hyperpage{141}
+  \item \texttt  {time->utc-date}, \hyperpage{142}
+  \item \texttt  {time-seconds}, \hyperpage{141}
+  \item \texttt  {time<=?}, \hyperpage{141}
+  \item \texttt  {time<?}, \hyperpage{141}
+  \item \texttt  {time=?}, \hyperpage{141}
+  \item \texttt  {time>=?}, \hyperpage{141}
+  \item \texttt  {time>?}, \hyperpage{141}
+  \item \texttt  {time?}, \hyperpage{141}
+
+  \indexspace
+
+  \item \texttt  {undefine-exported-binding}, \hyperpage{108}
+  \item \texttt  {undefine-imported-binding}, \hyperpage{108}
+  \item \texttt  {union}, \hyperpage{77}
+  \item \texttt  {unlink}, \hyperpage{138}
+  \item \texttt  {unload-dynamic-externals}, \hyperpage{110}
+  \item \texttt  {us-ascii-codec}, \hyperpage{87}
+  \item \texttt  {use-case}, \hyperpage{78}
+  \item \texttt  {user-id->integer}, \hyperpage{135}
+  \item \texttt  {user-id->user-info}, \hyperpage{135}
+  \item \texttt  {user-id=?}, \hyperpage{135}
+  \item \texttt  {user-id?}, \hyperpage{135}
+  \item \texttt  {user-info-group}, \hyperpage{135}
+  \item \texttt  {user-info-home-directory}, \hyperpage{135}
+  \item \texttt  {user-info-id}, \hyperpage{135}
+  \item \texttt  {user-info-name}, \hyperpage{135}
+  \item \texttt  {user-info-shell}, \hyperpage{135}
+  \item \texttt  {user-info?}, \hyperpage{135}
+  \item \texttt  {utf-16be-codec}, \hyperpage{87}
+  \item \texttt  {utf-16le-codec}, \hyperpage{87}
+  \item \texttt  {utf-32be-codec}, \hyperpage{87}
+  \item \texttt  {utf-32le-codec}, \hyperpage{87}
+  \item \texttt  {utf-8-codec}, \hyperpage{87}
+
+  \indexspace
+
+  \item \texttt  {vector-binary-search}, \hyperpage{74}
+  \item \texttt  {vector-binary-search3}, \hyperpage{74}
+  \item \texttt  {vector-delete-neighbor-dups}, \hyperpage{69}, 
+		\hyperpage{73}
+  \item \texttt  {vector-heap-sort}, \hyperpage{72}
+  \item \texttt  {vector-heap-sort!}, \hyperpage{72}
+  \item \texttt  {vector-insert-sort}, \hyperpage{73}
+  \item \texttt  {vector-insert-sort!}, \hyperpage{73}
+  \item \texttt  {vector-merge}, \hyperpage{69}, \hyperpage{71}
+  \item \texttt  {vector-merge!}, \hyperpage{69}, \hyperpage{72}
+  \item \texttt  {vector-merge-sort}, \hyperpage{71}
+  \item \texttt  {vector-merge-sort!}, \hyperpage{71}
+  \item \texttt  {vector-quick-sort}, \hyperpage{72}
+  \item \texttt  {vector-quick-sort!}, \hyperpage{72}
+  \item \texttt  {vector-quick-sort3}, \hyperpage{73}
+  \item \texttt  {vector-quick-sort3!}, \hyperpage{73}
+  \item \texttt  {vector-sort}, \hyperpage{69}
+  \item \texttt  {vector-sort!}, \hyperpage{69}
+  \item \texttt  {vector-sorted?}, \hyperpage{69}, \hyperpage{71}
+  \item \texttt  {vector-stable-sort}, \hyperpage{69}
+  \item \texttt  {vector-stable-sort!}, \hyperpage{69}
+
+  \indexspace
+
+  \item \texttt  {wait-for-child-process}, \hyperpage{130}
+  \item \texttt  {wait-for-external-event}, \hyperpage{123}
+  \item \texttt  {with-nack}, \hyperpage{99}
+  \item \texttt  {with-syslog-destination}, \hyperpage{148, 149}
+  \item \texttt  {working-directory}, \hyperpage{136}
+  \item \texttt  {wrap}, \hyperpage{99}
+
+  \indexspace
+
+  \item \texttt  {x->os-byte-vector}, \hyperpage{54}
+  \item \texttt  {x->os-string}, \hyperpage{53}
+
+\end{theindex}
