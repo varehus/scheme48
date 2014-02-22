@@ -2,6 +2,11 @@
 
 Recent changes to Scheme 48.
 
+* 2014-02-22 (version 1.9.1)
+** Bug fixes
+- A bug fix from SRFI 13 was imported (in `string-trim-right').
+- =DESTDIR= is now used consistently in the Makefile.
+- A bug in `integer->errno' was fixed. (William Vining)
 * 2012-12-31 (version 1.9)
 ** Additions
 - A new C FFI as added, thanks to Crestani, Harald Glab-Plhak.  The
