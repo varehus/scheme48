@@ -2,16 +2,16 @@
 <html>
 <!--
 
-Generated from manual.tex by tex2page, v 20100828
-(running on MzScheme 4.2.4, :unix), 
+Generated from manual.tex by tex2page, v 20130325
+(running on Racket 5.93, :unix), 
 (c) Dorai Sitaram, 
-http://evalwhen.com/tex2page/index.html
+http://www.ccs.neu.edu/~dorai/tex2page/index.html
 
 -->
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <title>
-The Incomplete Scheme 48 Reference Manual for release 1.9
+The Incomplete Scheme 48 Reference Manual for release 1.9.1
 </title>
 <link rel="stylesheet" type="text/css" href="manual-Z-S.css" title=default>
 <meta name=robots content="index,follow">
@@ -24,7 +24,7 @@ The Incomplete Scheme 48 Reference Manual for release 1.9
 <h1 class=chapter>
 <div class=chapterheading>&nbsp;</div><br>
 <a href="#node_toc_node_chap_Temp_1">Acknowledgements</a></h1>
-<p>Thanks to Scheme&nbsp;48's users for their suggestions, bug reports,
+<p>Thanks to Scheme&nbsp;48&rsquo;s users for their suggestions, bug reports,
 and forbearance.
 Thanks also to Deborah Tatar for providing the Yeats quotation.</p>
 <p>
@@ -72,7 +72,7 @@ Contents</h1>
 <p></p>
 
 <p class=noindent><b>
-&nbsp; &nbsp; <a name="node_toc_node_chap_2"></a><a href="manual-Z-H-3.html#node_chap_2">2&nbsp;&nbsp;User's guide</a></b><br>
+&nbsp; &nbsp; <a name="node_toc_node_chap_2"></a><a href="manual-Z-H-3.html#node_chap_2">2&nbsp;&nbsp;User&rsquo;s guide</a></b><br>
 &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_2.1"></a><a href="manual-Z-H-3.html#node_sec_2.1">2.1&nbsp;&nbsp;Command line arguments</a><br>
 &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_2.2"></a><a href="manual-Z-H-3.html#node_sec_2.2">2.2&nbsp;&nbsp;Command processor</a><br>
 &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_2.3"></a><a href="manual-Z-H-3.html#node_sec_2.3">2.3&nbsp;&nbsp;Editing</a><br>
@@ -158,18 +158,18 @@ Contents</h1>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_5.20.2"></a><a href="manual-Z-H-6.html#node_sec_5.20.2">5.20.2&nbsp;&nbsp;Procedure specification</a><br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_11"></a><a href="manual-Z-H-6.html#node_sec_Temp_11">Procedure naming and functionality</a><br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_12"></a><a href="manual-Z-H-6.html#node_sec_Temp_12">Types of parameters and return values</a><br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_5.20.2.1"></a><a href="manual-Z-H-6.html#node_sec_5.20.2.1">5.20.2.1&nbsp;&nbsp;<tt>sorting</tt>&mdash;general sorting package</a><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_5.20.2.1"></a><a href="manual-Z-H-6.html#node_sec_5.20.2.1">5.20.2.1&nbsp;&nbsp;<tt>sorting</tt>---general sorting package</a><br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_5.20.2.2"></a><a href="manual-Z-H-6.html#node_sec_5.20.2.2">5.20.2.2&nbsp;&nbsp;Algorithm-specific sorting packages</a><br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_13"></a><a href="manual-Z-H-6.html#node_sec_Temp_13"><tt>sorted</tt>&mdash;sorted predicates</a><br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_14"></a><a href="manual-Z-H-6.html#node_sec_Temp_14"><tt>list-merge-sort</tt>&mdash;list merge sort</a><br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_15"></a><a href="manual-Z-H-6.html#node_sec_Temp_15"><tt>vector-merge-sort</tt>&mdash;vector merge sort</a><br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_16"></a><a href="manual-Z-H-6.html#node_sec_Temp_16"><tt>vector-heap-sort</tt>&mdash;vector heap sort</a><br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_17"></a><a href="manual-Z-H-6.html#node_sec_Temp_17"><tt>vector-quick-sort</tt>&mdash;vector quick sort</a><br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_18"></a><a href="manual-Z-H-6.html#node_sec_Temp_18"><tt>vector-quick-sort3</tt>&mdash;vector quick sort with 3-way comparisons</a><br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_20"></a><a href="manual-Z-H-6.html#node_sec_Temp_20"><tt>vector-insert-sort</tt>&mdash;vector insertion sort</a><br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_21"></a><a href="manual-Z-H-6.html#node_sec_Temp_21"><tt>delete-neighbor-duplicates</tt>&mdash;list and vector
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_13"></a><a href="manual-Z-H-6.html#node_sec_Temp_13"><tt>sorted</tt>---sorted predicates</a><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_14"></a><a href="manual-Z-H-6.html#node_sec_Temp_14"><tt>list-merge-sort</tt>---list merge sort</a><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_15"></a><a href="manual-Z-H-6.html#node_sec_Temp_15"><tt>vector-merge-sort</tt>---vector merge sort</a><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_16"></a><a href="manual-Z-H-6.html#node_sec_Temp_16"><tt>vector-heap-sort</tt>---vector heap sort</a><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_17"></a><a href="manual-Z-H-6.html#node_sec_Temp_17"><tt>vector-quick-sort</tt>---vector quick sort</a><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_18"></a><a href="manual-Z-H-6.html#node_sec_Temp_18"><tt>vector-quick-sort3</tt>---vector quick sort with 3-way comparisons</a><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_20"></a><a href="manual-Z-H-6.html#node_sec_Temp_20"><tt>vector-insert-sort</tt>---vector insertion sort</a><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_21"></a><a href="manual-Z-H-6.html#node_sec_Temp_21"><tt>delete-neighbor-duplicates</tt>---list and vector
 delete neighbor duplicates</a><br>
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_22"></a><a href="manual-Z-H-6.html#node_sec_Temp_22"><tt>binary-searches</tt>&mdash;vector binary search</a><br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_Temp_22"></a><a href="manual-Z-H-6.html#node_sec_Temp_22"><tt>binary-searches</tt>---vector binary search</a><br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_5.20.3"></a><a href="manual-Z-H-6.html#node_sec_5.20.3">5.20.3&nbsp;&nbsp;Algorithmic properties</a><br>
 &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_5.21"></a><a href="manual-Z-H-6.html#node_sec_5.21">5.21&nbsp;&nbsp;Regular expressions</a><br>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <a name="node_toc_node_sec_5.21.1"></a><a href="manual-Z-H-6.html#node_sec_5.21.1">5.21.1&nbsp;&nbsp;Character sets</a><br>

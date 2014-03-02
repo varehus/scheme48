@@ -2,16 +2,16 @@
 <html>
 <!--
 
-Generated from manual.tex by tex2page, v 20100828
-(running on MzScheme 4.2.4, :unix), 
+Generated from manual.tex by tex2page, v 20130325
+(running on Racket 5.93, :unix), 
 (c) Dorai Sitaram, 
-http://evalwhen.com/tex2page/index.html
+http://www.ccs.neu.edu/~dorai/tex2page/index.html
 
 -->
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <title>
-The Incomplete Scheme 48 Reference Manual for release 1.9
+The Incomplete Scheme 48 Reference Manual for release 1.9.1
 </title>
 <link rel="stylesheet" type="text/css" href="manual-Z-S.css" title=default>
 <meta name=robots content="index,follow">
@@ -30,38 +30,38 @@ The Incomplete Scheme 48 Reference Manual for release 1.9
 
 <p>
 </p>
-<tr><td align=right valign=top><a name="node_bib_1"></a>[1]&nbsp;&nbsp;</td><td valign=top>
-Information technology &ndash; Portable Operating System Interface (POSIX).
+<tr><td align=right valign=top><a name="node_bib_1"></a>[1]&nbsp;&nbsp;</td><td>
+Information technology -- Portable Operating System Interface (POSIX).
  ISO/IEC 9945-1 ANSI/IEEE Std 1003.1.
  2nd Ed., 1996.<p>
 </p>
 </td></tr>
-<tr><td align=right valign=top><a name="node_bib_2"></a>[2]&nbsp;&nbsp;</td><td valign=top>
+<tr><td align=right valign=top><a name="node_bib_2"></a>[2]&nbsp;&nbsp;</td><td>
 William Clinger and Jonathan&nbsp;Rees.
  Macros that work.
  <i>Principles of Programming Languages</i>, January 1991.<p>
 </p>
 </td></tr>
-<tr><td align=right valign=top><a name="node_bib_3"></a>[3]&nbsp;&nbsp;</td><td valign=top>
+<tr><td align=right valign=top><a name="node_bib_3"></a>[3]&nbsp;&nbsp;</td><td>
 William Clinger and Jonathan&nbsp;Rees (editors).
  Revised<sup>4</sup> report on the algorithmic language Scheme.
- <i>LISP Pointers</i> IV(3):1&ndash;55, July-September 1991.<p>
+ <i>LISP Pointers</i> IV(3):1--55, July-September 1991.<p>
 </p>
 </td></tr>
-<tr><td align=right valign=top><a name="node_bib_4"></a>[4]&nbsp;&nbsp;</td><td valign=top>
+<tr><td align=right valign=top><a name="node_bib_4"></a>[4]&nbsp;&nbsp;</td><td>
 Pavel Curtis and James Rauen.
  A module system for Scheme.
  <i>ACM Conference on Lisp and Functional Programming,</i>
-pages 13&ndash;19, 1990.<p>
+pages 13--19, 1990.<p>
 </p>
 </td></tr>
-<tr><td align=right valign=top><a name="node_bib_5"></a>[5]&nbsp;&nbsp;</td><td valign=top>
+<tr><td align=right valign=top><a name="node_bib_5"></a>[5]&nbsp;&nbsp;</td><td>
 Richard&nbsp;Kelsey and Jonathan&nbsp;Rees.
  A Tractable Scheme Implementation.
- <i>Lisp and Symbolic Computation</i> 7:315&ndash;335 1994.<p>
+ <i>Lisp and Symbolic Computation</i> 7:315--335 1994.<p>
 </p>
 </td></tr>
-<tr><td align=right valign=top><a name="node_bib_6"></a>[6]&nbsp;&nbsp;</td><td valign=top>
+<tr><td align=right valign=top><a name="node_bib_6"></a>[6]&nbsp;&nbsp;</td><td>
 Richard Kelsey, Will Clinger, Jonathan Rees (editors).
  Revised<sup>5</sup> Report on the Algorithmic Language Scheme.
  <i>Higher-Order and Symbolic Computation,</i> Vol. 11, No. 1,
@@ -69,45 +69,45 @@ September, 1998.
  and <i>ACM SIGPLAN Notices</i>, Vol. 33, No. 9, October, 1998.<p>
 </p>
 </td></tr>
-<tr><td align=right valign=top><a name="node_bib_7"></a>[7]&nbsp;&nbsp;</td><td valign=top>
+<tr><td align=right valign=top><a name="node_bib_7"></a>[7]&nbsp;&nbsp;</td><td>
 David MacQueen.
  Modules for Standard ML.
  <i>ACM Conference on Lisp and Functional Programming,</i>
 1984.<p>
 </p>
 </td></tr>
-<tr><td align=right valign=top><a name="node_bib_8"></a>[8]&nbsp;&nbsp;</td><td valign=top>
+<tr><td align=right valign=top><a name="node_bib_8"></a>[8]&nbsp;&nbsp;</td><td>
 Jonathan Rees and Bruce Donald.
  Program mobile robots in Scheme.
  <i>International Conference on Robotics and
 Automation,</i> IEEE, 1992. <p>
 </p>
 </td></tr>
-<tr><td align=right valign=top><a name="node_bib_9"></a>[9]&nbsp;&nbsp;</td><td valign=top>
+<tr><td align=right valign=top><a name="node_bib_9"></a>[9]&nbsp;&nbsp;</td><td>
 John H. Reppy.
  Concurrent Programming in ML.
  Cambridge University Press, 1999.<p>
 </p>
 </td></tr>
-<tr><td align=right valign=top><a name="node_bib_10"></a>[10]&nbsp;&nbsp;</td><td valign=top>
+<tr><td align=right valign=top><a name="node_bib_10"></a>[10]&nbsp;&nbsp;</td><td>
 Mark A.&nbsp;Sheldon and David K.&nbsp;Gifford.
  Static dependent types for first-class modules.
  <i>ACM Conference on Lisp and Functional Programming,</i>
-pages 20&ndash;29, 1990.<p>
+pages 20--29, 1990.<p>
 </p>
 </td></tr>
-<tr><td align=right valign=top><a name="node_bib_11"></a>[11]&nbsp;&nbsp;</td><td valign=top>
+<tr><td align=right valign=top><a name="node_bib_11"></a>[11]&nbsp;&nbsp;</td><td>
 Olin Shivers, Brian D.&nbsp;Carlstrom, Martin Gasbichler and Mike Sperber.
  Scsh Reference Manual, scsh release 0.6.6.
  Available at URL <tt>http://www.scsh.net/</tt>.<p>
 </p>
 </td></tr>
-<tr><td align=right valign=top><a name="node_bib_12"></a>[12]&nbsp;&nbsp;</td><td valign=top>
+<tr><td align=right valign=top><a name="node_bib_12"></a>[12]&nbsp;&nbsp;</td><td>
 Olin Shivers.
  A universal scripting framework, 
-or Lambda: the ultimate &ldquo;little language&rdquo;.
+or Lambda: the ultimate &lsquo;&lsquo;little language&rsquo;&rsquo;.
  <i>Concurrency and Parallelism, Programming, Networking, and
-Security,</i> pages 254&ndash;265, Springer 1996.
+Security,</i> pages 254--265, Springer 1996.
  Joxan Jaffar and Roland H.&nbsp;C.&nbsp;Yap, editors.<p>
 </p>
 </table><p>

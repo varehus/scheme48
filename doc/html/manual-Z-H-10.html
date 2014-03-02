@@ -2,16 +2,16 @@
 <html>
 <!--
 
-Generated from manual.tex by tex2page, v 20100828
-(running on MzScheme 4.2.4, :unix), 
+Generated from manual.tex by tex2page, v 20130325
+(running on Racket 5.93, :unix), 
 (c) Dorai Sitaram, 
-http://evalwhen.com/tex2page/index.html
+http://www.ccs.neu.edu/~dorai/tex2page/index.html
 
 -->
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <title>
-The Incomplete Scheme 48 Reference Manual for release 1.9
+The Incomplete Scheme 48 Reference Manual for release 1.9.1
 </title>
 <link rel="stylesheet" type="text/css" href="manual-Z-S.css" title=default>
 <meta name=robots content="index,follow">
@@ -24,7 +24,7 @@ The Incomplete Scheme 48 Reference Manual for release 1.9
 <h1 class=chapter>
 <div class=chapterheading><a href="manual-Z-H-1.html#node_toc_node_chap_9">Chapter 9</a></div><br>
 <a href="manual-Z-H-1.html#node_toc_node_chap_9">Access to POSIX</a></h1>
-<p>This chapter describes Scheme&nbsp;48's interface to the POSIX C calls
+<p>This chapter describes Scheme&nbsp;48&rsquo;s interface to the POSIX C calls
 [<a href="manual-Z-H-11.html#node_bib_1">1</a>].
 Scheme versions of most of the functions in POSIX are provided.
 Both the interface and implementation are new and are likely to
@@ -32,7 +32,7 @@ change in future releases.
 Section&nbsp;<a href="#node_sec_9.12">9.12</a> lists which Scheme functions
 call which C functions.</p>
 <p>
-Scheme&nbsp;48's POSIX interface will likely change significantly in the
+Scheme&nbsp;48&rsquo;s POSIX interface will likely change significantly in the
 future.
 The implementation is new and may have significant bugs.</p>
 <p>
@@ -54,9 +54,9 @@ The POSIX bindings are available in several structures:</p>
 </td></tr></table>
 </td></tr></table></div>
 <p>
-Scheme&nbsp;48's POSIX interface differs from
-Scsh's [<a href="manual-Z-H-11.html#node_bib_11">11</a>,&nbsp;<a href="manual-Z-H-11.html#node_bib_12">12</a>] in several ways.
-The interface here lacks Scsh's high-level constructs and utilities,
+Scheme&nbsp;48&rsquo;s POSIX interface differs from
+Scsh&rsquo;s [<a href="manual-Z-H-11.html#node_bib_11">11</a>,&nbsp;<a href="manual-Z-H-11.html#node_bib_12">12</a>] in several ways.
+The interface here lacks Scsh&rsquo;s high-level constructs and utilities,
 such as the process notation, <tt>awk</tt> procedure, and parsing
 utilities.
 Scheme&nbsp;48 uses distinct types for some values that Scsh leaves
@@ -80,14 +80,14 @@ They are in the structures <tt>posix-process</tt> and <tt>posix</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(fork<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>process-id or <tt>#f</tt></i></tt><a name="node_idx_798"></a></p>
+<p class=noindent><tt>(fork<i></i>)&nbsp;--&gt;&nbsp;<i>process-id or <tt>#f</tt></i></tt><a name="node_idx_798"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(fork-and-forget<i> thunk</i>)</tt><a name="node_idx_800"></a></p>
 </ul><p>
 </p>
 
-<p class=noindent><tt>Fork</tt> creates a new child process and returns the child's process-id in
+<p class=noindent><tt>Fork</tt> creates a new child process and returns the child&rsquo;s process-id in
 the parent and <tt>#f</tt> in the child.
 <tt>Fork-and-forget</tt> calls <i>thunk</i> in a new process; no process-id
 is returned.
@@ -98,16 +98,16 @@ a zombie process.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(process-id?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_802"></a></p>
+<p class=noindent><tt>(process-id?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_802"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(process-id=?<i> process-id0 process-id1</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_804"></a></p>
+<p class=noindent><tt>(process-id=?<i> process-id0 process-id1</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_804"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(process-id-&gt;integer<i> process-id</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_806"></a></p>
+<p class=noindent><tt>(process-id-&gt;integer<i> process-id</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_806"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(integer-&gt;process-id<i> integer</i>)&nbsp;&ndash;&gt;&nbsp;<i>process-id</i></tt><a name="node_idx_808"></a></p>
+<p class=noindent><tt>(integer-&gt;process-id<i> integer</i>)&nbsp;--&gt;&nbsp;<i>process-id</i></tt><a name="node_idx_808"></a></p>
 </ul><p>
 </p>
 
@@ -121,10 +121,10 @@ convert process ids to and from integers.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(process-id-exit-status<i> process-id</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer or <tt>#f</tt></i></tt><a name="node_idx_810"></a></p>
+<p class=noindent><tt>(process-id-exit-status<i> process-id</i>)&nbsp;--&gt;&nbsp;<i>integer or <tt>#f</tt></i></tt><a name="node_idx_810"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(process-id-terminating-signal<i> process-id</i>)&nbsp;&ndash;&gt;&nbsp;<i>signal or <tt>#f</tt></i></tt><a name="node_idx_812"></a></p>
+<p class=noindent><tt>(process-id-terminating-signal<i> process-id</i>)&nbsp;--&gt;&nbsp;<i>signal or <tt>#f</tt></i></tt><a name="node_idx_812"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(wait-for-child-process<i> process-id</i>)</tt><a name="node_idx_814"></a></p>
@@ -210,36 +210,36 @@ procedures, <i>name</i> is not added to this list (hence <tt>-with-alias</tt>).<
 <p>There are two varieties of signals available, <em>named</em> and <em>anonymous</em>.
 A named signal is one for which we have a symbolic name, such as <tt>kill</tt>
 or <tt>pipe</tt>.
-Anonymous signals, for which we only have the current operating system's
+Anonymous signals, for which we only have the current operating system&rsquo;s
 signal number, have no meaning in other operating systems.
 Named signals preserve their meaning in image files.
-Not all named signals are available from all OS's and
+Not all named signals are available from all OS&rsquo;s and
 there may be multiple names for a single OS signal number.</p>
 <p>
 </p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(signal <i>signal-name</i>)&nbsp;&ndash;&gt;&nbsp;<i>signal</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(signal <i>signal-name</i>)&nbsp;--&gt;&nbsp;<i>signal</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(name-&gt;signal<i> symbol</i>)&nbsp;&ndash;&gt;&nbsp;<i>signal or <tt>#f</tt></i></tt><a name="node_idx_828"></a></p>
+<p class=noindent><tt>(name-&gt;signal<i> symbol</i>)&nbsp;--&gt;&nbsp;<i>signal or <tt>#f</tt></i></tt><a name="node_idx_828"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(integer-&gt;signal<i> integer</i>)&nbsp;&ndash;&gt;&nbsp;<i>signal</i></tt><a name="node_idx_830"></a></p>
+<p class=noindent><tt>(integer-&gt;signal<i> integer</i>)&nbsp;--&gt;&nbsp;<i>signal</i></tt><a name="node_idx_830"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(signal?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_832"></a></p>
+<p class=noindent><tt>(signal?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_832"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(signal-name<i> signal</i>)&nbsp;&ndash;&gt;&nbsp;<i>symbol or <tt>#f</tt></i></tt><a name="node_idx_834"></a></p>
+<p class=noindent><tt>(signal-name<i> signal</i>)&nbsp;--&gt;&nbsp;<i>symbol or <tt>#f</tt></i></tt><a name="node_idx_834"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(signal-os-number<i> signal</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_836"></a></p>
+<p class=noindent><tt>(signal-os-number<i> signal</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_836"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(signal=?<i> signal0 signal1</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_838"></a></p>
+<p class=noindent><tt>(signal=?<i> signal0 signal1</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_838"></a></p>
 </ul><p>
 </p>
 
@@ -342,19 +342,19 @@ that particular signal.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-signal-queue<i> signals</i>)&nbsp;&ndash;&gt;&nbsp;<i>signal-queue</i></tt><a name="node_idx_842"></a></p>
+<p class=noindent><tt>(make-signal-queue<i> signals</i>)&nbsp;--&gt;&nbsp;<i>signal-queue</i></tt><a name="node_idx_842"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(signal-queue?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_844"></a></p>
+<p class=noindent><tt>(signal-queue?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_844"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(signal-queue-monitored-signals<i> signal-queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>list of signals</i></tt><a name="node_idx_846"></a></p>
+<p class=noindent><tt>(signal-queue-monitored-signals<i> signal-queue</i>)&nbsp;--&gt;&nbsp;<i>list of signals</i></tt><a name="node_idx_846"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(dequeue-signal!<i> signal-queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>signal</i></tt><a name="node_idx_848"></a></p>
+<p class=noindent><tt>(dequeue-signal!<i> signal-queue</i>)&nbsp;--&gt;&nbsp;<i>signal</i></tt><a name="node_idx_848"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(maybe-dequeue-signal!<i> signal-queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>signal or <tt>#f</tt></i></tt><a name="node_idx_850"></a></p>
+<p class=noindent><tt>(maybe-dequeue-signal!<i> signal-queue</i>)&nbsp;--&gt;&nbsp;<i>signal or <tt>#f</tt></i></tt><a name="node_idx_850"></a></p>
 </ul><p>
 </p>
 
@@ -365,7 +365,7 @@ the signals in the list <i>signals</i>.
 currently monitored by <i>signal-queue</i>.
 <tt>Dequeue-signal!</tt> and <tt>maybe-dequeue-signal</tt> both return
 the next received-but-unread signal from <i>signal-queue</i>.
-If <i>signal-queue</i>'s queue of signals is empty <tt>dequeue-signal!</tt>
+If <i>signal-queue</i>&rsquo;s queue of signals is empty <tt>dequeue-signal!</tt>
 blocks until an appropriate signal is received.
 <tt>Maybe-dequeue-signal!</tt> does not block; it returns <tt>#f</tt> instead.</p>
 <p>
@@ -393,12 +393,12 @@ prevents any deadlock errors (including real ones):
 </p>
 
 <p class=noindent>These two procedures can be used to add or remove signals from a
-signal-queue's list of monitored signals.
-When a signal is removed from a signal-queue's list of monitored signals
-any occurances of the signal are removed from that signal-queue's pending
+signal-queue&rsquo;s list of monitored signals.
+When a signal is removed from a signal-queue&rsquo;s list of monitored signals
+any occurances of the signal are removed from that signal-queue&rsquo;s pending
 signals.
 In other words, <tt>dequeue-signal!</tt> and <tt>maybe-dequeue-signal!</tt>
-will only return signals that are currently on the signal-queue's list
+will only return signals that are currently on the signal-queue&rsquo;s list
 of signals.</p>
 <p>
 </p>
@@ -413,10 +413,10 @@ of signals.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(get-process-id<i></i>)&nbsp;&ndash;&gt;&nbsp;<i> process-id</i></tt><a name="node_idx_856"></a></p>
+<p class=noindent><tt>(get-process-id<i></i>)&nbsp;--&gt;&nbsp;<i> process-id</i></tt><a name="node_idx_856"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(get-parent-process-id<i></i>)&nbsp;&ndash;&gt;&nbsp;<i> process-id</i></tt><a name="node_idx_858"></a></p>
+<p class=noindent><tt>(get-parent-process-id<i></i>)&nbsp;--&gt;&nbsp;<i> process-id</i></tt><a name="node_idx_858"></a></p>
 </ul><p>
 </p>
 
@@ -427,10 +427,10 @@ See section&nbsp;<a href="#node_sec_9.1.1">9.1.1</a> for operations on process i
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(get-user-id<i></i>)&nbsp;&ndash;&gt;&nbsp;<i> user-id</i></tt><a name="node_idx_860"></a></p>
+<p class=noindent><tt>(get-user-id<i></i>)&nbsp;--&gt;&nbsp;<i> user-id</i></tt><a name="node_idx_860"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(get-effective-user-id<i></i>)&nbsp;&ndash;&gt;&nbsp;<i> user-id</i></tt><a name="node_idx_862"></a></p>
+<p class=noindent><tt>(get-effective-user-id<i></i>)&nbsp;--&gt;&nbsp;<i> user-id</i></tt><a name="node_idx_862"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(set-user-id!<i> user-id</i>)</tt><a name="node_idx_864"></a></p>
@@ -443,10 +443,10 @@ See section&nbsp;<a href="#node_sec_9.1.1">9.1.1</a> for operations on process i
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(get-group-id<i></i>)&nbsp;&ndash;&gt;&nbsp;<i> group-id</i></tt><a name="node_idx_868"></a></p>
+<p class=noindent><tt>(get-group-id<i></i>)&nbsp;--&gt;&nbsp;<i> group-id</i></tt><a name="node_idx_868"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(get-effective-group-id<i></i>)&nbsp;&ndash;&gt;&nbsp;<i> group-id</i></tt><a name="node_idx_870"></a></p>
+<p class=noindent><tt>(get-effective-group-id<i></i>)&nbsp;--&gt;&nbsp;<i> group-id</i></tt><a name="node_idx_870"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(set-group-id!<i> group-id</i>)</tt><a name="node_idx_872"></a></p>
@@ -464,10 +464,10 @@ if the process has appropriate privelages.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(get-groups<i></i>)&nbsp;&ndash;&gt;&nbsp;<i> group-ids</i></tt><a name="node_idx_876"></a></p>
+<p class=noindent><tt>(get-groups<i></i>)&nbsp;--&gt;&nbsp;<i> group-ids</i></tt><a name="node_idx_876"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(get-login-name<i></i>)&nbsp;&ndash;&gt;&nbsp;<i> os-string</i></tt><a name="node_idx_878"></a></p>
+<p class=noindent><tt>(get-login-name<i></i>)&nbsp;--&gt;&nbsp;<i> os-string</i></tt><a name="node_idx_878"></a></p>
 </ul><p>
 </p>
 
@@ -486,14 +486,14 @@ current process.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(lookup-environment-variable<i> os-string-thing</i>)&nbsp;&ndash;&gt;&nbsp;<i>os-string or <tt>#f</tt></i></tt><a name="node_idx_880"></a></p>
+<p class=noindent><tt>(lookup-environment-variable<i> os-string-thing</i>)&nbsp;--&gt;&nbsp;<i>os-string or <tt>#f</tt></i></tt><a name="node_idx_880"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(set-environment-variable!<i> name value</i>)</tt>
 <a name="node_idx_882"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(environment-alist<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>alist</i></tt><a name="node_idx_884"></a></p>
+<p class=noindent><tt>(environment-alist<i></i>)&nbsp;--&gt;&nbsp;<i>alist</i></tt><a name="node_idx_884"></a></p>
 </ul><p>
 </p>
 
@@ -502,7 +502,7 @@ environment list and returns the corresponding value or <tt>#f</tt>
 if there is none.
 <tt>Set-environment-variable!</tt> sets the value of <tt>name</tt> in the
 environment list to <tt>value</tt>. If <tt>name</tt> is not already an environment
-variable, it's created. If it already exists, its value is overwritten with
+variable, it&rsquo;s created. If it already exists, its value is overwritten with
 <tt>value</tt>. Both arguments must be os-string-things.
 <tt>Environment-alist</tt> returns the entire environment as a list of
 <tt>(<i>name-os-string</i> . <i>value-os-string</i>)</tt> pairs.</p>
@@ -519,32 +519,32 @@ The procedures in this section are in structures <tt>posix-users</tt> and
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(user-id?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_886"></a></p>
+<p class=noindent><tt>(user-id?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_886"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(user-id=?<i> user-id0 user-id1</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_888"></a></p>
+<p class=noindent><tt>(user-id=?<i> user-id0 user-id1</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_888"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(user-id-&gt;integer<i> user-id</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_890"></a></p>
+<p class=noindent><tt>(user-id-&gt;integer<i> user-id</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_890"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(integer-&gt;user-id<i> integer</i>)&nbsp;&ndash;&gt;&nbsp;<i>user-id</i></tt><a name="node_idx_892"></a></p>
+<p class=noindent><tt>(integer-&gt;user-id<i> integer</i>)&nbsp;--&gt;&nbsp;<i>user-id</i></tt><a name="node_idx_892"></a></p>
 </ul><p></p>
 <p>
 </p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(group-id?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_894"></a></p>
+<p class=noindent><tt>(group-id?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_894"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(group-id=?<i> group-id0 group-id1</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_896"></a></p>
+<p class=noindent><tt>(group-id=?<i> group-id0 group-id1</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_896"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(group-id-&gt;integer<i> group-id</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_898"></a></p>
+<p class=noindent><tt>(group-id-&gt;integer<i> group-id</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_898"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(integer-&gt;group-id<i> integer</i>)&nbsp;&ndash;&gt;&nbsp;<i>group-id</i></tt><a name="node_idx_900"></a></p>
+<p class=noindent><tt>(integer-&gt;group-id<i> integer</i>)&nbsp;--&gt;&nbsp;<i>group-id</i></tt><a name="node_idx_900"></a></p>
 </ul><p>
 </p>
 
@@ -555,10 +555,10 @@ own predicates and comparison, boxing, and unboxing functions.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(user-id-&gt;user-info<i> user-id</i>)&nbsp;&ndash;&gt;&nbsp;<i>user-info</i></tt><a name="node_idx_902"></a></p>
+<p class=noindent><tt>(user-id-&gt;user-info<i> user-id</i>)&nbsp;--&gt;&nbsp;<i>user-info</i></tt><a name="node_idx_902"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(name-&gt;user-info<i> os-string</i>)&nbsp;&ndash;&gt;&nbsp;<i>user-info</i></tt><a name="node_idx_904"></a></p>
+<p class=noindent><tt>(name-&gt;user-info<i> os-string</i>)&nbsp;--&gt;&nbsp;<i>user-info</i></tt><a name="node_idx_904"></a></p>
 </ul><p>
 </p>
 
@@ -568,36 +568,36 @@ own predicates and comparison, boxing, and unboxing functions.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(user-info?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i> boolean</i></tt><a name="node_idx_906"></a></p>
+<p class=noindent><tt>(user-info?<i> x</i>)&nbsp;--&gt;&nbsp;<i> boolean</i></tt><a name="node_idx_906"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(user-info-name<i> user-info</i>)&nbsp;&ndash;&gt;&nbsp;<i> os-string</i></tt><a name="node_idx_908"></a></p>
+<p class=noindent><tt>(user-info-name<i> user-info</i>)&nbsp;--&gt;&nbsp;<i> os-string</i></tt><a name="node_idx_908"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(user-info-id<i> user-info</i>)&nbsp;&ndash;&gt;&nbsp;<i> user-id</i></tt><a name="node_idx_910"></a></p>
+<p class=noindent><tt>(user-info-id<i> user-info</i>)&nbsp;--&gt;&nbsp;<i> user-id</i></tt><a name="node_idx_910"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(user-info-group<i> user-info</i>)&nbsp;&ndash;&gt;&nbsp;<i> group-id</i></tt><a name="node_idx_912"></a></p>
+<p class=noindent><tt>(user-info-group<i> user-info</i>)&nbsp;--&gt;&nbsp;<i> group-id</i></tt><a name="node_idx_912"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(user-info-home-directory<i> user-info</i>)&nbsp;&ndash;&gt;&nbsp;<i> os-string</i></tt><a name="node_idx_914"></a></p>
+<p class=noindent><tt>(user-info-home-directory<i> user-info</i>)&nbsp;--&gt;&nbsp;<i> os-string</i></tt><a name="node_idx_914"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(user-info-shell<i> user-info</i>)&nbsp;&ndash;&gt;&nbsp;<i> os-string</i></tt><a name="node_idx_916"></a></p>
+<p class=noindent><tt>(user-info-shell<i> user-info</i>)&nbsp;--&gt;&nbsp;<i> os-string</i></tt><a name="node_idx_916"></a></p>
 </ul><p>
 </p>
 
 <p class=noindent>A <tt>user-info</tt> contains information about a user.
-Available are the user's name, id, group, home directory, and shell.</p>
+Available are the user&rsquo;s name, id, group, home directory, and shell.</p>
 <p>
 </p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(group-id-&gt;group-info<i> group-id</i>)&nbsp;&ndash;&gt;&nbsp;<i>group-info</i></tt><a name="node_idx_918"></a></p>
+<p class=noindent><tt>(group-id-&gt;group-info<i> group-id</i>)&nbsp;--&gt;&nbsp;<i>group-info</i></tt><a name="node_idx_918"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(name-&gt;group-info<i> os-string</i>)&nbsp;&ndash;&gt;&nbsp;<i>group-info</i></tt><a name="node_idx_920"></a></p>
+<p class=noindent><tt>(name-&gt;group-info<i> os-string</i>)&nbsp;--&gt;&nbsp;<i>group-info</i></tt><a name="node_idx_920"></a></p>
 </ul><p>
 </p>
 
@@ -607,21 +607,21 @@ Available are the user's name, id, group, home directory, and shell.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(group-info?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i> boolean</i></tt><a name="node_idx_922"></a></p>
+<p class=noindent><tt>(group-info?<i> x</i>)&nbsp;--&gt;&nbsp;<i> boolean</i></tt><a name="node_idx_922"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(group-info-name<i> group-info</i>)&nbsp;&ndash;&gt;&nbsp;<i> os-string</i></tt><a name="node_idx_924"></a></p>
+<p class=noindent><tt>(group-info-name<i> group-info</i>)&nbsp;--&gt;&nbsp;<i> os-string</i></tt><a name="node_idx_924"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(group-info-id<i> group-info</i>)&nbsp;&ndash;&gt;&nbsp;<i> group-id</i></tt><a name="node_idx_926"></a></p>
+<p class=noindent><tt>(group-info-id<i> group-info</i>)&nbsp;--&gt;&nbsp;<i> group-id</i></tt><a name="node_idx_926"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(group-info-members<i> group-info</i>)&nbsp;&ndash;&gt;&nbsp;<i> user-ids</i></tt><a name="node_idx_928"></a></p>
+<p class=noindent><tt>(group-info-members<i> group-info</i>)&nbsp;--&gt;&nbsp;<i> user-ids</i></tt><a name="node_idx_928"></a></p>
 </ul><p>
 </p>
 
 <p class=noindent>A <tt>group-info</tt> contains information about a group.
-Available are the group's name, id, and a list of members.</p>
+Available are the group&rsquo;s name, id, and a list of members.</p>
 <p>
 </p>
 <a name="node_sec_9.5"></a>
@@ -635,19 +635,19 @@ The procedures are in structures <tt>posix-platform-names</tt> and <tt>posix</tt
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(os-name<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_930"></a></p>
+<p class=noindent><tt>(os-name<i></i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_930"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(os-node-name<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_932"></a></p>
+<p class=noindent><tt>(os-node-name<i></i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_932"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(os-release-name<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_934"></a></p>
+<p class=noindent><tt>(os-release-name<i></i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_934"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(os-version-name<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_936"></a></p>
+<p class=noindent><tt>(os-version-name<i></i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_936"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(machine-name<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_938"></a></p>
+<p class=noindent><tt>(machine-name<i></i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_938"></a></p>
 </ul><p></p>
 <p>
 </p>
@@ -667,13 +667,13 @@ returning the next name in the directory.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(open-directory-stream<i> name</i>)&nbsp;&ndash;&gt;&nbsp;<i>directory</i></tt><a name="node_idx_940"></a></p>
+<p class=noindent><tt>(open-directory-stream<i> name</i>)&nbsp;--&gt;&nbsp;<i>directory</i></tt><a name="node_idx_940"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(directory-stream?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_942"></a></p>
+<p class=noindent><tt>(directory-stream?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_942"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(read-directory-stream<i> directory</i>)&nbsp;&ndash;&gt;&nbsp;<i>name or <tt>#f</tt></i></tt><a name="node_idx_944"></a></p>
+<p class=noindent><tt>(read-directory-stream<i> directory</i>)&nbsp;--&gt;&nbsp;<i>name or <tt>#f</tt></i></tt><a name="node_idx_944"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(close-directory-stream<i> directory</i>)</tt><a name="node_idx_946"></a></p>
@@ -690,7 +690,7 @@ returning the next name in the directory.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(list-directory<i> name</i>)&nbsp;&ndash;&gt;&nbsp;<i>list of os-strings</i></tt><a name="node_idx_948"></a></p>
+<p class=noindent><tt>(list-directory<i> name</i>)&nbsp;--&gt;&nbsp;<i>list of os-strings</i></tt><a name="node_idx_948"></a></p>
 </ul><p>
 </p>
 
@@ -704,7 +704,7 @@ returning the next name in the directory.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(working-directory<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>os-string</i></tt><a name="node_idx_950"></a></p>
+<p class=noindent><tt>(working-directory<i></i>)&nbsp;--&gt;&nbsp;<i>os-string</i></tt><a name="node_idx_950"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(set-working-directory!<i> os-string-thing</i>)</tt><a name="node_idx_952"></a></p>
@@ -720,10 +720,10 @@ returning the next name in the directory.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(open-file<i> path file-options</i>)&nbsp;&ndash;&gt;&nbsp;<i>port</i></tt><a name="node_idx_954"></a></p>
+<p class=noindent><tt>(open-file<i> path file-options</i>)&nbsp;--&gt;&nbsp;<i>port</i></tt><a name="node_idx_954"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(open-file<i> path file-options file-mode</i>)&nbsp;&ndash;&gt;&nbsp;<i>port</i></tt><a name="node_idx_956"></a></p>
+<p class=noindent><tt>(open-file<i> path file-options file-mode</i>)&nbsp;--&gt;&nbsp;<i>port</i></tt><a name="node_idx_956"></a></p>
 </ul><p>
 </p>
 
@@ -742,14 +742,14 @@ output ports opened with the <tt>read/write</tt> option.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(file-options <i>file-option-name</i> <tt>...</tt>)&nbsp;&ndash;&gt;&nbsp;<i>file-options</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(file-options <i>file-option-name</i> <tt>...</tt>)&nbsp;--&gt;&nbsp;<i>file-options</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(file-options-on?<i> file-options file-options</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_958"></a></p>
+<p class=noindent><tt>(file-options-on?<i> file-options file-options</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_958"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-options-union<i> file-options file-options</i>)&nbsp;&ndash;&gt;&nbsp;<i>file-options</i></tt><a name="node_idx_960"></a></p>
+<p class=noindent><tt>(file-options-union<i> file-options file-options</i>)&nbsp;--&gt;&nbsp;<i>file-options</i></tt><a name="node_idx_960"></a></p>
 </ul><p>
 </p>
 
@@ -882,10 +882,10 @@ Any other links to the file remain unchanged.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(accessible?<i> path access-mode . more-modes</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_976"></a></p>
+<p class=noindent><tt>(accessible?<i> path access-mode . more-modes</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_976"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(access-mode <i>mode-name</i>)&nbsp;&ndash;&gt;&nbsp;<i>access-mode</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(access-mode <i>mode-name</i>)&nbsp;--&gt;&nbsp;<i>access-mode</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 </ul><p>
 </p>
@@ -905,13 +905,13 @@ The <i>mode-name</i>s are: <tt>read</tt>, <tt>write</tt>, <tt>execute</tt>,
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(get-file-info<i> path</i>)&nbsp;&ndash;&gt;&nbsp;<i>file-info</i></tt><a name="node_idx_978"></a></p>
+<p class=noindent><tt>(get-file-info<i> path</i>)&nbsp;--&gt;&nbsp;<i>file-info</i></tt><a name="node_idx_978"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(get-file/link-info<i> name</i>)&nbsp;&ndash;&gt;&nbsp;<i>file-info</i></tt><a name="node_idx_980"></a></p>
+<p class=noindent><tt>(get-file/link-info<i> name</i>)&nbsp;--&gt;&nbsp;<i>file-info</i></tt><a name="node_idx_980"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(get-port-info<i> fd-port</i>)&nbsp;&ndash;&gt;&nbsp;<i>file-info</i></tt><a name="node_idx_982"></a></p>
+<p class=noindent><tt>(get-port-info<i> fd-port</i>)&nbsp;--&gt;&nbsp;<i>file-info</i></tt><a name="node_idx_982"></a></p>
 </ul><p>
 </p>
 
@@ -929,10 +929,10 @@ file descriptor.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(file-info?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_984"></a></p>
+<p class=noindent><tt>(file-info?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_984"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-info-name<i> file-info</i>)&nbsp;&ndash;&gt;&nbsp;<i>os-string</i></tt><a name="node_idx_986"></a></p>
+<p class=noindent><tt>(file-info-name<i> file-info</i>)&nbsp;--&gt;&nbsp;<i>os-string</i></tt><a name="node_idx_986"></a></p>
 </ul><p>
 </p>
 
@@ -945,16 +945,16 @@ or used to open the port passed to <tt>get-port-info</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(file-info-type<i> file-info</i>)&nbsp;&ndash;&gt;&nbsp;<i>file-type</i></tt><a name="node_idx_988"></a></p>
+<p class=noindent><tt>(file-info-type<i> file-info</i>)&nbsp;--&gt;&nbsp;<i>file-type</i></tt><a name="node_idx_988"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-type?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_990"></a></p>
+<p class=noindent><tt>(file-type?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_990"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-type-name<i> file-type</i>)&nbsp;&ndash;&gt;&nbsp;<i>symbol</i></tt><a name="node_idx_992"></a></p>
+<p class=noindent><tt>(file-type-name<i> file-type</i>)&nbsp;--&gt;&nbsp;<i>symbol</i></tt><a name="node_idx_992"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-type <i>type</i>)&nbsp;&ndash;&gt;&nbsp;<i>file-type</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(file-type <i>type</i>)&nbsp;--&gt;&nbsp;<i>file-type</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 </ul><p>
 </p>
@@ -985,10 +985,10 @@ The valid file types are:</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(file-info-device<i> file-info</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_994"></a></p>
+<p class=noindent><tt>(file-info-device<i> file-info</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_994"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-info-inode<i> file-info</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_996"></a></p>
+<p class=noindent><tt>(file-info-inode<i> file-info</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_996"></a></p>
 </ul><p>
 </p>
 
@@ -998,10 +998,10 @@ The valid file types are:</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(file-info-link-count<i> file-info</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_998"></a></p>
+<p class=noindent><tt>(file-info-link-count<i> file-info</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_998"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-info-size<i> file-info</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_1000"></a></p>
+<p class=noindent><tt>(file-info-size<i> file-info</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_1000"></a></p>
 </ul><p>
 </p>
 
@@ -1012,13 +1012,13 @@ The size is only meaningful for regular files.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(file-info-owner<i> file-info</i>)&nbsp;&ndash;&gt;&nbsp;<i>user-id</i></tt><a name="node_idx_1002"></a></p>
+<p class=noindent><tt>(file-info-owner<i> file-info</i>)&nbsp;--&gt;&nbsp;<i>user-id</i></tt><a name="node_idx_1002"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-info-group<i> file-info</i>)&nbsp;&ndash;&gt;&nbsp;<i>group-id</i></tt><a name="node_idx_1004"></a></p>
+<p class=noindent><tt>(file-info-group<i> file-info</i>)&nbsp;--&gt;&nbsp;<i>group-id</i></tt><a name="node_idx_1004"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-info-mode<i> file-info</i>)&nbsp;&ndash;&gt;&nbsp;<i>file-mode</i></tt><a name="node_idx_1006"></a></p>
+<p class=noindent><tt>(file-info-mode<i> file-info</i>)&nbsp;--&gt;&nbsp;<i>file-mode</i></tt><a name="node_idx_1006"></a></p>
 </ul><p>
 </p>
 
@@ -1028,13 +1028,13 @@ The size is only meaningful for regular files.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(file-info-last-access<i> file-info</i>)&nbsp;&ndash;&gt;&nbsp;<i>time</i></tt><a name="node_idx_1008"></a></p>
+<p class=noindent><tt>(file-info-last-access<i> file-info</i>)&nbsp;--&gt;&nbsp;<i>time</i></tt><a name="node_idx_1008"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-info-last-modification<i> file-info</i>)&nbsp;&ndash;&gt;&nbsp;<i>time</i></tt><a name="node_idx_1010"></a></p>
+<p class=noindent><tt>(file-info-last-modification<i> file-info</i>)&nbsp;--&gt;&nbsp;<i>time</i></tt><a name="node_idx_1010"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-info-last-status-change<i> file-info</i>)&nbsp;&ndash;&gt;&nbsp;<i>time</i></tt><a name="node_idx_1012"></a></p>
+<p class=noindent><tt>(file-info-last-status-change<i> file-info</i>)&nbsp;--&gt;&nbsp;<i>time</i></tt><a name="node_idx_1012"></a></p>
 </ul><p>
 </p>
 
@@ -1050,17 +1050,17 @@ status modified.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(file-mode permission-name <tt>...</tt>)&nbsp;&ndash;&gt;&nbsp;<i>file-mode</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(file-mode permission-name <tt>...</tt>)&nbsp;--&gt;&nbsp;<i>file-mode</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(file-mode?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1014"></a></p>
+<p class=noindent><tt>(file-mode?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1014"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-mode+<i> file-mode <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>file-mode</i></tt><a name="node_idx_1016"></a></p>
+<p class=noindent><tt>(file-mode+<i> file-mode <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>file-mode</i></tt><a name="node_idx_1016"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-mode-<i> file-mode0 file-mode1</i>)&nbsp;&ndash;&gt;&nbsp;<i>file-mode</i></tt><a name="node_idx_1018"></a></p>
+<p class=noindent><tt>(file-mode-<i> file-mode0 file-mode1</i>)&nbsp;--&gt;&nbsp;<i>file-mode</i></tt><a name="node_idx_1018"></a></p>
 </ul><p>
 </p>
 
@@ -1076,13 +1076,13 @@ its arguments.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(file-mode=?<i> file-mode0 file-mode1</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1020"></a></p>
+<p class=noindent><tt>(file-mode=?<i> file-mode0 file-mode1</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1020"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-mode&lt;=?<i> file-mode0 file-mode1</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1022"></a></p>
+<p class=noindent><tt>(file-mode&lt;=?<i> file-mode0 file-mode1</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1022"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(file-mode&gt;=?<i> file-mode0 file-mode1</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1024"></a></p>
+<p class=noindent><tt>(file-mode&gt;=?<i> file-mode0 file-mode1</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1024"></a></p>
 </ul><p>
 </p>
 
@@ -1095,10 +1095,10 @@ of the permissions of <i>file-mode1</i>.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(file-mode-&gt;integer<i> file-mode</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_1026"></a></p>
+<p class=noindent><tt>(file-mode-&gt;integer<i> file-mode</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_1026"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(integer-&gt;file-mode<i> integer</i>)&nbsp;&ndash;&gt;&nbsp;<i>file-mode</i></tt><a name="node_idx_1028"></a></p>
+<p class=noindent><tt>(integer-&gt;file-mode<i> integer</i>)&nbsp;--&gt;&nbsp;<i>file-mode</i></tt><a name="node_idx_1028"></a></p>
 </ul><p>
 </p>
 
@@ -1154,7 +1154,7 @@ This creates a symbolic link at <i>path2</i> that contains <i>path1</i>.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(read-symbolic-link<i> path</i>)&nbsp;&ndash;&gt;&nbsp;<i> os-string</i></tt><a name="node_idx_1032"></a></p>
+<p class=noindent><tt>(read-symbolic-link<i> path</i>)&nbsp;--&gt;&nbsp;<i> os-string</i></tt><a name="node_idx_1032"></a></p>
 </ul><p>
 This returns contents of the symbolic link at <i>path</i>.
 <i>Path</i> must be an <i>os-string-thing</i> argument.</p>
@@ -1171,23 +1171,23 @@ This returns contents of the symbolic link at <i>path</i>.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-time<i> integer</i>)&nbsp;&ndash;&gt;&nbsp;<i>time</i></tt><a name="node_idx_1034"></a></p>
+<p class=noindent><tt>(make-time<i> integer</i>)&nbsp;--&gt;&nbsp;<i>time</i></tt><a name="node_idx_1034"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(current-time<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>time</i></tt><a name="node_idx_1036"></a></p>
+<p class=noindent><tt>(current-time<i></i>)&nbsp;--&gt;&nbsp;<i>time</i></tt><a name="node_idx_1036"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(time?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1038"></a></p>
+<p class=noindent><tt>(time?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1038"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(time-seconds<i> time</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_1040"></a></p>
+<p class=noindent><tt>(time-seconds<i> time</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_1040"></a></p>
 </ul><p>
 </p>
 
 <p class=noindent>A <tt>time</tt> record contains an integer that represents time as
 the number of second since the Unix epoch (00:00:00 GMT, January 1, 1970).
 <tt>Make-time</tt> and <tt>current-time</tt> return <tt>time</tt>s, with
-<tt>make-time</tt>'s using its argument while <tt>current-time</tt>'s has
+<tt>make-time</tt>&rsquo;s using its argument while <tt>current-time</tt>&rsquo;s has
 the current time.
 <tt>Time?</tt> is a predicate that recognizes <tt>time</tt>s and
 <tt>time-seconds</tt> returns the number of seconds <i>time</i> represents.</p>
@@ -1196,19 +1196,19 @@ the current time.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(time=?<i> time time</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1042"></a></p>
+<p class=noindent><tt>(time=?<i> time time</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1042"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(time&lt;?<i> time time</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1044"></a></p>
+<p class=noindent><tt>(time&lt;?<i> time time</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1044"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(time&lt;=?<i> time time</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1046"></a></p>
+<p class=noindent><tt>(time&lt;=?<i> time time</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1046"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(time&gt;?<i> time time</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1048"></a></p>
+<p class=noindent><tt>(time&gt;?<i> time time</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1048"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(time&gt;=?<i> time time</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1050"></a></p>
+<p class=noindent><tt>(time&gt;=?<i> time time</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1050"></a></p>
 </ul><p>
 </p>
 
@@ -1218,12 +1218,12 @@ the current time.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(time-&gt;string<i> time</i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_1052"></a></p>
+<p class=noindent><tt>(time-&gt;string<i> time</i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_1052"></a></p>
 </ul><p>
 </p>
 
 <p class=noindent><tt>Time-&gt;string</tt> returns a string representation of <i>time</i> in the
-locale's version of the following form.
+locale&rsquo;s version of the following form.
 </p>
 <pre class=verbatim>&quot;Wed Jun 30 21:49:08 1993
 &quot;
@@ -1240,37 +1240,37 @@ year-month-day-hour-minute-second format.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-date<i> second minute hour month-day month year week-day year-day dst</i>)&nbsp;&ndash;&gt;&nbsp;<i>date</i></tt><a name="node_idx_1054"></a></p>
+<p class=noindent><tt>(make-date<i> second minute hour month-day month year week-day year-day dst</i>)&nbsp;--&gt;&nbsp;<i>date</i></tt><a name="node_idx_1054"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(date?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1056"></a></p>
+<p class=noindent><tt>(date?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1056"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(date-second<i> date</i>)&nbsp;&ndash;&gt;&nbsp;<i>second</i></tt><a name="node_idx_1058"></a></p>
+<p class=noindent><tt>(date-second<i> date</i>)&nbsp;--&gt;&nbsp;<i>second</i></tt><a name="node_idx_1058"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(date-minute<i> date</i>)&nbsp;&ndash;&gt;&nbsp;<i>minute</i></tt><a name="node_idx_1060"></a></p>
+<p class=noindent><tt>(date-minute<i> date</i>)&nbsp;--&gt;&nbsp;<i>minute</i></tt><a name="node_idx_1060"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(date-hour<i> date</i>)&nbsp;&ndash;&gt;&nbsp;<i>hour</i></tt><a name="node_idx_1062"></a></p>
+<p class=noindent><tt>(date-hour<i> date</i>)&nbsp;--&gt;&nbsp;<i>hour</i></tt><a name="node_idx_1062"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(date-month-day<i> date</i>)&nbsp;&ndash;&gt;&nbsp;<i>month-day</i></tt><a name="node_idx_1064"></a></p>
+<p class=noindent><tt>(date-month-day<i> date</i>)&nbsp;--&gt;&nbsp;<i>month-day</i></tt><a name="node_idx_1064"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(date-month<i> date</i>)&nbsp;&ndash;&gt;&nbsp;<i>month</i></tt><a name="node_idx_1066"></a></p>
+<p class=noindent><tt>(date-month<i> date</i>)&nbsp;--&gt;&nbsp;<i>month</i></tt><a name="node_idx_1066"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(date-year<i> date</i>)&nbsp;&ndash;&gt;&nbsp;<i>year</i></tt><a name="node_idx_1068"></a></p>
+<p class=noindent><tt>(date-year<i> date</i>)&nbsp;--&gt;&nbsp;<i>year</i></tt><a name="node_idx_1068"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(date-week-day<i> date</i>)&nbsp;&ndash;&gt;&nbsp;<i>week-day</i></tt><a name="node_idx_1070"></a></p>
+<p class=noindent><tt>(date-week-day<i> date</i>)&nbsp;--&gt;&nbsp;<i>week-day</i></tt><a name="node_idx_1070"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(date-year-day<i> date</i>)&nbsp;&ndash;&gt;&nbsp;<i>year-day</i></tt><a name="node_idx_1072"></a></p>
+<p class=noindent><tt>(date-year-day<i> date</i>)&nbsp;--&gt;&nbsp;<i>year-day</i></tt><a name="node_idx_1072"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(date-date-dst<i> date</i>)&nbsp;&ndash;&gt;&nbsp;<i>dst</i></tt><a name="node_idx_1074"></a></p>
+<p class=noindent><tt>(date-date-dst<i> date</i>)&nbsp;--&gt;&nbsp;<i>dst</i></tt><a name="node_idx_1074"></a></p>
 </ul><p>
 These are the constructor, predicate and corresponding accessors for
 date objects.  The meaning of the various field types are as follows:</p>
@@ -1278,14 +1278,14 @@ date objects.  The meaning of the various field types are as follows:</p>
 </p>
 <div align=center><table><tr><td>
 
-<table border=0><tr><td valign=top ><i>seconds</i> </td><td valign=top >seconds </td><td valign=top >(0&ndash;60) </td></tr>
-<tr><td valign=top ><i>minutes</i> </td><td valign=top >minutes </td><td valign=top >(0&ndash;59) </td></tr>
-<tr><td valign=top ><i>hour</i> </td><td valign=top >hours </td><td valign=top >(0&ndash;23) </td></tr>
-<tr><td valign=top ><i>month-day</i> </td><td valign=top >day of month </td><td valign=top >(1&ndash;31) </td></tr>
-<tr><td valign=top ><i>mon</i>     </td><td valign=top >month of year </td><td valign=top >(0&ndash;11) </td></tr>
+<table border=0><tr><td valign=top ><i>seconds</i> </td><td valign=top >seconds </td><td valign=top >(0--60) </td></tr>
+<tr><td valign=top ><i>minutes</i> </td><td valign=top >minutes </td><td valign=top >(0--59) </td></tr>
+<tr><td valign=top ><i>hour</i> </td><td valign=top >hours </td><td valign=top >(0--23) </td></tr>
+<tr><td valign=top ><i>month-day</i> </td><td valign=top >day of month </td><td valign=top >(1--31) </td></tr>
+<tr><td valign=top ><i>mon</i>     </td><td valign=top >month of year </td><td valign=top >(0--11) </td></tr>
 <tr><td valign=top ><i>year</i>    </td><td valign=top >year </td><td valign=top >since 1900</td></tr>
 <tr><td valign=top ><i>week-day</i>    </td><td valign=top >day of week </td><td valign=top >(Sunday = 0) </td></tr>
-<tr><td valign=top ><i>year-day</i>    </td><td valign=top >day of year </td><td valign=top >(0&ndash;365) </td></tr>
+<tr><td valign=top ><i>year-day</i>    </td><td valign=top >day of year </td><td valign=top >(0--365) </td></tr>
 <tr><td valign=top ><i>dst</i>   </td><td valign=top >is summer time in effect? </td><td valign=top ><tt>#t</tt>, <tt>#f</tt> or unspecific
 </td></tr></table>
 </td></tr></table></div>
@@ -1294,10 +1294,10 @@ date objects.  The meaning of the various field types are as follows:</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(date-&gt;string<i> date</i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_1076"></a></p>
+<p class=noindent><tt>(date-&gt;string<i> date</i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_1076"></a></p>
 </ul><p>
 returns a string representation of <i>date</i> in the
-locale's version of the following form:
+locale&rsquo;s version of the following form:
 </p>
 <pre class=verbatim>&quot;Wed Jun 30 21:49:08 1993
 &quot;
@@ -1307,10 +1307,10 @@ locale's version of the following form:
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(time-&gt;utc-date<i> time</i>)&nbsp;&ndash;&gt;&nbsp;<i>date</i></tt><a name="node_idx_1078"></a></p>
+<p class=noindent><tt>(time-&gt;utc-date<i> time</i>)&nbsp;--&gt;&nbsp;<i>date</i></tt><a name="node_idx_1078"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(time-&gt;local-date<i> time</i>)&nbsp;&ndash;&gt;&nbsp;<i>date</i></tt><a name="node_idx_1080"></a></p>
+<p class=noindent><tt>(time-&gt;local-date<i> time</i>)&nbsp;--&gt;&nbsp;<i>date</i></tt><a name="node_idx_1080"></a></p>
 </ul><p>
 These convert a time object into a date object; the first does this
 relative to the UTC time zone, the second relative to the current
@@ -1320,7 +1320,7 @@ timezone setting.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(date-&gt;time<i> date</i>)&nbsp;&ndash;&gt;&nbsp;<i>time</i></tt><a name="node_idx_1082"></a></p>
+<p class=noindent><tt>(date-&gt;time<i> date</i>)&nbsp;--&gt;&nbsp;<i>time</i></tt><a name="node_idx_1082"></a></p>
 </ul><p>
 This converts a date object into a time object relative to the current
 timezone setting.</p>
@@ -1329,7 +1329,7 @@ timezone setting.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(format-date<i> string date</i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_1084"></a></p>
+<p class=noindent><tt>(format-date<i> string date</i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_1084"></a></p>
 </ul><p>
 This formats a date into a string, according to the format
 specification in the first argument.  The format specification is
@@ -1339,53 +1339,53 @@ according to the specification of the C <tt>strftime</tt> function:</p>
 
 <p class=noindent></p>
 lp0.9
-<tt>%a</tt> &amp; is replaced by the locale's abbreviated weekday name.<br>
-<tt>%A</tt> &amp; is replaced by the locale's full weekday name.<br>
-<tt>%b</tt> &amp; is replaced by the locale's abbreviated month name.<br>
-<tt>%B</tt> &amp; is replaced by the locale's full month name.<br>
-<tt>%c</tt> &amp; is replaced by the locale's appropriate date and time representation.<br>
+<tt>%a</tt> &amp; is replaced by the locale&rsquo;s abbreviated weekday name.<br>
+<tt>%A</tt> &amp; is replaced by the locale&rsquo;s full weekday name.<br>
+<tt>%b</tt> &amp; is replaced by the locale&rsquo;s abbreviated month name.<br>
+<tt>%B</tt> &amp; is replaced by the locale&rsquo;s full month name.<br>
+<tt>%c</tt> &amp; is replaced by the locale&rsquo;s appropriate date and time representation.<br>
 <tt>%C</tt> &amp; is replaced by the year divided by 100 and truncated to an integer, as a decimal
-number (00&ndash;99).<br>
-<tt>%d</tt> &amp; is replaced by the day of the month as a decimal number (01&ndash;31).<br>
-<tt>%D</tt> &amp; is equivalent to &ldquo;<code class=verbatim>%m/%d/%y</code>&rdquo;.<br>
-<tt>%e</tt> &amp; is replaced by the day of the month as a decimal number (1&ndash;31); a single digit
+number (00--99).<br>
+<tt>%d</tt> &amp; is replaced by the day of the month as a decimal number (01--31).<br>
+<tt>%D</tt> &amp; is equivalent to &lsquo;&lsquo;<code class=verbatim>%m/%d/%y</code>&rsquo;&rsquo;.<br>
+<tt>%e</tt> &amp; is replaced by the day of the month as a decimal number (1--31); a single digit
 is preceded by a space.<br>
-<tt>%F</tt> &amp; is equivalent to &ldquo;<code class=verbatim>%Y&#x2011;%m&#x2011;%d</code>&rdquo; (the ISO 8601 date format).<br>
+<tt>%F</tt> &amp; is equivalent to &lsquo;&lsquo;<code class=verbatim>%Y&#x2011;%m&#x2011;%d</code>&rsquo;&rsquo; (the ISO 8601 date format).<br>
 <tt>%g</tt> &amp; is replaced by the last 2 digits of the week-based year (see below) as a decimal
-number (00&ndash;99).<br>
+number (00--99).<br>
 <tt>%G</tt> &amp; is replaced by the week-based year (see below) as a decimal number (e.g.,
 1997).<br>
-<tt>%h</tt> &amp; is equivalent to &ldquo;<code class=verbatim>%b</code>&rdquo;.<br>
-<tt>%H</tt> &amp; is replaced by the hour (24-hour clock) as a decimal number (00&ndash;23).<br>
-<tt>%I</tt> &amp; is replaced by the hour (12-hour clock) as a decimal number (01&ndash;12).<br>
-<tt>%j</tt> &amp; is replaced by the day of the year as a decimal number (001&ndash;366).<br>
-<tt>%m</tt> &amp; is replaced by the month as a decimal number (01&ndash;12).<br>
-<tt>%M</tt> &amp; is replaced by the minute as a decimal number (00&ndash;59).<br>
+<tt>%h</tt> &amp; is equivalent to &lsquo;&lsquo;<code class=verbatim>%b</code>&rsquo;&rsquo;.<br>
+<tt>%H</tt> &amp; is replaced by the hour (24-hour clock) as a decimal number (00--23).<br>
+<tt>%I</tt> &amp; is replaced by the hour (12-hour clock) as a decimal number (01--12).<br>
+<tt>%j</tt> &amp; is replaced by the day of the year as a decimal number (001--366).<br>
+<tt>%m</tt> &amp; is replaced by the month as a decimal number (01--12).<br>
+<tt>%M</tt> &amp; is replaced by the minute as a decimal number (00--59).<br>
 <tt>%n</tt> &amp; is replaced by a new-line character.<br>
-<tt>%p</tt> &amp; is replaced by the locale's equivalent of the AM/PM designations associated
+<tt>%p</tt> &amp; is replaced by the locale&rsquo;s equivalent of the AM/PM designations associated
 with a 12-hour clock.<br>
-<tt>%r</tt> &amp; is replaced by the locale's 12-hour clock time.<br>
-<tt>%R</tt> &amp; is equivalent to &ldquo;<code class=verbatim>%H:%M</code>&rdquo;.<br>
-<tt>%S</tt> &amp; is replaced by the second as a decimal number (00&ndash;60).<br>
+<tt>%r</tt> &amp; is replaced by the locale&rsquo;s 12-hour clock time.<br>
+<tt>%R</tt> &amp; is equivalent to &lsquo;&lsquo;<code class=verbatim>%H:%M</code>&rsquo;&rsquo;.<br>
+<tt>%S</tt> &amp; is replaced by the second as a decimal number (00--60).<br>
 <tt>%t</tt> &amp; is replaced by a horizontal-tab character.<br>
-<tt>%T</tt> &amp; is equivalent to &ldquo;<code class=verbatim>%H:%M:%S</code>&rdquo; (the ISO 8601 time format).<br>
-<tt>%u</tt> &amp; is replaced by the ISO 8601 weekday as a decimal number (1&ndash;7), where
+<tt>%T</tt> &amp; is equivalent to &lsquo;&lsquo;<code class=verbatim>%H:%M:%S</code>&rsquo;&rsquo; (the ISO 8601 time format).<br>
+<tt>%u</tt> &amp; is replaced by the ISO 8601 weekday as a decimal number (1--7), where
 Monday is 1.<br>
 <tt>%U</tt> &amp; is replaced by the week number of the year (the first Sunday as the first day of
-week 1) as a decimal number (00&ndash;53).<br>
+week 1) as a decimal number (00--53).<br>
 <tt>%V</tt> &amp; is replaced by the ISO 8601 week number (see below) as a decimal number
-(01&ndash;53).<br>
-<tt>%w</tt> &amp; is replaced by the weekday as a decimal number (0&ndash;6), where Sunday is 0.<br>
+(01--53).<br>
+<tt>%w</tt> &amp; is replaced by the weekday as a decimal number (0--6), where Sunday is 0.<br>
 <tt>%W</tt> &amp; is replaced by the week number of the year (the first Monday as the first day of
-week 1) as a decimal number (00&ndash;53).<br>
-<tt>%x</tt> &amp; is replaced by the locale's appropriate date representation.<br>
-<tt>%X</tt> &amp; is replaced by the locale's appropriate time representation.<br>
-<tt>%y</tt> &amp; is replaced by the last 2 digits of the year as a decimal number (00&ndash;99).<br>
+week 1) as a decimal number (00--53).<br>
+<tt>%x</tt> &amp; is replaced by the locale&rsquo;s appropriate date representation.<br>
+<tt>%X</tt> &amp; is replaced by the locale&rsquo;s appropriate time representation.<br>
+<tt>%y</tt> &amp; is replaced by the last 2 digits of the year as a decimal number (00--99).<br>
 <tt>%Y</tt> &amp; is replaced by the year as a decimal number (e.g., 1997).<br>
-<tt>%z</tt> &amp; is replaced by the offset from UTC in the ISO 8601 format &ldquo;<code class=verbatim>&#x2011;0430</code>&rdquo; (meaning
+<tt>%z</tt> &amp; is replaced by the offset from UTC in the ISO 8601 format &lsquo;&lsquo;<code class=verbatim>&#x2011;0430</code>&rsquo;&rsquo; (meaning
 4 hours 30 minutes behind UTC, west of Greenwich), or by no characters if no
 time zone is determinable.<br>
-<tt>%Z</tt> &amp; is replaced by the locale's time zone name or abbreviation, or by no characters if
+<tt>%Z</tt> &amp; is replaced by the locale&rsquo;s time zone name or abbreviation, or by no characters if
 no time zone is determinable.<br>
 <tt>%%</tt> &amp; is replaced by <code class=verbatim>%</code>.
 <p>
@@ -1410,7 +1410,7 @@ no time zone is determinable.<br>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(open-pipe<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>input-port + output-port</i></tt><a name="node_idx_1086"></a></p>
+<p class=noindent><tt>(open-pipe<i></i>)&nbsp;--&gt;&nbsp;<i>input-port + output-port</i></tt><a name="node_idx_1086"></a></p>
 </ul><p>
 </p>
 
@@ -1429,10 +1429,10 @@ Fd-ports are returned by <tt>open-input-file</tt>, <tt>open-output-file</tt>,
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(fd-port?<i> port</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1088"></a></p>
+<p class=noindent><tt>(fd-port?<i> port</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1088"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(port-&gt;fd<i> port</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer or <tt>#f</tt></i></tt><a name="node_idx_1090"></a></p>
+<p class=noindent><tt>(port-&gt;fd<i> port</i>)&nbsp;--&gt;&nbsp;<i>integer or <tt>#f</tt></i></tt><a name="node_idx_1090"></a></p>
 </ul><p>
 </p>
 
@@ -1456,7 +1456,7 @@ A <i>fd-spec</i> is either a port that reads from or writes to
 a file descriptor,
 or <tt>#f</tt>, with <tt>#f</tt> indicating that the corresponding file
 descriptor is not used.
-Any open ports not listed are marked `close-on-exec'.
+Any open ports not listed are marked &lsquo;close-on-exec&rsquo;.
 The same port may be moved to multiple new file descriptors.</p>
 <p>
 For example,
@@ -1472,18 +1472,18 @@ current input port to file descriptor <tt>2</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(dup<i> fd-port</i>)&nbsp;&ndash;&gt;&nbsp;<i>fd-port</i></tt><a name="node_idx_1094"></a></p>
+<p class=noindent><tt>(dup<i> fd-port</i>)&nbsp;--&gt;&nbsp;<i>fd-port</i></tt><a name="node_idx_1094"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(dup-switching-mode<i> fd-port</i>)&nbsp;&ndash;&gt;&nbsp;<i>fd-port</i></tt><a name="node_idx_1096"></a></p>
+<p class=noindent><tt>(dup-switching-mode<i> fd-port</i>)&nbsp;--&gt;&nbsp;<i>fd-port</i></tt><a name="node_idx_1096"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(dup2<i> fd-port file-descriptor</i>)&nbsp;&ndash;&gt;&nbsp;<i>fd-port</i></tt><a name="node_idx_1098"></a></p>
+<p class=noindent><tt>(dup2<i> fd-port file-descriptor</i>)&nbsp;--&gt;&nbsp;<i>fd-port</i></tt><a name="node_idx_1098"></a></p>
 </ul><p>
 </p>
 
-<p class=noindent>These change <i>fd-port</i>'s file descriptor and return a new port
-that uses <i>ports</i>'s old file descriptor.
+<p class=noindent>These change <i>fd-port</i>&rsquo;s file descriptor and return a new port
+that uses <i>ports</i>&rsquo;s old file descriptor.
 <tt>Dup</tt> uses the lowest unused file descriptor and <tt>dup2</tt> uses the
 one provided.
 <tt>Dup-switching-mode</tt> is the same as <tt>dup</tt> except that the returned
@@ -1513,7 +1513,7 @@ are not passed to it as arguments.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(close-on-exec?<i> port</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1102"></a></p>
+<p class=noindent><tt>(close-on-exec?<i> port</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1102"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(set-close-on-exec?!<i> port boolean</i>)</tt><a name="node_idx_1104"></a></p>
@@ -1521,8 +1521,8 @@ are not passed to it as arguments.</p>
 </p>
 
 <p class=noindent><tt>Close-on-exec?</tt> returns true if <tt>port</tt> will be closed
-when a new program is exec'ed.
-<tt>Set-close-on-exec?!</tt> sets <tt>port</tt>'s close-on-exec flag.</p>
+when a new program is exec&rsquo;ed.
+<tt>Set-close-on-exec?!</tt> sets <tt>port</tt>&rsquo;s close-on-exec flag.</p>
 <p>
 </p>
 <p>
@@ -1530,7 +1530,7 @@ when a new program is exec'ed.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(i/o-flags<i> port</i>)&nbsp;&ndash;&gt;&nbsp;<i>file-options</i></tt><a name="node_idx_1106"></a></p>
+<p class=noindent><tt>(i/o-flags<i> port</i>)&nbsp;--&gt;&nbsp;<i>file-options</i></tt><a name="node_idx_1106"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(set-i/o-flags!<i> port file-options</i>)</tt><a name="node_idx_1108"></a></p>
@@ -1550,10 +1550,10 @@ Only the <tt>append</tt> and <tt>nonblocking</tt> can be written.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(port-is-a-terminal?<i> port</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1110"></a></p>
+<p class=noindent><tt>(port-is-a-terminal?<i> port</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1110"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(port-terminal-name<i> port</i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_1112"></a></p>
+<p class=noindent><tt>(port-terminal-name<i> port</i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_1112"></a></p>
 </ul><p>
 </p>
 
@@ -1574,7 +1574,7 @@ matching.
 The regular expression syntax and semantics are far too complex to
 be described here.
 Due to limitations in the underlying facility, only Latin-1 strings
-are guaranteed to work here&mdash;on some platforms, only ASCII may
+are guaranteed to work here---on some platforms, only ASCII may
 function correctly.
 Moreover, because the C interface uses zero bytes for marking the ends of strings,
 patterns and strings that contain zero bytes will not work
@@ -1589,10 +1589,10 @@ described in section&nbsp;<a href="manual-Z-H-6.html#node_sec_5.21">5.21</a>.</p
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-regexp<i> string . regexp-options</i>)&nbsp;&ndash;&gt;&nbsp;<i>regexp</i></tt><a name="node_idx_1114"></a></p>
+<p class=noindent><tt>(make-regexp<i> string . regexp-options</i>)&nbsp;--&gt;&nbsp;<i>regexp</i></tt><a name="node_idx_1114"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(regexp-option <i>option-name</i>)&nbsp;&ndash;&gt;&nbsp;<i>regexp-option</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(regexp-option <i>option-name</i>)&nbsp;--&gt;&nbsp;<i>regexp-option</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 </ul><p>
 </p>
@@ -1619,7 +1619,7 @@ point.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(regexp?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1116"></a></p>
+<p class=noindent><tt>(regexp?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1116"></a></p>
 </ul><p>
 </p>
 
@@ -1632,17 +1632,17 @@ point.</p>
 <p class=noindent><tt>(regexp-match<i> regexp string start submatches? starts-line? ends-line?</i>)</tt><a name="node_idx_1118"></a><br>
 </p>
 
-<p class=noindent><tt>    &ndash;&gt;&nbsp;<i>boolean or list of matches</i></tt>
+<p class=noindent><tt>    --&gt;&nbsp;<i>boolean or list of matches</i></tt>
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(match?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1120"></a></p>
+<p class=noindent><tt>(match?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1120"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(match-start<i> match</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_1122"></a></p>
+<p class=noindent><tt>(match-start<i> match</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_1122"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(match-end<i> match</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_1124"></a></p>
+<p class=noindent><tt>(match-end<i> match</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_1124"></a></p>
 </ul><p>
 </p>
 
@@ -1697,21 +1697,21 @@ Section&nbsp;<a href="manual-Z-H-6.html#node_sec_5.11">5.11</a>).</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(syslog-option <i>option-name</i>)&nbsp;&ndash;&gt;&nbsp;<i>option</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(syslog-option <i>option-name</i>)&nbsp;--&gt;&nbsp;<i>option</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(syslog-option?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1126"></a></p>
+<p class=noindent><tt>(syslog-option?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1126"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-syslog-options<i> list</i>)&nbsp;&ndash;&gt;&nbsp;<i>options</i></tt><a name="node_idx_1128"></a></p>
+<p class=noindent><tt>(make-syslog-options<i> list</i>)&nbsp;--&gt;&nbsp;<i>options</i></tt><a name="node_idx_1128"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(syslog-options <i>option-name</i> <tt>...</tt>)&nbsp;&ndash;&gt;&nbsp;<i>options</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(syslog-options <i>option-name</i> <tt>...</tt>)&nbsp;--&gt;&nbsp;<i>options</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(syslog-options?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1130"></a></p>
+<p class=noindent><tt>(syslog-options?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1130"></a></p>
 </ul><p>
 </p>
 
@@ -1770,11 +1770,11 @@ name:</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(syslog-facility <i>facility-name</i>)&nbsp;&ndash;&gt;&nbsp;<i>facility</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(syslog-facility <i>facility-name</i>)&nbsp;--&gt;&nbsp;<i>facility</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(syslog-facility?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1132"></a></p>
+<p class=noindent><tt>(syslog-facility?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1132"></a></p>
 </ul><p>
 </p>
 
@@ -1828,11 +1828,11 @@ of possible levels.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(syslog-level <i>level-name</i>)&nbsp;&ndash;&gt;&nbsp;<i>level</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(syslog-level <i>level-name</i>)&nbsp;--&gt;&nbsp;<i>level</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(syslog-level?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1134"></a></p>
+<p class=noindent><tt>(syslog-level?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1134"></a></p>
 </ul><p>
 </p>
 
@@ -1882,20 +1882,20 @@ mask is an enum set of log levels.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-syslog-mask<i> list</i>)&nbsp;&ndash;&gt;&nbsp;<i>mask</i></tt><a name="node_idx_1136"></a></p>
+<p class=noindent><tt>(make-syslog-mask<i> list</i>)&nbsp;--&gt;&nbsp;<i>mask</i></tt><a name="node_idx_1136"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(syslog-mask <i>level-name</i> <tt>...</tt>)&nbsp;&ndash;&gt;&nbsp;<i>mask</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(syslog-mask <i>level-name</i> <tt>...</tt>)&nbsp;--&gt;&nbsp;<i>mask</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
 <p class=noindent><tt>syslog-mask-all</tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;( mask)<a name="node_idx_1138"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(syslog-mask-upto<i> level</i>)&nbsp;&ndash;&gt;&nbsp;<i>mask</i></tt><a name="node_idx_1140"></a></p>
+<p class=noindent><tt>(syslog-mask-upto<i> level</i>)&nbsp;--&gt;&nbsp;<i>mask</i></tt><a name="node_idx_1140"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(syslog-mask?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1142"></a></p>
+<p class=noindent><tt>(syslog-mask?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1142"></a></p>
 </ul><p>
 </p>
 
@@ -1919,7 +1919,7 @@ connection is not implicitly preserved across a <tt>spawn</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(with-syslog-destination<i> string options facility mask thunk</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_1144"></a></p>
+<p class=noindent><tt>(with-syslog-destination<i> string options facility mask thunk</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_1144"></a></p>
 </ul><p>
 </p>
 
@@ -1969,13 +1969,13 @@ it is not necessary to explicitly open a syslog channel to do logging.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(open-syslog-channel<i>string options facility mask</i>)&nbsp;&ndash;&gt;&nbsp;<i>channel</i></tt><a name="node_idx_1156"></a></p>
+<p class=noindent><tt>(open-syslog-channel<i>string options facility mask</i>)&nbsp;--&gt;&nbsp;<i>channel</i></tt><a name="node_idx_1156"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(close-syslog-channel<i>channel</i>)</tt><a name="node_idx_1158"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(with-syslog-destination<i> channel thunk</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_1160"></a></p>
+<p class=noindent><tt>(with-syslog-destination<i> channel thunk</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_1160"></a></p>
 </ul><p>
 </p>
 
@@ -1992,7 +1992,7 @@ returning what <i>thunk</i> returns.</p>
 <a name="node_sec_9.11"></a>
 <h2 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_9.11">9.11&nbsp;&nbsp;Error codes</a></h2>
 <p>POSIX functions report the nature of an error via <i>system error
-numbers</i>&mdash;OS-specific integers that encode a variety of different
+numbers</i>---OS-specific integers that encode a variety of different
 error situations.  At the Scheme level, error numbers are represented
 as <i>errnos</i>, objects that specify a name for the error
 sitation.  Errnos are definted in the structures <tt>posix-errnos</tt>
@@ -2006,36 +2006,36 @@ the system error number.</p>
 There are two varieties of errnos available, <em>named</em> and <em>anonymous</em>.
 A named errno is one for which we have a symbolic name, such as <tt>fault</tt>
 or <tt>intr</tt>.
-Anonymous errnos, for which we only have the current operating system's
+Anonymous errnos, for which we only have the current operating system&rsquo;s
 errno number, have no meaning in other operating systems.
 Named errnos preserve their meaning in image files.
-Not all named errnos are available from all OS's and
+Not all named errnos are available from all OS&rsquo;s and
 there may be multiple names for a single OS errno number.</p>
 <p>
 </p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(errno <i>errno-name</i>)&nbsp;&ndash;&gt;&nbsp;<i>errno</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(errno <i>errno-name</i>)&nbsp;--&gt;&nbsp;<i>errno</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(name-&gt;errno<i> symbol</i>)&nbsp;&ndash;&gt;&nbsp;<i>errno or <tt>#f</tt></i></tt><a name="node_idx_1162"></a></p>
+<p class=noindent><tt>(name-&gt;errno<i> symbol</i>)&nbsp;--&gt;&nbsp;<i>errno or <tt>#f</tt></i></tt><a name="node_idx_1162"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(integer-&gt;errno<i> integer</i>)&nbsp;&ndash;&gt;&nbsp;<i>errno</i></tt><a name="node_idx_1164"></a></p>
+<p class=noindent><tt>(integer-&gt;errno<i> integer</i>)&nbsp;--&gt;&nbsp;<i>errno</i></tt><a name="node_idx_1164"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(errno?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1166"></a></p>
+<p class=noindent><tt>(errno?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1166"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(errno-name<i> errno</i>)&nbsp;&ndash;&gt;&nbsp;<i>symbol or <tt>#f</tt></i></tt><a name="node_idx_1168"></a></p>
+<p class=noindent><tt>(errno-name<i> errno</i>)&nbsp;--&gt;&nbsp;<i>symbol or <tt>#f</tt></i></tt><a name="node_idx_1168"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(errno-os-number<i> errno</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_1170"></a></p>
+<p class=noindent><tt>(errno-os-number<i> errno</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_1170"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(errno=?<i> errno0 errno1</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1172"></a></p>
+<p class=noindent><tt>(errno=?<i> errno0 errno1</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_1172"></a></p>
 </ul><p>
 </p>
 

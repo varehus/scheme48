@@ -2,16 +2,16 @@
 <html>
 <!--
 
-Generated from manual.tex by tex2page, v 20100828
-(running on MzScheme 4.2.4, :unix), 
+Generated from manual.tex by tex2page, v 20130325
+(running on Racket 5.93, :unix), 
 (c) Dorai Sitaram, 
-http://evalwhen.com/tex2page/index.html
+http://www.ccs.neu.edu/~dorai/tex2page/index.html
 
 -->
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <title>
-The Incomplete Scheme 48 Reference Manual for release 1.9
+The Incomplete Scheme 48 Reference Manual for release 1.9.1
 </title>
 <link rel="stylesheet" type="text/css" href="manual-Z-S.css" title=default>
 <meta name=robots content="index,follow">
@@ -40,13 +40,13 @@ between characters and scalar values:
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(char-&gt;scalar-value<i> char</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_500"></a></p>
+<p class=noindent><tt>(char-&gt;scalar-value<i> char</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_500"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(scalar-value-&gt;char<i> integer</i>)&nbsp;&ndash;&gt;&nbsp;<i>char</i></tt><a name="node_idx_502"></a></p>
+<p class=noindent><tt>(scalar-value-&gt;char<i> integer</i>)&nbsp;--&gt;&nbsp;<i>char</i></tt><a name="node_idx_502"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(scalar-value?<i> integer</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_504"></a></p>
+<p class=noindent><tt>(scalar-value?<i> integer</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_504"></a></p>
 </ul><p>
 <tt>Char-&gt;scalar-value</tt> returns the scalar value of a character, and
 <tt>scalar-value-&gt;char</tt> converts in the other direction.
@@ -59,7 +59,7 @@ Note that the Unicode scalar value range is
 In particular, this excludes the surrogates, which UTF-16 uses to
 encode scalar values with two 16-bit words.  Note that this
 representation differs from that of Java, which uses UTF-16 code units
-as the character representation&mdash;Scheme&nbsp;48 effectively uses UTF-32,
+as the character representation---Scheme&nbsp;48 effectively uses UTF-32,
 and is thus in line with other Scheme implementations and the current
 Unicode proposal for R<sup>6</sup>RS, as set forth in SRFI&nbsp;75.</p>
 <p>
@@ -155,9 +155,9 @@ itself can be specified as <code class=verbatim>\x5C;</code>.</p>
 </p>
 <a name="node_sec_6.3"></a>
 <h2 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_6.3">6.3&nbsp;&nbsp;Character classification and case mappings</a></h2>
-<p>The R<sup>5</sup>RS character predicates&mdash;<tt>char-whitespace?</tt>,
+<p>The R<sup>5</sup>RS character predicates---<tt>char-whitespace?</tt>,
 <tt>char-lower-case?</tt>, <tt>char-upper-case?</tt>,
-<tt>char-numeric?</tt>, and <tt>char-alphabetic?</tt>&mdash;all treat the full
+<tt>char-numeric?</tt>, and <tt>char-alphabetic?</tt>---all treat the full
 Unicode range.</p>
 <p>
 <tt>Char-upcase</tt> and <tt>char-downcase</tt> as well as
@@ -174,17 +174,17 @@ the following procedures and macros:
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(general-category <i>general-category-name</i>)&nbsp;&ndash;&gt;&nbsp;<i>general-category</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(general-category <i>general-category-name</i>)&nbsp;--&gt;&nbsp;<i>general-category</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(general-category?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_506"></a></p>
+<p class=noindent><tt>(general-category?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_506"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(general-category-id<i> general-category</i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_508"></a></p>
+<p class=noindent><tt>(general-category-id<i> general-category</i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_508"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(char-general-category<i> char</i>)&nbsp;&ndash;&gt;&nbsp;<i>general-category</i></tt><a name="node_idx_510"></a></p>
+<p class=noindent><tt>(char-general-category<i> char</i>)&nbsp;--&gt;&nbsp;<i>general-category</i></tt><a name="node_idx_510"></a></p>
 </ul><p>
 The syntax <tt>general-category</tt> returns a Unicode general category
 object associated with <i>general-category-name</i>.  (See
@@ -259,17 +259,17 @@ is the predicate for general-category objects.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(general-category-primary-category<i> general-category</i>)&nbsp;&ndash;&gt;&nbsp;<i>primary-category</i></tt><a name="node_idx_512"></a></p>
+<p class=noindent><tt>(general-category-primary-category<i> general-category</i>)&nbsp;--&gt;&nbsp;<i>primary-category</i></tt><a name="node_idx_512"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(primary-category <i>primary-category-name</i>)&nbsp;&ndash;&gt;&nbsp;<i>primary-category</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(primary-category <i>primary-category-name</i>)&nbsp;--&gt;&nbsp;<i>primary-category</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(primary-category?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_514"></a></p>
+<p class=noindent><tt>(primary-category?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_514"></a></p>
 </ul><p>
 <tt>General-category-primary-category</tt> maps the general category to
-its associated primary category&mdash;also listed in
+its associated primary category---also listed in
 Figure&nbsp;<a href="#node_fig_Temp_23">2</a>.  The <tt>primary-category</tt>
 syntax returns the primary-category object associated with
 <i>primary-category-name</i>.  <tt>Primary-category?</tt> is the
@@ -281,13 +281,13 @@ additional case-mapping procedures for characters:
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(char-titlecase?<i> char</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_516"></a></p>
+<p class=noindent><tt>(char-titlecase?<i> char</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_516"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(char-titlecase<i> char</i>)&nbsp;&ndash;&gt;&nbsp;<i>char</i></tt><a name="node_idx_518"></a></p>
+<p class=noindent><tt>(char-titlecase<i> char</i>)&nbsp;--&gt;&nbsp;<i>char</i></tt><a name="node_idx_518"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(char-foldcase<i> char</i>)&nbsp;&ndash;&gt;&nbsp;<i>char</i></tt><a name="node_idx_520"></a></p>
+<p class=noindent><tt>(char-foldcase<i> char</i>)&nbsp;--&gt;&nbsp;<i>char</i></tt><a name="node_idx_520"></a></p>
 </ul><p>
 <tt>Char-titlecase?</tt> tests if a character is in titlecase.
 <tt>Char-titlecase</tt> returns the titlecase counterpart of a
@@ -298,25 +298,25 @@ The following case-mapping procedures on strings are available:
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(string-upcase<i> string</i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_522"></a></p>
+<p class=noindent><tt>(string-upcase<i> string</i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_522"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(string-downcase<i> string</i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_524"></a></p>
+<p class=noindent><tt>(string-downcase<i> string</i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_524"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(string-titlecase<i> string</i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_526"></a></p>
+<p class=noindent><tt>(string-titlecase<i> string</i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_526"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(string-foldcase<i> string</i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_528"></a></p>
+<p class=noindent><tt>(string-foldcase<i> string</i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_528"></a></p>
 </ul><p>
 These implement the simple case mappings defined by the Unicode
-standard&mdash;note that the length of the output string may be different
+standard---note that the length of the output string may be different
 from that of the input string.</p>
 <p>
 </p>
 <a name="node_sec_6.4"></a>
 <h2 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_6.4">6.4&nbsp;&nbsp;SRFI 14</a></h2>
-<p>The SRFI&nbsp;14 (&ldquo;Character Sets&rdquo;) implementation in the <tt>srfi-14</tt>
+<p>The SRFI&nbsp;14 (&lsquo;&lsquo;Character Sets&rsquo;&rsquo;) implementation in the <tt>srfi-14</tt>
 structure is fully Unicode-compliant.</p>
 <p>
 </p>
@@ -368,7 +368,7 @@ The <tt>i/o</tt> structure defines the following procedures:
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(port-text-codec<i> port</i>)&nbsp;&ndash;&gt;&nbsp;<i>text-codec</i></tt><a name="node_idx_532"></a></p>
+<p class=noindent><tt>(port-text-codec<i> port</i>)&nbsp;--&gt;&nbsp;<i>text-codec</i></tt><a name="node_idx_532"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(set-port-text-codec!<i> port text-codec</i>)</tt><a name="node_idx_534"></a></p>
@@ -383,7 +383,7 @@ The <tt>text-codecs</tt> structure defines the following procedures and macros:<
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(text-codec?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_536"></a></p>
+<p class=noindent><tt>(text-codec?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_536"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>null-text-codec</tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;( text-codec)<a name="node_idx_538"></a></p>
@@ -410,7 +410,7 @@ The <tt>text-codecs</tt> structure defines the following procedures and macros:<
 <p class=noindent><tt>utf-32be-codec</tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;( text-codec)<a name="node_idx_552"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(find-text-codec<i> string</i>)&nbsp;&ndash;&gt;&nbsp;<i>text-codec or <tt>#f</tt></i></tt><a name="node_idx_554"></a></p>
+<p class=noindent><tt>(find-text-codec<i> string</i>)&nbsp;--&gt;&nbsp;<i>text-codec or <tt>#f</tt></i></tt><a name="node_idx_554"></a></p>
 </ul><p>
 <tt>Text-codec?</tt> is the predicate for text codecs.
 <tt>Null-text-codec</tt> is primarily meant for null ports that never
@@ -435,13 +435,13 @@ dealing with text codecs:</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(guess-port-text-codec-according-to-bom<i> port</i>)&nbsp;&ndash;&gt;&nbsp;<i>text-codec or <tt>#f</tt></i></tt><a name="node_idx_556"></a></p>
+<p class=noindent><tt>(guess-port-text-codec-according-to-bom<i> port</i>)&nbsp;--&gt;&nbsp;<i>text-codec or <tt>#f</tt></i></tt><a name="node_idx_556"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(set-port-text-codec-according-to-bom!<i> port</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_558"></a></p>
+<p class=noindent><tt>(set-port-text-codec-according-to-bom!<i> port</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_558"></a></p>
 </ul><p>
 These procedures look at the byte-order-mark (also called the
-&ldquo;BOM&rdquo;, <tt>U+FEFF</tt>) at the
+&lsquo;&lsquo;BOM&rsquo;&rsquo;, <tt>U+FEFF</tt>) at the
 beginning of a port and guess the appropriate text codec.  This works
 only for UTF-16 (little-endian and big-endian) and UTF-8.
 <tt>Guess-port-text-codec-according-to-bom</tt> returns the text codec,
@@ -462,16 +462,16 @@ port, whether successful or not.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-text-codec<i> strings encode-proc decode-proc</i>)&nbsp;&ndash;&gt;&nbsp;<i>text-codec</i></tt><a name="node_idx_560"></a></p>
+<p class=noindent><tt>(make-text-codec<i> strings encode-proc decode-proc</i>)&nbsp;--&gt;&nbsp;<i>text-codec</i></tt><a name="node_idx_560"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(text-codec-names<i> text-codec</i>)&nbsp;&ndash;&gt;&nbsp;<i>list of strings</i></tt><a name="node_idx_562"></a></p>
+<p class=noindent><tt>(text-codec-names<i> text-codec</i>)&nbsp;--&gt;&nbsp;<i>list of strings</i></tt><a name="node_idx_562"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(text-codec-encode-char-proc<i> text-codec</i>)&nbsp;&ndash;&gt;&nbsp;<i> encode-proc</i></tt><a name="node_idx_564"></a></p>
+<p class=noindent><tt>(text-codec-encode-char-proc<i> text-codec</i>)&nbsp;--&gt;&nbsp;<i> encode-proc</i></tt><a name="node_idx_564"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(text-codec-decode-char-proc<i> text-codec</i>)&nbsp;&ndash;&gt;&nbsp;<i> decode-proc</i></tt><a name="node_idx_566"></a></p>
+<p class=noindent><tt>(text-codec-decode-char-proc<i> text-codec</i>)&nbsp;--&gt;&nbsp;<i> decode-proc</i></tt><a name="node_idx_566"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(define-text-codec <i>id</i> <i>name</i> <i>encode-proc</i> <i>decode-proc</i>)</tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)<a name="node_idx_568"></a></p>
@@ -493,11 +493,11 @@ Encoding and decoding procedures work as follows:
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(<i>encode-proc</i><i> char buffer start count</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean maybe-count</i></tt>
+<p class=noindent><tt>(<i>encode-proc</i><i> char buffer start count</i>)&nbsp;--&gt;&nbsp;<i>boolean maybe-count</i></tt>
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(<i>decode-proc</i><i> buffer start count</i>)&nbsp;&ndash;&gt;&nbsp;<i>maybe-char count</i></tt>
+<p class=noindent><tt>(<i>decode-proc</i><i> buffer start count</i>)&nbsp;--&gt;&nbsp;<i>maybe-char count</i></tt>
 </p>
 </ul><p>
 An <i>encode-proc</i> consumes a character <i>char</i> to encode, a

@@ -2,16 +2,16 @@
 <html>
 <!--
 
-Generated from manual.tex by tex2page, v 20100828
-(running on MzScheme 4.2.4, :unix), 
+Generated from manual.tex by tex2page, v 20130325
+(running on Racket 5.93, :unix), 
 (c) Dorai Sitaram, 
-http://evalwhen.com/tex2page/index.html
+http://www.ccs.neu.edu/~dorai/tex2page/index.html
 
 -->
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <title>
-The Incomplete Scheme 48 Reference Manual for release 1.9
+The Incomplete Scheme 48 Reference Manual for release 1.9.1
 </title>
 <link rel="stylesheet" type="text/css" href="manual-Z-S.css" title=default>
 <meta name=robots content="index,follow">
@@ -26,7 +26,7 @@ The Incomplete Scheme 48 Reference Manual for release 1.9
 <a href="manual-Z-H-1.html#node_toc_node_chap_7">Threads</a></h1>
 <p></p>
 <p>
-This chapter describes Scheme&nbsp;48's thread system: Scheme&nbsp;48 threads
+This chapter describes Scheme&nbsp;48&rsquo;s thread system: Scheme&nbsp;48 threads
 are fully preemptive; all threads (currently) run within a single
 operating system process.  Scheme&nbsp;48 allows writing customized, nested
 schedulers, and provides numerous facilities for the synchronization
@@ -42,10 +42,10 @@ structure.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(spawn<i> thunk</i>)&nbsp;&ndash;&gt;&nbsp;<i>thread</i></tt><a name="node_idx_572"></a></p>
+<p class=noindent><tt>(spawn<i> thunk</i>)&nbsp;--&gt;&nbsp;<i>thread</i></tt><a name="node_idx_572"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(spawn<i> thunk name</i>)&nbsp;&ndash;&gt;&nbsp;<i>thread</i></tt><a name="node_idx_574"></a></p>
+<p class=noindent><tt>(spawn<i> thunk name</i>)&nbsp;--&gt;&nbsp;<i>thread</i></tt><a name="node_idx_574"></a></p>
 </ul><p>
 <tt>Spawn</tt> creates a new thread, passes that thread to the current
 scheduler, and instructs the scheduler to run <i>thunk</i> in that
@@ -76,16 +76,16 @@ procedures operate on that object:
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(current-thread<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>thread</i></tt><a name="node_idx_582"></a></p>
+<p class=noindent><tt>(current-thread<i></i>)&nbsp;--&gt;&nbsp;<i>thread</i></tt><a name="node_idx_582"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(thread?<i> thing</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_584"></a></p>
+<p class=noindent><tt>(thread?<i> thing</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_584"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(thread-name<i> thread</i>)&nbsp;&ndash;&gt;&nbsp;<i>name</i></tt><a name="node_idx_586"></a></p>
+<p class=noindent><tt>(thread-name<i> thread</i>)&nbsp;--&gt;&nbsp;<i>name</i></tt><a name="node_idx_586"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(thread-uid<i> thread</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_588"></a></p>
+<p class=noindent><tt>(thread-uid<i> thread</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_588"></a></p>
 </ul><p>
 <tt>Current-thread</tt> returns the thread object associated with the
 currently running thread.  
@@ -132,7 +132,7 @@ programs.
 
 <p class=noindent><tt>(debug-message<i> element<sub>0</sub> <tt>...</tt></i>)</tt><a name="node_idx_594"></a></p>
 </ul><p>
-<tt>Debug-message</tt> prints the elements to `<tt>stderr</tt>', followed by a
+<tt>Debug-message</tt> prints the elements to &lsquo;<tt>stderr</tt>&rsquo;, followed by a
 newline.
 The only types of values that <tt>debug-message</tt> prints in full are small
 integers (fixnums), strings, characters, symbols, booleans, and the empty list.
@@ -148,7 +148,7 @@ Values of other types are abbreviated as follows:
 <tr><td valign=top ></td></tr></table>
 </td></tr></table></div>
 
-The great thing about <tt>debug-message</tt> is that it bypasses Scheme&nbsp;48's
+The great thing about <tt>debug-message</tt> is that it bypasses Scheme&nbsp;48&rsquo;s
 I/O and thread handling.
 The message appears immediately, with no delays or errors.<p>
 </p>
@@ -157,7 +157,7 @@ The message appears immediately, with no delays or errors.<p>
 <p></p>
 <p>
 Most of the bindings described in this section are part of the <tt>proposals</tt>
-structure&mdash;the low-level bindings described at the very end of the
+structure---the low-level bindings described at the very end of the
 section are part of the <tt>low-proposals</tt> structure.</p>
 <p>
 A <i>proposal</i> is a record of reads from and and writes to locations in
@@ -195,13 +195,13 @@ made thread-safe using optimistic concurrency.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(call-ensuring-atomicity<i> thunk</i>)&nbsp;&ndash;&gt;&nbsp;<i>value <tt>...</tt></i></tt><a name="node_idx_596"></a></p>
+<p class=noindent><tt>(call-ensuring-atomicity<i> thunk</i>)&nbsp;--&gt;&nbsp;<i>value <tt>...</tt></i></tt><a name="node_idx_596"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(call-ensuring-atomicity!<i> thunk</i>)</tt><a name="node_idx_598"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(ensure-atomicity <i>exp</i> <tt>...</tt>)&nbsp;&ndash;&gt;&nbsp;<i>value <tt>...</tt></i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(ensure-atomicity <i>exp</i> <tt>...</tt>)&nbsp;--&gt;&nbsp;<i>value <tt>...</tt></i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
@@ -230,10 +230,10 @@ values and returns nothing.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(provisional-car<i> pair</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_602"></a></p>
+<p class=noindent><tt>(provisional-car<i> pair</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_602"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(provisional-cdr<i> pair</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_604"></a></p>
+<p class=noindent><tt>(provisional-cdr<i> pair</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_604"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(provisional-set-car!<i> pair value</i>)</tt><a name="node_idx_606"></a></p>
@@ -242,25 +242,25 @@ values and returns nothing.</p>
 <p class=noindent><tt>(provisional-set-cdr!<i> pair value</i>)</tt><a name="node_idx_608"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(provisional-cell-ref<i> cell</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_610"></a></p>
+<p class=noindent><tt>(provisional-cell-ref<i> cell</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_610"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(provisional-cell-set!<i> cell value</i>)</tt><a name="node_idx_612"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(provisional-vector-ref<i> vector i</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_614"></a></p>
+<p class=noindent><tt>(provisional-vector-ref<i> vector i</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_614"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(provisional-vector-set!<i> vector i value</i>)</tt><a name="node_idx_616"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(provisional-string-ref<i> vector i</i>)&nbsp;&ndash;&gt;&nbsp;<i>char</i></tt><a name="node_idx_618"></a></p>
+<p class=noindent><tt>(provisional-string-ref<i> vector i</i>)&nbsp;--&gt;&nbsp;<i>char</i></tt><a name="node_idx_618"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(provisional-string-set!<i> vector i char</i>)</tt><a name="node_idx_620"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(provisional-byte-vector-ref<i> vector i</i>)&nbsp;&ndash;&gt;&nbsp;<i>k</i></tt><a name="node_idx_622"></a></p>
+<p class=noindent><tt>(provisional-byte-vector-ref<i> vector i</i>)&nbsp;--&gt;&nbsp;<i>k</i></tt><a name="node_idx_622"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(provisional-byte-vector-set!<i> vector i k</i>)</tt><a name="node_idx_624"></a></p>
@@ -335,13 +335,13 @@ be logged.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(call-atomically<i> thunk</i>)&nbsp;&ndash;&gt;&nbsp;<i>value(s)</i></tt><a name="node_idx_626"></a></p>
+<p class=noindent><tt>(call-atomically<i> thunk</i>)&nbsp;--&gt;&nbsp;<i>value(s)</i></tt><a name="node_idx_626"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(call-atomically!<i> thunk</i>)</tt><a name="node_idx_628"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(atomically <i>exp</i> <tt>...</tt>)&nbsp;&ndash;&gt;&nbsp;<i>value(s)</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(atomically <i>exp</i> <tt>...</tt>)&nbsp;--&gt;&nbsp;<i>value(s)</i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
@@ -371,14 +371,14 @@ structures.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(with-new-proposal (<i>lose</i>) <i>exp</i> <tt>...</tt>)&nbsp;&ndash;&gt;&nbsp;<i>value <tt>...</tt></i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
+<p class=noindent><tt>(with-new-proposal (<i>lose</i>) <i>exp</i> <tt>...</tt>)&nbsp;--&gt;&nbsp;<i>value <tt>...</tt></i></tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(syntax)
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(maybe-commit<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_632"></a></p>
+<p class=noindent><tt>(maybe-commit<i></i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_632"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(proposal-active?<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_634"></a></p>
+<p class=noindent><tt>(proposal-active?<i></i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_634"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(remove-current-proposal!<i></i>)</tt><a name="node_idx_636"></a></p>
@@ -422,10 +422,10 @@ mechanism.  They are defined in the <tt>low-proposals</tt> structure.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-proposal<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>proposal</i></tt><a name="node_idx_640"></a></p>
+<p class=noindent><tt>(make-proposal<i></i>)&nbsp;--&gt;&nbsp;<i>proposal</i></tt><a name="node_idx_640"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(current-proposal<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>proposal</i></tt><a name="node_idx_642"></a></p>
+<p class=noindent><tt>(current-proposal<i></i>)&nbsp;--&gt;&nbsp;<i>proposal</i></tt><a name="node_idx_642"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(set-current-proposal!<i> proposal</i>)</tt><a name="node_idx_644"></a></p>
@@ -436,7 +436,7 @@ mechanism.  They are defined in the <tt>low-proposals</tt> structure.
 <p>
 <tt>Make-proposal</tt> creates a new proposal.
 <tt>Current-proposal</tt> and <tt>set-current-proposal</tt> access and set
-the current thread's proposal.
+the current thread&rsquo;s proposal.
 It is an error to pass to <tt>set-current-proposal!</tt> a proposal that
 is already in use.</p>
 <p>
@@ -448,8 +448,8 @@ is already in use.</p>
 <p>
 <i>Condition variables</i> (defined in the <tt>condvars</tt>
 structure) allow threads perform condition synchronization: It allows
-threads to block, waiting for a specified condition&mdash;associated with a
-condition variable&mdash;to occur, and other threads to wake up the waiting
+threads to block, waiting for a specified condition---associated with a
+condition variable---to occur, and other threads to wake up the waiting
 threads when the condition is fulfilled.</p>
 <p>
 Note that, in Scheme&nbsp;48, condition variables work in conjunction with
@@ -460,31 +460,31 @@ implementations of this concept.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-condvar<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>condvar</i></tt><a name="node_idx_646"></a></p>
+<p class=noindent><tt>(make-condvar<i></i>)&nbsp;--&gt;&nbsp;<i>condvar</i></tt><a name="node_idx_646"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-condvar<i> id</i>)&nbsp;&ndash;&gt;&nbsp;<i>condvar</i></tt><a name="node_idx_648"></a></p>
+<p class=noindent><tt>(make-condvar<i> id</i>)&nbsp;--&gt;&nbsp;<i>condvar</i></tt><a name="node_idx_648"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(condvar?<i> thing</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_650"></a></p>
+<p class=noindent><tt>(condvar?<i> thing</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_650"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(set-condvar-has-value?!<i> condvar boolean</i>)</tt><a name="node_idx_652"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(condvar-has-value?<i> condvar</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_654"></a></p>
+<p class=noindent><tt>(condvar-has-value?<i> condvar</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_654"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(set-condvar-value!<i> condvar value</i>)</tt><a name="node_idx_656"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(condvar-value<i> condvar</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_658"></a></p>
+<p class=noindent><tt>(condvar-value<i> condvar</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_658"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(maybe-commit-and-wait-for-condvar<i> condvar</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_660"></a></p>
+<p class=noindent><tt>(maybe-commit-and-wait-for-condvar<i> condvar</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_660"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(maybe-commit-and-set-condvar!<i> condvar value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_662"></a></p>
+<p class=noindent><tt>(maybe-commit-and-set-condvar!<i> condvar value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_662"></a></p>
 </ul><p>
 <tt>Make-condvar</tt> creates a condition variable.  (The optional
 <i>id</i> argument is only for debugging purposes; the discloser for
@@ -532,39 +532,39 @@ mutex locks:
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-lock<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>lock</i></tt><a name="node_idx_664"></a></p>
+<p class=noindent><tt>(make-lock<i></i>)&nbsp;--&gt;&nbsp;<i>lock</i></tt><a name="node_idx_664"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(lock?<i> thing</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_666"></a></p>
+<p class=noindent><tt>(lock?<i> thing</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_666"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(obtain-lock<i> lock</i>)</tt><a name="node_idx_668"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(maybe-obtain-lock<i> lock</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_670"></a></p>
+<p class=noindent><tt>(maybe-obtain-lock<i> lock</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_670"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(release-lock<i> lock</i>)</tt><a name="node_idx_672"></a></p>
 </ul><p>
-<tt>Make-lock</tt> creates a lock in the &ldquo;released&rdquo; state.
+<tt>Make-lock</tt> creates a lock in the &lsquo;&lsquo;released&rsquo;&rsquo; state.
 <tt>Lock?</tt> is the predicate for locks.</p>
 <p>
 <tt>Obtain-lock</tt> atomically checks if <i>lock</i> is in the
-&ldquo;released&rdquo; state.  If it is, the lock is put into the &ldquo;obtained&rdquo;
+&lsquo;&lsquo;released&rsquo;&rsquo; state.  If it is, the lock is put into the &lsquo;&lsquo;obtained&rsquo;&rsquo;
 state, and <tt>obtain-lock</tt> returns immediately.  If the lock is in
-the &ldquo;obtained&rdquo; state, the current thread is suspended and registered
+the &lsquo;&lsquo;obtained&rsquo;&rsquo; state, the current thread is suspended and registered
 with the lock.
 <tt>Maybe-obtain-lock</tt>, like <tt>obtain-lock</tt>, checks the state of
-<i>lock</i>: if it is &ldquo;released,&rdquo; the lock is put into the
-&ldquo;obtained&rdquo; state, if it is &ldquo;obtained,&rdquo; <tt>maybe-obtain-lock</tt>
+<i>lock</i>: if it is &lsquo;&lsquo;released,&rsquo;&rsquo; the lock is put into the
+&lsquo;&lsquo;obtained&rsquo;&rsquo; state, if it is &lsquo;&lsquo;obtained,&rsquo;&rsquo; <tt>maybe-obtain-lock</tt>
 returns immediately.  <tt>Maybe-obtain-lock</tt> returns <tt>#t</tt> if
 it was able to obtain the lock, and <tt>#f</tt> otherwise.</p>
 <p>
-<tt>Release-lock</tt> does nothing if <i>lock</i> is in the &ldquo;released&rdquo;
-state.  If it is in the &ldquo;obtained&rdquo; state, <tt>release-lock</tt>
+<tt>Release-lock</tt> does nothing if <i>lock</i> is in the &lsquo;&lsquo;released&rsquo;&rsquo;
+state.  If it is in the &lsquo;&lsquo;obtained&rsquo;&rsquo; state, <tt>release-lock</tt>
 causes one of the threads suspended on an <tt>obtain-lock</tt> lock
 operation to continue execution.  If that thread is the last thread
-registered with the lock, the lock is transferred to the &ldquo;released&rdquo;
+registered with the lock, the lock is transferred to the &lsquo;&lsquo;released&rsquo;&rsquo;
 state.  In any case, <tt>release-lock</tt> returns immediately.</p>
 <p>
 </p>
@@ -573,7 +573,7 @@ state.  In any case, <tt>release-lock</tt> returns immediately.</p>
 <p></p>
 <p>
 The <tt>placeholders</tt> structure contains bindings for
-<i>placeholders</i>&mdash;thread-safe, write-once variables, akin to
+<i>placeholders</i>---thread-safe, write-once variables, akin to
 ID-90 I-structures or CML I-variables.</p>
 <p>
 The typical scenario for placeholders is that, say, a thread&nbsp;A
@@ -585,19 +585,19 @@ extracts it from placeholder, blocking if necessary.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-placeholder<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>placeholder</i></tt><a name="node_idx_674"></a></p>
+<p class=noindent><tt>(make-placeholder<i></i>)&nbsp;--&gt;&nbsp;<i>placeholder</i></tt><a name="node_idx_674"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-placeholder<i> id</i>)&nbsp;&ndash;&gt;&nbsp;<i>placeholder</i></tt><a name="node_idx_676"></a></p>
+<p class=noindent><tt>(make-placeholder<i> id</i>)&nbsp;--&gt;&nbsp;<i>placeholder</i></tt><a name="node_idx_676"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(placeholder?<i> thing</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_678"></a></p>
+<p class=noindent><tt>(placeholder?<i> thing</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_678"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(placeholder-set!<i> placeholder value</i>)</tt><a name="node_idx_680"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(placeholder-value<i> placeholder</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_682"></a></p>
+<p class=noindent><tt>(placeholder-value<i> placeholder</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_682"></a></p>
 </ul><p>
 <tt>Make-placeholder</tt> creates an empty placeholder.  (The optional
 <i>id</i> argument is only for debugging purposes; the discloser for
@@ -628,10 +628,10 @@ cell is cleared when the thread is woken up.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(thread-queue-empty?<i> thread-queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_684"></a></p>
+<p class=noindent><tt>(thread-queue-empty?<i> thread-queue</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_684"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(maybe-dequeue-thread!<i> thread-queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_686"></a></p>
+<p class=noindent><tt>(maybe-dequeue-thread!<i> thread-queue</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_686"></a></p>
 </ul><p>
 <tt>Thread-queue-empty?</tt> atomically checks whether the
 <i>thread-queue</i> thread queue is empty, i.e., if it does not
@@ -642,16 +642,16 @@ returns the dequeued thread or <tt>#f</tt> if the queue is empty.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(maybe-commit-and-block<i> cell</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_688"></a></p>
+<p class=noindent><tt>(maybe-commit-and-block<i> cell</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_688"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(maybe-commit-and-block-on-queue<i> thread-queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_690"></a></p>
+<p class=noindent><tt>(maybe-commit-and-block-on-queue<i> thread-queue</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_690"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(maybe-commit-and-make-ready<i> thread-or-queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_692"></a></p>
+<p class=noindent><tt>(maybe-commit-and-make-ready<i> thread-or-queue</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_692"></a></p>
 </ul><p>
 <tt>Maybe-commit-and-block</tt> attempts to commit the current proposal.
-If this succeeds, the current thread is blocked, the thread's cell is
+If this succeeds, the current thread is blocked, the thread&rsquo;s cell is
 set to <i>cell</i>, and <tt>#t</tt> is returned.  Otherwise, <tt>#f</tt>
 is returned.  <tt>Maybe-commit-and-block-on-queue</tt> is like
 <tt>maybe-commit-and-block</tt>, excepts that it creates a fresh cell
@@ -681,7 +681,7 @@ implementation are new and may change in future releases.</p>
 <p>
 The main terminological difference is that CML events are called
 <i>rendezvous</i> in Scheme&nbsp;48.  For more information on programming
-with the CML abstractions, Reppy's book&nbsp;[<a href="manual-Z-H-11.html#node_bib_9">9</a>] is
+with the CML abstractions, Reppy&rsquo;s book&nbsp;[<a href="manual-Z-H-11.html#node_bib_9">9</a>] is
 recommended.</p>
 <p>
 </p>
@@ -696,7 +696,7 @@ structure.
 <p class=noindent><tt>never-rv</tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(rendezvous)<a name="node_idx_694"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(always-rv<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_696"></a></p>
+<p class=noindent><tt>(always-rv<i> value</i>)&nbsp;--&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_696"></a></p>
 </ul><p>
 <tt>Never-rv</tt> is a rendezvous that is never enabled for
 synchronization.  (It is the same as the <tt>never</tt> event in CML.)
@@ -707,7 +707,7 @@ is the same as the <tt>alwaysEvt</tt> function in CML.)
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(choose<i> rendezvous <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_698"></a></p>
+<p class=noindent><tt>(choose<i> rendezvous <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_698"></a></p>
 </ul><p>
 <tt>Choose</tt> creates a rendezvous representing the choice of its
 arguments:  Synchronization on the resulting rendezvous will
@@ -718,7 +718,7 @@ function in CML.)
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(wrap<i> rendezvous proc</i>)&nbsp;&ndash;&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_700"></a></p>
+<p class=noindent><tt>(wrap<i> rendezvous proc</i>)&nbsp;--&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_700"></a></p>
 </ul><p>
 <tt>Wrap</tt> wraps a post-synchronization procedure around <i>rendezvous</i>:
 When the resulting rendezvous is synchronized, <i>rendezvous</i> is
@@ -729,7 +729,7 @@ synchronization.  (This is the same as the CML <tt>wrap</tt> function.)
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(guard<i> thunk</i>)&nbsp;&ndash;&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_702"></a></p>
+<p class=noindent><tt>(guard<i> thunk</i>)&nbsp;--&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_702"></a></p>
 </ul><p>
 <tt>Guard</tt> delays the creation of a rendezvous until synchronization
 time: It returns a rendezvous that will, upon synchronization, turn
@@ -740,7 +740,7 @@ allocation.  (This is the same as the CML <tt>guard</tt> function.)
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(with-nack<i> proc</i>)&nbsp;&ndash;&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_704"></a></p>
+<p class=noindent><tt>(with-nack<i> proc</i>)&nbsp;--&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_704"></a></p>
 </ul><p>
 <tt>With-nack</tt>, like <tt>guard</tt>, creates a delayed rendezvous: Upon
 synchronization, the rendezvous actually used is the one returned by
@@ -754,10 +754,10 @@ function.)
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(sync<i> rendezvous</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_706"></a></p>
+<p class=noindent><tt>(sync<i> rendezvous</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_706"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(select<i> rendezvous <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_708"></a></p>
+<p class=noindent><tt>(select<i> rendezvous <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_708"></a></p>
 </ul><p>
 <tt>Sync</tt> synchronizes the current thread on rendezvous
 <i>rendezvous</i>, returning the value it yields.  <tt>Select</tt>
@@ -774,10 +774,10 @@ threads.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-channel<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>channel</i></tt><a name="node_idx_710"></a></p>
+<p class=noindent><tt>(make-channel<i></i>)&nbsp;--&gt;&nbsp;<i>channel</i></tt><a name="node_idx_710"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(channel?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_712"></a></p>
+<p class=noindent><tt>(channel?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_712"></a></p>
 </ul><p>
 <tt>Make-channel</tt> creates a new synchronous channel.  (This is the
 same as the CML <tt>channel</tt> function.)  <tt>Channel?</tt> is the
@@ -786,7 +786,7 @@ predicate for synchronous channels.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(send-rv<i> channel value</i>)&nbsp;&ndash;&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_714"></a></p>
+<p class=noindent><tt>(send-rv<i> channel value</i>)&nbsp;--&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_714"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(send<i> channel value</i>)</tt><a name="node_idx_716"></a></p>
@@ -803,7 +803,7 @@ same as the CML <tt>send</tt> function.)
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(receive-rv<i> channel</i>)&nbsp;&ndash;&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_718"></a></p>
+<p class=noindent><tt>(receive-rv<i> channel</i>)&nbsp;--&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_718"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(receive<i> channel</i>)</tt><a name="node_idx_720"></a></p>
@@ -839,13 +839,13 @@ and not interchangeable with placeholders from
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-placeholder<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>placeholder</i></tt><a name="node_idx_722"></a></p>
+<p class=noindent><tt>(make-placeholder<i></i>)&nbsp;--&gt;&nbsp;<i>placeholder</i></tt><a name="node_idx_722"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-placeholder<i> id</i>)&nbsp;&ndash;&gt;&nbsp;<i>placeholder</i></tt><a name="node_idx_724"></a></p>
+<p class=noindent><tt>(make-placeholder<i> id</i>)&nbsp;--&gt;&nbsp;<i>placeholder</i></tt><a name="node_idx_724"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(placeholder?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_726"></a></p>
+<p class=noindent><tt>(placeholder?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_726"></a></p>
 </ul><p>
 <tt>Make-placeholder</tt> creates an empty placeholder.  (The optional
 <i>id</i> argument is only for debugging purposes; the discloser for
@@ -865,10 +865,10 @@ more than once signals an error.  (This is the same as the CML
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(placeholder-value-rv<i> placeholder</i>)&nbsp;&ndash;&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_730"></a></p>
+<p class=noindent><tt>(placeholder-value-rv<i> placeholder</i>)&nbsp;--&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_730"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(placeholder-value<i> placeholder</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_732"></a></p>
+<p class=noindent><tt>(placeholder-value<i> placeholder</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_732"></a></p>
 </ul><p>
 <tt>Placeholder-value</tt> extracts the value from the placeholder and
 returns it.  If the placeholder is empty, it blocks the current thread
@@ -891,13 +891,13 @@ M-structures.)  Jars live in the <tt>rendezvous-jars</tt> structure.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-jar<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>jar</i></tt><a name="node_idx_734"></a></p>
+<p class=noindent><tt>(make-jar<i></i>)&nbsp;--&gt;&nbsp;<i>jar</i></tt><a name="node_idx_734"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-jar<i> id</i>)&nbsp;&ndash;&gt;&nbsp;<i>jar</i></tt><a name="node_idx_736"></a></p>
+<p class=noindent><tt>(make-jar<i> id</i>)&nbsp;--&gt;&nbsp;<i>jar</i></tt><a name="node_idx_736"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(jar?<i> x</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_738"></a></p>
+<p class=noindent><tt>(jar?<i> x</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_738"></a></p>
 </ul><p>
 <tt>Make-jar</tt> creates an empty jar.  (The optional <i>id</i>
 argument is only for debugging purposes; the discloser for jars prints
@@ -917,10 +917,10 @@ CML <tt>mPut</tt> function.)
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(jar-take-rv<i> placeholder</i>)&nbsp;&ndash;&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_742"></a></p>
+<p class=noindent><tt>(jar-take-rv<i> placeholder</i>)&nbsp;--&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_742"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(jar-take<i> placeholder</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_744"></a></p>
+<p class=noindent><tt>(jar-take<i> placeholder</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_744"></a></p>
 </ul><p>
 <tt>Jar-take</tt> takes a value from a full jar, emptying it in the
 process.  If the jar is empty, <tt>jar-take</tt> blocks until it becomes
@@ -938,10 +938,10 @@ alarms and timeouts:
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(after-time-rv<i> milliseconds</i>)&nbsp;&ndash;&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_746"></a></p>
+<p class=noindent><tt>(after-time-rv<i> milliseconds</i>)&nbsp;--&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_746"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(at-real-time-rv<i> time</i>)&nbsp;&ndash;&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_748"></a></p>
+<p class=noindent><tt>(at-real-time-rv<i> time</i>)&nbsp;--&gt;&nbsp;<i>rendezvous</i></tt><a name="node_idx_748"></a></p>
 </ul><p>
 <tt>After-time-rv</tt> creates a rendezvous that becomes enabled at time
 interval <i>milliseconds</i> after synchronization.  (Actually,

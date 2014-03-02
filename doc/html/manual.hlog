@@ -1,4 +1,4 @@
-This is TeX2page, Version 20100828 (MzScheme 4.2.4, :unix)
+This is TeX2page, Version 20130325 (Racket 5.93, :unix)
 (manual.t2p (css.t2p)) (manual.tex (myindex.tex) (proto.tex)
 (hacks.tex) (version-number.tex) (version-number.tex) (version-number.tex)
 [0] (intro.tex [1]) (user-guide.tex [2]) (command.tex [3])

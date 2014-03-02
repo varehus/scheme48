@@ -2,16 +2,16 @@
 <html>
 <!--
 
-Generated from manual.tex by tex2page, v 20100828
-(running on MzScheme 4.2.4, :unix), 
+Generated from manual.tex by tex2page, v 20130325
+(running on Racket 5.93, :unix), 
 (c) Dorai Sitaram, 
-http://evalwhen.com/tex2page/index.html
+http://www.ccs.neu.edu/~dorai/tex2page/index.html
 
 -->
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <title>
-The Incomplete Scheme 48 Reference Manual for release 1.9
+The Incomplete Scheme 48 Reference Manual for release 1.9.1
 </title>
 <link rel="stylesheet" type="text/css" href="manual-Z-S.css" title=default>
 <meta name=robots content="index,follow">
@@ -26,7 +26,7 @@ The Incomplete Scheme 48 Reference Manual for release 1.9
 <a href="manual-Z-H-1.html#node_toc_node_chap_3">Command processor</a></h1>
 <p></p>
 <p>
-This chapter details Scheme&nbsp;48's command processor, which incorporates
+This chapter details Scheme&nbsp;48&rsquo;s command processor, which incorporates
 both a read-eval-print loop and an interactive debugger.
 At the <tt>&gt;</tt> prompt, you can type either a Scheme form
 (expression or definition) or a command beginning with a comma.
@@ -46,7 +46,7 @@ This value is normally the last value returned by a command.
 If a command returns multiple values the focus object is a list of the
 values.
 The focus value is not changed if a command returns no values or 
-a distinguished `unspecific' value.
+a distinguished &lsquo;unspecific&rsquo; value.
 Examples of forms that return this unspecific value are definitions,
 uses of <tt>set!</tt>, and <tt>(if #f 0)</tt>.
 It prints as <tt>#{Unspecific}</tt>.</p>
@@ -83,7 +83,7 @@ where <i>n</i> is the command-level nesting depth.
 The <tt>levels</tt> setting
 described below can be used to disable the automatic pushing of new levels.</p>
 <p>
-The command processor's evaluation package and the value of the
+The command processor&rsquo;s evaluation package and the value of the
 current focus value are local to each command level.
 They are preserved when a new level is pushed and restored when
 it is discarded.
@@ -126,7 +126,7 @@ processor, discarding all existing levels.<p>
 Whenever moving to an existing level, either by sending
 an &lang;eof&rang;
 or by using <tt>,reset</tt> or the other commands listed above,
-the command processor runs all of the <tt>dynamic-wind</tt> &ldquo;after&rdquo; thunks
+the command processor runs all of the <tt>dynamic-wind</tt> &lsquo;&lsquo;after&rsquo;&rsquo; thunks
 belonging to stopped computations on the discarded level(s).</p>
 <p>
 </p>
@@ -136,10 +136,10 @@ belonging to stopped computations on the discarded level(s).</p>
 <dl><dt></dt><dd>
 </dd><dt></dt><dd><tt>,load <i>filename <tt>...</tt></i></tt><br>
 Loads the named Scheme source file(s).
-Easier to type than <tt>(load &quot;<i>filename</i>&quot;)</tt> because you don't have to
+Easier to type than <tt>(load &quot;<i>filename</i>&quot;)</tt> because you don&rsquo;t have to
 shift to type the parentheses or quote marks.  
 (However, it is still possible to specify a filename as a Scheme
-string literal, with quote marks&mdash;you'll need this for filenames
+string literal, with quote marks---you&rsquo;ll need this for filenames
 containing whitespace.)
 Also, it works in
 any package, unlike <tt>(load &quot;<i>filename</i>&quot;)</tt>, which will work only
@@ -205,7 +205,7 @@ less than you might in debuggers for some other languages.
 The stack to display is chosen as follows:
 <ol>
 <li><p>If the current focus object is a continuation or a thread,
-then that continuation or thread's stack is displayed.
+then that continuation or thread&rsquo;s stack is displayed.
 </p>
 <li><p>Otherwise, if the current command level was initiated because of
 a breakpoint in the next level down, then the stack at that
@@ -253,14 +253,14 @@ procedure and its arguments.<p>
 </p>
 </dd><dt></dt><dd><tt>,bound? <i>name</i></tt><br>
 Display the binding of <i>name</i>, if there is one, and otherwise
-prints `<tt>Not bound</tt>'.<p>
+prints &lsquo;<tt>Not bound</tt>&rsquo;.<p>
 </p>
 </dd><dt></dt><dd><tt>,expand <i>form</i></tt>
 Show macro expansion of <i>form</i>, if any, fully expanding all 
 macros in <i>form</i>.<p>
 </p>
 </dd><dt></dt><dd><tt>,where <i>procedure</i></tt><br>
-Display name of file containing <i>procedure</i>'s source code.
+Display name of file containing <i>procedure</i>&rsquo;s source code.
 </dd></dl><p></p>
 <p>
 </p>
@@ -401,7 +401,7 @@ The flat profile gives overall statistics for each procedure in the program:
 </p>
 <ul>
 <li><p><tt>time</tt>:
-percentage of time the procedure has in the program (based on &ldquo;<tt>self</tt>&rdquo;)
+percentage of time the procedure has in the program (based on &lsquo;&lsquo;<tt>self</tt>&rsquo;&rsquo;)
 </p>
 <li><p><tt>cumu</tt>:
 total cumulative time the procedure was running
@@ -417,7 +417,7 @@ the number of non-recursive calls to the procedure. Recursive calls are displaye
 optionally appended &quot;+&quot; to former number (see procedure <tt>c</tt> in example output above).
 </p>
 <li><p><tt>ms/call</tt>:
-estimate of the time per call (with children), based on non-recursive calls and &ldquo;<tt>cumu</tt>&rdquo;.
+estimate of the time per call (with children), based on non-recursive calls and &lsquo;&lsquo;<tt>cumu</tt>&rsquo;&rsquo;.
 </p>
 <li><p><tt>name</tt>:
 the name of the procedure and the file it is defined in
@@ -436,10 +436,10 @@ The meaning of the fields depends on the type of the entry, for example:</p>
             891      0   1k    22/37      c [4]
 </pre><p></p>
 <p>
-Every procedure has a unique index number <tt>i</tt> (here &ldquo;1&rdquo;), based on the position in the
+Every procedure has a unique index number <tt>i</tt> (here &lsquo;&lsquo;1&rsquo;&rsquo;), based on the position in the
 call-graph. It is used to quickly find the corresponding entry. The number is appended to
 the procedure name (in brackets).
-The meaning of the &ldquo;cycle&rdquo; suffix is explained below.</p>
+The meaning of the &lsquo;&lsquo;cycle&rsquo;&rsquo; suffix is explained below.</p>
 <p>
 Callers (here <tt>main</tt>):
 </p>
@@ -588,9 +588,9 @@ call times of those procedures will be measured exactly. When only instrumented 
 considered in the output of the profiler, the command processor setting
 <tt>profiler-measure-noninstr</tt> can be set to <tt>off</tt>.</p>
 <p>
-Scheme&nbsp;48 optimizes tail calls. Thus, the profiler cannot &ldquo;see&rdquo;
+Scheme&nbsp;48 optimizes tail calls. Thus, the profiler cannot &lsquo;&lsquo;see&rsquo;&rsquo;
 tail calls and in some situations,
-the output of the profiler may show that procedures directly call their &ldquo;grandchildren&rdquo;.</p>
+the output of the profiler may show that procedures directly call their &lsquo;&lsquo;grandchildren&rsquo;&rsquo;.</p>
 <p>
 </p>
 <a name="node_sec_3.6.1"></a>
@@ -627,7 +627,7 @@ object has changed, but the continuation program-counter, arguments and the temp
 As we ascend in the call-stack, changes in the lower levels indicate that all entries above have to be new calls.
 This way, the profiler gathers information about how often a template is called by another template.</p>
 <p>
-Additionally, every time a procedure is seen, we record this &ldquo;occurrence&rdquo;. If the procedure is a the top of
+Additionally, every time a procedure is seen, we record this &lsquo;&lsquo;occurrence&rsquo;&rsquo;. If the procedure is a the top of
 the stack, it is currently running. Based on these numbers, the average interrupt time and the number of calls,
 we can estimate the self and child times.</p>
 <p>
@@ -647,7 +647,7 @@ Difference in used memory between two samples is distributed by the following pr
 <li><p>if there are stackentry-templates gone or new, distribute the used memory <i>equally</i> between them:
 </p>
 <ul>
-<li><p>gone templates could have used some memory before &ldquo;returning&rdquo;
+<li><p>gone templates could have used some memory before &lsquo;&lsquo;returning&rsquo;&rsquo;
 </p>
 <li><p>new  templates could have used some memory while running
 </p>
@@ -657,7 +657,7 @@ Difference in used memory between two samples is distributed by the following pr
 </p>
 </ul><p></p>
 <p>
-The byte-code optimizer <tt>profiler-instrumentation</tt> adds a call to the &ldquo;profile-count&rdquo; procedure of the
+The byte-code optimizer <tt>profiler-instrumentation</tt> adds a call to the &lsquo;&lsquo;profile-count&rsquo;&rsquo; procedure of the
 profiler structure. This procedure is responsible for the exact call-times measurement.</p>
 <p>
 After collection of the data, procedures are numbered and cycles are detected by ascending in the
@@ -694,9 +694,9 @@ The settings are as follows:
 </p>
 <dl><dt></dt><dd>
 </dd><dt></dt><dd><tt>batch</tt> (boolean)<br>
-In `batch mode' any error or interrupt that comes up will cause
+In &lsquo;batch mode&rsquo; any error or interrupt that comes up will cause
 Scheme&nbsp;48 to exit immediately with a non-zero exit status.  Also,
-the command processor doesn't print prompts.  Batch mode is
+the command processor doesn&rsquo;t print prompts.  Batch mode is
 off by default.<p>
 </p>
 <p>
@@ -720,7 +720,7 @@ With <tt>levels</tt> disabled one must issue a
 <tt>,push</tt> command immediately
 following an error in order to retain the error continuation for
 debugging purposes; otherwise the continuation is lost as soon as
-the focus object changes.  If you don't know anything about the
+the focus object changes.  If you don&rsquo;t know anything about the
 available debugging tools, then <tt>levels</tt> might as well be disabled.</p>
 <p>
 </p>
@@ -754,7 +754,7 @@ will notify when loading modules and files
 </p>
 </dd><dt></dt><dd><tt>inline-values</tt> (boolean)<br>
 This controls whether or not the compiler is allowed to substitute
-variables' values in-line.
+variables&rsquo; values in-line.
 When <tt>inline-values</tt> mode is on,
 some Scheme procedures will be substituted in-line; when it is off,
 none will.
@@ -851,7 +851,7 @@ Commands useful when in inspection mode:
 </p>
 <li><p><tt>q</tt> quit
 </p>
-<li><p><tt>template</tt> select a closure or continuation's template
+<li><p><tt>template</tt> select a closure or continuation&rsquo;s template
 (Templates are the static components of procedures; these are found
 inside of procedures and continuations, and contain the quoted
 constants and top-level variables referred to by byte-compiled code.)
@@ -899,7 +899,7 @@ recent ones.</p>
 <p></p>
 <p>
 The <tt>exec</tt> package contains procedures that are used
-to execute the command processor's commands.
+to execute the command processor&rsquo;s commands.
 A command <tt>,<i>foo</i></tt> is executed by applying the value of
 the identifier <i>foo</i> in the <tt>exec</tt> package to
 the (suitably parsed) command arguments.</p>
@@ -959,7 +959,7 @@ be part of the greeting message as the image starts up.<p>
 Like <tt>,dump</tt>, except that the image file contains the value of
 <i>exp</i>, which should be a procedure of one argument, instead of
 the command processor.  When
-<i>filename</i> is resumed, that procedure will be invoked on the VM's
+<i>filename</i> is resumed, that procedure will be invoked on the VM&rsquo;s
 <tt>-a</tt> arguments, which are passed as a list of OS strings (see
 section&nbsp;<a href="manual-Z-H-6.html#node_sec_5.15">5.15</a>.  The
 procedure should return an integer, which is
@@ -1047,7 +1047,7 @@ A new command-processor thread is started if the current one
 dies or is terminated.
 When a command level is abandoned for a lower level, or when
 a level is restarted using <tt>,reset</tt>, all of the threads on that
-level are terminated and any <tt>dynamic-wind</tt> &ldquo;after&rdquo; thunks are run.</p>
+level are terminated and any <tt>dynamic-wind</tt> &lsquo;&lsquo;after&rsquo;&rsquo; thunks are run.</p>
 <p>
 The following commands are useful when debugging multithreaded programs:
 </p>
@@ -1080,7 +1080,7 @@ returned to the calling program.
 </dd><dt></dt><dd><tt>,go <i>exp</i></tt><br>
 This is like <tt>,exit <i>exp</i></tt> except that the evaluation of <i>exp</i>
 is tail-recursive with respect to the command processor.  This
-means that the command processor itself can probably be GC'ed,
+means that the command processor itself can probably be GC&rsquo;ed,
 should a garbage collection occur in the execution of <i>exp</i>.
 If an error occurs Scheme&nbsp;48 will exit with a non-zero value.<p>
 </p>

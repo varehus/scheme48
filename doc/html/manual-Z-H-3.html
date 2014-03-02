@@ -2,16 +2,16 @@
 <html>
 <!--
 
-Generated from manual.tex by tex2page, v 20100828
-(running on MzScheme 4.2.4, :unix), 
+Generated from manual.tex by tex2page, v 20130325
+(running on Racket 5.93, :unix), 
 (c) Dorai Sitaram, 
-http://evalwhen.com/tex2page/index.html
+http://www.ccs.neu.edu/~dorai/tex2page/index.html
 
 -->
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <title>
-The Incomplete Scheme 48 Reference Manual for release 1.9
+The Incomplete Scheme 48 Reference Manual for release 1.9.1
 </title>
 <link rel="stylesheet" type="text/css" href="manual-Z-S.css" title=default>
 <meta name=robots content="index,follow">
@@ -23,8 +23,8 @@ The Incomplete Scheme 48 Reference Manual for release 1.9
 <a name="node_chap_2"></a>
 <h1 class=chapter>
 <div class=chapterheading><a href="manual-Z-H-1.html#node_toc_node_chap_2">Chapter 2</a></div><br>
-<a href="manual-Z-H-1.html#node_toc_node_chap_2">User's guide</a></h1>
-<p>This chapter details Scheme&nbsp;48's user interface: its command-line arguments,
+<a href="manual-Z-H-1.html#node_toc_node_chap_2">User&rsquo;s guide</a></h1>
+<p>This chapter details Scheme&nbsp;48&rsquo;s user interface: its command-line arguments,
 command processor, debugger, and so forth.</p>
 <p>
 </p>
@@ -82,7 +82,7 @@ in the <tt>,build</tt> command. For example:
 is equivalent to <tt>-i <i>image</i> -a <i>argument <tt>...</tt></i></tt>.
 On most Unix-like systems, a heap image can be made executable with the
 following Bourne shell commands:
-<pre class=verbatim>% (echo '#!<i>/s48/install/prefix</i>/lib/scheme48-1.9/scheme48vm -I'
+<pre class=verbatim>% (echo '#!<i>/s48/install/prefix</i>/lib/scheme48-1.9.1/scheme48vm -I'
    cat <i>original.image</i>) &gt;<i>new.image</i>
 % chmod +x <i>new.image</i>
 </pre><p>
@@ -115,8 +115,8 @@ a description of the command processor.</p>
 <h2 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_2.3">2.3&nbsp;&nbsp;Editing</a></h2>
 <p>We recommend running Scheme&nbsp;48 under GNU Emacs or XEmacs using the
 <tt>cmuscheme48</tt> command package.
-This is in the Scheme&nbsp;48 distribution's <tt>emacs/</tt> subdirectory and
-is included in XEmacs's <tt>scheme</tt> package.
+This is in the Scheme&nbsp;48 distribution&rsquo;s <tt>emacs/</tt> subdirectory and
+is included in XEmacs&rsquo;s <tt>scheme</tt> package.
 It is a variant of the <tt>cmuscheme</tt> library, which
 comes to us courtesy of Olin Shivers, formerly of CMU.
 You might want to put the following in your Emacs init file (<tt>.emacs</tt>):
@@ -148,12 +148,12 @@ Further documentation can be found in the files <tt>emacs/cmuscheme48.el</tt> an
 If you want to generally have your code run faster than it normally
 would, enter <tt>inline-values</tt> mode before loading anything.  Otherwise
 calls to primitives (like <tt>+</tt> and <tt>cons</tt>) and in-line procedures
-(like <tt>not</tt> and <tt>cadr</tt>) won't be open-coded, and programs will run
+(like <tt>not</tt> and <tt>cadr</tt>) won&rsquo;t be open-coded, and programs will run
 more slowly.</p>
 <p>
-The system doesn't start in <tt>inline-values</tt> mode by default because the
+The system doesn&rsquo;t start in <tt>inline-values</tt> mode by default because the
 Scheme report permits redefinitions of built-in procedures.  With
-this mode set, such redefinitions don't work according to the report,
+this mode set, such redefinitions don&rsquo;t work according to the report,
 because previously compiled calls may have in-lined the old
 definition, leaving no opportunity to call the new definition.</p>
 <p>

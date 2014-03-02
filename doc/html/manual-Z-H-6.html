@@ -2,16 +2,16 @@
 <html>
 <!--
 
-Generated from manual.tex by tex2page, v 20100828
-(running on MzScheme 4.2.4, :unix), 
+Generated from manual.tex by tex2page, v 20130325
+(running on Racket 5.93, :unix), 
 (c) Dorai Sitaram, 
-http://evalwhen.com/tex2page/index.html
+http://www.ccs.neu.edu/~dorai/tex2page/index.html
 
 -->
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <title>
-The Incomplete Scheme 48 Reference Manual for release 1.9
+The Incomplete Scheme 48 Reference Manual for release 1.9.1
 </title>
 <link rel="stylesheet" type="text/css" href="manual-Z-S.css" title=default>
 <meta name=robots content="index,follow">
@@ -43,7 +43,7 @@ These are in the <tt>big-util</tt> structure.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(atom?<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_14"></a></p>
+<p class=noindent><tt>(atom?<i> value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_14"></a></p>
 </ul><p>
 <tt>(atom? <i>x</i>)</tt> is the same as <tt>(not (pair? <i>x</i>))</tt>.</p>
 <p>
@@ -51,7 +51,7 @@ These are in the <tt>big-util</tt> structure.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(null-list?<i> list</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_16"></a></p>
+<p class=noindent><tt>(null-list?<i> list</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_16"></a></p>
 </ul><p>
 Returns true for the empty list, false for a pair, and signals an
 error otherwise.</p>
@@ -60,7 +60,7 @@ error otherwise.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(neq?<i> value value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_18"></a></p>
+<p class=noindent><tt>(neq?<i> value value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_18"></a></p>
 </ul><p>
 <tt>(neq? <i>x</i> <i>y</i>)</tt> is the same as <tt>(not (eq? <i>x</i>
 <i>y</i>))</tt>.</p>
@@ -69,7 +69,7 @@ error otherwise.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(n=<i> number number</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_20"></a></p>
+<p class=noindent><tt>(n=<i> number number</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_20"></a></p>
 </ul><p>
 <tt>(n= <i>x</i> <i>y</i>)</tt> is the same as <tt>(not (= <i>x</i>
 <i>y</i>))</tt>.</p>
@@ -78,10 +78,10 @@ error otherwise.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(identity<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_22"></a></p>
+<p class=noindent><tt>(identity<i> value</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_22"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(no-op<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_24"></a></p>
+<p class=noindent><tt>(no-op<i> value</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_24"></a></p>
 </ul><p>
 These both just return their argument.  <tt>No-op</tt> is guaranteed not to
 be compiled in-line, <tt>identity</tt> may be.</p>
@@ -90,7 +90,7 @@ be compiled in-line, <tt>identity</tt> may be.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(memq?<i> value list</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_26"></a></p>
+<p class=noindent><tt>(memq?<i> value list</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_26"></a></p>
 </ul><p>
 Returns true if <i>value</i> is in <i>list</i>, false otherwise.</p>
 <p>
@@ -98,7 +98,7 @@ Returns true if <i>value</i> is in <i>list</i>, false otherwise.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(any?<i> predicate list</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_28"></a></p>
+<p class=noindent><tt>(any?<i> predicate list</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_28"></a></p>
 </ul><p>
 Returns true if <i>predicate</i> is true for any element of <i>list</i>.</p>
 <p>
@@ -106,7 +106,7 @@ Returns true if <i>predicate</i> is true for any element of <i>list</i>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(every?<i> predicate list</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_30"></a></p>
+<p class=noindent><tt>(every?<i> predicate list</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_30"></a></p>
 </ul><p>
 Returns true if <i>predicate</i> is true for every element of <i>list</i>.</p>
 <p>
@@ -114,10 +114,10 @@ Returns true if <i>predicate</i> is true for every element of <i>list</i>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(any<i> predicate list</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_32"></a></p>
+<p class=noindent><tt>(any<i> predicate list</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_32"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(first<i> predicate list</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_34"></a></p>
+<p class=noindent><tt>(first<i> predicate list</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_34"></a></p>
 </ul><p>
 <tt>Any</tt> returns some element of <i>list</i> for which <i>predicate</i> is true, or
 false if there are none.  <tt>First</tt> does the same except that it returns
@@ -127,10 +127,10 @@ the first element for which <i>predicate</i> is true.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(filter<i> predicate list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_36"></a></p>
+<p class=noindent><tt>(filter<i> predicate list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_36"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(filter!<i> predicate list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_38"></a></p>
+<p class=noindent><tt>(filter!<i> predicate list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_38"></a></p>
 </ul><p>
 Returns a list containing all of the elements of <i>list</i> for which
 <i>predicate</i> is true.  The order of the elements is preserved.
@@ -140,7 +140,7 @@ Returns a list containing all of the elements of <i>list</i> for which
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(filter-map<i> procedure list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_40"></a></p>
+<p class=noindent><tt>(filter-map<i> procedure list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_40"></a></p>
 </ul><p>
 The same as <tt>filter</tt> except the returned list contains the results of
 applying <i>procedure</i> instead of elements of <i>list</i>.  <tt>(filter-map <i>p</i>
@@ -150,10 +150,10 @@ applying <i>procedure</i> instead of elements of <i>list</i>.  <tt>(filter-map <
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(partition-list<i> predicate list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list list</i></tt><a name="node_idx_42"></a></p>
+<p class=noindent><tt>(partition-list<i> predicate list</i>)&nbsp;--&gt;&nbsp;<i>list list</i></tt><a name="node_idx_42"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(partition-list!<i> predicate list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list list</i></tt><a name="node_idx_44"></a></p>
+<p class=noindent><tt>(partition-list!<i> predicate list</i>)&nbsp;--&gt;&nbsp;<i>list list</i></tt><a name="node_idx_44"></a></p>
 </ul><p>
 The first return value contains those elements <i>list</i> for which
 <i>predicate</i> is true, the second contains the remaining elements.
@@ -164,7 +164,7 @@ reuse the storage of the <i>list</i>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(remove-duplicates<i> list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_46"></a></p>
+<p class=noindent><tt>(remove-duplicates<i> list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_46"></a></p>
 </ul><p>
 Returns its argument with all duplicate elements removed.  The first
 instance of each element is preserved.</p>
@@ -173,26 +173,26 @@ instance of each element is preserved.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(delq<i> value list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_48"></a></p>
+<p class=noindent><tt>(delq<i> value list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_48"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(delq!<i> value list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_50"></a></p>
+<p class=noindent><tt>(delq!<i> value list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_50"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(delete<i> predicate list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_52"></a></p>
+<p class=noindent><tt>(delete<i> predicate list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_52"></a></p>
 </ul><p>
 All three of these return <i>list</i> with some elements removed.
 <tt>Delq</tt> removes all elements <tt>eq?</tt> to <i>value</i>.  <tt>Delq!</tt>
 does the same and may modify the list argument.  <tt>Delete</tt> removes
 all elements for which <i>predicate</i> is true.  Both <tt>delq</tt> and
 <tt>delete</tt> may reuse some of the storage in the list argument, but
-won't modify it.</p>
+won&rsquo;t modify it.</p>
 <p>
 </p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(reverse!<i> list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_54"></a></p>
+<p class=noindent><tt>(reverse!<i> list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_54"></a></p>
 </ul><p>
 Destructively reverses <i>list</i>.</p>
 <p>
@@ -200,7 +200,7 @@ Destructively reverses <i>list</i>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(concatenate-symbol<i> value <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>symbol</i></tt><a name="node_idx_56"></a></p>
+<p class=noindent><tt>(concatenate-symbol<i> value <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>symbol</i></tt><a name="node_idx_56"></a></p>
 </ul><p>
 Returns the symbol whose name is produced by concatenating the
 <tt>display</tt>ed
@@ -234,7 +234,7 @@ pretty-printed to the right of this column.</p>
 </p>
 <a name="node_sec_5.3"></a>
 <h2 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_5.3">5.3&nbsp;&nbsp;Bitwise integer operations</a></h2>
-<p>These functions use the two's-complement representation for integers.
+<p>These functions use the two&rsquo;s-complement representation for integers.
 There is no limit to the number of bits in an integer.
 They are in the structures <tt>bitwise</tt> and <tt>big-scheme</tt>.</p>
 <p>
@@ -242,39 +242,39 @@ They are in the structures <tt>bitwise</tt> and <tt>big-scheme</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(bitwise-and<i> integer integer <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_64"></a></p>
+<p class=noindent><tt>(bitwise-and<i> integer integer <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_64"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(bitwise-ior<i> integer integer <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_66"></a></p>
+<p class=noindent><tt>(bitwise-ior<i> integer integer <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_66"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(bitwise-xor<i> integer integer <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_68"></a></p>
+<p class=noindent><tt>(bitwise-xor<i> integer integer <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_68"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(bitwise-not<i> integer</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_70"></a></p>
+<p class=noindent><tt>(bitwise-not<i> integer</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_70"></a></p>
 </ul><p>
 </p>
 
 <p class=noindent>These perform various logical operations on integers on a bit-by-bit
-basis. `<tt>ior</tt>' is inclusive OR and `<tt>xor</tt>' is exclusive OR.</p>
+basis. &lsquo;<tt>ior</tt>&rsquo; is inclusive OR and &lsquo;<tt>xor</tt>&rsquo; is exclusive OR.</p>
 <p>
 </p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(arithmetic-shift<i> integer bit-count</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_72"></a></p>
+<p class=noindent><tt>(arithmetic-shift<i> integer bit-count</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_72"></a></p>
 </ul><p>
 </p>
 
 <p class=noindent>Shifts the integer by the given bit count, which must be an integer,
 shifting left for positive counts and right for negative ones.
-Shifting preserves the integer's sign.</p>
+Shifting preserves the integer&rsquo;s sign.</p>
 <p>
 </p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(bit-count<i> integer</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_74"></a></p>
+<p class=noindent><tt>(bit-count<i> integer</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_74"></a></p>
 </ul><p>
 </p>
 
@@ -293,25 +293,25 @@ They are in the structure <tt>byte-vectors</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(byte-vector?<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_76"></a></p>
+<p class=noindent><tt>(byte-vector?<i> value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_76"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-byte-vector<i> k fill</i>)&nbsp;&ndash;&gt;&nbsp;<i>byte-vector</i></tt><a name="node_idx_78"></a></p>
+<p class=noindent><tt>(make-byte-vector<i> k fill</i>)&nbsp;--&gt;&nbsp;<i>byte-vector</i></tt><a name="node_idx_78"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(byte-vector<i> b <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>byte-vector</i></tt><a name="node_idx_80"></a></p>
+<p class=noindent><tt>(byte-vector<i> b <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>byte-vector</i></tt><a name="node_idx_80"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(byte-vector-length<i> byte-vector</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_82"></a></p>
+<p class=noindent><tt>(byte-vector-length<i> byte-vector</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_82"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(byte-vector-ref<i> byte-vector k</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_84"></a></p>
+<p class=noindent><tt>(byte-vector-ref<i> byte-vector k</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_84"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(byte-vector-set!<i> byte-vector k b</i>)</tt><a name="node_idx_86"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(byte-vector=?<i> byte-vector byte-vector</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_88"></a></p>
+<p class=noindent><tt>(byte-vector=?<i> byte-vector byte-vector</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_88"></a></p>
 </ul><p></p>
 <p>
 </p>
@@ -326,16 +326,16 @@ entries in a tree.  They are in the structure <tt>sparse-vectors</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-sparse-vector<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>sparse-vector</i></tt><a name="node_idx_90"></a></p>
+<p class=noindent><tt>(make-sparse-vector<i></i>)&nbsp;--&gt;&nbsp;<i>sparse-vector</i></tt><a name="node_idx_90"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(sparse-vector-ref<i> sparse-vector k</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_92"></a></p>
+<p class=noindent><tt>(sparse-vector-ref<i> sparse-vector k</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_92"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(sparse-vector-set!<i> sparse-vector k value</i>)</tt><a name="node_idx_94"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(sparse-vector-&gt;list<i> sparse-vector</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_96"></a></p>
+<p class=noindent><tt>(sparse-vector-&gt;list<i> sparse-vector</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_96"></a></p>
 </ul><p>
 <tt>Make-sparse-vector</tt>, <tt>sparse-vector-ref</tt>, and
 <tt>sparse-vector-set!</tt> are analogous to <tt>make-vector</tt>,
@@ -363,13 +363,13 @@ may be <tt>set!</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(cell?<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_98"></a></p>
+<p class=noindent><tt>(cell?<i> value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_98"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-cell<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>cell</i></tt><a name="node_idx_100"></a></p>
+<p class=noindent><tt>(make-cell<i> value</i>)&nbsp;--&gt;&nbsp;<i>cell</i></tt><a name="node_idx_100"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(cell-ref<i> cell</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_102"></a></p>
+<p class=noindent><tt>(cell-ref<i> cell</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_102"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(cell-set!<i> cell value</i>)</tt><a name="node_idx_104"></a></p>
@@ -385,16 +385,16 @@ The procedures are in structure <tt>queues</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-queue<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>queue</i></tt><a name="node_idx_106"></a></p>
+<p class=noindent><tt>(make-queue<i></i>)&nbsp;--&gt;&nbsp;<i>queue</i></tt><a name="node_idx_106"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(queue?<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_108"></a></p>
+<p class=noindent><tt>(queue?<i> value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_108"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(queue-empty?<i> queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_110"></a></p>
+<p class=noindent><tt>(queue-empty?<i> queue</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_110"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(list-&gt;queue<i> values</i>)&nbsp;&ndash;&gt;&nbsp;<i>queue</i></tt><a name="node_idx_112"></a></p>
+<p class=noindent><tt>(list-&gt;queue<i> values</i>)&nbsp;--&gt;&nbsp;<i>queue</i></tt><a name="node_idx_112"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(enqueue!<i> queue value</i>)</tt><a name="node_idx_114"></a></p>
@@ -403,28 +403,28 @@ The procedures are in structure <tt>queues</tt>.</p>
 <p class=noindent><tt>(enqueue-many!<i> queue list</i>)</tt><a name="node_idx_116"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(queue-head-or-value<i> queue value</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_118"></a></p>
+<p class=noindent><tt>(queue-head-or-value<i> queue value</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_118"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(queue-head-or-thunk<i> queue thunk</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_120"></a></p>
+<p class=noindent><tt>(queue-head-or-thunk<i> queue thunk</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_120"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(queue-head<i> queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_122"></a></p>
+<p class=noindent><tt>(queue-head<i> queue</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_122"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(maybe-queue-head<i> queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_124"></a></p>
+<p class=noindent><tt>(maybe-queue-head<i> queue</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_124"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(dequeue-or-value!<i> queue value</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_126"></a></p>
+<p class=noindent><tt>(dequeue-or-value!<i> queue value</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_126"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(dequeue-or-thunk!<i> queue thunk</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_128"></a></p>
+<p class=noindent><tt>(dequeue-or-thunk!<i> queue thunk</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_128"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(dequeue!<i> queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_130"></a></p>
+<p class=noindent><tt>(dequeue!<i> queue</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_130"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(maybe-dequeue!<i> queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_132"></a></p>
+<p class=noindent><tt>(maybe-dequeue!<i> queue</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_132"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(empty-queue!<i> queue</i>)</tt><a name="node_idx_134"></a></p>
@@ -470,16 +470,16 @@ structure in a future revision.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(queue-length<i> queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_136"></a></p>
+<p class=noindent><tt>(queue-length<i> queue</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_136"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(queue-&gt;list<i> queue</i>)&nbsp;&ndash;&gt;&nbsp;<i>values</i></tt><a name="node_idx_138"></a></p>
+<p class=noindent><tt>(queue-&gt;list<i> queue</i>)&nbsp;--&gt;&nbsp;<i>values</i></tt><a name="node_idx_138"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(delete-from-queue!<i> queue value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_140"></a></p>
+<p class=noindent><tt>(delete-from-queue!<i> queue value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_140"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(on-queue?<i> queue value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_142"></a></p>
+<p class=noindent><tt>(on-queue?<i> queue value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_142"></a></p>
 </ul><p>
 </p>
 
@@ -504,13 +504,13 @@ The array interface is derived from one invented by Alan Bawden.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-array<i> value dimension<sub>0</sub> <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>array</i></tt><a name="node_idx_144"></a></p>
+<p class=noindent><tt>(make-array<i> value dimension<sub>0</sub> <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>array</i></tt><a name="node_idx_144"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(array<i> dimensions element<sub>0</sub> <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>array</i></tt><a name="node_idx_146"></a></p>
+<p class=noindent><tt>(array<i> dimensions element<sub>0</sub> <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>array</i></tt><a name="node_idx_146"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(copy-array<i> array</i>)&nbsp;&ndash;&gt;&nbsp;<i>array</i></tt><a name="node_idx_148"></a></p>
+<p class=noindent><tt>(copy-array<i> array</i>)&nbsp;--&gt;&nbsp;<i>array</i></tt><a name="node_idx_148"></a></p>
 </ul><p>
 </p>
 
@@ -536,7 +536,7 @@ The copy is identical to the <i>array</i> but does not share storage with it.</p
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(array?<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_150"></a></p>
+<p class=noindent><tt>(array?<i> value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_150"></a></p>
 </ul><p>
 </p>
 
@@ -546,16 +546,16 @@ The copy is identical to the <i>array</i> but does not share storage with it.</p
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(array-ref<i> array index<sub>0</sub> <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_152"></a></p>
+<p class=noindent><tt>(array-ref<i> array index<sub>0</sub> <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_152"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(array-set!<i> array value index<sub>0</sub> <tt>...</tt></i>)</tt><a name="node_idx_154"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(array-&gt;vector<i> array</i>)&nbsp;&ndash;&gt;&nbsp;<i>vector</i></tt><a name="node_idx_156"></a></p>
+<p class=noindent><tt>(array-&gt;vector<i> array</i>)&nbsp;--&gt;&nbsp;<i>vector</i></tt><a name="node_idx_156"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(array-shape<i> array</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_158"></a></p>
+<p class=noindent><tt>(array-shape<i> array</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_158"></a></p>
 </ul><p>
 </p>
 
@@ -578,7 +578,7 @@ the array as a list.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-shared-array<i> array linear-map dimension<sub>0</sub> <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>array</i></tt><a name="node_idx_160"></a></p>
+<p class=noindent><tt>(make-shared-array<i> array linear-map dimension<sub>0</sub> <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>array</i></tt><a name="node_idx_160"></a></p>
 </ul><p>
 </p>
 
@@ -637,15 +637,15 @@ This makes the following definitions:
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(<i>constructor-name</i><i> field-init <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>type-name</i></tt>
+<p class=noindent><tt>(<i>constructor-name</i><i> field-init <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>type-name</i></tt>
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(<i>predicate-name</i><i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt>
+<p class=noindent><tt>(<i>predicate-name</i><i> value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt>
 </p>
 <li><p></p>
 
-<p class=noindent><tt>(<i>accessor-name</i><i> type-name</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt>
+<p class=noindent><tt>(<i>accessor-name</i><i> type-name</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt>
 </p>
 <li><p></p>
 
@@ -661,7 +661,7 @@ for the fields whose tags are specified.
 <i>Predicate-name</i> is a predicate that returns <tt>#t</tt> for
 elements of the type and <tt>#f</tt> for everything else.
 The <i>accessor-name</i>s retrieve the values of fields,
-and the <i>modifier-name</i>'s update them.
+and the <i>modifier-name</i>&rsquo;s update them.
 <i>Tag</i> is used in printing instances of the record type and
 the <i>field-tag</i>s are used in the inspector and to match
 constructor arguments with fields. If <i>tag</i> is not specified,
@@ -724,22 +724,22 @@ These procedures are in the structure <tt>records</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-record<i> n value</i>)&nbsp;&ndash;&gt;&nbsp;<i>record</i></tt><a name="node_idx_164"></a></p>
+<p class=noindent><tt>(make-record<i> n value</i>)&nbsp;--&gt;&nbsp;<i>record</i></tt><a name="node_idx_164"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(record<i> value <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>record-vector</i></tt><a name="node_idx_166"></a></p>
+<p class=noindent><tt>(record<i> value <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>record-vector</i></tt><a name="node_idx_166"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(record?<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_168"></a></p>
+<p class=noindent><tt>(record?<i> value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_168"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(record-length<i> record</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_170"></a></p>
+<p class=noindent><tt>(record-length<i> record</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_170"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(record-type<i> record</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_172"></a></p>
+<p class=noindent><tt>(record-type<i> record</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_172"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(record-ref<i> record i</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_174"></a></p>
+<p class=noindent><tt>(record-ref<i> record i</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_174"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(record-set!<i> record i value</i>)</tt><a name="node_idx_176"></a></p>
@@ -749,7 +749,7 @@ These procedures are in the structure <tt>records</tt>.</p>
 <p class=noindent>These the same as the standard <tt>vector-</tt> procedures except that they
 operate on records.
 The value returned by <tt>record-length</tt> includes the slot holding the
-record's type.
+record&rsquo;s type.
 <tt>(record-type <i>x</i>)</tt> is equivalent to <tt>(record-ref <i>x</i> 0)</tt>.</p>
 <p>
 </p>
@@ -766,16 +766,16 @@ Procedures for manipulating them are in the structure <tt>record-types</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-record-type<i> name field-names</i>)&nbsp;&ndash;&gt;&nbsp;<i>record-type</i></tt><a name="node_idx_178"></a></p>
+<p class=noindent><tt>(make-record-type<i> name field-names</i>)&nbsp;--&gt;&nbsp;<i>record-type</i></tt><a name="node_idx_178"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(record-type?<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_180"></a></p>
+<p class=noindent><tt>(record-type?<i> value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_180"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(record-type-name<i> record-type</i>)&nbsp;&ndash;&gt;&nbsp;<i>symbol</i></tt><a name="node_idx_182"></a></p>
+<p class=noindent><tt>(record-type-name<i> record-type</i>)&nbsp;--&gt;&nbsp;<i>symbol</i></tt><a name="node_idx_182"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(record-type-field-names<i> record-type</i>)&nbsp;&ndash;&gt;&nbsp;<i>symbols</i></tt><a name="node_idx_184"></a></p>
+<p class=noindent><tt>(record-type-field-names<i> record-type</i>)&nbsp;--&gt;&nbsp;<i>symbols</i></tt><a name="node_idx_184"></a></p>
 </ul><p>
 </p>
 
@@ -785,16 +785,16 @@ Procedures for manipulating them are in the structure <tt>record-types</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(record-constructor<i> record-type field-names</i>)&nbsp;&ndash;&gt;&nbsp;<i>procedure</i></tt><a name="node_idx_186"></a></p>
+<p class=noindent><tt>(record-constructor<i> record-type field-names</i>)&nbsp;--&gt;&nbsp;<i>procedure</i></tt><a name="node_idx_186"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(record-predicate<i> record-type</i>)&nbsp;&ndash;&gt;&nbsp;<i>procedure</i></tt><a name="node_idx_188"></a></p>
+<p class=noindent><tt>(record-predicate<i> record-type</i>)&nbsp;--&gt;&nbsp;<i>procedure</i></tt><a name="node_idx_188"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(record-accessor<i> record-type field-name</i>)&nbsp;&ndash;&gt;&nbsp;<i>procedure</i></tt><a name="node_idx_190"></a></p>
+<p class=noindent><tt>(record-accessor<i> record-type field-name</i>)&nbsp;--&gt;&nbsp;<i>procedure</i></tt><a name="node_idx_190"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(record-modifier<i> record-type field-name</i>)&nbsp;&ndash;&gt;&nbsp;<i>procedure</i></tt><a name="node_idx_192"></a></p>
+<p class=noindent><tt>(record-modifier<i> record-type field-name</i>)&nbsp;--&gt;&nbsp;<i>procedure</i></tt><a name="node_idx_192"></a></p>
 </ul><p>
 </p>
 
@@ -845,7 +845,7 @@ is (semantically) equivalent to
 (define kdr (record-accessor :pare 'y))
 </pre><p></p>
 <p>
-The &ldquo;(semantically)&rdquo; above is because <tt>define-record-type</tt> adds
+The &lsquo;&lsquo;(semantically)&rsquo;&rsquo; above is because <tt>define-record-type</tt> adds
 declarations, which allows the type checker to detect some misuses of records,
 and uses more efficient definitions for the constructor, accessors, and
 modifiers.
@@ -869,7 +869,7 @@ record and access or modify it using a single VM instruction.</p>
 <p></p>
 <p>
 The structure <tt>finite-types</tt> has
-two macros for defining `finite' record types.
+two macros for defining &lsquo;finite&rsquo; record types.
 These are record types for which there are a fixed number of instances,
 all of which are created at the same time as the record type itself.
 The syntax for defining an enumerated type is:
@@ -882,7 +882,7 @@ The syntax for defining an enumerated type is:
   (<i>instance-name</i> <tt>...</tt>))
 </pre><p>
 This defines a new record type, bound to <i>type-name</i>, with as many
-instances as there are <i>instance-name</i>'s.
+instances as there are <i>instance-name</i>&rsquo;s.
 <i>Vector-of-instances-name</i> is bound to a vector containing the instances
 of the type in the same order as the <i>instance-name</i> list.
 <i>Tag</i> is bound to a macro that when given an <i>instance-name</i> expands
@@ -927,7 +927,7 @@ the instances of the type.
 The instances are constructed by applying the (unnamed) constructor to
 these initial field values.
 The name must be first and 
-the remaining values must match the <i>field-tag</i>s in the constructor's
+the remaining values must match the <i>field-tag</i>s in the constructor&rsquo;s
 argument list.</p>
 <p>
 </p>
@@ -983,28 +983,28 @@ the index of an element within the <i>all-elements</i> vector.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(enum-set-&gt;list<i> enum-set</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_198"></a></p>
+<p class=noindent><tt>(enum-set-&gt;list<i> enum-set</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_198"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(enum-set-member?<i> enum-set enumerand</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_200"></a></p>
+<p class=noindent><tt>(enum-set-member?<i> enum-set enumerand</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_200"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(enum-set=?<i> enum-set enum-set</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_202"></a></p>
+<p class=noindent><tt>(enum-set=?<i> enum-set enum-set</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_202"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(enum-set-subset?<i> enum-set enum-set</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_204"></a></p>
+<p class=noindent><tt>(enum-set-subset?<i> enum-set enum-set</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_204"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(enum-set-union<i> enum-set enum-set</i>)&nbsp;&ndash;&gt;&nbsp;<i>enum-set</i></tt><a name="node_idx_206"></a></p>
+<p class=noindent><tt>(enum-set-union<i> enum-set enum-set</i>)&nbsp;--&gt;&nbsp;<i>enum-set</i></tt><a name="node_idx_206"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(enum-set-intersection<i> enum-set enum-set</i>)&nbsp;&ndash;&gt;&nbsp;<i> enum-set</i></tt><a name="node_idx_208"></a></p>
+<p class=noindent><tt>(enum-set-intersection<i> enum-set enum-set</i>)&nbsp;--&gt;&nbsp;<i> enum-set</i></tt><a name="node_idx_208"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(enum-set-difference<i> enum-set enum-set</i>)&nbsp;&ndash;&gt;&nbsp;<i> enum-set</i></tt><a name="node_idx_210"></a></p>
+<p class=noindent><tt>(enum-set-difference<i> enum-set enum-set</i>)&nbsp;--&gt;&nbsp;<i> enum-set</i></tt><a name="node_idx_210"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(enum-set-negation<i> enum-set</i>)&nbsp;&ndash;&gt;&nbsp;<i>enum-set</i></tt><a name="node_idx_212"></a></p>
+<p class=noindent><tt>(enum-set-negation<i> enum-set</i>)&nbsp;--&gt;&nbsp;<i>enum-set</i></tt><a name="node_idx_212"></a></p>
 </ul><p>
 <tt>Enum-set-&gt;list</tt> converts a set into a list of its elements.
 <tt>Enum-set-member?</tt> tests for membership.  <tt>Enum-set=?</tt> tests
@@ -1059,19 +1059,19 @@ All but a finite number of those values are <tt>#f</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-table<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>table</i></tt><a name="node_idx_214"></a></p>
+<p class=noindent><tt>(make-table<i></i>)&nbsp;--&gt;&nbsp;<i>table</i></tt><a name="node_idx_214"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-symbol-table<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>symbol-table</i></tt><a name="node_idx_216"></a></p>
+<p class=noindent><tt>(make-symbol-table<i></i>)&nbsp;--&gt;&nbsp;<i>symbol-table</i></tt><a name="node_idx_216"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-string-table<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>string-table</i></tt><a name="node_idx_218"></a></p>
+<p class=noindent><tt>(make-string-table<i></i>)&nbsp;--&gt;&nbsp;<i>string-table</i></tt><a name="node_idx_218"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-integer-table<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>integer-table</i></tt><a name="node_idx_220"></a></p>
+<p class=noindent><tt>(make-integer-table<i></i>)&nbsp;--&gt;&nbsp;<i>integer-table</i></tt><a name="node_idx_220"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-table-maker<i> compare-proc hash-proc</i>)&nbsp;&ndash;&gt;&nbsp;<i>procedure</i></tt><a name="node_idx_222"></a></p>
+<p class=noindent><tt>(make-table-maker<i> compare-proc hash-proc</i>)&nbsp;--&gt;&nbsp;<i>procedure</i></tt><a name="node_idx_222"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(make-table-immutable!<i> table</i>)</tt><a name="node_idx_224"></a></p>
@@ -1103,10 +1103,10 @@ as <tt>(make-table-maker = abs)</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(table?<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_226"></a></p>
+<p class=noindent><tt>(table?<i> value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_226"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(table-ref<i> table key</i>)&nbsp;&ndash;&gt;&nbsp;<i>value or <tt>#f</tt></i></tt><a name="node_idx_228"></a></p>
+<p class=noindent><tt>(table-ref<i> table key</i>)&nbsp;--&gt;&nbsp;<i>value or <tt>#f</tt></i></tt><a name="node_idx_228"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(table-set!<i> table key value</i>)</tt><a name="node_idx_230"></a></p>
@@ -1115,7 +1115,7 @@ as <tt>(make-table-maker = abs)</tt>.</p>
 <p class=noindent><tt>(table-walk<i> procedure table</i>)</tt><a name="node_idx_232"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(table-&gt;entry-list<i> table</i>)&nbsp;&ndash;&gt;&nbsp;<i>list of pairs</i></tt><a name="node_idx_234"></a></p>
+<p class=noindent><tt>(table-&gt;entry-list<i> table</i>)&nbsp;--&gt;&nbsp;<i>list of pairs</i></tt><a name="node_idx_234"></a></p>
 </ul><p>
 </p>
 
@@ -1131,13 +1131,13 @@ the table.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(default-hash-function<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_236"></a></p>
+<p class=noindent><tt>(default-hash-function<i> value</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_236"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(string-hash<i> string</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_238"></a></p>
+<p class=noindent><tt>(string-hash<i> string</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_238"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(symbol-hash<i> symbol</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_240"></a></p>
+<p class=noindent><tt>(symbol-hash<i> symbol</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_240"></a></p>
 </ul><p>
 </p>
 
@@ -1155,13 +1155,13 @@ by <tt>make-symbol-table</tt>.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-string-input-port<i> string</i>)&nbsp;&ndash;&gt;&nbsp;<i>input-port</i></tt><a name="node_idx_242"></a></p>
+<p class=noindent><tt>(make-string-input-port<i> string</i>)&nbsp;--&gt;&nbsp;<i>input-port</i></tt><a name="node_idx_242"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-string-output-port<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>output-port</i></tt><a name="node_idx_244"></a></p>
+<p class=noindent><tt>(make-string-output-port<i></i>)&nbsp;--&gt;&nbsp;<i>output-port</i></tt><a name="node_idx_244"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(string-output-port-output<i> string-output-port</i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_246"></a></p>
+<p class=noindent><tt>(string-output-port-output<i> string-output-port</i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_246"></a></p>
 </ul><p>
 </p>
 
@@ -1203,16 +1203,16 @@ characters have been written.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-tracking-input-port<i> input-port</i>)&nbsp;&ndash;&gt;&nbsp;<i>input-port</i></tt><a name="node_idx_250"></a></p>
+<p class=noindent><tt>(make-tracking-input-port<i> input-port</i>)&nbsp;--&gt;&nbsp;<i>input-port</i></tt><a name="node_idx_250"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-tracking-output-port<i> output-port</i>)&nbsp;&ndash;&gt;&nbsp;<i>output-port</i></tt><a name="node_idx_252"></a></p>
+<p class=noindent><tt>(make-tracking-output-port<i> output-port</i>)&nbsp;--&gt;&nbsp;<i>output-port</i></tt><a name="node_idx_252"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(current-row<i> port</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer or <tt>#f</tt></i></tt><a name="node_idx_254"></a></p>
+<p class=noindent><tt>(current-row<i> port</i>)&nbsp;--&gt;&nbsp;<i>integer or <tt>#f</tt></i></tt><a name="node_idx_254"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(current-column<i> port</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer or <tt>#f</tt></i></tt><a name="node_idx_256"></a></p>
+<p class=noindent><tt>(current-column<i> port</i>)&nbsp;--&gt;&nbsp;<i>integer or <tt>#f</tt></i></tt><a name="node_idx_256"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(fresh-line<i> output-port</i>)</tt><a name="node_idx_258"></a></p>
@@ -1224,7 +1224,7 @@ return ports that keep track of the current row and column and
 are otherwise identical to their arguments.
 Closing a tracking port does not close the underlying port.
 <tt>Current-row</tt> and <tt>current-column</tt> return
-<i>port</i>'s current read or write location.
+<i>port</i>&rsquo;s current read or write location.
 They return <tt>#f</tt> if <i>port</i> does not keep track of its location.
 <tt>Fresh-line</tt> writes a newline character to <i>output-port</i> if
 <tt>(current-row <i>port</i>)</tt> is not 0.</p>
@@ -1256,22 +1256,22 @@ is unbound in the current dynamic environment.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-fluid<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>fluid</i></tt><a name="node_idx_260"></a></p>
+<p class=noindent><tt>(make-fluid<i> value</i>)&nbsp;--&gt;&nbsp;<i>fluid</i></tt><a name="node_idx_260"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(fluid<i> fluid</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_262"></a></p>
+<p class=noindent><tt>(fluid<i> fluid</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_262"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(let-fluid<i> fluid value thunk</i>)&nbsp;&ndash;&gt;&nbsp;<i>value(s)</i></tt><a name="node_idx_264"></a></p>
+<p class=noindent><tt>(let-fluid<i> fluid value thunk</i>)&nbsp;--&gt;&nbsp;<i>value(s)</i></tt><a name="node_idx_264"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(let-fluids<i> fluid<sub>0</sub> value<sub>0</sub>  fluid<sub>1</sub> value<sub>1</sub> <tt>...</tt>thunk</i>)&nbsp;&ndash;&gt;&nbsp;<i>value(s)</i></tt><a name="node_idx_266"></a></p>
+<p class=noindent><tt>(let-fluids<i> fluid<sub>0</sub> value<sub>0</sub>  fluid<sub>1</sub> value<sub>1</sub> <tt>...</tt>thunk</i>)&nbsp;--&gt;&nbsp;<i>value(s)</i></tt><a name="node_idx_266"></a></p>
 </ul><p>
 </p>
 
 <p class=noindent><tt>Make-fluid</tt> returns a new fluid with <i>value</i> as its initial
 top-level value.
-<tt>Fluid</tt> returns <tt>fluid</tt>'s current value.
+<tt>Fluid</tt> returns <tt>fluid</tt>&rsquo;s current value.
 <tt>Let-fluid</tt> calls <tt>thunk</tt>, with <i>fluid</i> bound to <i>value</i>
 until <tt>thunk</tt> returns.
 Using a continuation to throw out of the call to <tt>thunk</tt> causes
@@ -1318,8 +1318,8 @@ an arbitrary number of fluids to new values.</p>
 <p></p>
 <p>
 <a name="node_idx_268"></a>On common operating systems such as Unix and Windows, various
-parameters to OS functionality&mdash;such as file names, user names,
-command-line arguments etc.&mdash;appear as text in most contexts, but are
+parameters to OS functionality---such as file names, user names,
+command-line arguments etc.---appear as text in most contexts, but are
 really byte sequences: On Unix, the byte sequence may be interpreted
 as text through some locale-determined encoding.  On Windows, such
 parameters are typically represented as sequences of UTF-16 code
@@ -1354,10 +1354,10 @@ strings are in the <tt>os-strings</tt> structure.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(os-string?<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_272"></a></p>
+<p class=noindent><tt>(os-string?<i> value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_272"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(make-os-string<i> text-codec string/byte-vector</i>)&nbsp;&ndash;&gt;&nbsp;<i>os-string</i></tt><a name="node_idx_274"></a></p>
+<p class=noindent><tt>(make-os-string<i> text-codec string/byte-vector</i>)&nbsp;--&gt;&nbsp;<i>os-string</i></tt><a name="node_idx_274"></a></p>
 </ul><p>
 The <tt>os-string?</tt> predicate returns <tt>#t</tt> if its argument is
 an OS string, <tt>#f</tt> otherwise.</p>
@@ -1371,13 +1371,13 @@ or not.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(string-&gt;os-string<i> string</i>)&nbsp;&ndash;&gt;&nbsp;<i>os-string</i></tt><a name="node_idx_276"></a></p>
+<p class=noindent><tt>(string-&gt;os-string<i> string</i>)&nbsp;--&gt;&nbsp;<i>os-string</i></tt><a name="node_idx_276"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(byte-vector-&gt;os-string<i> byte-vector</i>)&nbsp;&ndash;&gt;&nbsp;<i>os-string</i></tt><a name="node_idx_278"></a></p>
+<p class=noindent><tt>(byte-vector-&gt;os-string<i> byte-vector</i>)&nbsp;--&gt;&nbsp;<i>os-string</i></tt><a name="node_idx_278"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(x-&gt;os-string<i> os-string-thing</i>)&nbsp;&ndash;&gt;&nbsp;<i>os-string</i></tt><a name="node_idx_280"></a></p>
+<p class=noindent><tt>(x-&gt;os-string<i> os-string-thing</i>)&nbsp;--&gt;&nbsp;<i>os-string</i></tt><a name="node_idx_280"></a></p>
 </ul><p>
 </p>
 
@@ -1390,10 +1390,10 @@ below).</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(os-string-&gt;byte-vector<i> os-string</i>)&nbsp;&ndash;&gt;&nbsp;<i>byte-vector</i></tt><a name="node_idx_282"></a></p>
+<p class=noindent><tt>(os-string-&gt;byte-vector<i> os-string</i>)&nbsp;--&gt;&nbsp;<i>byte-vector</i></tt><a name="node_idx_282"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(os-string-&gt;string<i> os-string</i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_284"></a></p>
+<p class=noindent><tt>(os-string-&gt;string<i> os-string</i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_284"></a></p>
 </ul><p>
 </p>
 
@@ -1408,7 +1408,7 @@ codec is possible.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(os-string-text-codec<i> os-string</i>)&nbsp;&ndash;&gt;&nbsp;<i>text-codec</i></tt><a name="node_idx_286"></a></p>
+<p class=noindent><tt>(os-string-text-codec<i> os-string</i>)&nbsp;--&gt;&nbsp;<i>text-codec</i></tt><a name="node_idx_286"></a></p>
 </ul><p>
 This procedure returns the text codec of the OS string.</p>
 <p>
@@ -1416,7 +1416,7 @@ This procedure returns the text codec of the OS string.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(os-string=?<i> os-string os-string</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_288"></a></p>
+<p class=noindent><tt>(os-string=?<i> os-string os-string</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_288"></a></p>
 </ul><p>
 This procedure returns <tt>#t</tt> if its arguments denote the same
 byte sequence, <tt>#f</tt> otherwise.</p>
@@ -1425,10 +1425,10 @@ byte sequence, <tt>#f</tt> otherwise.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(x-&gt;os-byte-vector<i> os-string-thing</i>)&nbsp;&ndash;&gt;&nbsp;<i>byte-vector</i></tt><a name="node_idx_290"></a></p>
+<p class=noindent><tt>(x-&gt;os-byte-vector<i> os-string-thing</i>)&nbsp;--&gt;&nbsp;<i>byte-vector</i></tt><a name="node_idx_290"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(string-&gt;os-byte-vector<i> string</i>)&nbsp;&ndash;&gt;&nbsp;<i>byte-vector</i></tt><a name="node_idx_292"></a></p>
+<p class=noindent><tt>(string-&gt;os-byte-vector<i> string</i>)&nbsp;--&gt;&nbsp;<i>byte-vector</i></tt><a name="node_idx_292"></a></p>
 </ul><p>
 These are convenience procedures: The first is the composition of
 <tt>x-&gt;os-string</tt> and <tt>os-string-&gt;byte-vector</tt>, and the second
@@ -1439,10 +1439,10 @@ is the composition of <tt>string-&gt;os-string</tt> and
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(current-os-string-text-codec<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>text-codec</i></tt><a name="node_idx_294"></a></p>
+<p class=noindent><tt>(current-os-string-text-codec<i></i>)&nbsp;--&gt;&nbsp;<i>text-codec</i></tt><a name="node_idx_294"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(call-with-os-string-text-codec<i> text-codec thunk</i>)&nbsp;&ndash;&gt;&nbsp;<i> value(s)</i></tt><a name="node_idx_296"></a></p>
+<p class=noindent><tt>(call-with-os-string-text-codec<i> text-codec thunk</i>)&nbsp;--&gt;&nbsp;<i> value(s)</i></tt><a name="node_idx_296"></a></p>
 </ul><p>
 </p>
 
@@ -1464,10 +1464,10 @@ function.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(have-system?<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_298"></a></p>
+<p class=noindent><tt>(have-system?<i></i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_298"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(system<i> os-string-thing</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_300"></a></p>
+<p class=noindent><tt>(system<i> os-string-thing</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_300"></a></p>
 </ul><p>
 </p>
 
@@ -1495,28 +1495,28 @@ and network communication.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(open-socket<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>socket</i></tt><a name="node_idx_302"></a></p>
+<p class=noindent><tt>(open-socket<i></i>)&nbsp;--&gt;&nbsp;<i>socket</i></tt><a name="node_idx_302"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(open-socket<i> port-number</i>)&nbsp;&ndash;&gt;&nbsp;<i>socket</i></tt><a name="node_idx_304"></a></p>
+<p class=noindent><tt>(open-socket<i> port-number</i>)&nbsp;--&gt;&nbsp;<i>socket</i></tt><a name="node_idx_304"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(socket-port-number<i> socket</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer</i></tt><a name="node_idx_306"></a></p>
+<p class=noindent><tt>(socket-port-number<i> socket</i>)&nbsp;--&gt;&nbsp;<i>integer</i></tt><a name="node_idx_306"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(close-socket<i> socket</i>)</tt><a name="node_idx_308"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(socket-accept<i> socket</i>)&nbsp;&ndash;&gt;&nbsp;<i>input-port output-port</i></tt><a name="node_idx_310"></a></p>
+<p class=noindent><tt>(socket-accept<i> socket</i>)&nbsp;--&gt;&nbsp;<i>input-port output-port</i></tt><a name="node_idx_310"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(get-host-name<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>string</i></tt><a name="node_idx_312"></a></p>
+<p class=noindent><tt>(get-host-name<i></i>)&nbsp;--&gt;&nbsp;<i>string</i></tt><a name="node_idx_312"></a></p>
 </ul><p>
 </p>
 
 <p class=noindent><tt>Open-socket</tt> creates a new socket.
 If no <i>port-number</i> is supplied the system picks one at random.
-<tt>Socket-port-number</tt> returns a socket's port number.
+<tt>Socket-port-number</tt> returns a socket&rsquo;s port number.
 <tt>Close-socket</tt> closes a socket, preventing any further connections.
 <tt>Socket-accept</tt> accepts a single connection on <i>socket</i>, returning
 an input port and an output port for communicating with the client.
@@ -1527,7 +1527,7 @@ If no client is waiting <tt>socket-accept</tt> blocks until one appears.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(socket-client<i> host-name port-number</i>)&nbsp;&ndash;&gt;&nbsp;<i>input-port output-port</i></tt><a name="node_idx_314"></a></p>
+<p class=noindent><tt>(socket-client<i> host-name port-number</i>)&nbsp;--&gt;&nbsp;<i>input-port output-port</i></tt><a name="node_idx_314"></a></p>
 </ul><p>
 </p>
 
@@ -1578,10 +1578,10 @@ All functions need a <tt>profile-data</tt> record argument that can be created w
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(make-empty-profile-data<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>profile-data</i></tt><a name="node_idx_316"></a></p>
+<p class=noindent><tt>(make-empty-profile-data<i></i>)&nbsp;--&gt;&nbsp;<i>profile-data</i></tt><a name="node_idx_316"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(profile-thunk<i> profile-data thunk [interrupt-time [with-non-instr?]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>value</i></tt><a name="node_idx_318"></a></p>
+<p class=noindent><tt>(profile-thunk<i> profile-data thunk [interrupt-time [with-non-instr?]]</i>)&nbsp;--&gt;&nbsp;<i>value</i></tt><a name="node_idx_318"></a></p>
 </ul><p></p>
 <p>
 <tt>profile-thunk</tt> executes a thunk under the profiler. The data is stored in
@@ -1596,25 +1596,25 @@ After profiling data, can be retrieved with the following accessors:</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(profile-data-starttime<i> profile-data</i>)&nbsp;&ndash;&gt;&nbsp;<i>number</i></tt><a name="node_idx_320"></a></p>
+<p class=noindent><tt>(profile-data-starttime<i> profile-data</i>)&nbsp;--&gt;&nbsp;<i>number</i></tt><a name="node_idx_320"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(profile-data-endtime<i> profile-data</i>)&nbsp;&ndash;&gt;&nbsp;<i>number</i></tt><a name="node_idx_322"></a></p>
+<p class=noindent><tt>(profile-data-endtime<i> profile-data</i>)&nbsp;--&gt;&nbsp;<i>number</i></tt><a name="node_idx_322"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(profile-data-runtime<i> profile-data</i>)&nbsp;&ndash;&gt;&nbsp;<i>number</i></tt><a name="node_idx_324"></a></p>
+<p class=noindent><tt>(profile-data-runtime<i> profile-data</i>)&nbsp;--&gt;&nbsp;<i>number</i></tt><a name="node_idx_324"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(profile-data-memoryuse<i> profile-data</i>)&nbsp;&ndash;&gt;&nbsp;<i>number</i></tt><a name="node_idx_326"></a></p>
+<p class=noindent><tt>(profile-data-memoryuse<i> profile-data</i>)&nbsp;--&gt;&nbsp;<i>number</i></tt><a name="node_idx_326"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(profile-data-gcruns<i> profile-data</i>)&nbsp;&ndash;&gt;&nbsp;<i>number</i></tt><a name="node_idx_328"></a></p>
+<p class=noindent><tt>(profile-data-gcruns<i> profile-data</i>)&nbsp;--&gt;&nbsp;<i>number</i></tt><a name="node_idx_328"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(profile-data-samples<i> profile-data</i>)&nbsp;&ndash;&gt;&nbsp;<i>number</i></tt><a name="node_idx_330"></a></p>
+<p class=noindent><tt>(profile-data-samples<i> profile-data</i>)&nbsp;--&gt;&nbsp;<i>number</i></tt><a name="node_idx_330"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(profile-data-interrupttime<i> profile-data</i>)&nbsp;&ndash;&gt;&nbsp;<i>number</i></tt><a name="node_idx_332"></a></p>
+<p class=noindent><tt>(profile-data-interrupttime<i> profile-data</i>)&nbsp;--&gt;&nbsp;<i>number</i></tt><a name="node_idx_332"></a></p>
 </ul><p></p>
 <p>
 Times are in milliseconds, memory usage in bytes.</p>
@@ -1676,14 +1676,14 @@ The single fields in the flat profile can be retrieved with the following access
 </ul><p></p>
 <p>
 Here <i>names</i> is the list of names specifying the function, optionally
-with it's module. For example, <tt>names = (&quot;dynamic-wind&quot;, &quot;wind&quot;)</tt>
+with it&rsquo;s module. For example, <tt>names = (&quot;dynamic-wind&quot;, &quot;wind&quot;)</tt>
 would specify the <tt>dynamic-wind</tt> function in the module <tt>wind</tt>, if
 it was seen while profiling. If two or more functions match, the first one
 is used. If no function matches, the functions return <tt>#{Unspecific}</tt>.</p>
 <p>
 The argument <i>names</i> can also be a plain string, as in
 <tt>(profile-display-function-flat prof-data &quot;module&quot;)</tt>. This will display
-all flat function profiles that have &ldquo;module&rdquo; either as name or module.</p>
+all flat function profiles that have &lsquo;&lsquo;module&rsquo;&rsquo; either as name or module.</p>
 <p>
 The meanings of the fields that the functions return are as follows:
 </p>
@@ -1931,8 +1931,8 @@ The default <i>step</i> is 1.
 The sequence does not terminate if no <i>end</i> is given or if there
 is no <em>N</em> &gt; 0 such that <i>end</i> = <i>start</i> + N<i>step</i>
 (<tt>=</tt> is used to test for termination).
-For example, <tt>(count* i 0 -1)</tt> doesn't terminate
-because it begins past the <i>end</i> value and <tt>(count* i 0 1 2)</tt> doesn't
+For example, <tt>(count* i 0 -1)</tt> doesn&rsquo;t terminate
+because it begins past the <i>end</i> value and <tt>(count* i 0 1 2)</tt> doesn&rsquo;t
 terminate because it skips over the <i>end</i> value.</p>
 <p>
 For <tt>bits*</tt>, the element variable is bound to a sequence of
@@ -2075,7 +2075,7 @@ predicate.
 <p>
 </p>
 
-<p class=noindent>Counting the lines in a file.  We can't use <tt>count*</tt> because we
+<p class=noindent>Counting the lines in a file.  We can&rsquo;t use <tt>count*</tt> because we
 need the value of the count after the loop has finished.
 </p>
 <pre class=verbatim>(define (line-count name)
@@ -2091,10 +2091,10 @@ need the value of the count after the loop has finished.
 <h3 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_5.19.6">5.19.6&nbsp;&nbsp;Defining sequence types</a></h3>
 <p>The sequence types are object-oriented macros similar to enumerations.
 A non-synchronous sequence macro needs to supply three values:
-<tt>#f</tt> to indicate that it isn't synchronous, a list of state variables
+<tt>#f</tt> to indicate that it isn&rsquo;t synchronous, a list of state variables
 and their initializers, and the code for one iteration.
 The first
-two methods are CPS'ed: they take another macro and argument to
+two methods are CPS&rsquo;ed: they take another macro and argument to
 which to pass their result.
 The <tt>sync</tt> method gets no additional arguments.
 The <tt>state-vars</tt> method is passed a list of names which
@@ -2204,7 +2204,7 @@ and merging
 <p></p>
 <a name="node_sec_Temp_5"></a>
 <h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_5">What vs. how</a></h5>
-<p>There are two different interfaces: &ldquo;what&rdquo; (simple) and &ldquo;how&rdquo; (detailed).</p>
+<p>There are two different interfaces: &lsquo;&lsquo;what&rsquo;&rsquo; (simple) and &lsquo;&lsquo;how&rsquo;&rsquo; (detailed).</p>
 <p>
 </p>
 <dl><dt></dt><dd>
@@ -2215,11 +2215,11 @@ mutability, and stability.<p>
 insert, merge). Different algorithms have different properties,
 both semantic and pragmatic, so these exports are necessary.<p>
 It is necessarily the case that the specifications of these procedures
-make statements about execution &ldquo;pragmatics.&rdquo; For example, the sole
-distinction between heap sort and quick sort&mdash;both of which are
-provided by this library&mdash;-is one of execution time, which is not a
-&ldquo;semantic&rdquo; distinction. Similar resource-use statements are made about
-&ldquo;iterative&rdquo; procedures, meaning that they can execute on input of
+make statements about execution &lsquo;&lsquo;pragmatics.&rsquo;&rsquo; For example, the sole
+distinction between heap sort and quick sort---both of which are
+provided by this library----is one of execution time, which is not a
+&lsquo;&lsquo;semantic&rsquo;&rsquo; distinction. Similar resource-use statements are made about
+&lsquo;&lsquo;iterative&rsquo;&rsquo; procedures, meaning that they can execute on input of
 arbitrary size in a constant number of stack frames.
 </p>
 </dd></dl><p></p>
@@ -2269,14 +2269,14 @@ We say that a data set (a list or vector) is <i>sorted</i> or
 <i>ordered</i> if it contains no adjacent pair of values <tt>...</tt> <em>x</em>,
 <em>y</em> <tt>...</tt> such that <em>y</em> &lt; <em>x</em>.</p>
 <p>
-In other words, scanning across the data never takes a &ldquo;downwards&rdquo; step.</p>
+In other words, scanning across the data never takes a &lsquo;&lsquo;downwards&rsquo;&rsquo; step.</p>
 <p>
 If you use a &le; procedure where these algorithms expect a &lt;
 procedure, you may not get the answers you expect. For example,
 the <tt>list-sorted?</tt> procedure will return false if you pass it a &le; comparison
 procedure and an ordered list containing adjacent equal elements.</p>
 <p>
-A &ldquo;stable&rdquo; sort is one that preserves the pre-existing order of equal
+A &lsquo;&lsquo;stable&rsquo;&rsquo; sort is one that preserves the pre-existing order of equal
 elements. Suppose, for example, that we sort a list of numbers by 
 comparing their absolute values, i.e., using comparison procedure
 </p>
@@ -2296,7 +2296,7 @@ not
 <p class=noindent>
 Choosing &lt; for the comparison procedure instead of &le; affects
 how stability is coded. Given an adjacent pair <em>x</em>, <em>y</em>, <tt>(&lt;
-<em>y</em> <em>x</em>)</tt> means &ldquo;<em>x</em> should be moved in front of <em>x</em>&rdquo;&mdash;otherwise,
+<em>y</em> <em>x</em>)</tt> means &lsquo;&lsquo;<em>x</em> should be moved in front of <em>x</em>&rsquo;&rsquo;---otherwise,
 leave things as they are. So using a &le; procedure where a &lt;
 procedure is expected will <em>invert</em> stability.</p>
 <p>
@@ -2310,10 +2310,10 @@ The definition is rather different, given a &le; comparator:
 <pre class=verbatim>    (and (&lt;= x y)
          (&lt;= y x))
 </pre><p>
-A &ldquo;stable&rdquo; merge is one that reliably favors one of its data sets
+A &lsquo;&lsquo;stable&rsquo;&rsquo; merge is one that reliably favors one of its data sets
 when equal items appear in both data sets. <em>All merge operations in
 this library are stable</em>, breaking ties between data sets in favor
-of the first data set&mdash;elements of the first list come before equal 
+of the first data set---elements of the first list come before equal 
 elements in the second list.</p>
 <p>
 So, if we are merging two lists of numbers ordered by absolute value,
@@ -2348,7 +2348,7 @@ Note that  you can synthesize a &lt; procedure from a &le; procedure with
 if need be. </p>
 <p>
 Precise definitions give sharp edges to tools, but require care in use. 
-&ldquo;Measure twice, cut once.&rdquo;</p>
+&lsquo;&lsquo;Measure twice, cut once.&rsquo;&rsquo;</p>
 <p>
 </p>
 <p>
@@ -2357,7 +2357,7 @@ Precise definitions give sharp edges to tools, but require care in use.
 <h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_9">All vector operations accept optional subrange parameters</a></h5>
 <p>The vector operations specified below all take optional
 <tt>start</tt>/<tt>end</tt> arguments indicating a selected subrange
-of a vector's elements. If a <tt>start</tt> parameter or
+of a vector&rsquo;s elements. If a <tt>start</tt> parameter or
 <tt>start</tt>/<tt>end</tt> parameter pair is given to such a
 procedure, they must be exact, non-negative integers, such that
 </p>
@@ -2375,7 +2375,7 @@ including, index <i>end</i>.</p>
 <a name="node_sec_Temp_10"></a>
 <h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_10">Required vs. allowed side-effects</a></h5>
 <p><tt>List-sort!</tt> and <tt>List-stable-sort!</tt> are allowed, but
-not required, to alter their arguments' cons cells to construct the
+not required, to alter their arguments&rsquo; cons cells to construct the
 result list. This is consistent with the what-not-how character of the
 group of procedures to which they belong (the <tt>sorting</tt> structure).</p>
 <p>
@@ -2405,8 +2405,8 @@ algorithmic properties (e.g., linear-time operation).</p>
 </td></tr></table>
 </td></tr></table></div>
 
-Note that there is no &ldquo;list insert sort&rdquo; package, as you might as well always
-use list merge sort. The reference implementation's destructive list merge
+Note that there is no &lsquo;&lsquo;list insert sort&rsquo;&rsquo; package, as you might as well always
+use list merge sort. The reference implementation&rsquo;s destructive list merge
 sort will do fewer <tt>set-cdr!</tt>s than a destructive insert sort.<p>
 </p>
 <a name="node_sec_Temp_11"></a>
@@ -2443,7 +2443,7 @@ to reuse their input storage to construct their answer.
 </p>
 <ul>
 <li><p>A <tt>&lt;</tt> or <tt>=</tt> parameter is a procedure accepting
-two arguments taken from the specified procedure's data set(s), and
+two arguments taken from the specified procedure&rsquo;s data set(s), and
 returning a boolean;
 </p>
 <li><p><tt>Start</tt> and <tt>end</tt> parameters are exact, non-negative integers that 
@@ -2460,7 +2460,7 @@ where <i>vector</i> is the associated vector.
 Passing values to procedures with these parameters that do not satisfy
 these types is an error.</p>
 <p>
-If a procedure is said to return &ldquo;unspecified,&rdquo; this means that
+If a procedure is said to return &lsquo;&lsquo;unspecified,&rsquo;&rsquo; this means that
 nothing at all is said about what the procedure returns, not even the
 number of return values. Such a procedure is not even required to be
 consistent from call to call in the nature or number of its return
@@ -2473,7 +2473,7 @@ restriction.</p>
 <p>
 </p>
 <a name="node_sec_5.20.2.1"></a>
-<h4 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_5.20.2.1">5.20.2.1&nbsp;&nbsp;<tt>sorting</tt>&mdash;general sorting package</a></h4>
+<h4 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_5.20.2.1">5.20.2.1&nbsp;&nbsp;<tt>sorting</tt>---general sorting package</a></h4>
 <p>This library provides basic sorting and merging functionality suitable for
 general programming. The procedures are named by their semantic properties,
 i.e., what they do to the data (sort, stable sort, merge, and so forth).</p>
@@ -2482,52 +2482,52 @@ i.e., what they do to the data (sort, stable sort, merge, and so forth).</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(list-sorted?<i> &lt; list</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_360"></a></p>
+<p class=noindent><tt>(list-sorted?<i> &lt; list</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_360"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(list-merge<i> &lt; list<sub>1</sub> list<sub>2</sub></i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_362"></a></p>
+<p class=noindent><tt>(list-merge<i> &lt; list<sub>1</sub> list<sub>2</sub></i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_362"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(list-merge!<i> &lt; list<sub>1</sub> list<sub>2</sub></i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_364"></a></p>
+<p class=noindent><tt>(list-merge!<i> &lt; list<sub>1</sub> list<sub>2</sub></i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_364"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(list-sort<i> &lt; lis</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_366"></a></p>
+<p class=noindent><tt>(list-sort<i> &lt; lis</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_366"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(list-sort!<i> &lt; lis</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_368"></a></p>
+<p class=noindent><tt>(list-sort!<i> &lt; lis</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_368"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(list-stable-sort<i>  &lt; list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_370"></a></p>
+<p class=noindent><tt>(list-stable-sort<i>  &lt; list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_370"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(list-stable-sort!<i> &lt; list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_372"></a></p>
+<p class=noindent><tt>(list-stable-sort!<i> &lt; list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_372"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(list-delete-neighbor-dups<i>   =  list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_374"></a></p>
+<p class=noindent><tt>(list-delete-neighbor-dups<i>   =  list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_374"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(vector-sorted?<i> &lt; v [start [end]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_376"></a></p>
+<p class=noindent><tt>(vector-sorted?<i> &lt; v [start [end]]</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_376"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(vector-merge<i> &lt; v<sub>1</sub> v<sub>2</sub> [start1 [end1 [start2 [end2]]]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>vector</i></tt><a name="node_idx_378"></a></p>
+<p class=noindent><tt>(vector-merge<i> &lt; v<sub>1</sub> v<sub>2</sub> [start1 [end1 [start2 [end2]]]]</i>)&nbsp;--&gt;&nbsp;<i>vector</i></tt><a name="node_idx_378"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(vector-merge!<i> &lt; v v<sub>1</sub> v<sub>2</sub> [start [start1 [end1 [start2 [end2]]]]]</i>)</tt><a name="node_idx_380"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(vector-sort<i> &lt; v [start [end]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>vector</i></tt><a name="node_idx_382"></a></p>
+<p class=noindent><tt>(vector-sort<i> &lt; v [start [end]]</i>)&nbsp;--&gt;&nbsp;<i>vector</i></tt><a name="node_idx_382"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(vector-sort!<i> &lt; v [start [end]]</i>)</tt><a name="node_idx_384"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(vector-stable-sort<i> &lt; v [start [end]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>vector</i></tt><a name="node_idx_386"></a></p>
+<p class=noindent><tt>(vector-stable-sort<i> &lt; v [start [end]]</i>)&nbsp;--&gt;&nbsp;<i>vector</i></tt><a name="node_idx_386"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(vector-stable-sort!<i> &lt; v [start [end]]</i>)</tt><a name="node_idx_388"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(vector-delete-neighbor-dups<i>  =  v [start [end]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>vector</i></tt><a name="node_idx_390"></a></p>
+<p class=noindent><tt>(vector-delete-neighbor-dups<i>  =  v [start [end]]</i>)&nbsp;--&gt;&nbsp;<i>vector</i></tt><a name="node_idx_390"></a></p>
 </ul><p></p>
 <p>
 </p>
@@ -2577,13 +2577,13 @@ The procedure
 <li><p><tt>list-stable-sort!</tt>
 </p>
 </ul><p>
-are &ldquo;linear update&rdquo; operators&mdash;they are allowed, but not required, to
+are &lsquo;&lsquo;linear update&rsquo;&rsquo; operators---they are allowed, but not required, to
 alter the cons cells of their arguments to produce their results. </p>
 <p>
 On the other hand, the <tt>list-merge!</tt> procedure 
 make only a single, iterative, linear-time pass over its argument
 list, using <tt>set-cdr!</tt>s to rearrange the cells of the list
-into the final result &mdash;it works &ldquo;in place.&rdquo; Hence, any cons cell
+into the final result ---it works &lsquo;&lsquo;in place.&rsquo;&rsquo; Hence, any cons cell
 appearing in the result must have originally appeared in an input. The
 intent of this iterative-algorithm commitment is to allow the
 programmer to be sure that if, for example, <tt>list-merge!</tt> is asked to
@@ -2632,8 +2632,8 @@ vector, using a given element-equality procedure. The first/leftmost
 element of a run of equal elements is the one that survives. The list or
 vector is not otherwise disordered.</p>
 <p>
-These procedures are linear time&mdash;much faster than the <em>O</em>(<em>n</em><sup>2</sup>) general
-duplicate-element deletors that do not assume any &ldquo;bunching&rdquo; of elements
+These procedures are linear time---much faster than the <em>O</em>(<em>n</em><sup>2</sup>) general
+duplicate-element deletors that do not assume any &lsquo;&lsquo;bunching&rsquo;&rsquo; of elements
 (such as the ones provided by SRFI&nbsp;1). If you want to delete duplicate
 elements from a large list or vector, you can sort the elements to bring
 equal items together, then use one of these procedures, for a total time
@@ -2677,21 +2677,21 @@ Programmers that need a particular algorithm can use one of these packages.</p>
 <p>
 </p>
 <a name="node_sec_Temp_13"></a>
-<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_13"><tt>sorted</tt>&mdash;sorted predicates</a></h5>
+<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_13"><tt>sorted</tt>---sorted predicates</a></h5>
 <p></p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(list-sorted?<i> &lt; list</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_392"></a></p>
+<p class=noindent><tt>(list-sorted?<i> &lt; list</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_392"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(vector-sorted?<i> &lt; vector</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_394"></a></p>
+<p class=noindent><tt>(vector-sorted?<i> &lt; vector</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_394"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(vector-sorted?<i> &lt; vector start</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_396"></a></p>
+<p class=noindent><tt>(vector-sorted?<i> &lt; vector start</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_396"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(vector-sorted?<i> &lt; vector start end</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_398"></a></p>
+<p class=noindent><tt>(vector-sorted?<i> &lt; vector start end</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_398"></a></p>
 </ul><p></p>
 <p>
 Return <tt>#f</tt> iff there is an adjacent pair <tt>...</tt> <em>x</em>, <em>y</em> <tt>...</tt> in the input
@@ -2700,29 +2700,29 @@ arguments restrict <tt>vector-sorted?</tt> to the indicated subvector.</p>
 <p>
 </p>
 <a name="node_sec_Temp_14"></a>
-<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_14"><tt>list-merge-sort</tt>&mdash;list merge sort</a></h5>
+<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_14"><tt>list-merge-sort</tt>---list merge sort</a></h5>
 <p></p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(list-merge-sort<i> &lt; list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_400"></a></p>
+<p class=noindent><tt>(list-merge-sort<i> &lt; list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_400"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(list-merge-sort!<i> &lt; list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_402"></a></p>
+<p class=noindent><tt>(list-merge-sort!<i> &lt; list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_402"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(list-merge<i> list<sub>1</sub> &lt; list<sub>2</sub></i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_404"></a></p>
+<p class=noindent><tt>(list-merge<i> list<sub>1</sub> &lt; list<sub>2</sub></i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_404"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(list-merge!<i> list<sub>1</sub> &lt; list<sub>2</sub></i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_406"></a></p>
+<p class=noindent><tt>(list-merge!<i> list<sub>1</sub> &lt; list<sub>2</sub></i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_406"></a></p>
 </ul><p>
 The sort procedures sort their data using a list merge sort, which is
-stable. (The reference implementation is, additionally, a &ldquo;natural&rdquo; sort.
+stable. (The reference implementation is, additionally, a &lsquo;&lsquo;natural&rsquo;&rsquo; sort.
 See below for the properties of this algorithm.)</p>
 <p>
-The <tt>!</tt> procedures are destructive&mdash;they use <tt>set-cdr!</tt>s to
+The <tt>!</tt> procedures are destructive---they use <tt>set-cdr!</tt>s to
 rearrange the cells of the lists into the proper order. As such, they
-do not allocate any extra cons cells&mdash;they are &ldquo;in place&rdquo; sorts.
+do not allocate any extra cons cells---they are &lsquo;&lsquo;in place&rsquo;&rsquo; sorts.
 </p>
 <p>
 The merge operations are stable: an element of <i>list<sub>1</sub></i> will
@@ -2731,31 +2731,31 @@ list.</p>
 <p>
 </p>
 <a name="node_sec_Temp_15"></a>
-<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_15"><tt>vector-merge-sort</tt>&mdash;vector merge sort</a></h5>
+<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_15"><tt>vector-merge-sort</tt>---vector merge sort</a></h5>
 <p></p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(vector-merge-sort<i> &lt; vector [start [end [temp]]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>vector</i></tt><a name="node_idx_408"></a></p>
+<p class=noindent><tt>(vector-merge-sort<i> &lt; vector [start [end [temp]]]</i>)&nbsp;--&gt;&nbsp;<i>vector</i></tt><a name="node_idx_408"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(vector-merge-sort!<i> &lt; vector [start [end [temp]]]</i>)</tt><a name="node_idx_410"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(vector-merge<i> &lt; vector<sub>1</sub> vector<sub>2</sub> [start<sub>1</sub> [end<sub>1</sub> [start<sub>2</sub> [end<sub>2</sub>]]]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>vector</i></tt><a name="node_idx_412"></a></p>
+<p class=noindent><tt>(vector-merge<i> &lt; vector<sub>1</sub> vector<sub>2</sub> [start<sub>1</sub> [end<sub>1</sub> [start<sub>2</sub> [end<sub>2</sub>]]]]</i>)&nbsp;--&gt;&nbsp;<i>vector</i></tt><a name="node_idx_412"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(vector-merge!<i> &lt; vector vector<sub>1</sub> vector<sub>2</sub> [start [start<sub>1</sub> [end<sub>1</sub> [start<sub>2</sub> [end<sub>2</sub>]]]]]</i>)</tt><a name="node_idx_414"></a></p>
 </ul><p>
 The sort procedures sort their data using vector merge sort, which is
-stable. (The reference implementation is, additionally, a &ldquo;natural&rdquo; sort.
+stable. (The reference implementation is, additionally, a &lsquo;&lsquo;natural&rsquo;&rsquo; sort.
 See below for the properties of this algorithm.)</p>
 <p>
 The optional <i>start</i>/<i>end</i> arguments provide for sorting of subranges, and
 default to 0 and the length of the corresponding vector.</p>
 <p>
 Merge-sorting a vector requires the allocation of a temporary
-&ldquo;scratch&rdquo; work vector for the duration of the sort. This scratch
+&lsquo;&lsquo;scratch&rsquo;&rsquo; work vector for the duration of the sort. This scratch
 vector can be passed in by the client as the optional <i>temp</i>
 argument; if so, the supplied vector must be of size &le; <i>end</i>,
 and will not be altered outside the range [start,end). If not
@@ -2794,12 +2794,12 @@ may not overlap either source subvector
 <p>
 </p>
 <a name="node_sec_Temp_16"></a>
-<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_16"><tt>vector-heap-sort</tt>&mdash;vector heap sort</a></h5>
+<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_16"><tt>vector-heap-sort</tt>---vector heap sort</a></h5>
 <p></p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(vector-heap-sort<i> &lt; vector [start [end]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>vector</i></tt><a name="node_idx_416"></a></p>
+<p class=noindent><tt>(vector-heap-sort<i> &lt; vector [start [end]]</i>)&nbsp;--&gt;&nbsp;<i>vector</i></tt><a name="node_idx_416"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(vector-heap-sort!<i> &lt; vector [start [end]]</i>)</tt><a name="node_idx_418"></a></p>
@@ -2813,12 +2813,12 @@ which is not a stable sorting algorithm.</p>
 <p>
 </p>
 <a name="node_sec_Temp_17"></a>
-<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_17"><tt>vector-quick-sort</tt>&mdash;vector quick sort</a></h5>
+<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_17"><tt>vector-quick-sort</tt>---vector quick sort</a></h5>
 <p></p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(vector-quick-sort<i> &lt; vector [start [end]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>vector</i></tt><a name="node_idx_420"></a></p>
+<p class=noindent><tt>(vector-quick-sort<i> &lt; vector [start [end]]</i>)&nbsp;--&gt;&nbsp;<i>vector</i></tt><a name="node_idx_420"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(vector-quick-sort!<i> &lt; vector [start [end]]</i>)</tt><a name="node_idx_422"></a></p>
@@ -2832,12 +2832,12 @@ which is not a stable sorting algorithm.</p>
 <p>
 </p>
 <a name="node_sec_Temp_18"></a>
-<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_18"><tt>vector-quick-sort3</tt>&mdash;vector quick sort with 3-way comparisons</a></h5>
+<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_18"><tt>vector-quick-sort3</tt>---vector quick sort with 3-way comparisons</a></h5>
 <p></p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(vector-quick-sort3<i> comp vector [start [end]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>vector</i></tt><a name="node_idx_424"></a></p>
+<p class=noindent><tt>(vector-quick-sort3<i> comp vector [start [end]]</i>)&nbsp;--&gt;&nbsp;<i>vector</i></tt><a name="node_idx_424"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(vector-quick-sort3!<i> comp vector [start [end]]</i>)</tt><a name="node_idx_426"></a></p>
@@ -2868,12 +2868,12 @@ means that <em>x</em> &lt; <em>y</em>; (&minus; <em>x</em> <em>y</em>) &gt; 0 me
 <p>
 </p>
 <a name="node_sec_Temp_20"></a>
-<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_20"><tt>vector-insert-sort</tt>&mdash;vector insertion sort</a></h5>
+<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_20"><tt>vector-insert-sort</tt>---vector insertion sort</a></h5>
 <p></p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(vector-insert-sort<i> &lt; vector [start [end]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>vector</i></tt><a name="node_idx_428"></a></p>
+<p class=noindent><tt>(vector-insert-sort<i> &lt; vector [start [end]]</i>)&nbsp;--&gt;&nbsp;<i>vector</i></tt><a name="node_idx_428"></a></p>
 <li><p></p>
 
 <p class=noindent><tt>(vector-insert-sort!<i> &lt; vector [start [end]]</i>)</tt><a name="node_idx_430"></a></p>
@@ -2890,30 +2890,30 @@ These procedures stably sort their data using insertion sort.
 <p>
 </p>
 <a name="node_sec_Temp_21"></a>
-<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_21"><tt>delete-neighbor-duplicates</tt>&mdash;list and vector
+<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_21"><tt>delete-neighbor-duplicates</tt>---list and vector
 delete neighbor duplicates</a></h5>
 <p></p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(list-delete-neighbor-dups<i>  =  list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_432"></a></p>
+<p class=noindent><tt>(list-delete-neighbor-dups<i>  =  list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_432"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(list-delete-neighbor-dups!<i>  =  list</i>)&nbsp;&ndash;&gt;&nbsp;<i>list</i></tt><a name="node_idx_434"></a></p>
+<p class=noindent><tt>(list-delete-neighbor-dups!<i>  =  list</i>)&nbsp;--&gt;&nbsp;<i>list</i></tt><a name="node_idx_434"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(vector-delete-neighbor-dups<i>  =  vector [start [end]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>vector</i></tt><a name="node_idx_436"></a></p>
+<p class=noindent><tt>(vector-delete-neighbor-dups<i>  =  vector [start [end]]</i>)&nbsp;--&gt;&nbsp;<i>vector</i></tt><a name="node_idx_436"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(vector-delete-neighbor-dups!<i>  =  vector [start [end]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>end&prime;</i></tt><a name="node_idx_438"></a></p>
+<p class=noindent><tt>(vector-delete-neighbor-dups!<i>  =  vector [start [end]]</i>)&nbsp;--&gt;&nbsp;<i>end&prime;</i></tt><a name="node_idx_438"></a></p>
 </ul><p>
 These procedures delete adjacent duplicate elements from a list or
 a vector, using a given element-equality procedure  = . The first/leftmost
 element of a run of equal elements is the one that survives. The list
 or vector is not otherwise disordered.</p>
 <p>
-These procedures are linear time&mdash;much faster than the <em>O</em>(<em>n</em><sup>2</sup>) general
-duplicate-element deletors that do not assume any &ldquo;bunching&rdquo; of elements
+These procedures are linear time---much faster than the <em>O</em>(<em>n</em><sup>2</sup>) general
+duplicate-element deletors that do not assume any &lsquo;&lsquo;bunching&rsquo;&rsquo; of elements
 (such as the ones provided by SRFI&nbsp;1). If you want to delete duplicate
 elements from a large list or vector, you can sort the elements to bring
 equal items together, then use one of these procedures, for a total time
@@ -2967,15 +2967,15 @@ Examples:</p>
 <p>
 </p>
 <a name="node_sec_Temp_22"></a>
-<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_22"><tt>binary-searches</tt>&mdash;vector binary search</a></h5>
+<h5 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_Temp_22"><tt>binary-searches</tt>---vector binary search</a></h5>
 <p></p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(vector-binary-search<i> &lt; elt-&gt;key key vector [start [end]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer or <tt>#f</tt></i></tt><a name="node_idx_440"></a></p>
+<p class=noindent><tt>(vector-binary-search<i> &lt; elt-&gt;key key vector [start [end]]</i>)&nbsp;--&gt;&nbsp;<i>integer or <tt>#f</tt></i></tt><a name="node_idx_440"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(vector-binary-search3<i> compare-proc vector [start [end]]</i>)&nbsp;&ndash;&gt;&nbsp;<i>integer or <tt>#f</tt></i></tt><a name="node_idx_442"></a></p>
+<p class=noindent><tt>(vector-binary-search3<i> compare-proc vector [start [end]]</i>)&nbsp;--&gt;&nbsp;<i>integer or <tt>#f</tt></i></tt><a name="node_idx_442"></a></p>
 </ul><p></p>
 <p>
 <tt>vector-binary-search</tt> searches <i>vector</i> in range
@@ -2990,7 +2990,7 @@ to be ordered by the &lt; relation on these keys. That is, </p>
                 <i>vector</i> <i>start</i> <i>end</i>) ===&rArr; true
 </pre><p></p>
 <p>
-An element <i>e</i> of <i>vector</i> is a match for <i>key</i> if it's
+An element <i>e</i> of <i>vector</i> is a match for <i>key</i> if it&rsquo;s
 neither less nor greater than the key:</p>
 <p>
 </p>
@@ -3046,39 +3046,39 @@ Choose the algorithm that matches your needs:</p>
 </p>
 <dl><dt></dt><dd>
 </dd><dt><b>Vector insert sort</b></dt><dd>
-Stable, but only suitable for small vectors&mdash;<em>O</em>(<em>n</em><sup>2</sup>).
+Stable, but only suitable for small vectors---<em>O</em>(<em>n</em><sup>2</sup>).
 </dd><dt><b>Vector quick sort</b></dt><dd>
-Not stable. Is fast on average&mdash;<em>O</em>(<em>n</em>log(<em>n</em>))&mdash;but has bad worst-case
+Not stable. Is fast on average---<em>O</em>(<em>n</em>log(<em>n</em>))---but has bad worst-case
 behaviour. Has good memory locality for big vectors (unlike heap sort). 
 A clever pivot-picking trick (median of three samples) helps avoid 
 worst-case behaviour, but pathological cases can still blow up.
 </dd><dt><b>Vector heap sort</b></dt><dd>
-Not stable. Guaranteed fast&mdash;<em>O</em>(<em>n</em>log(<em>n</em>)) <em>worst</em> case. Poor
+Not stable. Guaranteed fast---<em>O</em>(<em>n</em>log(<em>n</em>)) <em>worst</em> case. Poor
 locality on large vectors. A very reliable workhorse.
 </dd><dt><b>Vector merge sort</b></dt><dd>
-Stable. Not in-place&mdash;requires a temporary buffer of equal size. 
-Fast&mdash;<em>O</em>(<em>n</em>log(<em>n</em>))&mdash;and has good memory locality for large vectors.<p>
+Stable. Not in-place---requires a temporary buffer of equal size. 
+Fast---<em>O</em>(<em>n</em>log(<em>n</em>))---and has good memory locality for large vectors.<p>
 The implementation of vector merge sort provided by this
-implementation is, additionally, a &ldquo;natural&rdquo; sort, meaning that it
+implementation is, additionally, a &lsquo;&lsquo;natural&rsquo;&rsquo; sort, meaning that it
 exploits existing order in the input data, providing <em>O</em>(<em>n</em>) best case.
 </p>
 </dd><dt><b>Destructive list merge sort</b></dt><dd>
-Stable, fast and in-place (i.e., allocates no new cons cells). &ldquo;Fast&rdquo;
+Stable, fast and in-place (i.e., allocates no new cons cells). &lsquo;&lsquo;Fast&rsquo;&rsquo;
 means <em>O</em>(<em>n</em>log(<em>n</em>)) worst-case, and substantially better if the data
 is already mostly ordered, all the way down to linear time for
-a completely-ordered input list (i.e., it is a &ldquo;natural&rdquo; sort).<p>
+a completely-ordered input list (i.e., it is a &lsquo;&lsquo;natural&rsquo;&rsquo; sort).<p>
 Note that sorting lists involves chasing pointers through memory, which
 can be a loser on modern machine architectures because of poor cache and
 page locality.
 Sorting vectors has inherently better locality.</p>
 <p>
-This implementation's destructive list merge and merge sort
-implementations are opportunistic&mdash;they avoid redundant
+This implementation&rsquo;s destructive list merge and merge sort
+implementations are opportunistic---they avoid redundant
 <tt>set-cdr!</tt>s, and try to take long
 already-ordered runs of list structure as-is when doing the merges.
 </p>
 </dd><dt><b>Pure list merge sort</b></dt><dd>
-Stable and fast&mdash;<em>O</em>(<em>n</em>log(<em>n</em>)) worst-case, and possibly <em>O</em>(<em>n</em>),
+Stable and fast---<em>O</em>(<em>n</em>log(<em>n</em>)) worst-case, and possibly <em>O</em>(<em>n</em>),
 depending upon the input list (see discussion above).
 </dd></dl><p></p>
 <p>
@@ -3113,7 +3113,7 @@ or failure, and to determine the substrings matched by particular subexpressions
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(regexp?<i> value</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_444"></a></p>
+<p class=noindent><tt>(regexp?<i> value</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_444"></a></p>
 </ul><p>
 </p>
 
@@ -3132,19 +3132,19 @@ existing character sets.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(set<i> character-or-string <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_446"></a></p>
+<p class=noindent><tt>(set<i> character-or-string <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_446"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(range<i> low-char high-char</i>)&nbsp;&ndash;&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_448"></a></p>
+<p class=noindent><tt>(range<i> low-char high-char</i>)&nbsp;--&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_448"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(ranges<i> low-char high-char <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_450"></a></p>
+<p class=noindent><tt>(ranges<i> low-char high-char <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_450"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(ascii-range<i> low-char high-char</i>)&nbsp;&ndash;&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_452"></a></p>
+<p class=noindent><tt>(ascii-range<i> low-char high-char</i>)&nbsp;--&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_452"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(ascii-ranges<i> low-char high-char <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_454"></a></p>
+<p class=noindent><tt>(ascii-ranges<i> low-char high-char <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_454"></a></p>
 </ul><p>
 </p>
 
@@ -3162,16 +3162,16 @@ It is an error for a <i>high-char</i> to be less than the preceding
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(negate<i> char-set</i>)&nbsp;&ndash;&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_456"></a></p>
+<p class=noindent><tt>(negate<i> char-set</i>)&nbsp;--&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_456"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(intersection<i> char-set char-set</i>)&nbsp;&ndash;&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_458"></a></p>
+<p class=noindent><tt>(intersection<i> char-set char-set</i>)&nbsp;--&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_458"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(union<i> char-set char-set</i>)&nbsp;&ndash;&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_460"></a></p>
+<p class=noindent><tt>(union<i> char-set char-set</i>)&nbsp;--&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_460"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(subtract<i> char-set char-set</i>)&nbsp;&ndash;&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_462"></a></p>
+<p class=noindent><tt>(subtract<i> char-set char-set</i>)&nbsp;--&gt;&nbsp;<i>char-set</i></tt><a name="node_idx_462"></a></p>
 </ul><p>
 </p>
 
@@ -3208,10 +3208,10 @@ The characters in <tt>whitespace</tt> are <i>space</i>, <i>tab</i>,
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(string-start<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_464"></a></p>
+<p class=noindent><tt>(string-start<i></i>)&nbsp;--&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_464"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(string-end<i></i>)&nbsp;&ndash;&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_466"></a></p>
+<p class=noindent><tt>(string-end<i></i>)&nbsp;--&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_466"></a></p>
 </ul><p>
 </p>
 
@@ -3226,10 +3226,10 @@ the end.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(sequence<i> reg-exp <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_468"></a></p>
+<p class=noindent><tt>(sequence<i> reg-exp <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_468"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(one-of<i> reg-exp <tt>...</tt></i>)&nbsp;&ndash;&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_470"></a></p>
+<p class=noindent><tt>(one-of<i> reg-exp <tt>...</tt></i>)&nbsp;--&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_470"></a></p>
 </ul><p>
 </p>
 
@@ -3240,7 +3240,7 @@ any one of its arguments.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(text<i> string</i>)&nbsp;&ndash;&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_472"></a></p>
+<p class=noindent><tt>(text<i> string</i>)&nbsp;--&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_472"></a></p>
 </ul><p>
 </p>
 
@@ -3251,13 +3251,13 @@ any one of its arguments.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(repeat<i> reg-exp</i>)&nbsp;&ndash;&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_474"></a></p>
+<p class=noindent><tt>(repeat<i> reg-exp</i>)&nbsp;--&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_474"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(repeat<i> count reg-exp</i>)&nbsp;&ndash;&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_476"></a></p>
+<p class=noindent><tt>(repeat<i> count reg-exp</i>)&nbsp;--&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_476"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(repeat<i> min max reg-exp</i>)&nbsp;&ndash;&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_478"></a></p>
+<p class=noindent><tt>(repeat<i> min max reg-exp</i>)&nbsp;--&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_478"></a></p>
 </ul><p>
 </p>
 
@@ -3281,10 +3281,10 @@ is no maximum number of matches.
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(ignore-case<i> reg-exp</i>)&nbsp;&ndash;&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_480"></a></p>
+<p class=noindent><tt>(ignore-case<i> reg-exp</i>)&nbsp;--&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_480"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(use-case<i> reg-exp</i>)&nbsp;&ndash;&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_482"></a></p>
+<p class=noindent><tt>(use-case<i> reg-exp</i>)&nbsp;--&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_482"></a></p>
 </ul><p>
 </p>
 
@@ -3331,10 +3331,10 @@ location of the substring matched be each successful submatch.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(submatch<i> key reg-exp</i>)&nbsp;&ndash;&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_484"></a></p>
+<p class=noindent><tt>(submatch<i> key reg-exp</i>)&nbsp;--&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_484"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(no-submatches<i> reg-exp</i>)&nbsp;&ndash;&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_486"></a></p>
+<p class=noindent><tt>(no-submatches<i> reg-exp</i>)&nbsp;--&gt;&nbsp;<i>reg-exp</i></tt><a name="node_idx_486"></a></p>
 </ul><p>
 </p>
 
@@ -3351,22 +3351,22 @@ argument, except that all submatches have been elided.</p>
 <ul>
 <li><p></p>
 
-<p class=noindent><tt>(any-match?<i> reg-exp string</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_488"></a></p>
+<p class=noindent><tt>(any-match?<i> reg-exp string</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_488"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(exact-match?<i> reg-exp string</i>)&nbsp;&ndash;&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_490"></a></p>
+<p class=noindent><tt>(exact-match?<i> reg-exp string</i>)&nbsp;--&gt;&nbsp;<i>boolean</i></tt><a name="node_idx_490"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(match<i> reg-exp string</i>)&nbsp;&ndash;&gt;&nbsp;<i>match or <tt>#f</tt></i></tt><a name="node_idx_492"></a></p>
+<p class=noindent><tt>(match<i> reg-exp string</i>)&nbsp;--&gt;&nbsp;<i>match or <tt>#f</tt></i></tt><a name="node_idx_492"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(match-start<i> match</i>)&nbsp;&ndash;&gt;&nbsp;<i>index</i></tt><a name="node_idx_494"></a></p>
+<p class=noindent><tt>(match-start<i> match</i>)&nbsp;--&gt;&nbsp;<i>index</i></tt><a name="node_idx_494"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(match-end<i> match</i>)&nbsp;&ndash;&gt;&nbsp;<i>index</i></tt><a name="node_idx_496"></a></p>
+<p class=noindent><tt>(match-end<i> match</i>)&nbsp;--&gt;&nbsp;<i>index</i></tt><a name="node_idx_496"></a></p>
 <li><p></p>
 
-<p class=noindent><tt>(match-submatches<i> match</i>)&nbsp;&ndash;&gt;&nbsp;<i>alist</i></tt><a name="node_idx_498"></a></p>
+<p class=noindent><tt>(match-submatches<i> match</i>)&nbsp;--&gt;&nbsp;<i>alist</i></tt><a name="node_idx_498"></a></p>
 </ul><p>
 </p>
 
@@ -3433,7 +3433,7 @@ embedded ASCII <tt>nul</tt>s in <i>string</i>.</p>
 </p>
 <a name="node_sec_5.22"></a>
 <h2 class=section><a href="manual-Z-H-1.html#node_toc_node_sec_5.22">5.22&nbsp;&nbsp;SRFIs</a></h2>
-<p>`SRFI' stands for `Scheme Request For Implementation'.
+<p>&lsquo;SRFI&rsquo; stands for &lsquo;Scheme Request For Implementation&rsquo;.
 An SRFI is a description of an extension to standard Scheme.
 Draft and final SRFI documents, a FAQ, and other information about SRFIs
 can be found at
@@ -3442,75 +3442,75 @@ can be found at
 Scheme&nbsp;48 includes implementations of the following (final) SRFIs:
 </p>
 <ul>
-<li><p>SRFI 1 &ndash; List Library
+<li><p>SRFI 1 -- List Library
 </p>
-<li><p>SRFI 2 &ndash; <tt>and-let*</tt>
+<li><p>SRFI 2 -- <tt>and-let*</tt>
 </p>
-<li><p>SRFI 4 &ndash; Homogeneous numeric vector datatypes (see note below)
+<li><p>SRFI 4 -- Homogeneous numeric vector datatypes (see note below)
 </p>
-<li><p>SRFI 5 &ndash; <tt>let</tt> with signatures and rest arguments
+<li><p>SRFI 5 -- <tt>let</tt> with signatures and rest arguments
 </p>
-<li><p>SRFI 6 &ndash; Basic string ports
+<li><p>SRFI 6 -- Basic string ports
 </p>
-<li><p>SRFI 7 &ndash; Program configuration
+<li><p>SRFI 7 -- Program configuration
 </p>
-<li><p>SRFI 8 &ndash; <tt>receive</tt>
+<li><p>SRFI 8 -- <tt>receive</tt>
 </p>
-<li><p>SRFI 9 &ndash; Defining record types
+<li><p>SRFI 9 -- Defining record types
 </p>
-<li><p>SRFI 11 &ndash; Syntax for receiving multiple values 
+<li><p>SRFI 11 -- Syntax for receiving multiple values 
 </p>
-<li><p>SRFI 13 &ndash; String Library
+<li><p>SRFI 13 -- String Library
 </p>
-<li><p>SRFI 14 &ndash; Character-Set Library (see note below)
+<li><p>SRFI 14 -- Character-Set Library (see note below)
 </p>
-<li><p>SRFI 16 &ndash; Syntax for procedures of variable arity
+<li><p>SRFI 16 -- Syntax for procedures of variable arity
 </p>
-<li><p>SRFI 17 &ndash; Generalized <tt>set!</tt>
+<li><p>SRFI 17 -- Generalized <tt>set!</tt>
 </p>
-<li><p>SRFI 19 &ndash; Time Data Types and Procedures
+<li><p>SRFI 19 -- Time Data Types and Procedures
 </p>
-<li><p>SRFI 22 &ndash; Running Scheme Scripts on Unix
+<li><p>SRFI 22 -- Running Scheme Scripts on Unix
 </p>
-<li><p>SRFI 23 &ndash; Error reporting mechanism
+<li><p>SRFI 23 -- Error reporting mechanism
 </p>
-<li><p>SRFI 25 &ndash; Multi-dimensional Array Primitives 
+<li><p>SRFI 25 -- Multi-dimensional Array Primitives 
 </p>
-<li><p>SRFI 26 &ndash; Notation for Specializing Parameters without Currying
+<li><p>SRFI 26 -- Notation for Specializing Parameters without Currying
 </p>
-<li><p>SRFI 27 &ndash; Sources of Random Bits
+<li><p>SRFI 27 -- Sources of Random Bits
 </p>
-<li><p>SRFI 28 &ndash; Basic Format Strings
+<li><p>SRFI 28 -- Basic Format Strings
 </p>
-<li><p>SRFI 31 &ndash; A special form <tt>rec</tt> for recursive evaluation
+<li><p>SRFI 31 -- A special form <tt>rec</tt> for recursive evaluation
 </p>
-<li><p>SRFI 34 &ndash; Exception Handling for Programs
+<li><p>SRFI 34 -- Exception Handling for Programs
 </p>
-<li><p>SRFI 37 &ndash; args-fold: a program argument processor
+<li><p>SRFI 37 -- args-fold: a program argument processor
 </p>
-<li><p>SRFI 40 &ndash; A Library of Streams
+<li><p>SRFI 40 -- A Library of Streams
 </p>
-<li><p>SRFI 42 &ndash; Eager Comprehensions
+<li><p>SRFI 42 -- Eager Comprehensions
 </p>
-<li><p>SRFI 43 &ndash; Vector library
+<li><p>SRFI 43 -- Vector library
 </p>
-<li><p>SRFI 45 &ndash; Primitives for Expressing Iterative Lazy Algorithms
+<li><p>SRFI 45 -- Primitives for Expressing Iterative Lazy Algorithms
 </p>
-<li><p>SRFI 60 &ndash; Integers as Bits
+<li><p>SRFI 60 -- Integers as Bits
 </p>
-<li><p>SRFI 61 &ndash; A more general cond clause
+<li><p>SRFI 61 -- A more general cond clause
 </p>
-<li><p>SRFI 62 &ndash; S-expression comments
+<li><p>SRFI 62 -- S-expression comments
 </p>
-<li><p>SRFI 63 &ndash; Homogeneous and Heterogeneous Arrays
+<li><p>SRFI 63 -- Homogeneous and Heterogeneous Arrays
 </p>
-<li><p>SRFI 66 &ndash; Octet Vectors
+<li><p>SRFI 66 -- Octet Vectors
 </p>
-<li><p>SRFI 67 &ndash; Compare Procedures
+<li><p>SRFI 67 -- Compare Procedures
 </p>
-<li><p>SRFI 74 &ndash; Octet-Addressed Binary Blocks
+<li><p>SRFI 74 -- Octet-Addressed Binary Blocks
 </p>
-<li><p>SRFI 78 &ndash; Lightweight testing
+<li><p>SRFI 78 -- Lightweight testing
 </p>
 </ul><p>
 Documentation on these can be found at the web site mentioned above.</p>
