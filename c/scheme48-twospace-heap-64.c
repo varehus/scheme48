@@ -130,7 +130,7 @@ static long Sresumer_countS;
 static long Sresumer_recordsS;
 static long Sundumpable_recordsS;
 static long Sundumpable_countS;
-static long Hthe_record_type280;
+static long Hthe_record_type270;
 char * s48_ShpS;
 char * s48_SlimitS;
 
@@ -144,11 +144,11 @@ static struct image_location *table_ref(struct table *table_1X, long key_2X)
  {  if ((0 < (table_1X->size))) {
     size_3X = table_1X->size;
     keys_4X = table_1X->keys;
-    arg0K0 = ((key_2X ^ ((((key_2X)<<1)) ^ (((key_2X)>>10)))) & (-1 + size_3X));
-    goto L3243;}
+    arg0K0 = ((key_2X ^ ((PS_SHIFT_LEFT_INLINE(key_2X, 1)) ^ (PS_SHIFT_RIGHT_INLINE(key_2X, 10)))) & (-1 + size_3X));
+    goto L3037;}
   else {
     return (NULL);}}
- L3243: {
+ L3037: {
   i_5X = arg0K0;
   next_6X = *(keys_4X + i_5X);
   if ((key_2X == next_6X)) {
@@ -157,12 +157,12 @@ static struct image_location *table_ref(struct table *table_1X, long key_2X)
     if ((0 == next_6X)) {
       if ((i_5X == (table_1X->size))) {
         arg0K0 = 0;
-        goto L3243;}
+        goto L3037;}
       else {
         return (NULL);}}
     else {
       arg0K0 = (1 + i_5X);
-      goto L3243;}}}
+      goto L3037;}}}
 }
 static long copy_weak_pointer(long weak_7X, char * frontier_8X, char * *TT0)
 {
@@ -174,14 +174,14 @@ static long copy_weak_pointer(long weak_7X, char * frontier_8X, char * *TT0)
   char * x_9X;
  {  x_9X = Sweak_pointer_hpS;
   if ((x_9X == NULL)) {
-    goto L6764;}
+    goto L6768;}
   else {
     if (((Sweak_pointer_hpS) < (Sweak_pointer_limitS))) {
       arg1K0 = frontier_8X;
-      goto L6769;}
+      goto L6773;}
     else {
-      goto L6764;}}}
- L6764: {
+      goto L6768;}}}
+ L6768: {
   old_10X = Sweak_pointer_hpS;
   new_frontier_11X = frontier_8X + 2048;
   Sweak_pointer_hpS = frontier_8X;
@@ -189,13 +189,13 @@ static long copy_weak_pointer(long weak_7X, char * frontier_8X, char * *TT0)
   *((long *) (Sweak_pointer_hpS)) = (long) (522310);
   *((long *) ((Sweak_pointer_hpS) + 16)) = (long) ((((long) old_10X)));
   arg1K0 = new_frontier_11X;
-  goto L6769;}
- L6769: {
+  goto L6773;}
+ L6773: {
   frontier_12X = arg1K0;
   new_13X = 3 + (((long) ((Sweak_pointer_hpS) + 8)));
   *((long *) ((Sweak_pointer_hpS) + 8)) = (long) ((*((long *) (((char *) (-3 + weak_7X))))));
   Sweak_pointer_hpS = ((Sweak_pointer_hpS) + 16);
-  *((long *) ((((char *) (-3 + weak_7X))) + -8)) = (long) (new_13X);
+  *((long *) (((char *) (-11 + weak_7X)))) = (long) (new_13X);
   *TT0 = frontier_12X;
   return new_13X;}
 }
@@ -221,11 +221,11 @@ static void table_setB(struct table *table_14X, long key_15X, struct image_locat
  {  if ((0 < (table_14X->size))) {
     size_17X = table_14X->size;
     keys_18X = table_14X->keys;
-    arg0K0 = ((key_15X ^ ((((key_15X)<<1)) ^ (((key_15X)>>10)))) & (-1 + size_17X));
-    goto L7381;}
+    arg0K0 = ((key_15X ^ ((PS_SHIFT_LEFT_INLINE(key_15X, 1)) ^ (PS_SHIFT_RIGHT_INLINE(key_15X, 10)))) & (-1 + size_17X));
+    goto L7276;}
   else {
     return;}}
- L7381: {
+ L7276: {
   i_19X = arg0K0;
   next_20X = *(keys_18X + i_19X);
   if ((key_15X == next_20X)) {
@@ -235,7 +235,7 @@ static void table_setB(struct table *table_14X, long key_15X, struct image_locat
     if ((0 == next_20X)) {
       if ((i_19X == (table_14X->size))) {
         arg0K0 = 0;
-        goto L7381;}
+        goto L7276;}
       else {
         *((table_14X->keys) + i_19X) = key_15X;
         *((table_14X->values) + i_19X) = value_16X;
@@ -245,48 +245,48 @@ static void table_setB(struct table *table_14X, long key_15X, struct image_locat
           old_size_22X = table_14X->size;
           v_23X = table_14X->size;
           old_values_24X = table_14X->values;
-          new_size_25X = ((v_23X)<<1);
+          new_size_25X = PS_SHIFT_LEFT_INLINE(v_23X, 1);
           new_keys_26X = (long*)malloc(sizeof(long) * (1 + new_size_25X));
           new_values_27X = (struct image_location**)malloc(sizeof(struct image_location*) * new_size_25X);
           if ((NULL == new_keys_26X)) {
-            goto L4466;}
+            goto L4457;}
           else {
             if ((NULL == new_values_27X)) {
-              goto L4466;}
+              goto L4457;}
             else {
               table_14X->keys = new_keys_26X;
               table_14X->values = new_values_27X;
               table_14X->size = new_size_25X;
               table_14X->count = 0;
               arg0K0 = 0;
-              goto L4619;}}}
+              goto L4610;}}}
         else {
           return;}}}
     else {
       arg0K0 = (1 + i_19X);
-      goto L7381;}}}
- L4466: {
+      goto L7276;}}}
+ L4457: {
   if ((NULL == new_keys_26X)) {
-    goto L4474;}
+    goto L4465;}
   else {
     free(new_keys_26X);
-    goto L4474;}}
- L4619: {
+    goto L4465;}}
+ L4610: {
   i_28X = arg0K0;
   if ((i_28X < (1 + new_size_25X))) {
     *(new_keys_26X + i_28X) = 0;
     arg0K0 = (1 + i_28X);
-    goto L4619;}
+    goto L4610;}
   else {
     arg0K0 = 0;
-    goto L4497;}}
- L4474: {
+    goto L4488;}}
+ L4465: {
   if ((NULL == new_values_27X)) {
-    goto L4482;}
+    goto L4473;}
   else {
     free(new_values_27X);
-    goto L4482;}}
- L4497: {
+    goto L4473;}}
+ L4488: {
   i_29X = arg0K0;
   if ((i_29X == old_size_22X)) {
     free(old_keys_21X);
@@ -295,30 +295,30 @@ static void table_setB(struct table *table_14X, long key_15X, struct image_locat
   else {
     key_30X = *(old_keys_21X + i_29X);
     if ((0 == key_30X)) {
-      goto L4513;}
+      goto L4504;}
     else {
       value_31X = *(old_values_24X + i_29X);
-      arg0K0 = ((key_30X ^ ((((key_30X)<<1)) ^ (((key_30X)>>10)))) & (-1 + new_size_25X));
-      goto L4641;}}}
- L4482: {
+      arg0K0 = ((key_30X ^ ((PS_SHIFT_LEFT_INLINE(key_30X, 1)) ^ (PS_SHIFT_RIGHT_INLINE(key_30X, 10)))) & (-1 + new_size_25X));
+      goto L4632;}}}
+ L4473: {
   table_14X->size = 0;
   return;}
- L4513: {
+ L4504: {
   arg0K0 = (1 + i_29X);
-  goto L4497;}
- L4641: {
+  goto L4488;}
+ L4632: {
   i_32X = arg0K0;
   if ((0 == (*(new_keys_26X + i_32X)))) {
     if ((i_32X == new_size_25X)) {
       arg0K0 = 0;
-      goto L4641;}
+      goto L4632;}
     else {
       *(new_keys_26X + i_32X) = key_30X;
       *(new_values_27X + i_32X) = value_31X;
-      goto L4513;}}
+      goto L4504;}}
   else {
     arg0K0 = (1 + i_32X);
-    goto L4641;}}
+    goto L4632;}}
 }
 static long real_copy_object(long thing_33X, char * frontier_34X, char * *TT0)
 {
@@ -327,7 +327,7 @@ static long real_copy_object(long thing_33X, char * frontier_34X, char * *TT0)
   char * a_37X;
   long descriptor_36X;
   long h_35X;
- {  h_35X = *((long *) ((((char *) (-3 + thing_33X))) + -8));
+ {  h_35X = *((long *) (((char *) (-11 + thing_33X))));
   if ((3 == (3 & h_35X))) {
     *TT0 = frontier_34X;
     return h_35X;}
@@ -337,33 +337,33 @@ static long real_copy_object(long thing_33X, char * frontier_34X, char * *TT0)
       if ((3 == (3 & descriptor_36X))) {
         a_37X = ((char *) (-3 + descriptor_36X));
         if ((a_37X < (Sfrom_beginS))) {
-          goto L10674;}
+          goto L10678;}
         else {
           if ((a_37X < (Sfrom_endS))) {
             return copy_weak_pointer(thing_33X, frontier_34X, TT0);}
           else {
-            goto L10674;}}}
+            goto L10678;}}}
       else {
-        goto L10674;}}
+        goto L10678;}}
     else {
-      goto L10674;}}}
- L10674: {
+      goto L10678;}}}
+ L10678: {
   *((long *) frontier_34X) = (long) (h_35X);
   data_addr_38X = frontier_34X + 8;
   new_39X = 3 + (((long) data_addr_38X));
-  *((long *) ((((char *) (-3 + thing_33X))) + -8)) = (long) (new_39X);
-  memmove((void *)data_addr_38X, (void *)(((char *) (-3 + thing_33X))),((long)(((unsigned long)h_35X)>>8)));
-  *TT0 = (data_addr_38X + (-8 & (7 + ((long)(((unsigned long)h_35X)>>8)))));
+  *((long *) (((char *) (-11 + thing_33X)))) = (long) (new_39X);
+  memmove((void *)data_addr_38X, (void *)(((char *) (-3 + thing_33X))),(PS_SHIFT_RIGHT_LOGICAL_INLINE(h_35X, 8)));
+  *TT0 = (data_addr_38X + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(h_35X, 8)))));
   return new_39X;}
 }
 static char resumer_recordP(long stob_40X)
 {
   long type_41X;
  {  if ((3 == (3 & stob_40X))) {
-    if ((9 == (31 & ((((*((long *) ((((char *) (-3 + stob_40X))) + -8))))>>2))))) {
+    if ((9 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + stob_40X))))), 2))))) {
       type_41X = *((long *) (((char *) (-3 + stob_40X))));
       if ((3 == (3 & type_41X))) {
-        if ((9 == (31 & ((((*((long *) ((((char *) (-3 + type_41X))) + -8))))>>2))))) {
+        if ((9 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + type_41X))))), 2))))) {
           return (3 == (3 & (*((long *) ((((char *) (-3 + type_41X))) + 8)))));}
         else {
           return 0;}}
@@ -433,74 +433,74 @@ static long trace_image_value(long thing_42X)
         v_47X = gc_recordP0_return_value;
         if (v_47X) {
           if ((1 == (*((long *) ((((char *) (-3 + type_46X))) + 8))))) {
-            if (((Sundumpable_countS) < ((((7 + ((long)(((unsigned long)(*((long *) ((((char *) (-3 + (Sundumpable_recordsS)))) + -8))))>>8))))>>3)))) {
+            if (((Sundumpable_countS) < (PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-11 + (Sundumpable_recordsS)))))), 8))), 3)))) {
               vector_48X = Sundumpable_recordsS;
-              len_49X = (((7 + ((long)(((unsigned long)(*((long *) ((((char *) (-3 + vector_48X))) + -8))))>>8))))>>3);
+              len_49X = PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-11 + vector_48X))))), 8))), 3);
               arg0K0 = 0;
-              goto L12665;}
+              goto L12669;}
             else {
-              goto L14428;}}
+              goto L14432;}}
           else {
             arg0K0 = thing_42X;
-            goto L13430;}}
+            goto L13162;}}
         else {
           arg0K0 = thing_42X;
-          goto L13430;}}
+          goto L13162;}}
       else {
         arg0K0 = thing_42X;
-        goto L13430;}}
+        goto L13162;}}
     else {
       return (have_44X->new_descriptor);}}
   else {
     return thing_42X;}}
- L12665: {
+ L12669: {
   i_50X = arg0K0;
   if ((i_50X == len_49X)) {
-    *((long *) ((((char *) (-3 + (Sundumpable_recordsS)))) + ((((Sundumpable_countS))<<3)))) = (long) (thing_42X);
+    *((long *) ((((char *) (-3 + (Sundumpable_recordsS)))) + (PS_SHIFT_LEFT_INLINE((Sundumpable_countS), 3)))) = (long) (thing_42X);
     Sundumpable_countS = (1 + (Sundumpable_countS));
-    goto L14428;}
+    goto L14432;}
   else {
-    if (((*((long *) ((((char *) (-3 + vector_48X))) + (((i_50X)<<3))))) == thing_42X)) {
-      goto L14428;}
+    if (((*((long *) ((((char *) (-3 + vector_48X))) + (PS_SHIFT_LEFT_INLINE(i_50X, 3))))) == thing_42X)) {
+      goto L14432;}
     else {
       arg0K0 = (1 + i_50X);
-      goto L12665;}}}
- L14428: {
+      goto L12669;}}}
+ L14432: {
   new_alias_51X = trace_image_value((*((long *) ((((char *) (-3 + thing_42X))) + 8))));
   image_location_52X = (struct image_location*)malloc(sizeof(struct image_location));
   if ((NULL == image_location_52X)) {
     arg2K0 = image_location_52X;
-    goto L14432;}
+    goto L14436;}
   else {
     image_location_52X->new_descriptor = new_alias_51X;
     image_location_52X->next = 0;
     arg2K0 = image_location_52X;
-    goto L14432;}}
- L13430: {
+    goto L14436;}}
+ L13162: {
   stob_53X = arg0K0;
-  h_54X = *((long *) ((((char *) (-3 + stob_53X))) + -8));
+  h_54X = *((long *) (((char *) (-11 + stob_53X))));
   data_addr_55X = (Simage_hpS) + 8;
-  Simage_hpS = (data_addr_55X + (-8 & (7 + ((long)(((unsigned long)h_54X)>>8)))));
+  Simage_hpS = (data_addr_55X + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(h_54X, 8)))));
   new_descriptor_56X = 3 + (((long) data_addr_55X));
   image_location_57X = (struct image_location*)malloc(sizeof(struct image_location));
   if ((NULL == image_location_57X)) {
     arg0K0 = new_descriptor_56X;
     arg2K1 = image_location_57X;
-    goto L13434;}
+    goto L13166;}
   else {
     image_location_57X->new_descriptor = new_descriptor_56X;
     image_location_57X->next = 0;
     arg0K0 = new_descriptor_56X;
     arg2K1 = image_location_57X;
-    goto L13434;}}
- L14432: {
+    goto L13166;}}
+ L14436: {
   new_58X = arg2K0;
   if ((NULL == new_58X)) {
     (Sstob_tableS)->size = 0;
     return new_alias_51X;}
   else {table_setB((Sstob_tableS), thing_42X, new_58X);
     return new_alias_51X;}}
- L13434: {
+ L13166: {
   new_descriptor_59X = arg0K0;
   new_60X = arg2K1;
   if ((NULL == new_60X)) {
@@ -510,11 +510,11 @@ static long trace_image_value(long thing_42X)
     x_61X = Sfirst_stobS;
     if ((1 == x_61X)) {
       Sfirst_stobS = stob_53X;
-      goto L13455;}
+      goto L13187;}
     else {
       (Slast_stobS)->next = stob_53X;
-      goto L13455;}}}
- L13455: {
+      goto L13187;}}}
+ L13187: {
   Slast_stobS = new_60X;
   new_60X->next = 1;table_setB((Sstob_tableS), stob_53X, new_60X);
   v_62X = resumer_recordP(stob_53X);
@@ -526,10 +526,10 @@ static long trace_image_value(long thing_42X)
  gc_recordP: {
   x_43X = merged_arg0K0;{
   if ((3 == (3 & x_43X))) {
-    header_63X = *((long *) ((((char *) (-3 + x_43X))) + -8));
+    header_63X = *((long *) (((char *) (-11 + x_43X))));
     if ((3 == (3 & header_63X))) {
       if ((3 == (3 & header_63X))) {
-        gc_recordP0_return_value = (9 == (31 & ((((*((long *) ((((char *) (-3 + header_63X))) + -8))))>>2))));
+        gc_recordP0_return_value = (9 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + header_63X))))), 2))));
 #ifdef USE_DIRECT_THREADING
         goto *gc_recordP_return_address;
 #else
@@ -546,7 +546,7 @@ static long trace_image_value(long thing_42X)
 }}
     else {
       if ((3 == (3 & x_43X))) {
-        gc_recordP0_return_value = (9 == (31 & ((((*((long *) ((((char *) (-3 + x_43X))) + -8))))>>2))));
+        gc_recordP0_return_value = (9 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + x_43X))))), 2))));
 #ifdef USE_DIRECT_THREADING
         goto *gc_recordP_return_address;
 #else
@@ -647,7 +647,7 @@ void s48_initialization_completeB(void)
 long s48_max_heap_size(void)
 {
 
- {  return ((((7 + ((Snewspace_endS) - (Snewspace_beginS))))>>3));}
+ {  return (PS_SHIFT_RIGHT_INLINE((7 + ((Snewspace_endS) - (Snewspace_beginS))), 3));}
 }
 long s48_startup_procedure(void)
 {
@@ -695,10 +695,10 @@ char s48_stob_in_heapP(long stob_79X)
 {
   char temp_81X;
   char * addr_80X;
- {  addr_80X = (((char *) (-3 + stob_79X))) + -8;
+ {  addr_80X = ((char *) (-11 + stob_79X));
   temp_81X = addr_80X < (Snewspace_beginS);
   if (temp_81X) {
-    goto L3914;}
+    goto L3918;}
   else {
     if ((addr_80X < (s48_ShpS))) {
       if ((2 == (3 & (*((long *) addr_80X))))) {
@@ -710,8 +710,8 @@ char s48_stob_in_heapP(long stob_79X)
         Sheap_errors_leftS = (-1 + (Sheap_errors_leftS));
         return ((Sheap_errors_leftS) < 1);}}
     else {
-      goto L3914;}}}
- L3914: {
+      goto L3918;}}}
+ L3918: {
   ps_write_string("Heap-check: address out of bounds.", (stderr));
   { long ignoreXX;
   PS_WRITE_CHAR(10, (stderr), ignoreXX) }
@@ -721,7 +721,7 @@ char s48_stob_in_heapP(long stob_79X)
 long s48_available(void)
 {
 
- {  return (((((s48_SlimitS) - (s48_ShpS)))>>3));}
+ {  return (PS_SHIFT_RIGHT_INLINE(((s48_SlimitS) - (s48_ShpS)), 3));}
 }
 char s48_extantP(long thing_82X)
 {
@@ -733,7 +733,7 @@ char s48_extantP(long thing_82X)
         return 1;}
       else {
         if ((a_83X < (Sfrom_endS))) {
-          return (3 == (3 & (*((long *) ((((char *) (-3 + thing_82X))) + -8)))));}
+          return (3 == (3 & (*((long *) (((char *) (-11 + thing_82X)))))));}
         else {
           return 1;}}}
     else {
@@ -751,7 +751,7 @@ long s48_gather_objects(char (*predicate_84X)(long), char (*for_each_object_85X)
   s48_ShpS = ((s48_ShpS) + 8);
   v_87X = (*for_each_object_85X)(pD1);
   if (v_87X) {
-    *((long *) start_hp_86X) = (long) ((10 + (((((s48_ShpS) - (start_hp_86X + 8)))<<8))));
+    *((long *) start_hp_86X) = (long) ((10 + (PS_SHIFT_LEFT_INLINE(((s48_ShpS) - (start_hp_86X + 8)), 8))));
     return (3 + (((long) (start_hp_86X + 8))));}
   else {
     s48_ShpS = start_hp_86X;
@@ -820,12 +820,12 @@ char s48_check_heap(long error_count_90X)
       sizes_95X = Simpure_sizesS;
       count_96X = Simpure_area_countS;
       arg0K0 = 0;
-      goto L11595;}
+      goto L11599;}
     else {
-      goto L11579;}}
+      goto L11583;}}
   else {
     return 0;}}
- L11595: {
+ L11599: {
   i_97X = arg0K0;
   if ((i_97X < count_96X)) {
     merged_arg1K0 = (*(areas_94X + i_97X));
@@ -840,21 +840,21 @@ char s48_check_heap(long error_count_90X)
     v_98X = check_area0_return_value;
     if (v_98X) {
       arg0K0 = (1 + i_97X);
-      goto L11595;}
+      goto L11599;}
     else {
       return 0;}}
   else {
-    goto L11579;}}
- L11579: {
+    goto L11583;}}
+ L11583: {
   if ((0 < (Spure_area_countS))) {
     areas_99X = Spure_areasS;
     sizes_100X = Spure_sizesS;
     count_101X = Spure_area_countS;
     arg0K0 = 0;
-    goto L11616;}
+    goto L11620;}
   else {
     return 1;}}
- L11616: {
+ L11620: {
   i_102X = arg0K0;
   if ((i_102X < count_101X)) {
     merged_arg1K0 = (*(areas_99X + i_102X));
@@ -869,7 +869,7 @@ char s48_check_heap(long error_count_90X)
     v_103X = check_area0_return_value;
     if (v_103X) {
       arg0K0 = (1 + i_102X);
-      goto L11616;}
+      goto L11620;}
     else {
       return 0;}}
   else {
@@ -878,12 +878,12 @@ char s48_check_heap(long error_count_90X)
   start_91X = merged_arg1K0;
   end_92X = merged_arg1K1;{
   arg1K0 = start_91X;
-  goto L10507;}
- L10507: {
+  goto L10511;}
+ L10511: {
   addr_104X = arg1K0;
   if ((addr_104X < end_92X)) {
     d_105X = *((long *) addr_104X);
-    next_106X = addr_104X + (8 + (-8 & (7 + ((long)(((unsigned long)d_105X)>>8)))));
+    next_106X = addr_104X + (8 + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(d_105X, 8)))));
     if ((2 == (3 & d_105X))) {
       if ((end_92X < next_106X)) {
         ps_write_string("Heap-check: header too large.", (stderr));
@@ -899,13 +899,13 @@ char s48_check_heap(long error_count_90X)
 }
       else {
         if ((2 == (3 & d_105X))) {
-          if (((31 & (((d_105X)>>2))) < 16)) {
-            goto L10533;}
+          if (((31 & (PS_SHIFT_RIGHT_INLINE(d_105X, 2))) < 16)) {
+            goto L10537;}
           else {
             arg1K0 = next_106X;
-            goto L10507;}}
+            goto L10511;}}
         else {
-          goto L10533;}}}
+          goto L10537;}}}
     else {
       ps_write_string("Heap-check: unexpected non-header.", (stderr));
       { long ignoreXX;
@@ -926,14 +926,14 @@ char s48_check_heap(long error_count_90X)
     goto check_area_return;
 #endif
 }}
- L10533: {
+ L10537: {
   arg1K0 = (addr_104X + 8);
-  goto L9267;}
- L9267: {
+  goto L9271;}
+ L9271: {
   addr_107X = arg1K0;
   if ((addr_107X == next_106X)) {
     arg1K0 = next_106X;
-    goto L10507;}
+    goto L10511;}
   else {
     x_108X = *((long *) addr_107X);
     if ((2 == (3 & x_108X))) {
@@ -943,7 +943,7 @@ char s48_check_heap(long error_count_90X)
       Sheap_errors_leftS = (-1 + (Sheap_errors_leftS));
       if (((Sheap_errors_leftS) < 1)) {
         arg1K0 = next_106X;
-        goto L10507;}
+        goto L10511;}
       else {
         check_area0_return_value = 0;
 #ifdef USE_DIRECT_THREADING
@@ -956,7 +956,7 @@ char s48_check_heap(long error_count_90X)
       if ((3 == (3 & x_108X))) {
         v_109X = s48_stob_in_heapP(x_108X);
         if (v_109X) {
-          goto L9292;}
+          goto L9296;}
         else {
           check_area0_return_value = 0;
 #ifdef USE_DIRECT_THREADING
@@ -966,10 +966,10 @@ char s48_check_heap(long error_count_90X)
 #endif
 }}
       else {
-        goto L9292;}}}}
- L9292: {
+        goto L9296;}}}}
+ L9296: {
   arg1K0 = (addr_107X + 8);
-  goto L9267;}
+  goto L9271;}
 #ifndef USE_DIRECT_THREADING
  check_area_return:
   switch (check_area_return_tag) {
@@ -989,11 +989,11 @@ long s48_find_all(long type_110X)
   char * merged_arg1K0;
 
 #ifdef USE_DIRECT_THREADING
-  void *Hproc25111_return_address;
+  void *Hproc24111_return_address;
 #else
-  int Hproc25111_return_tag;
+  int Hproc24111_return_tag;
 #endif
-  char Hproc251110_return_value;
+  char Hproc241110_return_value;
   char * start_112X;
   char * end_113X;
   char * next_130X;
@@ -1021,131 +1021,131 @@ long s48_find_all(long type_110X)
   merged_arg1K0 = (Snewspace_beginS);
   merged_arg1K1 = start_hp_114X;
 #ifdef USE_DIRECT_THREADING
-  Hproc25111_return_address = &&Hproc25111_return_0;
+  Hproc24111_return_address = &&Hproc24111_return_0;
 #else
-  Hproc25111_return_tag = 0;
+  Hproc24111_return_tag = 0;
 #endif
-  goto Hproc25111;
- Hproc25111_return_0:
-  v_116X = Hproc251110_return_value;
+  goto Hproc24111;
+ Hproc24111_return_0:
+  v_116X = Hproc241110_return_value;
   if (v_116X) {
     if ((0 < (Simpure_area_countS))) {
       areas_117X = Simpure_areasS;
       sizes_118X = Simpure_sizesS;
       count_119X = Simpure_area_countS;
       arg0K0 = 0;
-      goto L11730;}
+      goto L11734;}
     else {
-      goto L11699;}}
+      goto L11703;}}
   else {
-    goto L11712;}}
- L11730: {
+    goto L11716;}}
+ L11734: {
   i_120X = arg0K0;
   if ((i_120X < count_119X)) {
     merged_arg1K0 = (*(areas_117X + i_120X));
     merged_arg1K1 = ((*(areas_117X + i_120X)) + (*(sizes_118X + i_120X)));
 #ifdef USE_DIRECT_THREADING
-    Hproc25111_return_address = &&Hproc25111_return_1;
+    Hproc24111_return_address = &&Hproc24111_return_1;
 #else
-    Hproc25111_return_tag = 1;
+    Hproc24111_return_tag = 1;
 #endif
-    goto Hproc25111;
-   Hproc25111_return_1:
-    v_121X = Hproc251110_return_value;
+    goto Hproc24111;
+   Hproc24111_return_1:
+    v_121X = Hproc241110_return_value;
     if (v_121X) {
       arg0K0 = (1 + i_120X);
-      goto L11730;}
+      goto L11734;}
     else {
-      goto L11712;}}
+      goto L11716;}}
   else {
-    goto L11699;}}
- L11699: {
+    goto L11703;}}
+ L11703: {
   if ((0 < (Spure_area_countS))) {
     areas_122X = Spure_areasS;
     sizes_123X = Spure_sizesS;
     count_124X = Spure_area_countS;
     arg0K0 = 0;
-    goto L11751;}
+    goto L11755;}
   else {
-    goto L11714;}}
- L11712: {
+    goto L11718;}}
+ L11716: {
   s48_ShpS = start_hp_115X;
   return 1;}
- L11751: {
+ L11755: {
   i_125X = arg0K0;
   if ((i_125X < count_124X)) {
     merged_arg1K0 = (*(areas_122X + i_125X));
     merged_arg1K1 = ((*(areas_122X + i_125X)) + (*(sizes_123X + i_125X)));
 #ifdef USE_DIRECT_THREADING
-    Hproc25111_return_address = &&Hproc25111_return_2;
+    Hproc24111_return_address = &&Hproc24111_return_2;
 #else
-    Hproc25111_return_tag = 2;
+    Hproc24111_return_tag = 2;
 #endif
-    goto Hproc25111;
-   Hproc25111_return_2:
-    v_126X = Hproc251110_return_value;
+    goto Hproc24111;
+   Hproc24111_return_2:
+    v_126X = Hproc241110_return_value;
     if (v_126X) {
       arg0K0 = (1 + i_125X);
-      goto L11751;}
+      goto L11755;}
     else {
-      goto L11712;}}
+      goto L11716;}}
   else {
-    goto L11714;}}
- L11714: {
-  *((long *) start_hp_115X) = (long) ((10 + (((((s48_ShpS) - (start_hp_115X + 8)))<<8))));
+    goto L11718;}}
+ L11718: {
+  *((long *) start_hp_115X) = (long) ((10 + (PS_SHIFT_LEFT_INLINE(((s48_ShpS) - (start_hp_115X + 8)), 8))));
   return (3 + (((long) (start_hp_115X + 8))));}
- Hproc25111: {
+ Hproc24111: {
   start_112X = merged_arg1K0;
   end_113X = merged_arg1K1;{
   type_127X = Sfinding_typeS;
   arg1K0 = start_112X;
-  goto L11025;}
- L11025: {
+  goto L11029;}
+ L11029: {
   addr_128X = arg1K0;
   if ((addr_128X < end_113X)) {
     d_129X = *((long *) addr_128X);
-    next_130X = addr_128X + (8 + (-8 & (7 + ((long)(((unsigned long)d_129X)>>8)))));
+    next_130X = addr_128X + (8 + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(d_129X, 8)))));
     if ((2 == (3 & d_129X))) {
-      if ((type_127X == (31 & (((d_129X)>>2))))) {
+      if ((type_127X == (31 & (PS_SHIFT_RIGHT_INLINE(d_129X, 2))))) {
         if ((((s48_ShpS) + 64) < (s48_SlimitS))) {
           *((long *) (s48_ShpS)) = (long) ((3 + (((long) (addr_128X + 8)))));
           s48_ShpS = ((s48_ShpS) + 8);
           arg1K0 = next_130X;
-          goto L11025;}
+          goto L11029;}
         else {
-          Hproc251110_return_value = 0;
+          Hproc241110_return_value = 0;
 #ifdef USE_DIRECT_THREADING
-          goto *Hproc25111_return_address;
+          goto *Hproc24111_return_address;
 #else
-          goto Hproc25111_return;
+          goto Hproc24111_return;
 #endif
 }}
       else {
         arg1K0 = next_130X;
-        goto L11025;}}
+        goto L11029;}}
     else {
       ps_write_string("heap is in an inconsistent state.", (stderr));
-      Hproc251110_return_value = 0;
+      Hproc241110_return_value = 0;
 #ifdef USE_DIRECT_THREADING
-      goto *Hproc25111_return_address;
+      goto *Hproc24111_return_address;
 #else
-      goto Hproc25111_return;
+      goto Hproc24111_return;
 #endif
 }}
   else {
-    Hproc251110_return_value = 1;
+    Hproc241110_return_value = 1;
 #ifdef USE_DIRECT_THREADING
-    goto *Hproc25111_return_address;
+    goto *Hproc24111_return_address;
 #else
-    goto Hproc25111_return;
+    goto Hproc24111_return;
 #endif
 }}
 #ifndef USE_DIRECT_THREADING
- Hproc25111_return:
-  switch (Hproc25111_return_tag) {
-  case 0: goto Hproc25111_return_0;
-  case 1: goto Hproc25111_return_1;
-  default: goto Hproc25111_return_2;
+ Hproc24111_return:
+  switch (Hproc24111_return_tag) {
+  case 0: goto Hproc24111_return_0;
+  case 1: goto Hproc24111_return_1;
+  default: goto Hproc24111_return_2;
   }
 #endif
 }
@@ -1203,7 +1203,7 @@ long s48_find_all_records(long record_type_135X)
   char v_141X;
   char * start_hp_140X;
   char * start_hp_139X;
- {  Hthe_record_type280 = record_type_135X;
+ {  Hthe_record_type270 = record_type_135X;
   Sfinding_typeS = 9;
   start_hp_139X = s48_ShpS;
   start_hp_140X = s48_ShpS;
@@ -1225,12 +1225,12 @@ long s48_find_all_records(long record_type_135X)
       sizes_143X = Simpure_sizesS;
       count_144X = Simpure_area_countS;
       arg0K0 = 0;
-      goto L11860;}
+      goto L11864;}
     else {
-      goto L11829;}}
+      goto L11833;}}
   else {
-    goto L11842;}}
- L11860: {
+    goto L11846;}}
+ L11864: {
   i_145X = arg0K0;
   if ((i_145X < count_144X)) {
     merged_arg1K0 = (*(areas_142X + i_145X));
@@ -1245,24 +1245,24 @@ long s48_find_all_records(long record_type_135X)
     v_146X = Hproc951360_return_value;
     if (v_146X) {
       arg0K0 = (1 + i_145X);
-      goto L11860;}
+      goto L11864;}
     else {
-      goto L11842;}}
+      goto L11846;}}
   else {
-    goto L11829;}}
- L11829: {
+    goto L11833;}}
+ L11833: {
   if ((0 < (Spure_area_countS))) {
     areas_147X = Spure_areasS;
     sizes_148X = Spure_sizesS;
     count_149X = Spure_area_countS;
     arg0K0 = 0;
-    goto L11881;}
+    goto L11885;}
   else {
-    goto L11844;}}
- L11842: {
+    goto L11848;}}
+ L11846: {
   s48_ShpS = start_hp_140X;
   return 1;}
- L11881: {
+ L11885: {
   i_150X = arg0K0;
   if ((i_150X < count_149X)) {
     merged_arg1K0 = (*(areas_147X + i_150X));
@@ -1277,34 +1277,34 @@ long s48_find_all_records(long record_type_135X)
     v_151X = Hproc951360_return_value;
     if (v_151X) {
       arg0K0 = (1 + i_150X);
-      goto L11881;}
+      goto L11885;}
     else {
-      goto L11842;}}
+      goto L11846;}}
   else {
-    goto L11844;}}
- L11844: {
-  *((long *) start_hp_140X) = (long) ((10 + (((((s48_ShpS) - (start_hp_140X + 8)))<<8))));
+    goto L11848;}}
+ L11848: {
+  *((long *) start_hp_140X) = (long) ((10 + (PS_SHIFT_LEFT_INLINE(((s48_ShpS) - (start_hp_140X + 8)), 8))));
   return (3 + (((long) (start_hp_140X + 8))));}
  Hproc95136: {
   start_137X = merged_arg1K0;
   end_138X = merged_arg1K1;{
   type_152X = Sfinding_typeS;
   arg1K0 = start_137X;
-  goto L11192;}
- L11192: {
+  goto L11196;}
+ L11196: {
   addr_153X = arg1K0;
   if ((addr_153X < end_138X)) {
     d_154X = *((long *) addr_153X);
-    next_155X = addr_153X + (8 + (-8 & (7 + ((long)(((unsigned long)d_154X)>>8)))));
+    next_155X = addr_153X + (8 + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(d_154X, 8)))));
     if ((2 == (3 & d_154X))) {
-      if ((type_152X == (31 & (((d_154X)>>2))))) {
+      if ((type_152X == (31 & (PS_SHIFT_RIGHT_INLINE(d_154X, 2))))) {
         obj_156X = 3 + (((long) (addr_153X + 8)));
-        if (((*((long *) (((char *) (-3 + obj_156X))))) == (Hthe_record_type280))) {
+        if (((*((long *) (((char *) (-3 + obj_156X))))) == (Hthe_record_type270))) {
           if ((((s48_ShpS) + 64) < (s48_SlimitS))) {
             *((long *) (s48_ShpS)) = (long) (obj_156X);
             s48_ShpS = ((s48_ShpS) + 8);
             arg1K0 = next_155X;
-            goto L11192;}
+            goto L11196;}
           else {
             Hproc951360_return_value = 0;
 #ifdef USE_DIRECT_THREADING
@@ -1315,10 +1315,10 @@ long s48_find_all_records(long record_type_135X)
 }}
         else {
           arg1K0 = next_155X;
-          goto L11192;}}
+          goto L11196;}}
       else {
         arg1K0 = next_155X;
-        goto L11192;}}
+        goto L11196;}}
     else {
       ps_write_string("heap is in an inconsistent state.", (stderr));
       Hproc951360_return_value = 0;
@@ -1381,22 +1381,22 @@ void s48_initializing_gc_root(void)
       a_158X = ((char *) (-3 + stob_157X));
       if ((a_158X < (Sfrom_beginS))) {
         arg0K0 = stob_157X;
-        goto L13602;}
+        goto L13606;}
       else {
         if ((a_158X < (Sfrom_endS))) {
           new_thing_159X = real_copy_object(stob_157X, (s48_ShpS), &new_hp_160X);
           s48_ShpS = new_hp_160X;
           arg0K0 = new_thing_159X;
-          goto L13602;}
+          goto L13606;}
         else {
           arg0K0 = stob_157X;
-          goto L13602;}}}
+          goto L13606;}}}
     else {
       arg0K0 = stob_157X;
-      goto L13602;}}
+      goto L13606;}}
   else {
     return;}}
- L13602: {
+ L13606: {
   expr_161X = arg0K0;
   Sstartup_procedureS = expr_161X;
   stob_162X = SsymbolsS;
@@ -1404,20 +1404,20 @@ void s48_initializing_gc_root(void)
     a_163X = ((char *) (-3 + stob_162X));
     if ((a_163X < (Sfrom_beginS))) {
       arg0K0 = stob_162X;
-      goto L13608;}
+      goto L13612;}
     else {
       if ((a_163X < (Sfrom_endS))) {
         new_thing_164X = real_copy_object(stob_162X, (s48_ShpS), &new_hp_165X);
         s48_ShpS = new_hp_165X;
         arg0K0 = new_thing_164X;
-        goto L13608;}
+        goto L13612;}
       else {
         arg0K0 = stob_162X;
-        goto L13608;}}}
+        goto L13612;}}}
   else {
     arg0K0 = stob_162X;
-    goto L13608;}}
- L13608: {
+    goto L13612;}}
+ L13612: {
   expr_166X = arg0K0;
   SsymbolsS = expr_166X;
   stob_167X = Simported_bindingsS;
@@ -1425,20 +1425,20 @@ void s48_initializing_gc_root(void)
     a_168X = ((char *) (-3 + stob_167X));
     if ((a_168X < (Sfrom_beginS))) {
       arg0K0 = stob_167X;
-      goto L13614;}
+      goto L13618;}
     else {
       if ((a_168X < (Sfrom_endS))) {
         new_thing_169X = real_copy_object(stob_167X, (s48_ShpS), &new_hp_170X);
         s48_ShpS = new_hp_170X;
         arg0K0 = new_thing_169X;
-        goto L13614;}
+        goto L13618;}
       else {
         arg0K0 = stob_167X;
-        goto L13614;}}}
+        goto L13618;}}}
   else {
     arg0K0 = stob_167X;
-    goto L13614;}}
- L13614: {
+    goto L13618;}}
+ L13618: {
   expr_171X = arg0K0;
   Simported_bindingsS = expr_171X;
   stob_172X = Sexported_bindingsS;
@@ -1446,20 +1446,20 @@ void s48_initializing_gc_root(void)
     a_173X = ((char *) (-3 + stob_172X));
     if ((a_173X < (Sfrom_beginS))) {
       arg0K0 = stob_172X;
-      goto L13620;}
+      goto L13624;}
     else {
       if ((a_173X < (Sfrom_endS))) {
         new_thing_174X = real_copy_object(stob_172X, (s48_ShpS), &new_hp_175X);
         s48_ShpS = new_hp_175X;
         arg0K0 = new_thing_174X;
-        goto L13620;}
+        goto L13624;}
       else {
         arg0K0 = stob_172X;
-        goto L13620;}}}
+        goto L13624;}}}
   else {
     arg0K0 = stob_172X;
-    goto L13620;}}
- L13620: {
+    goto L13624;}}
+ L13624: {
   expr_176X = arg0K0;
   Sexported_bindingsS = expr_176X;
   stob_177X = Sresumer_recordsS;
@@ -1467,20 +1467,20 @@ void s48_initializing_gc_root(void)
     a_178X = ((char *) (-3 + stob_177X));
     if ((a_178X < (Sfrom_beginS))) {
       arg0K0 = stob_177X;
-      goto L13626;}
+      goto L13630;}
     else {
       if ((a_178X < (Sfrom_endS))) {
         new_thing_179X = real_copy_object(stob_177X, (s48_ShpS), &new_hp_180X);
         s48_ShpS = new_hp_180X;
         arg0K0 = new_thing_179X;
-        goto L13626;}
+        goto L13630;}
       else {
         arg0K0 = stob_177X;
-        goto L13626;}}}
+        goto L13630;}}}
   else {
     arg0K0 = stob_177X;
-    goto L13626;}}
- L13626: {
+    goto L13630;}}
+ L13630: {
   expr_181X = arg0K0;
   Sresumer_recordsS = expr_181X;
   return;}
@@ -1658,26 +1658,26 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
   long *keys_189X;
  {  keys_189X = (long*)malloc(sizeof(long) * 4097);
   arg0K0 = 0;
-  goto L7297;}
- L7297: {
+  goto L7192;}
+ L7192: {
   i_190X = arg0K0;
   if ((i_190X < 4097)) {
     *(keys_189X + i_190X) = 0;
     arg0K0 = (1 + i_190X);
-    goto L7297;}
+    goto L7192;}
   else {
     table_191X = (struct table*)malloc(sizeof(struct table));
     if ((NULL == table_191X)) {
       arg3K0 = table_191X;
-      goto L7270;}
+      goto L7165;}
     else {
       table_191X->keys = keys_189X;
       table_191X->values = ((struct image_location**)malloc(sizeof(struct image_location*) * 4096));
       table_191X->count = 0;
       table_191X->size = 4096;
       arg3K0 = table_191X;
-      goto L7270;}}}
- L7270: {
+      goto L7165;}}}
+ L7165: {
   v_192X = arg3K0;
   Sstob_tableS = v_192X;
   Sfirst_stobS = 1;
@@ -1698,69 +1698,69 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
     resume_proc_193X = trace_image_value(resume_proc_182X);
     table_194X = s48_exported_bindings();
     arg0K0 = 0;
-    goto L12018;}}
- L12018: {
+    goto L12022;}}
+ L12022: {
   i_195X = arg0K0;
   if ((1024 == i_195X)) {
     arg0K0 = (Sfirst_stobS);
-    goto L14216;}
+    goto L14220;}
   else {
-    link_196X = *((long *) ((((char *) (-3 + table_194X))) + (((i_195X)<<3))));
+    link_196X = *((long *) ((((char *) (-3 + table_194X))) + (PS_SHIFT_LEFT_INLINE(i_195X, 3))));
     if ((0 == (3 & link_196X))) {
       arg0K0 = (3 + (-4 & link_196X));
-      goto L11992;}
+      goto L11996;}
     else {
       arg0K0 = link_196X;
-      goto L11992;}}}
- L14216: {
+      goto L11996;}}}
+ L14220: {
   stob_197X = arg0K0;
-  header_198X = *((long *) ((((char *) (-3 + stob_197X))) + -8));
+  header_198X = *((long *) (((char *) (-11 + stob_197X))));
   if ((2 == (3 & header_198X))) {
-    if (((31 & (((header_198X)>>2))) < 16)) {
-      goto L14080;}
+    if (((31 & (PS_SHIFT_RIGHT_INLINE(header_198X, 2))) < 16)) {
+      goto L14084;}
     else {
-      goto L14218;}}
+      goto L14222;}}
   else {
-    goto L14080;}}
- L11992: {
+    goto L14084;}}
+ L11996: {
   entry_199X = arg0K0;
   if ((1 == entry_199X)) {
     arg0K0 = (1 + i_195X);
-    goto L12018;}
+    goto L12022;}
   else {trace_image_value(entry_199X);
     link_200X = *((long *) ((((char *) (-3 + entry_199X))) + 24));
     if ((0 == (3 & link_200X))) {
       arg0K0 = (3 + (-4 & link_200X));
-      goto L11992;}
+      goto L11996;}
     else {
       arg0K0 = link_200X;
-      goto L11992;}}}
- L14080: {
+      goto L11996;}}}
+ L14084: {
   if ((2102 == header_198X)) {
-    goto L14218;}
+    goto L14222;}
   else {
     start_201X = ((char *) (-3 + stob_197X));
     arg1K0 = start_201X;
-    goto L14099;}}
- L14218: {
+    goto L14103;}}
+ L14222: {
   if ((0 < ((Sstob_tableS)->size))) {
     image_location_202X = table_ref((Sstob_tableS), stob_197X);
     next_203X = image_location_202X->next;
     if ((3 == (3 & next_203X))) {
       arg0K0 = next_203X;
-      goto L14216;}
+      goto L14220;}
     else {
-      goto L14297;}}
+      goto L14301;}}
   else {
-    goto L14297;}}
- L14099: {
+    goto L14301;}}
+ L14103: {
   addr_204X = arg1K0;
-  if ((addr_204X == (start_201X + (-8 & (7 + ((long)(((unsigned long)header_198X)>>8))))))) {
-    goto L14218;}
+  if ((addr_204X == (start_201X + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(header_198X, 8))))))) {
+    goto L14222;}
   else {trace_image_value((*((long *) addr_204X)));
     arg1K0 = (addr_204X + 8);
-    goto L14099;}}
- L14297: {
+    goto L14103;}}
+ L14301: {
   last_205X = Slast_stobS;
   v_206X = s48_symbol_table();trace_image_value(v_206X);
   v_207X = s48_imported_bindings();trace_image_value(v_207X);
@@ -1768,30 +1768,30 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
   last_205X->next = 1;
   cells_209X = Sresumer_countS;
   data_addr_210X = (Simage_hpS) + 8;
-  Simage_hpS = (data_addr_210X + (((cells_209X)<<3)));
+  Simage_hpS = (data_addr_210X + (PS_SHIFT_LEFT_INLINE(cells_209X, 3)));
   Sresumer_recordsS = (3 + (((long) data_addr_210X)));
   if ((0 < ((Sstob_tableS)->size))) {
     resumer_records_211X = Sresumer_recordsS;
     if (((SstatusS) == NO_ERRORS)) {
       PS_WRITE_CHAR(10, port_184X, v_212X)
       SstatusS = v_212X;
-      goto L6120;}
+      goto L6111;}
     else {
-      goto L6120;}}
+      goto L6111;}}
   else {
     table_213X = Sstob_tableS;
     keys_214X = table_213X->keys;
     values_215X = table_213X->values;
     arg0K0 = 0;
-    goto L14613;}}
- L6120: {
+    goto L14617;}}
+ L6111: {
   if (((SstatusS) == NO_ERRORS)) {
     PS_WRITE_CHAR(12, (Simage_portS), v_216X)
     SstatusS = v_216X;
-    goto L6122;}
+    goto L6113;}
   else {
-    goto L6122;}}
- L14613: {
+    goto L6113;}}
+ L14617: {
   i_217X = arg0K0;
   if ((i_217X == (table_213X->size))) {
     free(keys_214X);
@@ -1801,208 +1801,208 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
     return ENOMEM;}
   else {
     if ((0 == (*(keys_214X + i_217X)))) {
-      goto L14615;}
+      goto L14619;}
     else {
       free((*(values_215X + i_217X)));
-      goto L14615;}}}
- L6122: {
+      goto L14619;}}}
+ L6113: {
   if (((SstatusS) == NO_ERRORS)) {
     PS_WRITE_CHAR(10, port_184X, v_218X)
     SstatusS = v_218X;
-    goto L6131;}
+    goto L6122;}
   else {
-    goto L6131;}}
- L14615: {
+    goto L6122;}}
+ L14619: {
   arg0K0 = (1 + i_217X);
-  goto L14613;}
- L6131: {
+  goto L14617;}
+ L6122: {
   if (((SstatusS) == NO_ERRORS)) {
     SstatusS = (ps_write_string("Vanilla 40", port_184X));
+    goto L6129;}
+  else {
+    goto L6129;}}
+ L6129: {
+  if (((SstatusS) == NO_ERRORS)) {
+    PS_WRITE_CHAR(10, port_184X, v_219X)
+    SstatusS = v_219X;
     goto L6138;}
   else {
     goto L6138;}}
  L6138: {
   if (((SstatusS) == NO_ERRORS)) {
-    PS_WRITE_CHAR(10, port_184X, v_219X)
-    SstatusS = v_219X;
-    goto L6147;}
-  else {
-    goto L6147;}}
- L6147: {
-  if (((SstatusS) == NO_ERRORS)) {
     SstatusS = (ps_write_integer(0, port_184X));
+    goto L6145;}
+  else {
+    goto L6145;}}
+ L6145: {
+  if (((SstatusS) == NO_ERRORS)) {
+    PS_WRITE_CHAR(10, port_184X, v_220X)
+    SstatusS = v_220X;
     goto L6154;}
   else {
     goto L6154;}}
  L6154: {
   if (((SstatusS) == NO_ERRORS)) {
-    PS_WRITE_CHAR(10, port_184X, v_220X)
-    SstatusS = v_220X;
-    goto L6163;}
-  else {
-    goto L6163;}}
- L6163: {
-  if (((SstatusS) == NO_ERRORS)) {
     SstatusS = (ps_write_integer(8, (Simage_portS)));
-    goto L6208;}
+    goto L6199;}
   else {
-    goto L6208;}}
- L6208: {
+    goto L6199;}}
+ L6199: {
   if (((SstatusS) == NO_ERRORS)) {
     PS_WRITE_CHAR(10, (Simage_portS), v_221X)
     SstatusS = v_221X;
-    goto L6165;}
+    goto L6156;}
   else {
-    goto L6165;}}
- L6165: {
+    goto L6156;}}
+ L6156: {
   cells_222X = image_start_address;
   if (((SstatusS) == NO_ERRORS)) {
-    SstatusS = (ps_write_integer((((cells_222X)>>3)), (Simage_portS)));
-    goto L6225;}
+    SstatusS = (ps_write_integer((PS_SHIFT_RIGHT_INLINE(cells_222X, 3)), (Simage_portS)));
+    goto L6216;}
   else {
-    goto L6225;}}
- L6225: {
+    goto L6216;}}
+ L6216: {
   if (((SstatusS) == NO_ERRORS)) {
     PS_WRITE_CHAR(10, (Simage_portS), v_223X)
     SstatusS = v_223X;
-    goto L6169;}
+    goto L6160;}
   else {
-    goto L6169;}}
- L6169: {
+    goto L6160;}}
+ L6160: {
   cells_224X = (image_start_address) + ((Simage_hpS) - (Simage_beginS));
   if (((SstatusS) == NO_ERRORS)) {
-    SstatusS = (ps_write_integer((((cells_224X)>>3)), (Simage_portS)));
-    goto L6244;}
+    SstatusS = (ps_write_integer((PS_SHIFT_RIGHT_INLINE(cells_224X, 3)), (Simage_portS)));
+    goto L6235;}
   else {
-    goto L6244;}}
- L6244: {
+    goto L6235;}}
+ L6235: {
   if (((SstatusS) == NO_ERRORS)) {
     PS_WRITE_CHAR(10, (Simage_portS), v_225X)
     SstatusS = v_225X;
-    goto L6175;}
+    goto L6166;}
   else {
-    goto L6175;}}
- L6175: {
+    goto L6166;}}
+ L6166: {
   thing_226X = s48_symbol_table();
   if ((3 == (3 & thing_226X))) {
     have_227X = table_ref((Sstob_tableS), thing_226X);
     if ((NULL == have_227X)) {
       ps_error("traced object has no descriptor in image", 0);
-      goto L17888;}
+      goto L17892;}
     else {
-      goto L17888;}}
+      goto L17892;}}
   else {
     arg0K0 = thing_226X;
-    goto L6179;}}
- L17888: {
+    goto L6170;}}
+ L17892: {
   arg0K0 = (have_227X->new_descriptor);
-  goto L6179;}
- L6179: {
+  goto L6170;}
+ L6170: {
   n_228X = arg0K0;
   if (((SstatusS) == NO_ERRORS)) {
     SstatusS = (ps_write_integer(n_228X, (Simage_portS)));
-    goto L6258;}
+    goto L6249;}
   else {
-    goto L6258;}}
- L6258: {
+    goto L6249;}}
+ L6249: {
   if (((SstatusS) == NO_ERRORS)) {
     PS_WRITE_CHAR(10, (Simage_portS), v_229X)
     SstatusS = v_229X;
-    goto L6181;}
+    goto L6172;}
   else {
-    goto L6181;}}
- L6181: {
+    goto L6172;}}
+ L6172: {
   thing_230X = s48_imported_bindings();
   if ((3 == (3 & thing_230X))) {
     have_231X = table_ref((Sstob_tableS), thing_230X);
     if ((NULL == have_231X)) {
       ps_error("traced object has no descriptor in image", 0);
-      goto L17902;}
+      goto L17906;}
     else {
-      goto L17902;}}
+      goto L17906;}}
   else {
     arg0K0 = thing_230X;
-    goto L6185;}}
- L17902: {
+    goto L6176;}}
+ L17906: {
   arg0K0 = (have_231X->new_descriptor);
-  goto L6185;}
- L6185: {
+  goto L6176;}
+ L6176: {
   n_232X = arg0K0;
   if (((SstatusS) == NO_ERRORS)) {
     SstatusS = (ps_write_integer(n_232X, (Simage_portS)));
-    goto L6272;}
+    goto L6263;}
   else {
-    goto L6272;}}
- L6272: {
+    goto L6263;}}
+ L6263: {
   if (((SstatusS) == NO_ERRORS)) {
     PS_WRITE_CHAR(10, (Simage_portS), v_233X)
     SstatusS = v_233X;
-    goto L6187;}
+    goto L6178;}
   else {
-    goto L6187;}}
- L6187: {
+    goto L6178;}}
+ L6178: {
   thing_234X = s48_exported_bindings();
   if ((3 == (3 & thing_234X))) {
     have_235X = table_ref((Sstob_tableS), thing_234X);
     if ((NULL == have_235X)) {
       ps_error("traced object has no descriptor in image", 0);
-      goto L17916;}
+      goto L17920;}
     else {
-      goto L17916;}}
+      goto L17920;}}
   else {
     arg0K0 = thing_234X;
-    goto L6191;}}
- L17916: {
+    goto L6182;}}
+ L17920: {
   arg0K0 = (have_235X->new_descriptor);
-  goto L6191;}
- L6191: {
+  goto L6182;}
+ L6182: {
   n_236X = arg0K0;
   if (((SstatusS) == NO_ERRORS)) {
     SstatusS = (ps_write_integer(n_236X, (Simage_portS)));
-    goto L6286;}
+    goto L6277;}
   else {
-    goto L6286;}}
- L6286: {
+    goto L6277;}}
+ L6277: {
   if (((SstatusS) == NO_ERRORS)) {
     PS_WRITE_CHAR(10, (Simage_portS), v_237X)
     SstatusS = v_237X;
-    goto L6193;}
+    goto L6184;}
   else {
-    goto L6193;}}
- L6193: {
+    goto L6184;}}
+ L6184: {
   if (((SstatusS) == NO_ERRORS)) {
     SstatusS = (ps_write_integer(resumer_records_211X, (Simage_portS)));
-    goto L6300;}
+    goto L6291;}
   else {
-    goto L6300;}}
- L6300: {
+    goto L6291;}}
+ L6291: {
   if (((SstatusS) == NO_ERRORS)) {
     PS_WRITE_CHAR(10, (Simage_portS), v_238X)
     SstatusS = v_238X;
-    goto L6195;}
+    goto L6186;}
   else {
-    goto L6195;}}
- L6195: {
+    goto L6186;}}
+ L6186: {
   if (((SstatusS) == NO_ERRORS)) {
     SstatusS = (ps_write_integer(resume_proc_193X, (Simage_portS)));
-    goto L6314;}
+    goto L6305;}
   else {
-    goto L6314;}}
- L6314: {
+    goto L6305;}}
+ L6305: {
   if (((SstatusS) == NO_ERRORS)) {
     PS_WRITE_CHAR(10, (Simage_portS), v_239X)
     SstatusS = v_239X;
-    goto L6197;}
+    goto L6188;}
   else {
-    goto L6197;}}
- L6197: {
+    goto L6188;}}
+ L6188: {
   if (((SstatusS) == NO_ERRORS)) {
     PS_WRITE_CHAR(12, (Simage_portS), v_240X)
     SstatusS = v_240X;
-    goto L14514;}
+    goto L14518;}
   else {
-    goto L14514;}}
- L14514: {
+    goto L14518;}}
+ L14518: {
   merged_arg0K0 = 1;
 #ifdef USE_DIRECT_THREADING
   write_descriptor_return_address = &&write_descriptor_return_0;
@@ -2014,19 +2014,19 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
   first_stob_241X = Sfirst_stobS;
   stob_table_242X = Sstob_tableS;
   arg0K0 = first_stob_241X;
-  goto L14020;}
- L14020: {
+  goto L14024;}
+ L14024: {
   stob_243X = arg0K0;
   if ((3 == (3 & stob_243X))) {
     location_244X = table_ref(stob_table_242X, stob_243X);
     if ((NULL == location_244X)) {
       ps_error("traced stob has no image-table entry", 0);
-      goto L14025;}
+      goto L14029;}
     else {
-      goto L14025;}}
+      goto L14029;}}
   else {
     table_245X = s48_symbol_table();
-    merged_arg0K0 = (*((long *) ((((char *) (-3 + table_245X))) + -8)));
+    merged_arg0K0 = (*((long *) (((char *) (-11 + table_245X)))));
 #ifdef USE_DIRECT_THREADING
     write_descriptor_return_address = &&write_descriptor_return_1;
 #else
@@ -2035,10 +2035,10 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
     goto write_descriptor;
    write_descriptor_return_1:
     arg0K0 = 0;
-    goto L12191;}}
- L14025: {
+    goto L12404;}}
+ L14029: {
   if ((3 == (3 & stob_243X))) {
-    if ((13 == (31 & ((((*((long *) ((((char *) (-3 + stob_243X))) + -8))))>>2))))) {
+    if ((13 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + stob_243X))))), 2))))) {
       merged_arg0K0 = 2102;
 #ifdef USE_DIRECT_THREADING
       write_descriptor_return_address = &&write_descriptor_return_2;
@@ -2059,18 +2059,18 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 #endif
           goto write_descriptor;
          write_descriptor_return_3:
-          goto L14027;}
+          goto L14031;}
         else {
-          goto L13746;}}
+          goto L13750;}}
       else {
-        goto L13746;}}
+        goto L13750;}}
     else {
-      goto L13752;}}
+      goto L13756;}}
   else {
-    goto L13752;}}
- L12191: {
+    goto L13756;}}
+ L12404: {
   i_248X = arg0K0;
-  if ((i_248X == ((((7 + ((long)(((unsigned long)(*((long *) ((((char *) (-3 + table_245X))) + -8))))>>8))))>>3)))) {
+  if ((i_248X == (PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-11 + table_245X))))), 8))), 3)))) {
     v_249X = s48_imported_bindings();
     merged_arg0K0 = v_249X;
 #ifdef USE_DIRECT_THREADING
@@ -2089,7 +2089,7 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 #endif
     goto write_shared_table;
    write_shared_table_return_1:
-    merged_arg0K0 = (10 + ((((Sresumer_countS))<<11)));
+    merged_arg0K0 = (10 + (PS_SHIFT_LEFT_INLINE((Sresumer_countS), 11)));
 #ifdef USE_DIRECT_THREADING
     write_descriptor_return_address = &&write_descriptor_return_4;
 #else
@@ -2098,27 +2098,27 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
     goto write_descriptor;
    write_descriptor_return_4:
     arg0K0 = (Sfirst_stobS);
-    goto L14043;}
+    goto L14047;}
   else {
-    link_251X = *((long *) ((((char *) (-3 + table_245X))) + (((i_248X)<<3))));
+    link_251X = *((long *) ((((char *) (-3 + table_245X))) + (PS_SHIFT_LEFT_INLINE(i_248X, 3))));
     if ((0 == (3 & link_251X))) {
       arg0K0 = (3 + (-4 & link_251X));
-      goto L12201;}
+      goto L12414;}
     else {
       arg0K0 = link_251X;
-      goto L12201;}}}
- L14027: {
+      goto L12414;}}}
+ L14031: {
   arg0K0 = (location_244X->next);
-  goto L14020;}
- L13746: {
+  goto L14024;}
+ L13750: {
   thing_252X = *((long *) (((char *) (-3 + stob_243X))));
   if ((3 == (3 & thing_252X))) {
     have_253X = table_ref((Sstob_tableS), thing_252X);
     if ((NULL == have_253X)) {
       ps_error("traced object has no descriptor in image", 0);
-      goto L13810;}
+      goto L13814;}
     else {
-      goto L13810;}}
+      goto L13814;}}
   else {
     merged_arg0K0 = thing_252X;
 #ifdef USE_DIRECT_THREADING
@@ -2128,11 +2128,11 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 #endif
     goto write_descriptor;
    write_descriptor_return_5:
-    goto L14027;}}
- L13752: {
+    goto L14031;}}
+ L13756: {
   if ((3 == (3 & stob_243X))) {
-    if ((6 == (31 & ((((*((long *) ((((char *) (-3 + stob_243X))) + -8))))>>2))))) {
-      header_254X = *((long *) ((((char *) (-3 + stob_243X))) + -8));
+    if ((6 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + stob_243X))))), 2))))) {
+      header_254X = *((long *) (((char *) (-11 + stob_243X))));
       merged_arg0K0 = header_254X;
 #ifdef USE_DIRECT_THREADING
       write_descriptor_return_address = &&write_descriptor_return_6;
@@ -2151,12 +2151,12 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
      write_descriptor_return_7:
       start_255X = (((char *) (-3 + stob_243X))) + 8;
       arg1K0 = start_255X;
-      goto L10447;}
+      goto L10451;}
     else {
-      goto L13756;}}
+      goto L13760;}}
   else {
-    goto L13756;}}
- L14043: {
+    goto L13760;}}
+ L14047: {
   stob_256X = arg0K0;
   if ((3 == (3 & stob_256X))) {
     location_257X = table_ref((Sstob_tableS), stob_256X);
@@ -2170,24 +2170,24 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 #endif
       goto write_descriptor;
      write_descriptor_return_8:
-      goto L14050;}
+      goto L14054;}
     else {
-      goto L14050;}}
+      goto L14054;}}
   else {
     have_259X = (Simage_buffer_pointerS) - (Simage_bufferS);
     if ((0 < have_259X)) {
       if (((SstatusS) == NO_ERRORS)) {
         SstatusS = (ps_write_block((Simage_portS), ((char *) (Simage_bufferS)), have_259X));
-        goto L14559;}
+        goto L14563;}
       else {
-        goto L14559;}}
+        goto L14563;}}
     else {
-      goto L14520;}}}
- L12201: {
+      goto L14524;}}}
+ L12414: {
   symbol_260X = arg0K0;
   arg0K0 = symbol_260X;
-  goto L12235;}
- L13810: {
+  goto L12448;}
+ L13814: {
   merged_arg0K0 = (have_253X->new_descriptor);
 #ifdef USE_DIRECT_THREADING
   write_descriptor_return_address = &&write_descriptor_return_9;
@@ -2196,57 +2196,57 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 #endif
   goto write_descriptor;
  write_descriptor_return_9:
-  goto L14027;}
- L10447: {
+  goto L14031;}
+ L10451: {
   addr_261X = arg1K0;
-  if ((addr_261X == (start_255X + (-8 + (-8 & (7 + ((long)(((unsigned long)header_254X)>>8)))))))) {
+  if ((addr_261X == (start_255X + (-8 + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(header_254X, 8)))))))) {
     ps_write_string("Channel closed in dumped image: ", (stderr));
     id_262X = *((long *) ((((char *) (-3 + stob_243X))) + 8));
     if ((0 == (3 & id_262X))) {
-      ps_write_integer((((id_262X)>>2)), (stderr));
-      goto L10424;}
+      ps_write_integer((PS_SHIFT_RIGHT_INLINE(id_262X, 2)), (stderr));
+      goto L10428;}
     else {
       ps_write_string((((char *)(((char *) (-3 + id_262X))))), (stderr));
-      goto L10424;}}
+      goto L10428;}}
   else {
     thing_263X = *((long *) addr_261X);
     if ((3 == (3 & thing_263X))) {
       have_264X = table_ref((Sstob_tableS), thing_263X);
       if ((NULL == have_264X)) {
         ps_error("traced object has no descriptor in image", 0);
-        goto L10461;}
+        goto L10465;}
       else {
-        goto L10461;}}
+        goto L10465;}}
     else {
       arg0K0 = thing_263X;
-      goto L10452;}}}
- L13756: {
+      goto L10456;}}}
+ L13760: {
   if ((3 == (3 & stob_243X))) {
-    if ((1 == (31 & ((((*((long *) ((((char *) (-3 + stob_243X))) + -8))))>>2))))) {
+    if ((1 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + stob_243X))))), 2))))) {
       link_265X = *((long *) ((((char *) (-3 + stob_243X))) + 8));
       if ((0 == (3 & link_265X))) {
         arg0K0 = (3 + (-4 & link_265X));
-        goto L12881;}
+        goto L13336;}
       else {
         arg0K0 = link_265X;
-        goto L12881;}}
+        goto L13336;}}
     else {
-      goto L13760;}}
+      goto L13764;}}
   else {
-    goto L13760;}}
- L14050: {
+    goto L13764;}}
+ L14054: {
   arg0K0 = (location_257X->next);
-  goto L14043;}
- L14559: {
+  goto L14047;}
+ L14563: {
   Simage_buffer_pointerS = (Simage_bufferS);
-  goto L14520;}
- L14520: {
+  goto L14524;}
+ L14524: {
   table_266X = Sstob_tableS;
   keys_267X = table_266X->keys;
   values_268X = table_266X->values;
   arg0K0 = 0;
-  goto L14579;}
- L12235: {
+  goto L14583;}
+ L12448: {
   next_269X = arg0K0;
   if ((3 == (3 & next_269X))) {
     v_270X = table_ref((Sstob_tableS), next_269X);
@@ -2254,24 +2254,24 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
       link_271X = *((long *) ((((char *) (-3 + next_269X))) + 8));
       if ((0 == (3 & link_271X))) {
         arg0K0 = (3 + (-4 & link_271X));
-        goto L12235;}
+        goto L12448;}
       else {
         arg0K0 = link_271X;
-        goto L12235;}}
+        goto L12448;}}
     else {
       arg0K0 = next_269X;
-      goto L12203;}}
+      goto L12416;}}
   else {
     arg0K0 = next_269X;
-    goto L12203;}}
- L10424: {
+    goto L12416;}}
+ L10428: {
   { long ignoreXX;
   PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-  goto L14027;}
- L10461: {
+  goto L14031;}
+ L10465: {
   arg0K0 = (have_264X->new_descriptor);
-  goto L10452;}
- L10452: {
+  goto L10456;}
+ L10456: {
   v_272X = arg0K0;
   merged_arg0K0 = v_272X;
 #ifdef USE_DIRECT_THREADING
@@ -2282,26 +2282,26 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
   goto write_descriptor;
  write_descriptor_return_10:
   arg1K0 = (addr_261X + 8);
-  goto L10447;}
- L12881: {
+  goto L10451;}
+ L13336: {
   symbol_273X = arg0K0;
   arg0K0 = symbol_273X;
-  goto L12914;}
- L13760: {
+  goto L13369;}
+ L13764: {
   if ((3 == (3 & stob_243X))) {
-    if ((14 == (31 & ((((*((long *) ((((char *) (-3 + stob_243X))) + -8))))>>2))))) {
+    if ((14 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + stob_243X))))), 2))))) {
       link_274X = *((long *) ((((char *) (-3 + stob_243X))) + 24));
       if ((0 == (3 & link_274X))) {
         arg0K0 = (3 + (-4 & link_274X));
-        goto L12724;}
+        goto L13451;}
       else {
         arg0K0 = link_274X;
-        goto L12724;}}
+        goto L13451;}}
     else {
-      goto L13764;}}
+      goto L13768;}}
   else {
-    goto L13764;}}
- L14579: {
+    goto L13768;}}
+ L14583: {
   i_275X = arg0K0;
   if ((i_275X == (table_266X->size))) {
     free(keys_267X);
@@ -2311,23 +2311,23 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
     return (SstatusS);}
   else {
     if ((0 == (*(keys_267X + i_275X)))) {
-      goto L14581;}
+      goto L14585;}
     else {
       free((*(values_268X + i_275X)));
-      goto L14581;}}}
- L12203: {
+      goto L14585;}}}
+ L12416: {
   thing_276X = arg0K0;
   if ((3 == (3 & thing_276X))) {
     have_277X = table_ref((Sstob_tableS), thing_276X);
     if ((NULL == have_277X)) {
       ps_error("traced object has no descriptor in image", 0);
-      goto L12254;}
+      goto L12467;}
     else {
-      goto L12254;}}
+      goto L12467;}}
   else {
     arg0K0 = thing_276X;
-    goto L12205;}}
- L12914: {
+    goto L12418;}}
+ L13369: {
   next_278X = arg0K0;
   if ((3 == (3 & next_278X))) {
     v_279X = table_ref((Sstob_tableS), next_278X);
@@ -2335,22 +2335,22 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
       link_280X = *((long *) ((((char *) (-3 + next_278X))) + 8));
       if ((0 == (3 & link_280X))) {
         arg0K0 = (3 + (-4 & link_280X));
-        goto L12914;}
+        goto L13369;}
       else {
         arg0K0 = link_280X;
-        goto L12914;}}
+        goto L13369;}}
     else {
       arg0K0 = next_278X;
-      goto L12883;}}
+      goto L13338;}}
   else {
     arg0K0 = next_278X;
-    goto L12883;}}
- L12724: {
+    goto L13338;}}
+ L13451: {
   shared_281X = arg0K0;
   arg0K0 = shared_281X;
-  goto L12773;}
- L13764: {
-  header_282X = *((long *) ((((char *) (-3 + stob_243X))) + -8));
+  goto L13500;}
+ L13768: {
+  header_282X = *((long *) (((char *) (-11 + stob_243X))));
   start_283X = ((char *) (-3 + stob_243X));
   merged_arg0K0 = header_282X;
 #ifdef USE_DIRECT_THREADING
@@ -2361,10 +2361,10 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
   goto write_descriptor;
  write_descriptor_return_11:
   if ((2 == (3 & header_282X))) {
-    if (((31 & (((header_282X)>>2))) < 16)) {
-      goto L13780;}
+    if (((31 & (PS_SHIFT_RIGHT_INLINE(header_282X, 2))) < 16)) {
+      goto L13784;}
     else {
-      size_284X = -8 & (7 + ((long)(((unsigned long)header_282X)>>8)));
+      size_284X = -8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(header_282X, 8)));
       available_285X = 4096 - ((Simage_buffer_pointerS) - (Simage_bufferS));
       if ((available_285X < size_284X)) {
         if ((4096 < size_284X)) {
@@ -2372,11 +2372,11 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
           if ((0 < have_286X)) {
             if (((SstatusS) == NO_ERRORS)) {
               SstatusS = (ps_write_block((Simage_portS), ((char *) (Simage_bufferS)), have_286X));
-              goto L9473;}
+              goto L9477;}
             else {
-              goto L9473;}}
+              goto L9477;}}
           else {
-            goto L9447;}}
+            goto L9451;}}
         else {
           merged_arg1K0 = start_283X;
           merged_arg0K1 = available_285X;
@@ -2396,7 +2396,7 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 #endif
           goto copy_image_data;
          copy_image_data_return_1:
-          goto L14027;}}
+          goto L14031;}}
       else {
         merged_arg1K0 = start_283X;
         merged_arg0K1 = size_284X;
@@ -2407,26 +2407,26 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 #endif
         goto copy_image_data;
        copy_image_data_return_2:
-        goto L14027;}}}
+        goto L14031;}}}
   else {
-    goto L13780;}}
- L14581: {
+    goto L13784;}}
+ L14585: {
   arg0K0 = (1 + i_275X);
-  goto L14579;}
- L12254: {
+  goto L14583;}
+ L12467: {
   arg0K0 = (have_277X->new_descriptor);
-  goto L12205;}
- L12205: {
+  goto L12418;}
+ L12418: {
   value_287X = arg0K0;
   if ((3 == (3 & value_287X))) {
     arg0K0 = (-4 & value_287X);
-    goto L12207;}
+    goto L12420;}
   else {
     arg0K0 = value_287X;
-    goto L12207;}}
- L12883: {
+    goto L12420;}}
+ L13338: {
   next_288X = arg0K0;
-  header_289X = *((long *) ((((char *) (-3 + stob_243X))) + -8));
+  header_289X = *((long *) (((char *) (-11 + stob_243X))));
   merged_arg0K0 = header_289X;
 #ifdef USE_DIRECT_THREADING
   write_descriptor_return_address = &&write_descriptor_return_12;
@@ -2437,8 +2437,8 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
  write_descriptor_return_12:
   start_290X = ((char *) (-3 + stob_243X));
   arg1K0 = start_290X;
-  goto L12943;}
- L12773: {
+  goto L13398;}
+ L13500: {
   next_291X = arg0K0;
   if ((3 == (3 & next_291X))) {
     v_292X = table_ref((Sstob_tableS), next_291X);
@@ -2446,29 +2446,29 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
       link_293X = *((long *) ((((char *) (-3 + next_291X))) + 24));
       if ((0 == (3 & link_293X))) {
         arg0K0 = (3 + (-4 & link_293X));
-        goto L12773;}
+        goto L13500;}
       else {
         arg0K0 = link_293X;
-        goto L12773;}}
+        goto L13500;}}
     else {
       arg0K0 = next_291X;
-      goto L12726;}}
+      goto L13453;}}
   else {
     arg0K0 = next_291X;
-    goto L12726;}}
- L13780: {
+    goto L13453;}}
+ L13784: {
   arg1K0 = start_283X;
-  goto L13882;}
- L9473: {
+  goto L13886;}
+ L9477: {
   Simage_buffer_pointerS = (Simage_bufferS);
-  goto L9447;}
- L9447: {
+  goto L9451;}
+ L9451: {
   if (((SstatusS) == NO_ERRORS)) {
     SstatusS = (ps_write_block((Simage_portS), ((char *) start_283X), size_284X));
-    goto L14027;}
+    goto L14031;}
   else {
-    goto L14027;}}
- L12207: {
+    goto L14031;}}
+ L12420: {
   v_294X = arg0K0;
   merged_arg0K0 = v_294X;
 #ifdef USE_DIRECT_THREADING
@@ -2479,35 +2479,35 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
   goto write_descriptor;
  write_descriptor_return_13:
   arg0K0 = (1 + i_248X);
-  goto L12191;}
- L12943: {
+  goto L12404;}
+ L13398: {
   addr_295X = arg1K0;
-  if ((addr_295X == (start_290X + (-8 + (-8 & (7 + ((long)(((unsigned long)header_289X)>>8)))))))) {
+  if ((addr_295X == (start_290X + (-8 + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(header_289X, 8)))))))) {
     if ((3 == (3 & next_288X))) {
       have_296X = table_ref((Sstob_tableS), next_288X);
       if ((NULL == have_296X)) {
         ps_error("traced object has no descriptor in image", 0);
-        goto L12973;}
+        goto L13428;}
       else {
-        goto L12973;}}
+        goto L13428;}}
     else {
       arg0K0 = next_288X;
-      goto L12896;}}
+      goto L13351;}}
   else {
     thing_297X = *((long *) addr_295X);
     if ((3 == (3 & thing_297X))) {
       have_298X = table_ref((Sstob_tableS), thing_297X);
       if ((NULL == have_298X)) {
         ps_error("traced object has no descriptor in image", 0);
-        goto L12957;}
+        goto L13412;}
       else {
-        goto L12957;}}
+        goto L13412;}}
     else {
       arg0K0 = thing_297X;
-      goto L12948;}}}
- L12726: {
+      goto L13403;}}}
+ L13453: {
   next_299X = arg0K0;
-  header_300X = *((long *) ((((char *) (-3 + stob_243X))) + -8));
+  header_300X = *((long *) (((char *) (-11 + stob_243X))));
   merged_arg0K0 = header_300X;
 #ifdef USE_DIRECT_THREADING
   write_descriptor_return_address = &&write_descriptor_return_14;
@@ -2518,27 +2518,27 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
  write_descriptor_return_14:
   start_301X = ((char *) (-3 + stob_243X));
   arg1K0 = start_301X;
-  goto L12802;}
- L13882: {
+  goto L13529;}
+ L13886: {
   addr_302X = arg1K0;
-  if ((addr_302X == (start_283X + (-8 & (7 + ((long)(((unsigned long)header_282X)>>8))))))) {
-    goto L14027;}
+  if ((addr_302X == (start_283X + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(header_282X, 8))))))) {
+    goto L14031;}
   else {
     thing_303X = *((long *) addr_302X);
     if ((3 == (3 & thing_303X))) {
       have_304X = table_ref((Sstob_tableS), thing_303X);
       if ((NULL == have_304X)) {
         ps_error("traced object has no descriptor in image", 0);
-        goto L13896;}
+        goto L13900;}
       else {
-        goto L13896;}}
+        goto L13900;}}
     else {
       arg0K0 = thing_303X;
-      goto L13887;}}}
- L12973: {
+      goto L13891;}}}
+ L13428: {
   arg0K0 = (have_296X->new_descriptor);
-  goto L12896;}
- L12896: {
+  goto L13351;}
+ L13351: {
   value_305X = arg0K0;
   if ((3 == (3 & value_305X))) {
     merged_arg0K0 = (-4 & value_305X);
@@ -2549,7 +2549,7 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 #endif
     goto write_descriptor;
    write_descriptor_return_15:
-    goto L14027;}
+    goto L14031;}
   else {
     merged_arg0K0 = value_305X;
 #ifdef USE_DIRECT_THREADING
@@ -2559,11 +2559,11 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 #endif
     goto write_descriptor;
    write_descriptor_return_16:
-    goto L14027;}}
- L12957: {
+    goto L14031;}}
+ L13412: {
   arg0K0 = (have_298X->new_descriptor);
-  goto L12948;}
- L12948: {
+  goto L13403;}
+ L13403: {
   v_306X = arg0K0;
   merged_arg0K0 = v_306X;
 #ifdef USE_DIRECT_THREADING
@@ -2574,42 +2574,42 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
   goto write_descriptor;
  write_descriptor_return_17:
   arg1K0 = (addr_295X + 8);
-  goto L12943;}
- L12802: {
+  goto L13398;}
+ L13529: {
   addr_307X = arg1K0;
-  if ((addr_307X == (start_301X + (-16 + (-8 & (7 + ((long)(((unsigned long)header_300X)>>8)))))))) {
+  if ((addr_307X == (start_301X + (-16 + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(header_300X, 8)))))))) {
     x_308X = *((long *) ((((char *) (-3 + stob_243X))) + 8));
     if ((5 == x_308X)) {
       arg0K0 = 529;
-      goto L12751;}
+      goto L13478;}
     else {
       thing_309X = *((long *) ((((char *) (-3 + stob_243X))) + 16));
       if ((3 == (3 & thing_309X))) {
         have_310X = table_ref((Sstob_tableS), thing_309X);
         if ((NULL == have_310X)) {
           ps_error("traced object has no descriptor in image", 0);
-          goto L12863;}
+          goto L13590;}
         else {
-          goto L12863;}}
+          goto L13590;}}
       else {
         arg0K0 = thing_309X;
-        goto L12751;}}}
+        goto L13478;}}}
   else {
     thing_311X = *((long *) addr_307X);
     if ((3 == (3 & thing_311X))) {
       have_312X = table_ref((Sstob_tableS), thing_311X);
       if ((NULL == have_312X)) {
         ps_error("traced object has no descriptor in image", 0);
-        goto L12816;}
+        goto L13543;}
       else {
-        goto L12816;}}
+        goto L13543;}}
     else {
       arg0K0 = thing_311X;
-      goto L12807;}}}
- L13896: {
+      goto L13534;}}}
+ L13900: {
   arg0K0 = (have_304X->new_descriptor);
-  goto L13887;}
- L13887: {
+  goto L13891;}
+ L13891: {
   v_313X = arg0K0;
   merged_arg0K0 = v_313X;
 #ifdef USE_DIRECT_THREADING
@@ -2620,8 +2620,8 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
   goto write_descriptor;
  write_descriptor_return_18:
   arg1K0 = (addr_302X + 8);
-  goto L13882;}
- L12751: {
+  goto L13886;}
+ L13478: {
   v_314X = arg0K0;
   merged_arg0K0 = v_314X;
 #ifdef USE_DIRECT_THREADING
@@ -2635,19 +2635,19 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
     have_315X = table_ref((Sstob_tableS), next_299X);
     if ((NULL == have_315X)) {
       ps_error("traced object has no descriptor in image", 0);
-      goto L12839;}
+      goto L13566;}
     else {
-      goto L12839;}}
+      goto L13566;}}
   else {
     arg0K0 = next_299X;
-    goto L12755;}}
- L12863: {
+    goto L13482;}}
+ L13590: {
   arg0K0 = (have_310X->new_descriptor);
-  goto L12751;}
- L12816: {
+  goto L13478;}
+ L13543: {
   arg0K0 = (have_312X->new_descriptor);
-  goto L12807;}
- L12807: {
+  goto L13534;}
+ L13534: {
   v_316X = arg0K0;
   merged_arg0K0 = v_316X;
 #ifdef USE_DIRECT_THREADING
@@ -2658,11 +2658,11 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
   goto write_descriptor;
  write_descriptor_return_20:
   arg1K0 = (addr_307X + 8);
-  goto L12802;}
- L12839: {
+  goto L13529;}
+ L13566: {
   arg0K0 = (have_315X->new_descriptor);
-  goto L12755;}
- L12755: {
+  goto L13482;}
+ L13482: {
   value_317X = arg0K0;
   if ((3 == (3 & value_317X))) {
     merged_arg0K0 = (-4 & value_317X);
@@ -2673,7 +2673,7 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 #endif
     goto write_descriptor;
    write_descriptor_return_21:
-    goto L14027;}
+    goto L14031;}
   else {
     merged_arg0K0 = value_317X;
 #ifdef USE_DIRECT_THREADING
@@ -2683,7 +2683,7 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 #endif
     goto write_descriptor;
    write_descriptor_return_22:
-    goto L14027;}}
+    goto L14031;}}
  copy_image_data: {
   start_187X = merged_arg1K0;
   size_188X = merged_arg0K1;{
@@ -2694,9 +2694,9 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
     if ((0 < have_318X)) {
       if (((SstatusS) == NO_ERRORS)) {
         SstatusS = (ps_write_block((Simage_portS), ((char *) (Simage_bufferS)), have_318X));
-        goto L6915;}
+        goto L6919;}
       else {
-        goto L6915;}}
+        goto L6919;}}
     else {
 #ifdef USE_DIRECT_THREADING
       goto *copy_image_data_return_address;
@@ -2711,7 +2711,7 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
     goto copy_image_data_return;
 #endif
 }}
- L6915: {
+ L6919: {
   Simage_buffer_pointerS = (Simage_bufferS);
 #ifdef USE_DIRECT_THREADING
   goto *copy_image_data_return_address;
@@ -2731,7 +2731,7 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 
  write_shared_table: {
   table_186X = merged_arg0K0;{
-  merged_arg0K0 = (*((long *) ((((char *) (-3 + table_186X))) + -8)));
+  merged_arg0K0 = (*((long *) (((char *) (-11 + table_186X)))));
 #ifdef USE_DIRECT_THREADING
   write_descriptor_return_address = &&write_descriptor_return_23;
 #else
@@ -2740,10 +2740,10 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
   goto write_descriptor;
  write_descriptor_return_23:
   arg0K0 = 0;
-  goto L12101;}
- L12101: {
+  goto L12494;}
+ L12494: {
   i_319X = arg0K0;
-  temp_320X = i_319X == ((((7 + ((long)(((unsigned long)(*((long *) ((((char *) (-3 + table_186X))) + -8))))>>8))))>>3));
+  temp_320X = i_319X == (PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-11 + table_186X))))), 8))), 3));
   if (temp_320X) {
     write_shared_table0_return_value = temp_320X;
 #ifdef USE_DIRECT_THREADING
@@ -2753,18 +2753,18 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
 #endif
 }
   else {
-    link_321X = *((long *) ((((char *) (-3 + table_186X))) + (((i_319X)<<3))));
+    link_321X = *((long *) ((((char *) (-3 + table_186X))) + (PS_SHIFT_LEFT_INLINE(i_319X, 3))));
     if ((0 == (3 & link_321X))) {
       arg0K0 = (3 + (-4 & link_321X));
-      goto L12111;}
+      goto L12504;}
     else {
       arg0K0 = link_321X;
-      goto L12111;}}}
- L12111: {
+      goto L12504;}}}
+ L12504: {
   shared_322X = arg0K0;
   arg0K0 = shared_322X;
-  goto L12145;}
- L12145: {
+  goto L12538;}
+ L12538: {
   next_323X = arg0K0;
   if ((3 == (3 & next_323X))) {
     v_324X = table_ref((Sstob_tableS), next_323X);
@@ -2772,40 +2772,40 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
       link_325X = *((long *) ((((char *) (-3 + next_323X))) + 24));
       if ((0 == (3 & link_325X))) {
         arg0K0 = (3 + (-4 & link_325X));
-        goto L12145;}
+        goto L12538;}
       else {
         arg0K0 = link_325X;
-        goto L12145;}}
+        goto L12538;}}
     else {
       arg0K0 = next_323X;
-      goto L12113;}}
+      goto L12506;}}
   else {
     arg0K0 = next_323X;
-    goto L12113;}}
- L12113: {
+    goto L12506;}}
+ L12506: {
   thing_326X = arg0K0;
   if ((3 == (3 & thing_326X))) {
     have_327X = table_ref((Sstob_tableS), thing_326X);
     if ((NULL == have_327X)) {
       ps_error("traced object has no descriptor in image", 0);
-      goto L12164;}
+      goto L12557;}
     else {
-      goto L12164;}}
+      goto L12557;}}
   else {
     arg0K0 = thing_326X;
-    goto L12115;}}
- L12164: {
+    goto L12508;}}
+ L12557: {
   arg0K0 = (have_327X->new_descriptor);
-  goto L12115;}
- L12115: {
+  goto L12508;}
+ L12508: {
   value_328X = arg0K0;
   if ((3 == (3 & value_328X))) {
     arg0K0 = (-4 & value_328X);
-    goto L12117;}
+    goto L12510;}
   else {
     arg0K0 = value_328X;
-    goto L12117;}}
- L12117: {
+    goto L12510;}}
+ L12510: {
   v_329X = arg0K0;
   merged_arg0K0 = v_329X;
 #ifdef USE_DIRECT_THREADING
@@ -2816,7 +2816,7 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
   goto write_descriptor;
  write_descriptor_return_24:
   arg0K0 = (1 + i_319X);
-  goto L12101;}
+  goto L12494;}
 #ifndef USE_DIRECT_THREADING
  write_shared_table_return:
   switch (write_shared_table_return_tag) {
@@ -2835,9 +2835,9 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
     if ((0 < have_330X)) {
       if (((SstatusS) == NO_ERRORS)) {
         SstatusS = (ps_write_block((Simage_portS), ((char *) (Simage_bufferS)), have_330X));
-        goto L6890;}
+        goto L6894;}
       else {
-        goto L6890;}}
+        goto L6894;}}
     else {
 #ifdef USE_DIRECT_THREADING
       goto *write_descriptor_return_address;
@@ -2852,7 +2852,7 @@ long s48_write_image(long resume_proc_182X, long undumpables_183X, FILE * port_1
     goto write_descriptor_return;
 #endif
 }}
- L6890: {
+ L6894: {
   Simage_buffer_pointerS = (Simage_bufferS);
 #ifdef USE_DIRECT_THREADING
   goto *write_descriptor_return_address;
@@ -2937,30 +2937,30 @@ void s48_collect(char force_majorP_331X)
   s48_ShpS = (Snewspace_beginS);
   Sweak_pointer_hpS = NULL;s48_gc_root();
   arg1K0 = (Snewspace_beginS);
-  goto L14782;}
- L14782: {
+  goto L14786;}
+ L14786: {
   start_338X = arg1K0;
   end_339X = s48_ShpS;s48_trace_locationsB(start_338X, end_339X);
-  if (((((((s48_SlimitS) - (s48_ShpS)))>>3)) < 0)) {
+  if (((PS_SHIFT_RIGHT_INLINE(((s48_SlimitS) - (s48_ShpS)), 3)) < 0)) {
     ps_error("GC error: ran out of space in new heap", 0);
-    goto L14718;}
+    goto L14722;}
   else {
     if ((end_339X < (s48_ShpS))) {
       arg1K0 = end_339X;
-      goto L14782;}
+      goto L14786;}
     else {
-      goto L14718;}}}
- L14718: {
+      goto L14722;}}}
+ L14722: {
   if (((Sweak_pointer_hpS) == NULL)) {
-    goto L14720;}
+    goto L14724;}
   else {
     x_340X = Sweak_pointer_limitS;
     end_341X = Sweak_pointer_hpS;
     arg1K0 = (x_340X + -2048);
     arg1K1 = end_341X;
-    goto L10300;}}
- L14720: {
-  v_342X = (((((s48_SlimitS) - (s48_ShpS)))>>3)) < (((((7 + ((Snewspace_endS) - (Snewspace_beginS))))>>3)) / 10);s48_post_gc_cleanup(1, v_342X);
+    goto L10304;}}
+ L14724: {
+  v_342X = (PS_SHIFT_RIGHT_INLINE(((s48_SlimitS) - (s48_ShpS)), 3)) < ((PS_SHIFT_RIGHT_INLINE((7 + ((Snewspace_endS) - (Snewspace_beginS))), 3)) / 10);s48_post_gc_cleanup(1, v_342X);
   Sgc_countS = (1 + (Sgc_countS));
   end_seconds_343X = s48_run_time(&end_mseconds_344X);
   if ((end_mseconds_344X < start_mseconds_333X)) {
@@ -2971,13 +2971,13 @@ void s48_collect(char force_majorP_331X)
     Sgc_secondsS = ((Sgc_secondsS) + (end_seconds_343X - start_seconds_332X));
     Sgc_msecondsS = ((Sgc_msecondsS) + (end_mseconds_344X - start_mseconds_333X));
     return;}}
- L10300: {
+ L10304: {
   start_345X = arg1K0;
   end_346X = arg1K1;
   next_347X = ((char *) (*((long *) (start_345X + 16))));
   arg1K0 = start_345X;
-  goto L6534;}
- L6534: {
+  goto L6538;}
+ L6538: {
   scan_348X = arg1K0;
   if ((scan_348X < end_346X)) {
     *((long *) scan_348X) = (long) (2102);
@@ -2985,51 +2985,51 @@ void s48_collect(char force_majorP_331X)
     if ((3 == (3 & value_349X))) {
       a_350X = ((char *) (-3 + value_349X));
       if ((a_350X < (Sfrom_beginS))) {
-        goto L6580;}
+        goto L6584;}
       else {
         if ((a_350X < (Sfrom_endS))) {
           if ((3 == (3 & value_349X))) {
-            h_351X = *((long *) ((((char *) (-3 + value_349X))) + -8));
+            h_351X = *((long *) (((char *) (-11 + value_349X))));
             if ((3 == (3 & h_351X))) {
               arg0K0 = h_351X;
-              goto L6575;}
+              goto L6579;}
             else {
               arg0K0 = 1;
-              goto L6575;}}
+              goto L6579;}}
           else {
-            goto L6580;}}
+            goto L6584;}}
         else {
-          goto L6580;}}}
+          goto L6584;}}}
     else {
-      goto L6580;}}
+      goto L6584;}}
   else {
     if ((next_347X == NULL)) {
       if ((end_341X < (Sweak_pointer_limitS))) {
-        *((long *) end_341X) = (long) ((70 + ((((-8 & ((Sweak_pointer_limitS) - (end_341X + 8))))<<8))));
-        goto L14720;}
+        *((long *) end_341X) = (long) ((70 + (PS_SHIFT_LEFT_INLINE((-8 & ((Sweak_pointer_limitS) - (end_341X + 8))), 8))));
+        goto L14724;}
       else {
-        goto L14720;}}
+        goto L14724;}}
     else {
       arg1K0 = (next_347X + -2048);
       arg1K1 = next_347X;
-      goto L10300;}}}
- L6580: {
+      goto L10304;}}}
+ L6584: {
   arg1K0 = (scan_348X + 16);
-  goto L6534;}
- L6575: {
+  goto L6538;}
+ L6579: {
   x2_352X = arg0K0;
   *((long *) (scan_348X + 8)) = (long) (x2_352X);
-  goto L6580;}
+  goto L6584;}
 }
 void s48_make_availableAgc(long len_353X)
 {
   char x_354X;
  {  x_354X = ((s48_ShpS) + (-8 & (7 + len_353X))) < (s48_SlimitS);
   if (x_354X) {
-    goto L14836;}
+    goto L14840;}
   else {s48_collect(0);
-    goto L14836;}}
- L14836: {
+    goto L14840;}}
+ L14840: {
   if ((((s48_ShpS) + (-8 & (7 + len_353X))) < (s48_SlimitS))) {
     return;}
   else {
@@ -3042,10 +3042,10 @@ char * s48_allocate_tracedAgc(long len_355X)
   char x_356X;
  {  x_356X = ((s48_ShpS) + (-8 & (7 + len_355X))) < (s48_SlimitS);
   if (x_356X) {
-    goto L14910;}
+    goto L14914;}
   else {s48_collect(0);
-    goto L14910;}}
- L14910: {
+    goto L14914;}}
+ L14914: {
   if ((((s48_ShpS) + (-8 & (7 + len_355X))) < (s48_SlimitS))) {
     new_357X = s48_ShpS;
     s48_ShpS = ((s48_ShpS) + (-8 & (7 + len_355X)));
@@ -3059,10 +3059,10 @@ char * s48_allocate_weakAgc(long len_358X)
   char x_359X;
  {  x_359X = ((s48_ShpS) + (-8 & (7 + len_358X))) < (s48_SlimitS);
   if (x_359X) {
-    goto L14982;}
+    goto L14986;}
   else {s48_collect(0);
-    goto L14982;}}
- L14982: {
+    goto L14986;}}
+ L14986: {
   if ((((s48_ShpS) + (-8 & (7 + len_358X))) < (s48_SlimitS))) {
     new_360X = s48_ShpS;
     s48_ShpS = ((s48_ShpS) + (-8 & (7 + len_358X)));
@@ -3076,10 +3076,10 @@ char * s48_allocate_untracedAgc(long len_361X)
   char x_362X;
  {  x_362X = ((s48_ShpS) + (-8 & (7 + len_361X))) < (s48_SlimitS);
   if (x_362X) {
-    goto L15003;}
+    goto L15007;}
   else {s48_collect(0);
-    goto L15003;}}
- L15003: {
+    goto L15007;}}
+ L15007: {
   if ((((s48_ShpS) + (-8 & (7 + len_361X))) < (s48_SlimitS))) {
     new_363X = s48_ShpS;
     s48_ShpS = ((s48_ShpS) + (-8 & (7 + len_361X)));
@@ -3101,53 +3101,53 @@ long s48_allocate_stob(long type_364X, long size_365X)
   char tracedP_366X;
  {  tracedP_366X = type_364X < 16;
   if (tracedP_366X) {
-    arg0K0 = (((size_365X)<<3));
-    goto L15050;}
+    arg0K0 = (PS_SHIFT_LEFT_INLINE(size_365X, 3));
+    goto L15054;}
   else {
     arg0K0 = size_365X;
-    goto L15050;}}
- L15050: {
+    goto L15054;}}
+ L15054: {
   length_in_bytes_367X = arg0K0;
   needed_368X = 8 + length_in_bytes_367X;
   if (tracedP_366X) {
     x_369X = ((s48_ShpS) + (-8 & (7 + needed_368X))) < (s48_SlimitS);
     if (x_369X) {
-      goto L15116;}
+      goto L15120;}
     else {s48_collect(0);
-      goto L15116;}}
+      goto L15120;}}
   else {
     x_370X = ((s48_ShpS) + (-8 & (7 + needed_368X))) < (s48_SlimitS);
     if (x_370X) {
-      goto L15135;}
+      goto L15139;}
     else {s48_collect(0);
-      goto L15135;}}}
- L15116: {
+      goto L15139;}}}
+ L15120: {
   if ((((s48_ShpS) + (-8 & (7 + needed_368X))) < (s48_SlimitS))) {
     new_371X = s48_ShpS;
     s48_ShpS = ((s48_ShpS) + (-8 & (7 + needed_368X)));
     arg1K0 = new_371X;
-    goto L15066;}
+    goto L15070;}
   else {
     arg1K0 = NULL;
-    goto L15066;}}
- L15135: {
+    goto L15070;}}
+ L15139: {
   if ((((s48_ShpS) + (-8 & (7 + needed_368X))) < (s48_SlimitS))) {
     new_372X = s48_ShpS;
     s48_ShpS = ((s48_ShpS) + (-8 & (7 + needed_368X)));
     arg1K0 = new_372X;
-    goto L15066;}
+    goto L15070;}
   else {
     arg1K0 = NULL;
-    goto L15066;}}
- L15066: {
+    goto L15070;}}
+ L15070: {
   thing_373X = arg1K0;
   if ((thing_373X == NULL)) {
     ps_error("insufficient heap space for external allocation", 0);
-    goto L15078;}
+    goto L15082;}
   else {
-    goto L15078;}}
- L15078: {
-  *((long *) thing_373X) = (long) ((2 + (((((((length_in_bytes_367X)<<6)) + type_364X))<<2))));
+    goto L15082;}}
+ L15082: {
+  *((long *) thing_373X) = (long) ((2 + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE(length_in_bytes_367X, 6)) + type_364X), 2))));
   return (3 + (((long) (thing_373X + 8))));}
 }
 long s48_allocate_weak_stob(long type_374X, long size_375X)
@@ -3614,11 +3614,11 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     status_400X = SstatusS;
     if ((status_400X == NO_ERRORS)) {
       if ((SeofPS)) {
-        goto L7497;}
+        goto L7392;}
       else {
-        goto L9020;}}
+        goto L8915;}}
     else {
-      goto L7497;}}
+      goto L7392;}}
   else {
     ps_write_string("Can't open heap image file", (stderr));
     { long ignoreXX;
@@ -3627,204 +3627,204 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     return -1;}}
- L7497: {
+ L7392: {
   status_401X = SstatusS;
   if ((status_401X == NO_ERRORS)) {
     if ((SeofPS)) {
-      goto L7548;}
+      goto L7443;}
     else {
-      goto L8940;}}
+      goto L8835;}}
   else {
-    goto L7548;}}
- L9020: {
+    goto L7443;}}
+ L8915: {
   PS_READ_CHAR(port_398X, ch_402X, eofP_403X, status_404X)
   if (eofP_403X) {
     arg4K0 = eofP_403X;
     arg0K1 = status_404X;
-    goto L7471;}
+    goto L7366;}
   else {
     if ((status_404X == NO_ERRORS)) {
       if ((12 == ch_402X)) {
         arg4K0 = 0;
         arg0K1 = status_404X;
-        goto L7471;}
+        goto L7366;}
       else {
-        goto L9020;}}
+        goto L8915;}}
     else {
       arg4K0 = eofP_403X;
       arg0K1 = status_404X;
-      goto L7471;}}}
- L7548: {
+      goto L7366;}}}
+ L7443: {
   status_405X = SstatusS;
   if ((status_405X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg4K0 = 0;
-      goto L7599;}
+      goto L7494;}
     else {
       arg0K0 = 0;
-      goto L8874;}}
+      goto L8769;}}
   else {
     arg4K0 = 0;
-    goto L7599;}}
- L8940: {
+    goto L7494;}}
+ L8835: {
   PS_READ_CHAR(port_398X, ch_406X, eofP_407X, status_408X)
   if (eofP_407X) {
     arg4K0 = eofP_407X;
     arg0K1 = status_408X;
-    goto L7522;}
+    goto L7417;}
   else {
     if ((status_408X == NO_ERRORS)) {
       if ((10 == ch_406X)) {
         arg4K0 = 0;
         arg0K1 = status_408X;
-        goto L7522;}
+        goto L7417;}
       else {
-        goto L8940;}}
+        goto L8835;}}
     else {
       arg4K0 = eofP_407X;
       arg0K1 = status_408X;
-      goto L7522;}}}
- L7471: {
+      goto L7417;}}}
+ L7366: {
   eofP_409X = arg4K0;
   status_410X = arg0K1;
   if (eofP_409X) {
     SeofPS = 1;
-    goto L7497;}
+    goto L7392;}
   else {
     if ((status_410X == NO_ERRORS)) {
-      goto L7497;}
+      goto L7392;}
     else {
       SeofPS = 1;
       if (((SstatusS) == NO_ERRORS)) {
         SstatusS = status_410X;
-        goto L7497;}
+        goto L7392;}
       else {
-        goto L7497;}}}}
- L7599: {
+        goto L7392;}}}}
+ L7494: {
   same_versionP_411X = arg4K0;
   status_412X = SstatusS;
   if ((status_412X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L7652;}
+      goto L7547;}
     else {
       PS_READ_INTEGER(port_398X, n_413X, eofP_414X, status_415X)
       if (eofP_414X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L7652;}
+        goto L7547;}
       else {
         if ((status_415X == NO_ERRORS)) {
           arg0K0 = n_413X;
-          goto L7652;}
+          goto L7547;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_415X;
             arg0K0 = -1;
-            goto L7652;}
+            goto L7547;}
           else {
             arg0K0 = -1;
-            goto L7652;}}}}}
+            goto L7547;}}}}}
   else {
     arg0K0 = -1;
-    goto L7652;}}
- L8874: {
+    goto L7547;}}
+ L8769: {
   i_416X = arg0K0;
   PS_READ_CHAR(port_398X, ch_417X, eofP_418X, status_419X)
   if (eofP_418X) {
     arg4K0 = 0;
     arg4K1 = eofP_418X;
     arg0K2 = status_419X;
-    goto L7573;}
+    goto L7468;}
   else {
     if ((status_419X == NO_ERRORS)) {
       if ((i_416X == (strlen((char *) "Vanilla 40")))) {
         arg4K0 = (10 == ch_417X);
         arg4K1 = 0;
         arg0K2 = status_419X;
-        goto L7573;}
+        goto L7468;}
       else {
         if ((ch_417X == (*("Vanilla 40" + i_416X)))) {
           arg0K0 = (1 + i_416X);
-          goto L8874;}
+          goto L8769;}
         else {
           arg4K0 = 0;
           arg4K1 = 0;
           arg0K2 = status_419X;
-          goto L7573;}}}
+          goto L7468;}}}
     else {
       arg4K0 = 0;
       arg4K1 = eofP_418X;
       arg0K2 = status_419X;
-      goto L7573;}}}
- L7522: {
+      goto L7468;}}}
+ L7417: {
   eofP_420X = arg4K0;
   status_421X = arg0K1;
   if (eofP_420X) {
     SeofPS = 1;
-    goto L7548;}
+    goto L7443;}
   else {
     if ((status_421X == NO_ERRORS)) {
-      goto L7548;}
+      goto L7443;}
     else {
       SeofPS = 1;
       if (((SstatusS) == NO_ERRORS)) {
         SstatusS = status_421X;
-        goto L7548;}
+        goto L7443;}
       else {
-        goto L7548;}}}}
- L7652: {
+        goto L7443;}}}}
+ L7547: {
   format_422X = arg0K0;
   status_423X = SstatusS;
   if ((status_423X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L7705;}
+      goto L7600;}
     else {
       PS_READ_INTEGER(port_398X, thing_424X, eofP_425X, status_426X)
       if (eofP_425X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L7705;}
+        goto L7600;}
       else {
         if ((status_426X == NO_ERRORS)) {
           arg0K0 = thing_424X;
-          goto L7705;}
+          goto L7600;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_426X;
             arg0K0 = -1;
-            goto L7705;}
+            goto L7600;}
           else {
             arg0K0 = -1;
-            goto L7705;}}}}}
+            goto L7600;}}}}}
   else {
     arg0K0 = -1;
-    goto L7705;}}
- L7573: {
+    goto L7600;}}
+ L7468: {
   thing_427X = arg4K0;
   eofP_428X = arg4K1;
   status_429X = arg0K2;
   if (eofP_428X) {
     SeofPS = 1;
     arg4K0 = 0;
-    goto L7599;}
+    goto L7494;}
   else {
     if ((status_429X == NO_ERRORS)) {
       arg4K0 = thing_427X;
-      goto L7599;}
+      goto L7494;}
     else {
       SeofPS = 1;
       if (((SstatusS) == NO_ERRORS)) {
         SstatusS = status_429X;
         arg4K0 = 0;
-        goto L7599;}
+        goto L7494;}
       else {
         arg4K0 = 0;
-        goto L7599;}}}}
- L7705: {
+        goto L7494;}}}}
+ L7600: {
   old_bytes_per_cell_430X = arg0K0;
   if (((SstatusS) == NO_ERRORS)) {
     if ((SeofPS)) {
@@ -3834,188 +3834,188 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
       PS_WRITE_CHAR(10, (stderr), ignoreXX) }
       status_431X = SstatusS;
       if ((status_431X == NO_ERRORS)) {
-        goto L8153;}
+        goto L8048;}
       else {
         ps_write_string((ps_error_string((SstatusS))), (stderr));
         { long ignoreXX;
         PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-        goto L8153;}}
+        goto L8048;}}
     else {
       if (same_versionP_411X) {
         if ((0 == format_422X)) {
-          goto L8217;}
+          goto L8112;}
         else {
           if ((1 == format_422X)) {
-            goto L8217;}
+            goto L8112;}
           else {
             ps_write_string("Unknown image format", (stderr));
             { long ignoreXX;
             PS_WRITE_CHAR(10, (stderr), ignoreXX) }
             status_432X = SstatusS;
             if ((status_432X == NO_ERRORS)) {
-              goto L8228;}
+              goto L8123;}
             else {
               ps_write_string((ps_error_string((SstatusS))), (stderr));
               { long ignoreXX;
               PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-              goto L8228;}}}}
+              goto L8123;}}}}
       else {
         ps_write_string("Format of image is incompatible with this version of system", (stderr));
         { long ignoreXX;
         PS_WRITE_CHAR(10, (stderr), ignoreXX) }
         status_433X = SstatusS;
         if ((status_433X == NO_ERRORS)) {
-          goto L8187;}
+          goto L8082;}
         else {
           ps_write_string((ps_error_string((SstatusS))), (stderr));
           { long ignoreXX;
           PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-          goto L8187;}}}}
+          goto L8082;}}}}
   else {
     ps_write_string("Error reading from image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     status_434X = SstatusS;
     if ((status_434X == NO_ERRORS)) {
-      goto L8118;}
+      goto L8013;}
     else {
       ps_write_string((ps_error_string((SstatusS))), (stderr));
       { long ignoreXX;
       PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-      goto L8118;}}}
- L8153: {
+      goto L8013;}}}
+ L8048: {
   status_435X = ps_close(port_398X);
   if ((status_435X == NO_ERRORS)) {
     arg0K0 = -1;
     arg0K1 = format_422X;
-    goto L16779;}
+    goto L16783;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
     arg0K1 = format_422X;
-    goto L16779;}}
- L8217: {
+    goto L16783;}}
+ L8112: {
   if ((8 == old_bytes_per_cell_430X)) {
     if ((0 == format_422X)) {
       status_436X = SstatusS;
       if ((status_436X == NO_ERRORS)) {
         if ((SeofPS)) {
           arg0K0 = -1;
-          goto L5004;}
+          goto L4995;}
         else {
           PS_READ_INTEGER(port_398X, thing_437X, eofP_438X, status_439X)
           if (eofP_438X) {
             SeofPS = 1;
             arg0K0 = -1;
-            goto L5004;}
+            goto L4995;}
           else {
             if ((status_439X == NO_ERRORS)) {
               arg0K0 = thing_437X;
-              goto L5004;}
+              goto L4995;}
             else {
               SeofPS = 1;
               if (((SstatusS) == NO_ERRORS)) {
                 SstatusS = status_439X;
                 arg0K0 = -1;
-                goto L5004;}
+                goto L4995;}
               else {
                 arg0K0 = -1;
-                goto L5004;}}}}}
+                goto L4995;}}}}}
       else {
         arg0K0 = -1;
-        goto L5004;}}
+        goto L4995;}}
     else {
       if ((1 == format_422X)) {
         status_440X = SstatusS;
         if ((status_440X == NO_ERRORS)) {
           if ((SeofPS)) {
             arg0K0 = -1;
-            goto L5122;}
+            goto L5113;}
           else {
             PS_READ_INTEGER(port_398X, thing_441X, eofP_442X, status_443X)
             if (eofP_442X) {
               SeofPS = 1;
               arg0K0 = -1;
-              goto L5122;}
+              goto L5113;}
             else {
               if ((status_443X == NO_ERRORS)) {
                 arg0K0 = thing_441X;
-                goto L5122;}
+                goto L5113;}
               else {
                 SeofPS = 1;
                 if (((SstatusS) == NO_ERRORS)) {
                   SstatusS = status_443X;
                   arg0K0 = -1;
-                  goto L5122;}
+                  goto L5113;}
                 else {
                   arg0K0 = -1;
-                  goto L5122;}}}}}
+                  goto L5113;}}}}}
         else {
           arg0K0 = -1;
-          goto L5122;}}
+          goto L5113;}}
       else {
         ps_error("check-all-data!: Unknown image format (this can't happen)", 0);
-        goto L7747;}}}
+        goto L7642;}}}
   else {
     ps_write_string("Incompatible bytes-per-cell in image", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     status_444X = SstatusS;
     if ((status_444X == NO_ERRORS)) {
-      goto L8262;}
+      goto L8157;}
     else {
       ps_write_string((ps_error_string((SstatusS))), (stderr));
       { long ignoreXX;
       PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-      goto L8262;}}}
- L8228: {
+      goto L8157;}}}
+ L8123: {
   status_445X = ps_close(port_398X);
   if ((status_445X == NO_ERRORS)) {
     arg0K0 = -1;
     arg0K1 = format_422X;
-    goto L16779;}
+    goto L16783;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
     arg0K1 = format_422X;
-    goto L16779;}}
- L8187: {
+    goto L16783;}}
+ L8082: {
   status_446X = ps_close(port_398X);
   if ((status_446X == NO_ERRORS)) {
     arg0K0 = -1;
     arg0K1 = format_422X;
-    goto L16779;}
+    goto L16783;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
     arg0K1 = format_422X;
-    goto L16779;}}
- L8118: {
+    goto L16783;}}
+ L8013: {
   status_447X = ps_close(port_398X);
   if ((status_447X == NO_ERRORS)) {
     arg0K0 = -1;
     arg0K1 = format_422X;
-    goto L16779;}
+    goto L16783;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
     arg0K1 = format_422X;
-    goto L16779;}}
- L16779: {
+    goto L16783;}}
+ L16783: {
   status_448X = arg0K0;
   format_449X = arg0K1;
   if ((0 == status_448X)) {
     if (((SstatusS) == NO_ERRORS)) {
       image_start_address_450X = Simg_start_addrS;
-      minimum_size_451X = (((Simg_heap_sizeS))<<2);
+      minimum_size_451X = PS_SHIFT_LEFT_INLINE((Simg_heap_sizeS), 2);
       if ((max_heap_size_377X < minimum_size_451X)) {
         ps_write_string("Heap size ", (stderr));
         ps_write_integer(max_heap_size_377X, (stderr));
@@ -4025,190 +4025,190 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
         { long ignoreXX;
         PS_WRITE_CHAR(10, (stderr), ignoreXX) }
         arg0K0 = minimum_size_451X;
-        goto L2321;}
+        goto L2325;}
       else {
         arg0K0 = max_heap_size_377X;
-        goto L2321;}}
+        goto L2325;}}
     else {
       return -1;}}
   else {
     return -1;}}
- L5004: {
+ L4995: {
   cells_452X = arg0K0;
-  Simg_start_addrS = (((char *) (((cells_452X)<<3))));
+  Simg_start_addrS = (((char *) (PS_SHIFT_LEFT_INLINE(cells_452X, 3))));
   status_453X = SstatusS;
   if ((status_453X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L5059;}
+      goto L5050;}
     else {
       PS_READ_INTEGER(port_398X, thing_454X, eofP_455X, status_456X)
       if (eofP_455X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L5059;}
+        goto L5050;}
       else {
         if ((status_456X == NO_ERRORS)) {
           arg0K0 = thing_454X;
-          goto L5059;}
+          goto L5050;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_456X;
             arg0K0 = -1;
-            goto L5059;}
+            goto L5050;}
           else {
             arg0K0 = -1;
-            goto L5059;}}}}}
+            goto L5050;}}}}}
   else {
     arg0K0 = -1;
-    goto L5059;}}
- L5122: {
+    goto L5050;}}
+ L5113: {
   cells_457X = arg0K0;
-  sb_458X = ((cells_457X)<<3);
+  sb_458X = PS_SHIFT_LEFT_INLINE(cells_457X, 3);
   status_459X = SstatusS;
   if ((status_459X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L5177;}
+      goto L5168;}
     else {
       PS_READ_INTEGER(port_398X, thing_460X, eofP_461X, status_462X)
       if (eofP_461X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L5177;}
+        goto L5168;}
       else {
         if ((status_462X == NO_ERRORS)) {
           arg0K0 = thing_460X;
-          goto L5177;}
+          goto L5168;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_462X;
             arg0K0 = -1;
-            goto L5177;}
+            goto L5168;}
           else {
             arg0K0 = -1;
-            goto L5177;}}}}}
+            goto L5168;}}}}}
   else {
     arg0K0 = -1;
-    goto L5177;}}
- L7747: {
+    goto L5168;}}
+ L7642: {
   status_463X = SstatusS;
   if ((status_463X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L7798;}
+      goto L7693;}
     else {
       PS_READ_INTEGER(port_398X, thing_464X, eofP_465X, status_466X)
       if (eofP_465X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L7798;}
+        goto L7693;}
       else {
         if ((status_466X == NO_ERRORS)) {
           arg0K0 = thing_464X;
-          goto L7798;}
+          goto L7693;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_466X;
             arg0K0 = -1;
-            goto L7798;}
+            goto L7693;}
           else {
             arg0K0 = -1;
-            goto L7798;}}}}}
+            goto L7693;}}}}}
   else {
     arg0K0 = -1;
-    goto L7798;}}
- L8262: {
+    goto L7693;}}
+ L8157: {
   status_467X = ps_close(port_398X);
   if ((status_467X == NO_ERRORS)) {
     arg0K0 = -1;
     arg0K1 = format_422X;
-    goto L16779;}
+    goto L16783;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
     arg0K1 = format_422X;
-    goto L16779;}}
- L2321: {
+    goto L16783;}}
+ L2325: {
   heap_size_468X = arg0K0;
-  heap_469X = (char *)malloc((((heap_size_468X)<<4)));
+  heap_469X = (char *)malloc((PS_SHIFT_LEFT_INLINE(heap_size_468X, 4)));
   if ((heap_469X == NULL)) {
     ps_error("unable to allocate heap space", 0);
-    goto L2337;}
+    goto L2341;}
   else {
-    goto L2337;}}
- L5059: {
+    goto L2341;}}
+ L5050: {
   cells_470X = arg0K0;
-  Simg_end_addrS = (((char *) (((cells_470X)<<3))));
-  Simg_heap_sizeS = ((((7 + ((Simg_end_addrS) - (Simg_start_addrS))))>>3));
-  goto L7747;}
- L5177: {
+  Simg_end_addrS = (((char *) (PS_SHIFT_LEFT_INLINE(cells_470X, 3))));
+  Simg_heap_sizeS = (PS_SHIFT_RIGHT_INLINE((7 + ((Simg_end_addrS) - (Simg_start_addrS))), 3));
+  goto L7642;}
+ L5168: {
   cells_471X = arg0K0;
-  sh_472X = ((cells_471X)<<3);
+  sh_472X = PS_SHIFT_LEFT_INLINE(cells_471X, 3);
   status_473X = SstatusS;
   if ((status_473X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L5232;}
+      goto L5223;}
     else {
       PS_READ_INTEGER(port_398X, thing_474X, eofP_475X, status_476X)
       if (eofP_475X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L5232;}
+        goto L5223;}
       else {
         if ((status_476X == NO_ERRORS)) {
           arg0K0 = thing_474X;
-          goto L5232;}
+          goto L5223;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_476X;
             arg0K0 = -1;
-            goto L5232;}
+            goto L5223;}
           else {
             arg0K0 = -1;
-            goto L5232;}}}}}
+            goto L5223;}}}}}
   else {
     arg0K0 = -1;
-    goto L5232;}}
- L7798: {
+    goto L5223;}}
+ L7693: {
   expr_477X = arg0K0;
   SsymbolsS = expr_477X;
   status_478X = SstatusS;
   if ((status_478X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L7851;}
+      goto L7746;}
     else {
       PS_READ_INTEGER(port_398X, thing_479X, eofP_480X, status_481X)
       if (eofP_480X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L7851;}
+        goto L7746;}
       else {
         if ((status_481X == NO_ERRORS)) {
           arg0K0 = thing_479X;
-          goto L7851;}
+          goto L7746;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_481X;
             arg0K0 = -1;
-            goto L7851;}
+            goto L7746;}
           else {
             arg0K0 = -1;
-            goto L7851;}}}}}
+            goto L7746;}}}}}
   else {
     arg0K0 = -1;
-    goto L7851;}}
- L2337: {
-  semisize_482X = ((heap_size_468X)<<3);
+    goto L7746;}}
+ L2341: {
+  semisize_482X = PS_SHIFT_LEFT_INLINE(heap_size_468X, 3);
   Snewspace_beginS = heap_469X;
   Snewspace_endS = ((Snewspace_beginS) + semisize_482X);
   Soldspace_beginS = (Snewspace_endS);
@@ -4226,70 +4226,70 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     temp_486X = Snewspace_endS;
     Snewspace_endS = (Soldspace_endS);
     Soldspace_endS = temp_486X;
-    goto L2361;}
+    goto L2365;}
   else {
-    goto L2361;}}
- L5232: {
+    goto L2365;}}
+ L5223: {
   cells_487X = arg0K0;
-  se_488X = ((cells_487X)<<3);
+  se_488X = PS_SHIFT_LEFT_INLINE(cells_487X, 3);
   status_489X = SstatusS;
   if ((status_489X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L5289;}
+      goto L5280;}
     else {
       PS_READ_INTEGER(port_398X, thing_490X, eofP_491X, status_492X)
       if (eofP_491X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L5289;}
+        goto L5280;}
       else {
         if ((status_492X == NO_ERRORS)) {
           arg0K0 = thing_490X;
-          goto L5289;}
+          goto L5280;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_492X;
             arg0K0 = -1;
-            goto L5289;}
+            goto L5280;}
           else {
             arg0K0 = -1;
-            goto L5289;}}}}}
+            goto L5280;}}}}}
   else {
     arg0K0 = -1;
-    goto L5289;}}
- L7851: {
+    goto L5280;}}
+ L7746: {
   expr_493X = arg0K0;
   Simported_bindingsS = expr_493X;
   status_494X = SstatusS;
   if ((status_494X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L7904;}
+      goto L7799;}
     else {
       PS_READ_INTEGER(port_398X, thing_495X, eofP_496X, status_497X)
       if (eofP_496X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L7904;}
+        goto L7799;}
       else {
         if ((status_497X == NO_ERRORS)) {
           arg0K0 = thing_495X;
-          goto L7904;}
+          goto L7799;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_497X;
             arg0K0 = -1;
-            goto L7904;}
+            goto L7799;}
           else {
             arg0K0 = -1;
-            goto L7904;}}}}}
+            goto L7799;}}}}}
   else {
     arg0K0 = -1;
-    goto L7904;}}
- L2361: {
+    goto L7799;}}
+ L2365: {
   Soldspace_hpS = (Soldspace_beginS);
   Soldspace_limitS = (Soldspace_endS);
   s48_ShpS = (Snewspace_beginS);
@@ -4300,160 +4300,160 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     got_499X = ps_read_block(port_398X, ((char *) new_addr_498X), 8, &eofP_500X, &status_501X);
     if ((status_501X == NO_ERRORS)) {
       if (eofP_500X) {
-        goto L4821;}
+        goto L4812;}
       else {
         if ((got_499X < 8)) {
-          goto L4821;}
+          goto L4812;}
         else {
-          goto L4773;}}}
+          goto L4764;}}}
     else {
       SstatusS = status_501X;
-      goto L4821;}}
+      goto L4812;}}
   else {
     return -1;}}
- L5289: {
+ L5280: {
   cells_502X = arg0K0;
-  lh_503X = ((cells_502X)<<3);
+  lh_503X = PS_SHIFT_LEFT_INLINE(cells_502X, 3);
   status_504X = SstatusS;
   if ((status_504X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L5344;}
+      goto L5335;}
     else {
       PS_READ_INTEGER(port_398X, thing_505X, eofP_506X, status_507X)
       if (eofP_506X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L5344;}
+        goto L5335;}
       else {
         if ((status_507X == NO_ERRORS)) {
           arg0K0 = thing_505X;
-          goto L5344;}
+          goto L5335;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_507X;
             arg0K0 = -1;
-            goto L5344;}
+            goto L5335;}
           else {
             arg0K0 = -1;
-            goto L5344;}}}}}
+            goto L5335;}}}}}
   else {
     arg0K0 = -1;
-    goto L5344;}}
- L7904: {
+    goto L5335;}}
+ L7799: {
   expr_508X = arg0K0;
   Sexported_bindingsS = expr_508X;
   status_509X = SstatusS;
   if ((status_509X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L7957;}
+      goto L7852;}
     else {
       PS_READ_INTEGER(port_398X, thing_510X, eofP_511X, status_512X)
       if (eofP_511X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L7957;}
+        goto L7852;}
       else {
         if ((status_512X == NO_ERRORS)) {
           arg0K0 = thing_510X;
-          goto L7957;}
+          goto L7852;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_512X;
             arg0K0 = -1;
-            goto L7957;}
+            goto L7852;}
           else {
             arg0K0 = -1;
-            goto L7957;}}}}}
+            goto L7852;}}}}}
   else {
     arg0K0 = -1;
-    goto L7957;}}
- L4821: {
+    goto L7852;}}
+ L4812: {
   ps_error("byte order check failed", 0);
-  goto L4773;}
- L4773: {
+  goto L4764;}
+ L4764: {
   if ((1 == (*((long *) new_addr_498X)))) {
     free(new_addr_498X);
     arg4K0 = 0;
-    goto L16847;}
+    goto L16851;}
   else {
     arg0K0 = 0;
     arg0K1 = 7;
-    goto L4834;}}
- L5344: {
+    goto L4825;}}
+ L5335: {
   cells_513X = arg0K0;
-  le_514X = ((cells_513X)<<3);
+  le_514X = PS_SHIFT_LEFT_INLINE(cells_513X, 3);
   status_515X = SstatusS;
   if ((status_515X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L5401;}
+      goto L5392;}
     else {
       PS_READ_INTEGER(port_398X, thing_516X, eofP_517X, status_518X)
       if (eofP_517X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L5401;}
+        goto L5392;}
       else {
         if ((status_518X == NO_ERRORS)) {
           arg0K0 = thing_516X;
-          goto L5401;}
+          goto L5392;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_518X;
             arg0K0 = -1;
-            goto L5401;}
+            goto L5392;}
           else {
             arg0K0 = -1;
-            goto L5401;}}}}}
+            goto L5392;}}}}}
   else {
     arg0K0 = -1;
-    goto L5401;}}
- L7957: {
+    goto L5392;}}
+ L7852: {
   expr_519X = arg0K0;
   Sresumer_recordsS = expr_519X;
   status_520X = SstatusS;
   if ((status_520X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L8010;}
+      goto L7905;}
     else {
       PS_READ_INTEGER(port_398X, thing_521X, eofP_522X, status_523X)
       if (eofP_522X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L8010;}
+        goto L7905;}
       else {
         if ((status_523X == NO_ERRORS)) {
           arg0K0 = thing_521X;
-          goto L8010;}
+          goto L7905;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_523X;
             arg0K0 = -1;
-            goto L8010;}
+            goto L7905;}
           else {
             arg0K0 = -1;
-            goto L8010;}}}}}
+            goto L7905;}}}}}
   else {
     arg0K0 = -1;
-    goto L8010;}}
- L16847: {
+    goto L7905;}}
+ L16851: {
   reverse_byte_orderP_524X = arg4K0;
   if ((0 == format_449X)) {
     delta_525X = (Snew_heap_start_addrS) - (Simg_start_addrS);
     new_hp_526X = (Simg_end_addrS) + delta_525X;
-    size_in_byte_527X = (((Simg_heap_sizeS))<<3);
+    size_in_byte_527X = PS_SHIFT_LEFT_INLINE((Simg_heap_sizeS), 3);
     x_528X = ((s48_ShpS) + (-8 & (7 + size_in_byte_527X))) < (s48_SlimitS);
     if (x_528X) {
-      goto L15423;}
+      goto L15427;}
     else {s48_collect(0);
-      goto L15423;}}
+      goto L15427;}}
   else {
     if ((1 == format_449X)) {
       Sheap_image_pointerS = NULL;
@@ -4461,23 +4461,23 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
       v_529X = SsymbolsS;
       if ((1 == v_529X)) {
         arg1K0 = (Simg_end_addrS);
-        goto L7217;}
+        goto L7112;}
       else {
-        arg1K0 = ((((char *) (-3 + (SsymbolsS)))) + -8);
-        goto L7217;}}
+        arg1K0 = (((char *) (-11 + (SsymbolsS))));
+        goto L7112;}}
     else {
       ps_write_string("unknown image format", (stderr));
       { long ignoreXX;
       PS_WRITE_CHAR(10, (stderr), ignoreXX) }
       status_530X = SstatusS;
       if ((status_530X == NO_ERRORS)) {
-        goto L16724;}
+        goto L16728;}
       else {
         ps_write_string((ps_error_string((SstatusS))), (stderr));
         { long ignoreXX;
         PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-        goto L16724;}}}}
- L4834: {
+        goto L16728;}}}}
+ L4825: {
   i_531X = arg0K0;
   j_532X = arg0K1;
   if ((i_531X < j_532X)) {
@@ -4488,90 +4488,90 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     *((unsigned char *) addr_b_534X) = (unsigned char) (byte_a_535X);
     arg0K0 = (1 + i_531X);
     arg0K1 = (-1 + j_532X);
-    goto L4834;}
+    goto L4825;}
   else {
     v_536X = *((long *) new_addr_498X);
     if ((1 == v_536X)) {
-      goto L4793;}
+      goto L4784;}
     else {
       ps_error("Unable to correct byte order", 0);
-      goto L4793;}}}
- L5401: {
+      goto L4784;}}}
+ L5392: {
   cells_537X = arg0K0;
-  wh_538X = ((cells_537X)<<3);
+  wh_538X = PS_SHIFT_LEFT_INLINE(cells_537X, 3);
   status_539X = SstatusS;
   if ((status_539X == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = -1;
-      goto L5456;}
+      goto L5447;}
     else {
       PS_READ_INTEGER(port_398X, thing_540X, eofP_541X, status_542X)
       if (eofP_541X) {
         SeofPS = 1;
         arg0K0 = -1;
-        goto L5456;}
+        goto L5447;}
       else {
         if ((status_542X == NO_ERRORS)) {
           arg0K0 = thing_540X;
-          goto L5456;}
+          goto L5447;}
         else {
           SeofPS = 1;
           if (((SstatusS) == NO_ERRORS)) {
             SstatusS = status_542X;
             arg0K0 = -1;
-            goto L5456;}
+            goto L5447;}
           else {
             arg0K0 = -1;
-            goto L5456;}}}}}
+            goto L5447;}}}}}
   else {
     arg0K0 = -1;
-    goto L5456;}}
- L8010: {
+    goto L5447;}}
+ L7905: {
   expr_543X = arg0K0;
   Sstartup_procedureS = expr_543X;
   if (((SstatusS) == NO_ERRORS)) {
     if ((SeofPS)) {
       arg0K0 = 0;
       arg0K1 = format_422X;
-      goto L16779;}
+      goto L16783;}
     else {
-      goto L8349;}}
+      goto L8244;}}
   else {
     arg0K0 = 0;
     arg0K1 = format_422X;
-    goto L16779;}}
- L15423: {
+    goto L16783;}}
+ L15427: {
   if ((((s48_ShpS) + (-8 & (7 + size_in_byte_527X))) < (s48_SlimitS))) {
     s48_ShpS = ((s48_ShpS) + (-8 & (7 + size_in_byte_527X)));
-    goto L15302;}
+    goto L15306;}
   else {
-    goto L15302;}}
- L7217: {
+    goto L15306;}}
+ L7112: {
   v_544X = arg1K0;
   Ssymbol_addressS = v_544X;
   Sheap_object_remaining_cellsS = 0;
   Sheap_object_pointerS = NULL;
   keys_545X = (long*)malloc(sizeof(long) * 4097);
   arg0K0 = 0;
-  goto L7240;}
- L16724: {
+  goto L7135;}
+ L16728: {
   status_546X = ps_close(port_398X);
   if ((status_546X == NO_ERRORS)) {
     arg0K0 = -1;
-    goto L16849;}
+    goto L16853;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
-    goto L16849;}}
- L4793: {
+    goto L16853;}}
+ L4784: {
   free(new_addr_498X);
   arg4K0 = 1;
-  goto L16847;}
- L5456: {
+  goto L16851;}
+ L5447: {
   cells_547X = arg0K0;
-  we_548X = ((cells_547X)<<3);
+  we_548X = PS_SHIFT_LEFT_INLINE(cells_547X, 3);
   Ssmall_img_start_addrS = (((char *) sb_458X));
   Ssmall_img_hp_addrS = (((char *) sh_472X));
   Ssmall_img_end_addrS = (((char *) se_488X));
@@ -4581,74 +4581,74 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
   Sweaks_img_start_addrS = (((char *) le_514X));
   Sweaks_img_hp_addrS = (((char *) wh_538X));
   Sweaks_img_end_addrS = (((char *) we_548X));
-  Ssmall_img_heap_sizeS = ((((sh_472X - sb_458X))>>3));
-  Slarge_img_heap_sizeS = ((((lh_503X - se_488X))>>3));
-  Sweaks_img_heap_sizeS = ((((wh_538X - le_514X))>>3));
+  Ssmall_img_heap_sizeS = (PS_SHIFT_RIGHT_INLINE((sh_472X - sb_458X), 3));
+  Slarge_img_heap_sizeS = (PS_SHIFT_RIGHT_INLINE((lh_503X - se_488X), 3));
+  Sweaks_img_heap_sizeS = (PS_SHIFT_RIGHT_INLINE((wh_538X - le_514X), 3));
   Simg_start_addrS = (((char *) le_514X));
   Simg_end_addrS = (((char *) sh_472X));
-  Simg_heap_sizeS = ((((((se_488X - sb_458X))>>3)) + ((((le_514X - se_488X))>>3))) + ((((we_548X - le_514X))>>3)));
-  goto L7747;}
- L8349: {
+  Simg_heap_sizeS = (((PS_SHIFT_RIGHT_INLINE((se_488X - sb_458X), 3)) + (PS_SHIFT_RIGHT_INLINE((le_514X - se_488X), 3))) + (PS_SHIFT_RIGHT_INLINE((we_548X - le_514X), 3)));
+  goto L7642;}
+ L8244: {
   PS_READ_CHAR(port_398X, ch_549X, eofP_550X, status_551X)
   if (eofP_550X) {
     arg4K0 = eofP_550X;
     arg0K1 = status_551X;
-    goto L8037;}
+    goto L7932;}
   else {
     if ((status_551X == NO_ERRORS)) {
       if ((12 == ch_549X)) {
         arg4K0 = 0;
         arg0K1 = status_551X;
-        goto L8037;}
+        goto L7932;}
       else {
-        goto L8349;}}
+        goto L8244;}}
     else {
       arg4K0 = eofP_550X;
       arg0K1 = status_551X;
-      goto L8037;}}}
- L15302: {
+      goto L7932;}}}
+ L15306: {
   cells_552X = Simg_heap_sizeS;
   address_553X = Snew_heap_start_addrS;
-  need_554X = ((cells_552X)<<3);
+  need_554X = PS_SHIFT_LEFT_INLINE(cells_552X, 3);
   got_555X = ps_read_block(port_398X, ((char *) address_553X), need_554X, &eofP_556X, &status_557X);
   if ((status_557X == NO_ERRORS)) {
     if (eofP_556X) {
       arg4K0 = 0;
       arg5K1 = "Premature EOF when reading image file";
-      goto L15312;}
+      goto L15316;}
     else {
       if ((got_555X < need_554X)) {
         arg4K0 = 0;
         arg5K1 = "Read returned too few bytes";
-        goto L15312;}
+        goto L15316;}
       else {
         arg4K0 = 1;
         arg5K1 = "";
-        goto L15312;}}}
+        goto L15316;}}}
   else {
     SstatusS = status_557X;
     arg4K0 = 0;
     arg5K1 = "Error reading from image file";
-    goto L15312;}}
- L7240: {
+    goto L15316;}}
+ L7135: {
   i_558X = arg0K0;
   if ((i_558X < 4097)) {
     *(keys_545X + i_558X) = 0;
     arg0K0 = (1 + i_558X);
-    goto L7240;}
+    goto L7135;}
   else {
     table_559X = (struct table*)malloc(sizeof(struct table));
     if ((NULL == table_559X)) {
       arg3K0 = table_559X;
-      goto L7228;}
+      goto L7123;}
     else {
       table_559X->keys = keys_545X;
       table_559X->values = ((struct image_location**)malloc(sizeof(struct image_location*) * 4096));
       table_559X->count = 0;
       table_559X->size = 4096;
       arg3K0 = table_559X;
-      goto L7228;}}}
- L16849: {
+      goto L7123;}}}
+ L16853: {
   expr_560X = arg0K0;
   if ((0 == expr_560X)) {
     if (((SstatusS) == NO_ERRORS)) {
@@ -4657,31 +4657,31 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
       return -1;}}
   else {
     return -1;}}
- L8037: {
+ L7932: {
   eofP_561X = arg4K0;
   status_562X = arg0K1;
   if (eofP_561X) {
     SeofPS = 1;
     arg0K0 = 0;
     arg0K1 = format_422X;
-    goto L16779;}
+    goto L16783;}
   else {
     if ((status_562X == NO_ERRORS)) {
       arg0K0 = 0;
       arg0K1 = format_422X;
-      goto L16779;}
+      goto L16783;}
     else {
       SeofPS = 1;
       if (((SstatusS) == NO_ERRORS)) {
         SstatusS = status_562X;
         arg0K0 = 0;
         arg0K1 = format_422X;
-        goto L16779;}
+        goto L16783;}
       else {
         arg0K0 = 0;
         arg0K1 = format_422X;
-        goto L16779;}}}}
- L15312: {
+        goto L16783;}}}}
+ L15316: {
   okayP_563X = arg4K0;
   string_564X = arg5K1;
   PS_READ_CHAR(port_398X, v_565X, eofP_566X, status_567X)
@@ -4700,83 +4700,83 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
 #endif
             goto reverse_byte_orderB;
            reverse_byte_orderB_return_0:
-            goto L15352;}
+            goto L15356;}
           else {
-            goto L15352;}}
+            goto L15356;}}
         else {
           ps_write_string("Error closing image file", (stderr));
           { long ignoreXX;
           PS_WRITE_CHAR(10, (stderr), ignoreXX) }
           status_569X = SstatusS;
           if ((status_569X == NO_ERRORS)) {
-            goto L15569;}
+            goto L15573;}
           else {
             ps_write_string((ps_error_string((SstatusS))), (stderr));
             { long ignoreXX;
             PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-            goto L15569;}}}
+            goto L15573;}}}
       else {
         ps_write_string("Image file has extraneous data after image", (stderr));
         { long ignoreXX;
         PS_WRITE_CHAR(10, (stderr), ignoreXX) }
         status_570X = SstatusS;
         if ((status_570X == NO_ERRORS)) {
-          goto L15537;}
+          goto L15541;}
         else {
           ps_write_string((ps_error_string((SstatusS))), (stderr));
           { long ignoreXX;
           PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-          goto L15537;}}}
+          goto L15541;}}}
     else {
       ps_write_string("Error reading from image file", (stderr));
       { long ignoreXX;
       PS_WRITE_CHAR(10, (stderr), ignoreXX) }
       status_571X = SstatusS;
       if ((status_571X == NO_ERRORS)) {
-        goto L15505;}
+        goto L15509;}
       else {
         ps_write_string((ps_error_string((SstatusS))), (stderr));
         { long ignoreXX;
         PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-        goto L15505;}}}
+        goto L15509;}}}
   else {
     ps_write_string(string_564X, (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     status_572X = SstatusS;
     if ((status_572X == NO_ERRORS)) {
-      goto L15473;}
+      goto L15477;}
     else {
       ps_write_string((ps_error_string((SstatusS))), (stderr));
       { long ignoreXX;
       PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-      goto L15473;}}}
- L7228: {
+      goto L15477;}}}
+ L7123: {
   v_573X = arg3K0;
   Sstob_tableS = v_573X;
-  Sheap_image_pointerS = ((char *)malloc(((((Simg_heap_sizeS))<<3))));
+  Sheap_image_pointerS = ((char *)malloc((PS_SHIFT_LEFT_INLINE((Simg_heap_sizeS), 3))));
   if ((0 == format_449X)) {
-    need_574X = (((Simg_heap_sizeS))<<3);
+    need_574X = PS_SHIFT_LEFT_INLINE((Simg_heap_sizeS), 3);
     got_575X = ps_read_block(port_398X, ((char *) (Sheap_image_pointerS)), need_574X, &eofP_576X, &status_577X);
     if ((status_577X == NO_ERRORS)) {
       if (eofP_576X) {
         arg4K0 = 0;
         arg5K1 = "Premature EOF when reading image file";
-        goto L9554;}
+        goto L9551;}
       else {
         if ((got_575X < need_574X)) {
           arg4K0 = 0;
           arg5K1 = "Read returned too few bytes";
-          goto L9554;}
+          goto L9551;}
         else {
           arg4K0 = 1;
           arg5K1 = "";
-          goto L9554;}}}
+          goto L9551;}}}
     else {
       SstatusS = status_577X;
       arg4K0 = 0;
       arg5K1 = "Error reading from image file";
-      goto L9554;}}
+      goto L9551;}}
   else {
     if ((1 == format_449X)) {
       merged_arg1K0 = (Sheap_image_pointerS);
@@ -4819,112 +4819,112 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
               if ((0 == expr_580X)) {
                 if (((SstatusS) == NO_ERRORS)) {
                   arg0K0 = 0;
-                  goto L9587;}
+                  goto L9584;}
                 else {
                   arg0K0 = -1;
-                  goto L9587;}}
+                  goto L9584;}}
               else {
                 arg0K0 = -1;
-                goto L9587;}}
+                goto L9584;}}
             else {
               arg0K0 = -1;
-              goto L9587;}}
+              goto L9584;}}
           else {
             arg0K0 = -1;
-            goto L9587;}}
+            goto L9584;}}
         else {
           arg0K0 = -1;
-          goto L9587;}}
+          goto L9584;}}
       else {
         arg0K0 = -1;
-        goto L9587;}}
+        goto L9584;}}
     else {
       ps_write_string("this can't happen: invalid image format", (stderr));
       { long ignoreXX;
       PS_WRITE_CHAR(10, (stderr), ignoreXX) }
       status_581X = SstatusS;
       if ((status_581X == NO_ERRORS)) {
-        goto L9957;}
+        goto L9954;}
       else {
         ps_write_string((ps_error_string((SstatusS))), (stderr));
         { long ignoreXX;
         PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-        goto L9957;}}}}
- L15352: {
+        goto L9954;}}}}
+ L15356: {
   if ((0 == delta_525X)) {
     arg0K0 = 0;
-    goto L16849;}
+    goto L16853;}
   else {
     descriptor_582X = Sstartup_procedureS;
     if ((3 == (3 & descriptor_582X))) {
       arg0K0 = (3 + (((long) ((((char *) (-3 + descriptor_582X))) + delta_525X))));
-      goto L15361;}
+      goto L15365;}
     else {
       arg0K0 = descriptor_582X;
-      goto L15361;}}}
- L15569: {
+      goto L15365;}}}
+ L15573: {
   status_583X = ps_close(port_398X);
   if ((status_583X == NO_ERRORS)) {
     arg0K0 = -1;
-    goto L16849;}
+    goto L16853;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
-    goto L16849;}}
- L15537: {
+    goto L16853;}}
+ L15541: {
   status_584X = ps_close(port_398X);
   if ((status_584X == NO_ERRORS)) {
     arg0K0 = -1;
-    goto L16849;}
+    goto L16853;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
-    goto L16849;}}
- L15505: {
+    goto L16853;}}
+ L15509: {
   status_585X = ps_close(port_398X);
   if ((status_585X == NO_ERRORS)) {
     arg0K0 = -1;
-    goto L16849;}
+    goto L16853;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
-    goto L16849;}}
- L15473: {
+    goto L16853;}}
+ L15477: {
   status_586X = ps_close(port_398X);
   if ((status_586X == NO_ERRORS)) {
     arg0K0 = -1;
-    goto L16849;}
+    goto L16853;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
-    goto L16849;}}
- L9554: {
+    goto L16853;}}
+ L9551: {
   okayP_587X = arg4K0;
   string_588X = arg5K1;
   if (okayP_587X) {
     arg0K0 = 0;
-    goto L9587;}
+    goto L9584;}
   else {
     ps_write_string(string_588X, (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     status_589X = SstatusS;
     if ((status_589X == NO_ERRORS)) {
-      goto L9822;}
+      goto L9819;}
     else {
       ps_write_string((ps_error_string((SstatusS))), (stderr));
       { long ignoreXX;
       PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-      goto L9822;}}}
- L9587: {
+      goto L9819;}}}
+ L9584: {
   expr_590X = arg0K0;
   if ((0 == expr_590X)) {
     if (((SstatusS) == NO_ERRORS)) {
@@ -4934,82 +4934,82 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
           status_594X = ps_close(port_398X);
           if ((status_594X == NO_ERRORS)) {
             arg0K0 = 0;
-            goto L16618;}
+            goto L16622;}
           else {
             ps_write_string("Error closing image file", (stderr));
             { long ignoreXX;
             PS_WRITE_CHAR(10, (stderr), ignoreXX) }
             status_595X = SstatusS;
             if ((status_595X == NO_ERRORS)) {
-              goto L9705;}
+              goto L9702;}
             else {
               ps_write_string((ps_error_string((SstatusS))), (stderr));
               { long ignoreXX;
               PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-              goto L9705;}}}
+              goto L9702;}}}
         else {
           ps_write_string("Image file has extraneous data after image", (stderr));
           { long ignoreXX;
           PS_WRITE_CHAR(10, (stderr), ignoreXX) }
           status_596X = SstatusS;
           if ((status_596X == NO_ERRORS)) {
-            goto L9673;}
+            goto L9670;}
           else {
             ps_write_string((ps_error_string((SstatusS))), (stderr));
             { long ignoreXX;
             PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-            goto L9673;}}}
+            goto L9670;}}}
       else {
         ps_write_string("Error reading from image file", (stderr));
         { long ignoreXX;
         PS_WRITE_CHAR(10, (stderr), ignoreXX) }
         status_597X = SstatusS;
         if ((status_597X == NO_ERRORS)) {
-          goto L9641;}
+          goto L9638;}
         else {
           ps_write_string((ps_error_string((SstatusS))), (stderr));
           { long ignoreXX;
           PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-          goto L9641;}}}
+          goto L9638;}}}
     else {
       arg0K0 = -1;
-      goto L16618;}}
+      goto L16622;}}
   else {
     arg0K0 = -1;
-    goto L16618;}}
- L9957: {
+    goto L16622;}}
+ L9954: {
   status_598X = ps_close(port_398X);
   if ((status_598X == NO_ERRORS)) {
     arg0K0 = -1;
-    goto L9587;}
+    goto L9584;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
-    goto L9587;}}
- L15361: {
+    goto L9584;}}
+ L15365: {
   expr_599X = arg0K0;
   Sstartup_procedureS = expr_599X;
   descriptor_600X = SsymbolsS;
   if ((3 == (3 & descriptor_600X))) {
     arg0K0 = (3 + (((long) ((((char *) (-3 + descriptor_600X))) + delta_525X))));
-    goto L15367;}
+    goto L15371;}
   else {
     arg0K0 = descriptor_600X;
-    goto L15367;}}
- L9822: {
+    goto L15371;}}
+ L9819: {
   status_601X = ps_close(port_398X);
   if ((status_601X == NO_ERRORS)) {
     arg0K0 = -1;
-    goto L9587;}
+    goto L9584;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
-    goto L9587;}}
- L16618: {
+    goto L9584;}}
+ L16622: {
   expr_602X = arg0K0;
   if ((0 == expr_602X)) {
     if (((SstatusS) == NO_ERRORS)) {
@@ -5043,59 +5043,59 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
 #endif
         goto reverse_byte_orderB;
        reverse_byte_orderB_return_1:
-        goto L16630;}
+        goto L16634;}
       else {
-        goto L16630;}}
+        goto L16634;}}
     else {
       arg0K0 = -1;
-      goto L16849;}}
+      goto L16853;}}
   else {
     arg0K0 = -1;
-    goto L16849;}}
- L9705: {
+    goto L16853;}}
+ L9702: {
   status_605X = ps_close(port_398X);
   if ((status_605X == NO_ERRORS)) {
     arg0K0 = -1;
-    goto L16618;}
+    goto L16622;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
-    goto L16618;}}
- L9673: {
+    goto L16622;}}
+ L9670: {
   status_606X = ps_close(port_398X);
   if ((status_606X == NO_ERRORS)) {
     arg0K0 = -1;
-    goto L16618;}
+    goto L16622;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
-    goto L16618;}}
- L9641: {
+    goto L16622;}}
+ L9638: {
   status_607X = ps_close(port_398X);
   if ((status_607X == NO_ERRORS)) {
     arg0K0 = -1;
-    goto L16618;}
+    goto L16622;}
   else {
     ps_write_string("Error closing image file", (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     arg0K0 = -1;
-    goto L16618;}}
- L15367: {
+    goto L16622;}}
+ L15371: {
   expr_608X = arg0K0;
   SsymbolsS = expr_608X;
   descriptor_609X = Simported_bindingsS;
   if ((3 == (3 & descriptor_609X))) {
     arg0K0 = (3 + (((long) ((((char *) (-3 + descriptor_609X))) + delta_525X))));
-    goto L15373;}
+    goto L15377;}
   else {
     arg0K0 = descriptor_609X;
-    goto L15373;}}
- L16630: {
+    goto L15377;}}
+ L16634: {
   if ((0 == format_449X)) {
     merged_arg1K0 = (Simg_start_addrS);
     merged_arg1K1 = (Ssymbol_addressS);
@@ -5107,7 +5107,7 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
 #endif
     goto parse_reachable_objects;
    parse_reachable_objects_return_0:
-    goto L16632;}
+    goto L16636;}
   else {
     if ((1 == format_449X)) {
       merged_arg1K0 = (Ssmall_img_start_addrS);
@@ -5121,7 +5121,7 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
       goto parse_reachable_objects;
      parse_reachable_objects_return_1:
       merged_arg1K0 = (Slarge_img_start_addrS);
-      merged_arg1K1 = ((Slarge_img_start_addrS) + ((((Slarge_img_heap_sizeS))<<3)));
+      merged_arg1K1 = ((Slarge_img_start_addrS) + (PS_SHIFT_LEFT_INLINE((Slarge_img_heap_sizeS), 3)));
       merged_arg0K2 = format_449X;
 #ifdef USE_DIRECT_THREADING
       parse_reachable_objects_return_address = &&parse_reachable_objects_return_2;
@@ -5131,7 +5131,7 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
       goto parse_reachable_objects;
      parse_reachable_objects_return_2:
       merged_arg1K0 = (Sweaks_img_start_addrS);
-      merged_arg1K1 = ((Sweaks_img_start_addrS) + ((((Sweaks_img_heap_sizeS))<<3)));
+      merged_arg1K1 = ((Sweaks_img_start_addrS) + (PS_SHIFT_LEFT_INLINE((Sweaks_img_heap_sizeS), 3)));
       merged_arg0K2 = format_449X;
 #ifdef USE_DIRECT_THREADING
       parse_reachable_objects_return_address = &&parse_reachable_objects_return_3;
@@ -5140,45 +5140,45 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
 #endif
       goto parse_reachable_objects;
      parse_reachable_objects_return_3:
-      goto L16632;}
+      goto L16636;}
     else {
       ps_error("allocate+parse+copy-objects!: Unknown image format", 0);
-      goto L16632;}}}
- L15373: {
+      goto L16636;}}}
+ L15377: {
   expr_610X = arg0K0;
   Simported_bindingsS = expr_610X;
   descriptor_611X = Sexported_bindingsS;
   if ((3 == (3 & descriptor_611X))) {
     arg0K0 = (3 + (((long) ((((char *) (-3 + descriptor_611X))) + delta_525X))));
-    goto L15379;}
+    goto L15383;}
   else {
     arg0K0 = descriptor_611X;
-    goto L15379;}}
- L16632: {
-  address_612X = (((char *) (-3 + (Sstartup_procedureS)))) + -8;
+    goto L15383;}}
+ L16636: {
+  address_612X = ((char *) (-11 + (Sstartup_procedureS)));
   if ((0 == (((long) address_612X)))) {
     arg0K0 = -1;
-    goto L15959;}
+    goto L15963;}
   else {
     arg0K0 = (((long) address_612X));
-    goto L15959;}}
- L15379: {
+    goto L15963;}}
+ L15383: {
   expr_613X = arg0K0;
   Sexported_bindingsS = expr_613X;
   descriptor_614X = Sresumer_recordsS;
   if ((3 == (3 & descriptor_614X))) {
     arg0K0 = (3 + (((long) ((((char *) (-3 + descriptor_614X))) + delta_525X))));
-    goto L15385;}
+    goto L15389;}
   else {
     arg0K0 = descriptor_614X;
-    goto L15385;}}
- L15959: {
+    goto L15389;}}
+ L15963: {
   v_615X = arg0K0;
   image_location_616X = table_ref((Sstob_tableS), v_615X);
   Sstartup_procedureS = (3 + (((long) ((((char *) (image_location_616X->new_descriptor))) + 8))));
   v_617X = SsymbolsS;
   if ((1 == v_617X)) {
-    goto L15889;}
+    goto L15893;}
   else {
     merged_arg0K0 = (SsymbolsS);
     merged_arg0K1 = format_449X;
@@ -5194,29 +5194,29 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     table_619X = SsymbolsS;
     stob_table_620X = Sstob_tableS;
     if ((3 == (3 & table_619X))) {
-      if ((2 == (31 & ((((*((long *) ((((char *) (-3 + table_619X))) + -8))))>>2))))) {
+      if ((2 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + table_619X))))), 2))))) {
         arg0K0 = 0;
-        goto L13207;}
+        goto L12939;}
       else {
-        goto L15889;}}
+        goto L15893;}}
     else {
-      goto L15889;}}}
- L15385: {
+      goto L15893;}}}
+ L15389: {
   expr_621X = arg0K0;
   Sresumer_recordsS = expr_621X;
   table_622X = SsymbolsS;
   if ((3 == (3 & table_622X))) {
-    if ((2 == (31 & ((((*((long *) ((((char *) (-3 + table_622X))) + -8))))>>2))))) {
+    if ((2 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + table_622X))))), 2))))) {
       arg0K0 = 0;
-      goto L13009;}
+      goto L12741;}
     else {
-      goto L15391;}}
+      goto L15395;}}
   else {
-    goto L15391;}}
- L15889: {
+    goto L15395;}}
+ L15893: {
   v_623X = Simported_bindingsS;
   if ((1 == v_623X)) {
-    goto L15909;}
+    goto L15913;}
   else {
     merged_arg0K0 = (Simported_bindingsS);
     merged_arg0K1 = format_449X;
@@ -5238,32 +5238,32 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
 #endif
     goto relocate_binding_table_bibopB;
    relocate_binding_table_bibopB_return_0:
-    goto L15909;}}
- L13207: {
+    goto L15913;}}
+ L12939: {
   i_625X = arg0K0;
   if ((1024 == i_625X)) {
-    goto L15889;}
+    goto L15893;}
   else {
-    link_626X = *((long *) ((((char *) (-3 + table_619X))) + (((i_625X)<<3))));
+    link_626X = *((long *) ((((char *) (-3 + table_619X))) + (PS_SHIFT_LEFT_INLINE(i_625X, 3))));
     if ((0 == (3 & link_626X))) {
       arg0K0 = (3 + (-4 & link_626X));
-      goto L13213;}
+      goto L12945;}
     else {
       arg0K0 = link_626X;
-      goto L13213;}}}
- L13009: {
+      goto L12945;}}}
+ L12741: {
   i_627X = arg0K0;
   if ((1024 == i_627X)) {
-    goto L15391;}
+    goto L15395;}
   else {
-    link_628X = *((long *) ((((char *) (-3 + table_622X))) + (((i_627X)<<3))));
+    link_628X = *((long *) ((((char *) (-3 + table_622X))) + (PS_SHIFT_LEFT_INLINE(i_627X, 3))));
     if ((0 == (3 & link_628X))) {
       arg0K0 = (3 + (-4 & link_628X));
-      goto L13015;}
+      goto L12747;}
     else {
       arg0K0 = link_628X;
-      goto L13015;}}}
- L15391: {
+      goto L12747;}}}
+ L15395: {
   merged_arg0K0 = (Simported_bindingsS);
   merged_arg0K1 = delta_525X;
 #ifdef USE_DIRECT_THREADING
@@ -5284,11 +5284,11 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
  relocate_binding_table_two_spaceB_return_1:
   start_629X = Snew_heap_start_addrS;
   arg1K0 = start_629X;
-  goto L10896;}
- L15909: {
+  goto L10900;}
+ L15913: {
   v_630X = Sexported_bindingsS;
   if ((1 == v_630X)) {
-    goto L15929;}
+    goto L15933;}
   else {
     merged_arg0K0 = (Sexported_bindingsS);
     merged_arg0K1 = format_449X;
@@ -5310,11 +5310,11 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
 #endif
     goto relocate_binding_table_bibopB;
    relocate_binding_table_bibopB_return_1:
-    goto L15929;}}
- L13213: {
+    goto L15933;}}
+ L12945: {
   bucket_632X = arg0K0;
   if ((1 == bucket_632X)) {
-    goto L13209;}
+    goto L12941;}
   else {
     merged_arg0K0 = bucket_632X;
 #ifdef USE_DIRECT_THREADING
@@ -5327,38 +5327,38 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     bucket_633X = relocateD20_return_value;
     if ((3 == (3 & bucket_633X))) {
       arg0K0 = (-4 & bucket_633X);
-      goto L13218;}
+      goto L12950;}
     else {
       arg0K0 = bucket_633X;
-      goto L13218;}}}
- L13015: {
+      goto L12950;}}}
+ L12747: {
   bucket_634X = arg0K0;
   if ((1 == bucket_634X)) {
-    goto L13011;}
+    goto L12743;}
   else {
     bucket_635X = bucket_634X + delta_525X;
     if ((3 == (3 & bucket_635X))) {
       arg0K0 = (-4 & bucket_635X);
-      goto L13020;}
+      goto L12752;}
     else {
       arg0K0 = bucket_635X;
-      goto L13020;}}}
- L10896: {
+      goto L12752;}}}
+ L10900: {
   ptr_636X = arg1K0;
   if ((ptr_636X < new_hp_526X)) {
     descriptor_637X = *((long *) ptr_636X);
     if ((3 == (3 & descriptor_637X))) {
       arg0K0 = (3 + (((long) ((((char *) (-3 + descriptor_637X))) + delta_525X))));
-      goto L10901;}
+      goto L10905;}
     else {
       arg0K0 = descriptor_637X;
-      goto L10901;}}
+      goto L10905;}}
   else {
     arg0K0 = 0;
-    goto L16849;}}
- L15929: {
+    goto L16853;}}
+ L15933: {
   if ((1 == (Sresumer_recordsS))) {
-    goto L16634;}
+    goto L16638;}
   else {
     merged_arg0K0 = (Sresumer_recordsS);
     merged_arg0K1 = format_449X;
@@ -5372,87 +5372,87 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     expr_638X = allocate_table0_return_value;
     Sresumer_recordsS = expr_638X;
     resumer_records_639X = Sresumer_recordsS;
-    cell_640X = *((long *) ((((char *) (-3 + resumer_records_639X))) + -8));
+    cell_640X = *((long *) (((char *) (-11 + resumer_records_639X))));
     if ((2 == (3 & cell_640X))) {
       arg1K0 = (((char *) (-3 + resumer_records_639X)));
-      arg0K1 = ((((7 + ((long)(((unsigned long)cell_640X)>>8))))>>3));
-      goto L10044;}
+      arg0K1 = (PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(cell_640X, 8))), 3));
+      goto L10041;}
     else {
       ps_error("relocate-resumer-record! - no header", 0);
-      goto L16634;}}}
- L13209: {
+      goto L16638;}}}
+ L12941: {
   arg0K0 = (1 + i_625X);
-  goto L13207;}
- L13218: {
+  goto L12939;}
+ L12950: {
   value_641X = arg0K0;
-  *((long *) ((((char *) (-3 + table_619X))) + (((i_625X)<<3)))) = (long) (value_641X);
+  *((long *) ((((char *) (-3 + table_619X))) + (PS_SHIFT_LEFT_INLINE(i_625X, 3)))) = (long) (value_641X);
   arg0K0 = bucket_633X;
-  goto L13225;}
- L13011: {
+  goto L12957;}
+ L12743: {
   arg0K0 = (1 + i_627X);
-  goto L13009;}
- L13020: {
+  goto L12741;}
+ L12752: {
   value_642X = arg0K0;
-  *((long *) ((((char *) (-3 + table_622X))) + (((i_627X)<<3)))) = (long) (value_642X);
+  *((long *) ((((char *) (-3 + table_622X))) + (PS_SHIFT_LEFT_INLINE(i_627X, 3)))) = (long) (value_642X);
   arg0K0 = bucket_635X;
-  goto L13027;}
- L10901: {
+  goto L12759;}
+ L10905: {
   d_643X = arg0K0;
   *((long *) ptr_636X) = (long) (d_643X);
   if ((2 == (3 & d_643X))) {
-    if (((31 & (((d_643X)>>2))) < 16)) {
-      goto L10913;}
+    if (((31 & (PS_SHIFT_RIGHT_INLINE(d_643X, 2))) < 16)) {
+      goto L10917;}
     else {
-      arg1K0 = (ptr_636X + (8 + (-8 & (7 + ((long)(((unsigned long)d_643X)>>8))))));
-      goto L10896;}}
+      arg1K0 = (ptr_636X + (8 + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(d_643X, 8))))));
+      goto L10900;}}
   else {
-    goto L10913;}}
- L16634: {
+    goto L10917;}}
+ L16638: {
   table_644X = Sstob_tableS;
   keys_645X = table_644X->keys;
   values_646X = table_644X->values;
   arg0K0 = 0;
-  goto L3194;}
- L10044: {
+  goto L2988;}
+ L10041: {
   address_647X = arg1K0;
   size_648X = arg0K1;
   if ((0 == size_648X)) {
-    goto L16634;}
+    goto L16638;}
   else {
     cell_649X = *((long *) address_647X);
     if ((3 == (3 & cell_649X))) {
-      address_650X = (((char *) (-3 + cell_649X))) + -8;
+      address_650X = ((char *) (-11 + cell_649X));
       if ((0 == (((long) address_650X)))) {
         arg0K0 = -1;
-        goto L10109;}
+        goto L10106;}
       else {
         arg0K0 = (((long) address_650X));
-        goto L10109;}}
+        goto L10106;}}
     else {
       ps_error("Could this happen?", 0);
-      goto L16634;}}}
- L13225: {
+      goto L16638;}}}
+ L12957: {
   entry_651X = arg0K0;
   link_652X = *((long *) ((((char *) (-3 + entry_651X))) + 8));
   if ((0 == (3 & link_652X))) {
     arg0K0 = (3 + (-4 & link_652X));
-    goto L13229;}
+    goto L12961;}
   else {
     arg0K0 = link_652X;
-    goto L13229;}}
- L13027: {
+    goto L12961;}}
+ L12759: {
   entry_653X = arg0K0;
   link_654X = *((long *) ((((char *) (-3 + entry_653X))) + 8));
   if ((0 == (3 & link_654X))) {
     arg0K0 = (3 + (-4 & link_654X));
-    goto L13031;}
+    goto L12763;}
   else {
     arg0K0 = link_654X;
-    goto L13031;}}
- L10913: {
+    goto L12763;}}
+ L10917: {
   arg1K0 = (ptr_636X + 8);
-  goto L10896;}
- L3194: {
+  goto L10900;}
+ L2988: {
   i_655X = arg0K0;
   if ((i_655X == (table_644X->size))) {
     free(keys_645X);
@@ -5460,24 +5460,24 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     free(table_644X);
     free((Sheap_image_pointerS));
     arg0K0 = 0;
-    goto L16849;}
+    goto L16853;}
   else {
     if ((0 == (*(keys_645X + i_655X)))) {
-      goto L3196;}
+      goto L2990;}
     else {
       free((*(values_646X + i_655X)));
-      goto L3196;}}}
- L10109: {
+      goto L2990;}}}
+ L10106: {
   v_656X = arg0K0;
   image_location_657X = table_ref((Sstob_tableS), v_656X);
   *((long *) address_647X) = (long) ((3 + (((long) ((((char *) (image_location_657X->new_descriptor))) + 8)))));
   arg1K0 = (address_647X + 8);
   arg0K1 = (-1 + size_648X);
-  goto L10044;}
- L13229: {
+  goto L10041;}
+ L12961: {
   next_658X = arg0K0;
   if ((1 == next_658X)) {
-    goto L13209;}
+    goto L12941;}
   else {
     merged_arg0K0 = next_658X;
 #ifdef USE_DIRECT_THREADING
@@ -5490,61 +5490,61 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     next_659X = relocateD20_return_value;
     if ((3 == (3 & next_659X))) {
       arg0K0 = (-4 & next_659X);
-      goto L13234;}
+      goto L12966;}
     else {
       arg0K0 = next_659X;
-      goto L13234;}}}
- L13031: {
+      goto L12966;}}}
+ L12763: {
   next_660X = arg0K0;
   if ((1 == next_660X)) {
-    goto L13011;}
+    goto L12743;}
   else {
     next_661X = next_660X + delta_525X;
     if ((3 == (3 & next_661X))) {
       arg0K0 = (-4 & next_661X);
-      goto L13036;}
+      goto L12768;}
     else {
       arg0K0 = next_661X;
-      goto L13036;}}}
- L3196: {
+      goto L12768;}}}
+ L2990: {
   arg0K0 = (1 + i_655X);
-  goto L3194;}
- L13234: {
+  goto L2988;}
+ L12966: {
   val_662X = arg0K0;
   *((long *) ((((char *) (-3 + entry_651X))) + 8)) = (long) (val_662X);
   arg0K0 = next_659X;
-  goto L13225;}
- L13036: {
+  goto L12957;}
+ L12768: {
   val_663X = arg0K0;
   *((long *) ((((char *) (-3 + entry_653X))) + 8)) = (long) (val_663X);
   arg0K0 = next_661X;
-  goto L13027;}
+  goto L12759;}
  really_read_image_area: {
   new_start_addr_395X = merged_arg1K0;
   img_heap_size_396X = merged_arg0K1;
   port_397X = merged_arg6K2;{
-  need_664X = ((img_heap_size_396X)<<3);
+  need_664X = PS_SHIFT_LEFT_INLINE(img_heap_size_396X, 3);
   got_665X = ps_read_block(port_397X, ((char *) new_start_addr_395X), need_664X, &eofP_666X, &status_667X);
   if ((status_667X == NO_ERRORS)) {
     if (eofP_666X) {
       arg4K0 = 0;
       arg5K1 = "Premature EOF when reading image file";
-      goto L4130;}
+      goto L4121;}
     else {
       if ((got_665X < need_664X)) {
         arg4K0 = 0;
         arg5K1 = "Read returned too few bytes";
-        goto L4130;}
+        goto L4121;}
       else {
         arg4K0 = 1;
         arg5K1 = "";
-        goto L4130;}}}
+        goto L4121;}}}
   else {
     SstatusS = status_667X;
     arg4K0 = 0;
     arg5K1 = "Error reading from image file";
-    goto L4130;}}
- L4130: {
+    goto L4121;}}
+ L4121: {
   okayP_668X = arg4K0;
   string_669X = arg5K1;
   if (okayP_668X) {
@@ -5561,13 +5561,13 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     status_670X = SstatusS;
     if ((status_670X == NO_ERRORS)) {
-      goto L4173;}
+      goto L4164;}
     else {
       ps_write_string((ps_error_string((SstatusS))), (stderr));
       { long ignoreXX;
       PS_WRITE_CHAR(10, (stderr), ignoreXX) }
-      goto L4173;}}}
- L4173: {
+      goto L4164;}}}
+ L4164: {
   status_671X = ps_close(port_397X);
   if ((status_671X == NO_ERRORS)) {
     really_read_image_area0_return_value = -1;
@@ -5605,13 +5605,13 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
   { long ignoreXX;
   PS_WRITE_CHAR(10, (stderr), ignoreXX) }
   arg1K0 = start_393X;
-  goto L10790;}
- L10790: {
+  goto L10794;}
+ L10794: {
   ptr_672X = arg1K0;
   if ((ptr_672X < end_394X)) {
     arg0K0 = 0;
     arg0K1 = 7;
-    goto L10830;}
+    goto L10834;}
   else {
 #ifdef USE_DIRECT_THREADING
     goto *reverse_byte_orderB_return_address;
@@ -5619,7 +5619,7 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     goto reverse_byte_orderB_return;
 #endif
 }}
- L10830: {
+ L10834: {
   i_673X = arg0K0;
   j_674X = arg0K1;
   if ((i_673X < j_674X)) {
@@ -5630,20 +5630,20 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     *((unsigned char *) addr_b_676X) = (unsigned char) (byte_a_677X);
     arg0K0 = (1 + i_673X);
     arg0K1 = (-1 + j_674X);
-    goto L10830;}
+    goto L10834;}
   else {
     value_678X = *((long *) ptr_672X);
     next_679X = ptr_672X + 8;
     if ((2 == (3 & value_678X))) {
-      if (((31 & (((value_678X)>>2))) < 16)) {
+      if (((31 & (PS_SHIFT_RIGHT_INLINE(value_678X, 2))) < 16)) {
         arg1K0 = next_679X;
-        goto L10790;}
+        goto L10794;}
       else {
-        arg1K0 = (next_679X + (-8 & (7 + ((long)(((unsigned long)value_678X)>>8)))));
-        goto L10790;}}
+        arg1K0 = (next_679X + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(value_678X, 8)))));
+        goto L10794;}}
     else {
       arg1K0 = next_679X;
-      goto L10790;}}}
+      goto L10794;}}}
 #ifndef USE_DIRECT_THREADING
  reverse_byte_orderB_return:
   switch (reverse_byte_orderB_return_tag) {
@@ -5657,9 +5657,9 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
   table_391X = merged_arg0K0;
   delta_392X = merged_arg0K1;{
   if ((3 == (3 & table_391X))) {
-    if ((2 == (31 & ((((*((long *) ((((char *) (-3 + table_391X))) + -8))))>>2))))) {
+    if ((2 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + table_391X))))), 2))))) {
       arg0K0 = 0;
-      goto L13096;}
+      goto L12828;}
     else {
 #ifdef USE_DIRECT_THREADING
       goto *relocate_binding_table_two_spaceB_return_address;
@@ -5674,7 +5674,7 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     goto relocate_binding_table_two_spaceB_return;
 #endif
 }}
- L13096: {
+ L12828: {
   i_680X = arg0K0;
   if ((1024 == i_680X)) {
 #ifdef USE_DIRECT_THREADING
@@ -5684,59 +5684,59 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
 #endif
 }
   else {
-    link_681X = *((long *) ((((char *) (-3 + table_391X))) + (((i_680X)<<3))));
+    link_681X = *((long *) ((((char *) (-3 + table_391X))) + (PS_SHIFT_LEFT_INLINE(i_680X, 3))));
     if ((0 == (3 & link_681X))) {
       arg0K0 = (3 + (-4 & link_681X));
-      goto L13102;}
+      goto L12834;}
     else {
       arg0K0 = link_681X;
-      goto L13102;}}}
- L13102: {
+      goto L12834;}}}
+ L12834: {
   bucket_682X = arg0K0;
   if ((1 == bucket_682X)) {
-    goto L13098;}
+    goto L12830;}
   else {
     bucket_683X = bucket_682X + delta_392X;
     if ((3 == (3 & bucket_683X))) {
       arg0K0 = (-4 & bucket_683X);
-      goto L13107;}
+      goto L12839;}
     else {
       arg0K0 = bucket_683X;
-      goto L13107;}}}
- L13098: {
+      goto L12839;}}}
+ L12830: {
   arg0K0 = (1 + i_680X);
-  goto L13096;}
- L13107: {
+  goto L12828;}
+ L12839: {
   value_684X = arg0K0;
-  *((long *) ((((char *) (-3 + table_391X))) + (((i_680X)<<3)))) = (long) (value_684X);
+  *((long *) ((((char *) (-3 + table_391X))) + (PS_SHIFT_LEFT_INLINE(i_680X, 3)))) = (long) (value_684X);
   arg0K0 = bucket_683X;
-  goto L13114;}
- L13114: {
+  goto L12846;}
+ L12846: {
   entry_685X = arg0K0;
   link_686X = *((long *) ((((char *) (-3 + entry_685X))) + 24));
   if ((0 == (3 & link_686X))) {
     arg0K0 = (3 + (-4 & link_686X));
-    goto L13118;}
+    goto L12850;}
   else {
     arg0K0 = link_686X;
-    goto L13118;}}
- L13118: {
+    goto L12850;}}
+ L12850: {
   next_687X = arg0K0;
   if ((1 == next_687X)) {
-    goto L13098;}
+    goto L12830;}
   else {
     next_688X = next_687X + delta_392X;
     if ((3 == (3 & next_688X))) {
       arg0K0 = (-4 & next_688X);
-      goto L13123;}
+      goto L12855;}
     else {
       arg0K0 = next_688X;
-      goto L13123;}}}
- L13123: {
+      goto L12855;}}}
+ L12855: {
   val_689X = arg0K0;
   *((long *) ((((char *) (-3 + entry_685X))) + 24)) = (long) (val_689X);
   arg0K0 = next_688X;
-  goto L13114;}
+  goto L12846;}
 #ifndef USE_DIRECT_THREADING
  relocate_binding_table_two_spaceB_return:
   switch (relocate_binding_table_two_spaceB_return_tag) {
@@ -5748,14 +5748,14 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
 
  relocateD0: {
   address_390X = merged_arg0K0;{
-  address_690X = (((char *) (-3 + address_390X))) + -8;
+  address_690X = ((char *) (-11 + address_390X));
   if ((0 == (((long) address_690X)))) {
     arg0K0 = -1;
-    goto L13297;}
+    goto L13029;}
   else {
     arg0K0 = (((long) address_690X));
-    goto L13297;}}
- L13297: {
+    goto L13029;}}
+ L13029: {
   v_691X = arg0K0;
   image_location_692X = table_ref(stob_table_389X, v_691X);
   relocateD00_return_value = (3 + (((long) ((((char *) (image_location_692X->new_descriptor))) + 8))));
@@ -5778,9 +5778,9 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
   table_388X = merged_arg0K0;
   stob_table_389X = merged_arg3K1;{
   if ((3 == (3 & table_388X))) {
-    if ((2 == (31 & ((((*((long *) ((((char *) (-3 + table_388X))) + -8))))>>2))))) {
+    if ((2 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + table_388X))))), 2))))) {
       arg0K0 = 0;
-      goto L13327;}
+      goto L13059;}
     else {
 #ifdef USE_DIRECT_THREADING
       goto *relocate_binding_table_bibopB_return_address;
@@ -5795,7 +5795,7 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     goto relocate_binding_table_bibopB_return;
 #endif
 }}
- L13327: {
+ L13059: {
   i_693X = arg0K0;
   if ((1024 == i_693X)) {
 #ifdef USE_DIRECT_THREADING
@@ -5805,17 +5805,17 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
 #endif
 }
   else {
-    link_694X = *((long *) ((((char *) (-3 + table_388X))) + (((i_693X)<<3))));
+    link_694X = *((long *) ((((char *) (-3 + table_388X))) + (PS_SHIFT_LEFT_INLINE(i_693X, 3))));
     if ((0 == (3 & link_694X))) {
       arg0K0 = (3 + (-4 & link_694X));
-      goto L13333;}
+      goto L13065;}
     else {
       arg0K0 = link_694X;
-      goto L13333;}}}
- L13333: {
+      goto L13065;}}}
+ L13065: {
   bucket_695X = arg0K0;
   if ((1 == bucket_695X)) {
-    goto L13329;}
+    goto L13061;}
   else {
     merged_arg0K0 = bucket_695X;
 #ifdef USE_DIRECT_THREADING
@@ -5828,31 +5828,31 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     bucket_696X = relocateD00_return_value;
     if ((3 == (3 & bucket_696X))) {
       arg0K0 = (-4 & bucket_696X);
-      goto L13338;}
+      goto L13070;}
     else {
       arg0K0 = bucket_696X;
-      goto L13338;}}}
- L13329: {
+      goto L13070;}}}
+ L13061: {
   arg0K0 = (1 + i_693X);
-  goto L13327;}
- L13338: {
+  goto L13059;}
+ L13070: {
   value_697X = arg0K0;
-  *((long *) ((((char *) (-3 + table_388X))) + (((i_693X)<<3)))) = (long) (value_697X);
+  *((long *) ((((char *) (-3 + table_388X))) + (PS_SHIFT_LEFT_INLINE(i_693X, 3)))) = (long) (value_697X);
   arg0K0 = bucket_696X;
-  goto L13345;}
- L13345: {
+  goto L13077;}
+ L13077: {
   entry_698X = arg0K0;
   link_699X = *((long *) ((((char *) (-3 + entry_698X))) + 24));
   if ((0 == (3 & link_699X))) {
     arg0K0 = (3 + (-4 & link_699X));
-    goto L13349;}
+    goto L13081;}
   else {
     arg0K0 = link_699X;
-    goto L13349;}}
- L13349: {
+    goto L13081;}}
+ L13081: {
   next_700X = arg0K0;
   if ((1 == next_700X)) {
-    goto L13329;}
+    goto L13061;}
   else {
     merged_arg0K0 = next_700X;
 #ifdef USE_DIRECT_THREADING
@@ -5865,15 +5865,15 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     next_701X = relocateD00_return_value;
     if ((3 == (3 & next_701X))) {
       arg0K0 = (-4 & next_701X);
-      goto L13354;}
+      goto L13086;}
     else {
       arg0K0 = next_701X;
-      goto L13354;}}}
- L13354: {
+      goto L13086;}}}
+ L13086: {
   val_702X = arg0K0;
   *((long *) ((((char *) (-3 + entry_698X))) + 24)) = (long) (val_702X);
   arg0K0 = next_701X;
-  goto L13345;}
+  goto L13077;}
 #ifndef USE_DIRECT_THREADING
  relocate_binding_table_bibopB_return:
   switch (relocate_binding_table_bibopB_return_tag) {
@@ -5886,7 +5886,7 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
  allocate_table: {
   tab_386X = merged_arg0K0;
   image_format_387X = merged_arg0K1;{
-  merged_arg1K0 = ((((char *) (-3 + tab_386X))) + -8);
+  merged_arg1K0 = (((char *) (-11 + tab_386X)));
   merged_arg0K1 = image_format_387X;
 #ifdef USE_DIRECT_THREADING
   old_Gnew_addr_return_address = &&old_Gnew_addr_return_2;
@@ -5898,13 +5898,13 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
   addr_703X = old_Gnew_addr0_return_value;
   cell_704X = *((long *) addr_703X);
   if ((2 == (3 & cell_704X))) {
-    size_705X = (((7 + ((long)(((unsigned long)cell_704X)>>8))))>>3);
-    size_in_byte_706X = 8 + (((size_705X)<<3));
+    size_705X = PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(cell_704X, 8))), 3);
+    size_in_byte_706X = 8 + (PS_SHIFT_LEFT_INLINE(size_705X, 3));
     x_707X = ((s48_ShpS) + (-8 & (7 + size_in_byte_706X))) < (s48_SlimitS);
     if (x_707X) {
-      goto L15261;}
+      goto L15265;}
     else {s48_collect(0);
-      goto L15261;}}
+      goto L15265;}}
   else {
     ps_error("read-tables! no header", 0);
     allocate_table0_return_value = v_708X;
@@ -5914,18 +5914,18 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     goto allocate_table_return;
 #endif
 }}
- L15261: {
+ L15265: {
   if ((((s48_ShpS) + (-8 & (7 + size_in_byte_706X))) < (s48_SlimitS))) {
     new_709X = s48_ShpS;
     s48_ShpS = ((s48_ShpS) + (-8 & (7 + size_in_byte_706X)));
     arg1K0 = new_709X;
-    goto L15229;}
+    goto L15233;}
   else {
     arg1K0 = NULL;
-    goto L15229;}}
- L15229: {
+    goto L15233;}}
+ L15233: {
   pointer_710X = arg1K0;
-  memmove((void *)pointer_710X, (void *)addr_703X,(8 + (((size_705X)<<3))));
+  memmove((void *)pointer_710X, (void *)addr_703X,(8 + (PS_SHIFT_LEFT_INLINE(size_705X, 3))));
   allocate_table0_return_value = (3 + (((long) (pointer_710X + 8))));
 #ifdef USE_DIRECT_THREADING
   goto *allocate_table_return_address;
@@ -5949,38 +5949,38 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
   size_in_bytes_385X = merged_arg0K1;{
   x_711X = ((s48_ShpS) + (-8 & (7 + size_in_bytes_385X))) < (s48_SlimitS);
   if (x_711X) {
-    goto L15168;}
+    goto L15172;}
   else {s48_collect(0);
-    goto L15168;}}
- L15168: {
+    goto L15172;}}
+ L15172: {
   if ((((s48_ShpS) + (-8 & (7 + size_in_bytes_385X))) < (s48_SlimitS))) {
     new_712X = s48_ShpS;
     s48_ShpS = ((s48_ShpS) + (-8 & (7 + size_in_bytes_385X)));
     arg1K0 = new_712X;
-    goto L15158;}
+    goto L15162;}
   else {
     arg1K0 = NULL;
-    goto L15158;}}
- L15158: {
+    goto L15162;}}
+ L15162: {
   new_address_713X = arg1K0;
   image_location_714X = (struct image_location*)malloc(sizeof(struct image_location));
   if ((NULL == image_location_714X)) {
     arg2K0 = image_location_714X;
-    goto L15185;}
+    goto L15189;}
   else {
     image_location_714X->new_descriptor = (((long) new_address_713X));
     image_location_714X->next = 0;
     arg2K0 = image_location_714X;
-    goto L15185;}}
- L15185: {
+    goto L15189;}}
+ L15189: {
   val_715X = arg2K0;
   if ((0 == (((long) current_address_384X)))) {
     arg0K0 = -1;
-    goto L15187;}
+    goto L15191;}
   else {
     arg0K0 = (((long) current_address_384X));
-    goto L15187;}}
- L15187: {
+    goto L15191;}}
+ L15191: {
   v_716X = arg0K0;table_setB((Sstob_tableS), v_716X, val_715X);
   alloc_object0_return_value = new_address_713X;
 #ifdef USE_DIRECT_THREADING
@@ -6005,8 +6005,8 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
   to_addr_382X = merged_arg1K1;
   image_format_383X = merged_arg0K2;{
   arg1K0 = from_addr_381X;
-  goto L16280;}
- L16280: {
+  goto L16284;}
+ L16284: {
   current_addr_717X = arg1K0;
   if ((current_addr_717X == to_addr_382X)) {
     parse_reachable_objects0_return_value = 0;
@@ -6029,44 +6029,44 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     x1_718X = old_Gnew_addr0_return_value;
     cell_719X = *((long *) x1_718X);
     if ((2 == (3 & cell_719X))) {
-      size_in_cells_720X = (((7 + ((long)(((unsigned long)cell_719X)>>8))))>>3);
+      size_in_cells_720X = PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(cell_719X, 8))), 3);
       if ((0 == (Sheap_object_remaining_cellsS))) {
-        goto L16305;}
+        goto L16309;}
       else {
         ps_error("Encountered an header within an d-vector.", 0);
-        goto L16305;}}
+        goto L16309;}}
     else {
       if ((3 == (3 & cell_719X))) {
-        current_addr_721X = (((char *) (-3 + cell_719X))) + -8;
+        current_addr_721X = ((char *) (-11 + cell_719X));
         if ((0 == (((long) current_addr_721X)))) {
           arg0K0 = -1;
-          goto L16507;}
+          goto L16511;}
         else {
           arg0K0 = (((long) current_addr_721X));
-          goto L16507;}}
+          goto L16511;}}
       else {
         *((long *) (Sheap_object_pointerS)) = (long) (cell_719X);
         Sheap_object_remaining_cellsS = (-1 + (Sheap_object_remaining_cellsS));
         Sheap_object_pointerS = ((Sheap_object_pointerS) + 8);
-        goto L16362;}}}}
- L16305: {
+        goto L16366;}}}}
+ L16309: {
   if ((2 == (3 & cell_719X))) {
-    if (((31 & (((cell_719X)>>2))) < 16)) {
-      goto L16321;}
+    if (((31 & (PS_SHIFT_RIGHT_INLINE(cell_719X, 2))) < 16)) {
+      goto L16325;}
     else {
       if ((0 == (((long) current_addr_717X)))) {
         arg0K0 = -1;
-        goto L16393;}
+        goto L16397;}
       else {
         arg0K0 = (((long) current_addr_717X));
-        goto L16393;}}}
+        goto L16397;}}}
   else {
-    goto L16321;}}
- L16507: {
+    goto L16325;}}
+ L16511: {
   v_722X = arg0K0;
   v_723X = table_ref((Sstob_tableS), v_722X);
   if ((NULL == v_723X)) {
-    current_addr_724X = (((char *) (-3 + cell_719X))) + -8;
+    current_addr_724X = ((char *) (-11 + cell_719X));
     merged_arg1K0 = current_addr_724X;
     merged_arg0K1 = image_format_383X;
 #ifdef USE_DIRECT_THREADING
@@ -6078,14 +6078,14 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
    old_Gnew_addr_return_4:
     x1_725X = old_Gnew_addr0_return_value;
     header_cell_726X = *((long *) x1_725X);
-    size_in_cells_727X = 1 + ((((7 + ((long)(((unsigned long)header_cell_726X)>>8))))>>3));
-    size_in_bytes_728X = ((size_in_cells_727X)<<3);
+    size_in_cells_727X = 1 + (PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(header_cell_726X, 8))), 3));
+    size_in_bytes_728X = PS_SHIFT_LEFT_INLINE(size_in_cells_727X, 3);
     if ((2 == (3 & header_cell_726X))) {
-      if (((31 & (((header_cell_726X)>>2))) < 16)) {
-        goto L16139;}
+      if (((31 & (PS_SHIFT_RIGHT_INLINE(header_cell_726X, 2))) < 16)) {
+        goto L16143;}
       else {
         merged_arg1K0 = current_addr_724X;
-        merged_arg0K1 = (((size_in_cells_727X)<<3));
+        merged_arg0K1 = (PS_SHIFT_LEFT_INLINE(size_in_cells_727X, 3));
 #ifdef USE_DIRECT_THREADING
         alloc_object_return_address = &&alloc_object_return_0;
 #else
@@ -6104,29 +6104,29 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
         goto old_Gnew_addr;
        old_Gnew_addr_return_5:
         v_730X = old_Gnew_addr0_return_value;
-        memmove((void *)new_address_729X, (void *)v_730X,(((size_in_cells_727X)<<3)));
-        goto L16353;}}
+        memmove((void *)new_address_729X, (void *)v_730X,(PS_SHIFT_LEFT_INLINE(size_in_cells_727X, 3)));
+        goto L16357;}}
     else {
-      goto L16139;}}
+      goto L16143;}}
   else {
-    goto L16353;}}
- L16362: {
+    goto L16357;}}
+ L16366: {
   arg1K0 = (current_addr_717X + 8);
-  goto L16280;}
- L16321: {
+  goto L16284;}
+ L16325: {
   if ((0 == (((long) current_addr_717X)))) {
     arg0K0 = -1;
-    goto L16420;}
+    goto L16424;}
   else {
     arg0K0 = (((long) current_addr_717X));
-    goto L16420;}}
- L16393: {
+    goto L16424;}}
+ L16397: {
   v_731X = arg0K0;
   v_732X = table_ref((Sstob_tableS), v_731X);
   if ((NULL == v_732X)) {
     size_in_cells_733X = 1 + size_in_cells_720X;
     merged_arg1K0 = current_addr_717X;
-    merged_arg0K1 = (((size_in_cells_733X)<<3));
+    merged_arg0K1 = (PS_SHIFT_LEFT_INLINE(size_in_cells_733X, 3));
 #ifdef USE_DIRECT_THREADING
     alloc_object_return_address = &&alloc_object_return_1;
 #else
@@ -6145,11 +6145,11 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     goto old_Gnew_addr;
    old_Gnew_addr_return_6:
     v_735X = old_Gnew_addr0_return_value;
-    memmove((void *)new_address_734X, (void *)v_735X,(((size_in_cells_733X)<<3)));
-    goto L16318;}
+    memmove((void *)new_address_734X, (void *)v_735X,(PS_SHIFT_LEFT_INLINE(size_in_cells_733X, 3)));
+    goto L16322;}
   else {
-    goto L16318;}}
- L16139: {
+    goto L16322;}}
+ L16143: {
   merged_arg1K0 = current_addr_724X;
   merged_arg0K1 = size_in_bytes_728X;
 #ifdef USE_DIRECT_THREADING
@@ -6160,23 +6160,23 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
   goto alloc_object;
  alloc_object_return_2:
   new_address_736X = alloc_object0_return_value;
-  *((long *) new_address_736X) = (long) ((-1978 + (((size_in_bytes_728X)<<8))));
+  *((long *) new_address_736X) = (long) ((-1978 + (PS_SHIFT_LEFT_INLINE(size_in_bytes_728X, 8))));
   arg1K0 = (new_address_736X + 8);
-  goto L16157;}
- L16353: {
-  address_737X = (((char *) (-3 + cell_719X))) + -8;
+  goto L16161;}
+ L16357: {
+  address_737X = ((char *) (-11 + cell_719X));
   if ((0 == (((long) address_737X)))) {
     arg0K0 = -1;
-    goto L16521;}
+    goto L16525;}
   else {
     arg0K0 = (((long) address_737X));
-    goto L16521;}}
- L16420: {
+    goto L16525;}}
+ L16424: {
   v_738X = arg0K0;
   v_739X = table_ref((Sstob_tableS), v_738X);
   if ((NULL == v_739X)) {
     merged_arg1K0 = current_addr_717X;
-    merged_arg0K1 = (8 + (((size_in_cells_720X)<<3)));
+    merged_arg0K1 = (8 + (PS_SHIFT_LEFT_INLINE(size_in_cells_720X, 3)));
 #ifdef USE_DIRECT_THREADING
     alloc_object_return_address = &&alloc_object_return_3;
 #else
@@ -6186,61 +6186,61 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
    alloc_object_return_3:
     new_address_740X = alloc_object0_return_value;
     if ((2 == (3 & cell_719X))) {
-      goto L16437;}
+      goto L16441;}
     else {
       ps_error("cell was not a header", 0);
-      goto L16437;}}
+      goto L16441;}}
   else {
     if ((0 == (((long) current_addr_717X)))) {
       arg0K0 = -1;
-      goto L10169;}
+      goto L10166;}
     else {
       arg0K0 = (((long) current_addr_717X));
-      goto L10169;}}}
- L16318: {
-  arg1K0 = (current_addr_717X + (8 + (((size_in_cells_720X)<<3))));
-  goto L16280;}
- L16157: {
+      goto L10166;}}}
+ L16322: {
+  arg1K0 = (current_addr_717X + (8 + (PS_SHIFT_LEFT_INLINE(size_in_cells_720X, 3))));
+  goto L16284;}
+ L16161: {
   index_741X = arg1K0;
   if ((index_741X == (new_address_736X + (-8 & (7 + size_in_bytes_728X))))) {
-    goto L16353;}
+    goto L16357;}
   else {
     *((long *) index_741X) = (long) (0);
     arg1K0 = (index_741X + 8);
-    goto L16157;}}
- L16521: {
+    goto L16161;}}
+ L16525: {
   v_742X = arg0K0;
   image_location_743X = table_ref((Sstob_tableS), v_742X);
   *((long *) (Sheap_object_pointerS)) = (long) ((3 + (((long) ((((char *) (image_location_743X->new_descriptor))) + 8)))));
   Sheap_object_remaining_cellsS = (-1 + (Sheap_object_remaining_cellsS));
   Sheap_object_pointerS = ((Sheap_object_pointerS) + 8);
-  goto L16362;}
- L16437: {
+  goto L16366;}
+ L16441: {
   *((long *) new_address_740X) = (long) (cell_719X);
   Sheap_object_pointerS = new_address_740X;
-  Sheap_object_remaining_cellsS = (1 + ((((7 + ((long)(((unsigned long)cell_719X)>>8))))>>3)));
+  Sheap_object_remaining_cellsS = (1 + (PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(cell_719X, 8))), 3)));
   Sheap_object_remaining_cellsS = (-1 + (Sheap_object_remaining_cellsS));
   Sheap_object_pointerS = ((Sheap_object_pointerS) + 8);
-  goto L16333;}
- L10169: {
+  goto L16337;}
+ L10166: {
   v_744X = arg0K0;
   image_location_745X = table_ref((Sstob_tableS), v_744X);
   new_address_746X = ((char *) (image_location_745X->new_descriptor));
   if ((2 == (3 & cell_719X))) {
-    goto L10154;}
+    goto L10151;}
   else {
     ps_error("cell was not a header", 0);
-    goto L10154;}}
- L16333: {
+    goto L10151;}}
+ L16337: {
   arg1K0 = (current_addr_717X + 8);
-  goto L16280;}
- L10154: {
+  goto L16284;}
+ L10151: {
   *((long *) new_address_746X) = (long) (cell_719X);
   Sheap_object_pointerS = new_address_746X;
-  Sheap_object_remaining_cellsS = (1 + ((((7 + ((long)(((unsigned long)cell_719X)>>8))))>>3)));
+  Sheap_object_remaining_cellsS = (1 + (PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(cell_719X, 8))), 3)));
   Sheap_object_remaining_cellsS = (-1 + (Sheap_object_remaining_cellsS));
   Sheap_object_pointerS = ((Sheap_object_pointerS) + 8);
-  goto L16333;}
+  goto L16337;}
 #ifndef USE_DIRECT_THREADING
  parse_reachable_objects_return:
   switch (parse_reachable_objects_return_tag) {
@@ -6267,14 +6267,14 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
     if ((1 == format_380X)) {
       y_747X = Ssmall_img_start_addrS;
       if ((addr_379X < y_747X)) {
-        goto L3297;}
+        goto L3091;}
       else {
         if (((Ssmall_img_hp_addrS) < addr_379X)) {
-          goto L3297;}
+          goto L3091;}
         else {
           SoffsetS = (((Sweaks_img_end_addrS) - (Sweaks_img_start_addrS)) + ((Slarge_img_end_addrS) - (Slarge_img_start_addrS)));
           Sarea_startS = (Ssmall_img_start_addrS);
-          goto L3349;}}}
+          goto L3143;}}}
     else {
       ps_error("old->new-addr: Unknown image format", 0);
       old_Gnew_addr0_return_value = v_748X;
@@ -6284,18 +6284,18 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
       goto old_Gnew_addr_return;
 #endif
 }}}
- L3297: {
+ L3091: {
   y_749X = Slarge_img_start_addrS;
   if ((addr_379X < y_749X)) {
-    goto L3323;}
+    goto L3117;}
   else {
     if (((Slarge_img_hp_addrS) < addr_379X)) {
-      goto L3323;}
+      goto L3117;}
     else {
       SoffsetS = ((Sweaks_img_end_addrS) - (Sweaks_img_start_addrS));
       Sarea_startS = (Slarge_img_start_addrS);
-      goto L3349;}}}
- L3349: {
+      goto L3143;}}}
+ L3143: {
   old_Gnew_addr0_return_value = ((Sheap_image_pointerS) + ((SoffsetS) + (addr_379X - (Sarea_startS))));
 #ifdef USE_DIRECT_THREADING
   goto *old_Gnew_addr_return_address;
@@ -6303,20 +6303,20 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
   goto old_Gnew_addr_return;
 #endif
 }
- L3323: {
+ L3117: {
   y_750X = Sweaks_img_start_addrS;
   if ((addr_379X < y_750X)) {
-    goto L3345;}
+    goto L3139;}
   else {
     if (((Sweaks_img_hp_addrS) < addr_379X)) {
-      goto L3345;}
+      goto L3139;}
     else {
       SoffsetS = 0;
       Sarea_startS = (Sweaks_img_start_addrS);
-      goto L3349;}}}
- L3345: {
+      goto L3143;}}}
+ L3139: {
   ps_error("Unknown address area!", 0);
-  goto L3349;}
+  goto L3143;}
 #ifndef USE_DIRECT_THREADING
  old_Gnew_addr_return:
   switch (old_Gnew_addr_return_tag) {
@@ -6333,14 +6333,14 @@ long s48_read_image(char *image_filename_376X, long max_heap_size_377X)
 
  relocateD2: {
   address_378X = merged_arg0K0;{
-  address_751X = (((char *) (-3 + address_378X))) + -8;
+  address_751X = ((char *) (-11 + address_378X));
   if ((0 == (((long) address_751X)))) {
     arg0K0 = -1;
-    goto L13177;}
+    goto L12909;}
   else {
     arg0K0 = (((long) address_751X));
-    goto L13177;}}
- L13177: {
+    goto L12909;}}
+ L12909: {
   v_752X = arg0K0;
   image_location_753X = table_ref(stob_table_620X, v_752X);
   relocateD20_return_value = (3 + (((long) ((((char *) (image_location_753X->new_descriptor))) + 8))));
@@ -6399,8 +6399,8 @@ void s48_trace_locationsB(char * start_754X, char * end_755X)
   char * addr_756X;
  {  arg1K0 = start_754X;
   arg1K1 = (s48_ShpS);
-  goto L16940;}
- L16940: {
+  goto L16944;}
+ L16944: {
   addr_756X = arg1K0;
   frontier_757X = arg1K1;
   if ((addr_756X < end_755X)) {
@@ -6408,171 +6408,171 @@ void s48_trace_locationsB(char * start_754X, char * end_755X)
     next_759X = addr_756X + 8;
     if ((2 == (3 & thing_758X))) {
       if ((2 == (3 & thing_758X))) {
-        if (((31 & (((thing_758X)>>2))) < 16)) {
-          goto L16957;}
+        if (((31 & (PS_SHIFT_RIGHT_INLINE(thing_758X, 2))) < 16)) {
+          goto L16961;}
         else {
-          arg1K0 = (next_759X + (-8 & (7 + ((long)(((unsigned long)thing_758X)>>8)))));
+          arg1K0 = (next_759X + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(thing_758X, 8)))));
           arg1K1 = frontier_757X;
-          goto L16940;}}
+          goto L16944;}}
       else {
-        goto L16957;}}
+        goto L16961;}}
     else {
       if ((3 == (3 & thing_758X))) {
         a_760X = ((char *) (-3 + thing_758X));
         if ((a_760X < (Sfrom_beginS))) {
           arg1K0 = next_759X;
           arg1K1 = frontier_757X;
-          goto L16940;}
+          goto L16944;}
         else {
           if ((a_760X < (Sfrom_endS))) {
-            h_761X = *((long *) ((((char *) (-3 + thing_758X))) + -8));
+            h_761X = *((long *) (((char *) (-11 + thing_758X))));
             if ((3 == (3 & h_761X))) {
               arg0K0 = h_761X;
               arg1K1 = frontier_757X;
-              goto L16993;}
+              goto L16997;}
             else {
               if ((2102 == h_761X)) {
                 descriptor_762X = *((long *) (((char *) (-3 + thing_758X))));
                 if ((3 == (3 & descriptor_762X))) {
                   a_763X = ((char *) (-3 + descriptor_762X));
                   if ((a_763X < (Sfrom_beginS))) {
-                    goto L17679;}
+                    goto L17683;}
                   else {
                     if ((a_763X < (Sfrom_endS))) {
                       new_thing_764X = copy_weak_pointer(thing_758X, frontier_757X, &frontier_765X);
                       arg0K0 = new_thing_764X;
                       arg1K1 = frontier_765X;
-                      goto L16993;}
+                      goto L16997;}
                     else {
-                      goto L17679;}}}
+                      goto L17683;}}}
                 else {
-                  goto L17679;}}
+                  goto L17683;}}
               else {
-                goto L17679;}}}
+                goto L17683;}}}
           else {
             arg1K0 = next_759X;
             arg1K1 = frontier_757X;
-            goto L16940;}}}
+            goto L16944;}}}
       else {
         arg1K0 = next_759X;
         arg1K1 = frontier_757X;
-        goto L16940;}}}
+        goto L16944;}}}
   else {
     s48_ShpS = frontier_757X;
     return;}}
- L16957: {
-  if ((10 == (31 & (((thing_758X)>>2))))) {
-    size_766X = -8 & (7 + ((long)(((unsigned long)thing_758X)>>8)));
+ L16961: {
+  if ((10 == (31 & (PS_SHIFT_RIGHT_INLINE(thing_758X, 2))))) {
+    size_766X = -8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(thing_758X, 8)));
     s48_ShpS = frontier_757X;
-    code_pointer_767X = (((char *) (-3 + (*((long *) (next_759X + 8)))))) + ((((*((long *) next_759X)))>>2));
+    code_pointer_767X = (((char *) (-3 + (*((long *) (next_759X + 8)))))) + (PS_SHIFT_RIGHT_INLINE((*((long *) next_759X)), 2));
     mask_size_768X = *((unsigned char *) (code_pointer_767X + -3));
     if ((0 == mask_size_768X)) {s48_trace_locationsB(next_759X, (next_759X + size_766X));
-      goto L16968;}
+      goto L16972;}
     else {
       data_pointer_769X = next_759X + 24;s48_trace_locationsB(next_759X, data_pointer_769X);
       mask_pointer_770X = code_pointer_767X + -7;
       arg1K0 = (mask_pointer_770X + (0 - mask_size_768X));
       arg1K1 = data_pointer_769X;
-      goto L17631;}}
+      goto L17635;}}
   else {
-    if ((15 == (31 & (((thing_758X)>>2))))) {
-      size_771X = -8 & (7 + ((long)(((unsigned long)thing_758X)>>8)));
+    if ((15 == (31 & (PS_SHIFT_RIGHT_INLINE(thing_758X, 2))))) {
+      size_771X = -8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(thing_758X, 8)));
       s48_ShpS = frontier_757X;s48_trace_locationsB(next_759X, (next_759X + size_771X));
       tlc_772X = 3 + (((long) next_759X));
       tconc_773X = *((long *) ((((char *) (-3 + tlc_772X))) + 16));
       if ((3 == (3 & tconc_773X))) {
-        if ((0 == (31 & ((((*((long *) ((((char *) (-3 + tconc_773X))) + -8))))>>2))))) {
+        if ((0 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + tconc_773X))))), 2))))) {
           if ((3 == (3 & (*((long *) (((char *) (-3 + tlc_772X)))))))) {
             thing_774X = *((long *) (((char *) (-3 + tconc_773X))));
             if ((3 == (3 & thing_774X))) {
-              if ((3 == (3 & (*((long *) ((((char *) (-3 + thing_774X))) + -8)))))) {
-                arg0K0 = (*((long *) ((((char *) (-3 + thing_774X))) + -8)));
-                goto L17178;}
+              if ((3 == (3 & (*((long *) (((char *) (-11 + thing_774X)))))))) {
+                arg0K0 = (*((long *) (((char *) (-11 + thing_774X)))));
+                goto L17182;}
               else {
                 arg0K0 = thing_774X;
-                goto L17178;}}
+                goto L17182;}}
             else {
               arg0K0 = thing_774X;
-              goto L17178;}}
+              goto L17182;}}
           else {
-            goto L16982;}}
+            goto L16986;}}
         else {
-          goto L16982;}}
+          goto L16986;}}
       else {
-        goto L16982;}}
+        goto L16986;}}
     else {
       arg1K0 = next_759X;
       arg1K1 = frontier_757X;
-      goto L16940;}}}
- L16993: {
+      goto L16944;}}}
+ L16997: {
   new_thing_775X = arg0K0;
   frontier_776X = arg1K1;
   *((long *) addr_756X) = (long) (new_thing_775X);
   arg1K0 = next_759X;
   arg1K1 = frontier_776X;
-  goto L16940;}
- L17679: {
+  goto L16944;}
+ L17683: {
   *((long *) frontier_757X) = (long) (h_761X);
   data_addr_777X = frontier_757X + 8;
   new_778X = 3 + (((long) data_addr_777X));
-  *((long *) ((((char *) (-3 + thing_758X))) + -8)) = (long) (new_778X);
-  memmove((void *)data_addr_777X, (void *)(((char *) (-3 + thing_758X))),((long)(((unsigned long)h_761X)>>8)));
+  *((long *) (((char *) (-11 + thing_758X)))) = (long) (new_778X);
+  memmove((void *)data_addr_777X, (void *)(((char *) (-3 + thing_758X))),(PS_SHIFT_RIGHT_LOGICAL_INLINE(h_761X, 8)));
   arg0K0 = new_778X;
-  arg1K1 = (data_addr_777X + (-8 & (7 + ((long)(((unsigned long)h_761X)>>8)))));
-  goto L16993;}
- L16968: {
+  arg1K1 = (data_addr_777X + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(h_761X, 8)))));
+  goto L16997;}
+ L16972: {
   arg1K0 = (next_759X + size_766X);
   arg1K1 = (s48_ShpS);
-  goto L16940;}
- L17631: {
+  goto L16944;}
+ L17635: {
   mask_ptr_779X = arg1K0;
   trace_ptr_780X = arg1K1;
   if ((mask_ptr_779X == mask_pointer_770X)) {
-    goto L16968;}
+    goto L16972;}
   else {
     arg0K0 = (*((unsigned char *) mask_ptr_779X));
     arg1K1 = trace_ptr_780X;
-    goto L17638;}}
- L17178: {
+    goto L17642;}}
+ L17182: {
   tconc_car_781X = arg0K0;
   thing_782X = *((long *) ((((char *) (-3 + tconc_773X))) + 8));
   if ((3 == (3 & thing_782X))) {
-    if ((3 == (3 & (*((long *) ((((char *) (-3 + thing_782X))) + -8)))))) {
-      arg0K0 = (*((long *) ((((char *) (-3 + thing_782X))) + -8)));
-      goto L17182;}
+    if ((3 == (3 & (*((long *) (((char *) (-11 + thing_782X)))))))) {
+      arg0K0 = (*((long *) (((char *) (-11 + thing_782X)))));
+      goto L17186;}
     else {
       arg0K0 = thing_782X;
-      goto L17182;}}
+      goto L17186;}}
   else {
     arg0K0 = thing_782X;
-    goto L17182;}}
- L16982: {
+    goto L17186;}}
+ L16986: {
   arg1K0 = (next_759X + size_771X);
   arg1K1 = (s48_ShpS);
-  goto L16940;}
- L17638: {
+  goto L16944;}
+ L17642: {
   mask_783X = arg0K0;
   ptr_784X = arg1K1;
   if ((0 == mask_783X)) {
     arg1K0 = (mask_ptr_779X + 1);
     arg1K1 = (trace_ptr_780X + 64);
-    goto L17631;}
+    goto L17635;}
   else {
     if ((1 == (1 & mask_783X))) {s48_trace_locationsB(ptr_784X, (ptr_784X + 8));
-      goto L17640;}
+      goto L17644;}
     else {
-      goto L17640;}}}
- L17182: {
+      goto L17644;}}}
+ L17186: {
   tconc_cdr_785X = arg0K0;
   if ((3 == (3 & tconc_car_781X))) {
-    if ((0 == (31 & ((((*((long *) ((((char *) (-3 + tconc_car_781X))) + -8))))>>2))))) {
+    if ((0 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + tconc_car_781X))))), 2))))) {
       if ((3 == (3 & tconc_cdr_785X))) {
-        if ((0 == (31 & ((((*((long *) ((((char *) (-3 + tconc_cdr_785X))) + -8))))>>2))))) {
+        if ((0 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + tconc_cdr_785X))))), 2))))) {
           pair_address_786X = s48_ShpS;
           *((long *) pair_address_786X) = (long) (4098);
           newpair_787X = 3 + (((long) (pair_address_786X + 8)));
           if ((3 == (3 & newpair_787X))) {
-            if ((0 == (31 & ((((*((long *) ((((char *) (-3 + newpair_787X))) + -8))))>>2))))) {
+            if ((0 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-11 + newpair_787X))))), 2))))) {
               *((long *) (((char *) (-3 + newpair_787X)))) = (long) (1);
               *((long *) ((((char *) (-3 + newpair_787X))) + 8)) = (long) (1);
               *((long *) (((char *) (-3 + tconc_cdr_785X)))) = (long) (tlc_772X);
@@ -6580,31 +6580,31 @@ void s48_trace_locationsB(char * start_754X, char * end_755X)
               *((long *) ((((char *) (-3 + tconc_773X))) + 8)) = (long) (newpair_787X);
               *((long *) ((((char *) (-3 + tlc_772X))) + 16)) = (long) (1);
               s48_ShpS = (pair_address_786X + 24);
-              goto L16982;}
+              goto L16986;}
             else {
-              goto L16982;}}
+              goto L16986;}}
           else {
-            goto L16982;}}
+            goto L16986;}}
         else {
-          goto L16982;}}
+          goto L16986;}}
       else {
-        goto L16982;}}
+        goto L16986;}}
     else {
-      goto L16982;}}
+      goto L16986;}}
   else {
-    goto L16982;}}
- L17640: {
-  arg0K0 = (((mask_783X)>>1));
+    goto L16986;}}
+ L17644: {
+  arg0K0 = (PS_SHIFT_RIGHT_INLINE(mask_783X, 1));
   arg1K1 = (ptr_784X + 8);
-  goto L17638;}
+  goto L17642;}
 }
 void s48_trace_stob_contentsB(long stob_788X)
 {
   char * start_790X;
   long h_789X;
- {  h_789X = *((long *) ((((char *) (-3 + stob_788X))) + -8));
+ {  h_789X = *((long *) (((char *) (-11 + stob_788X))));
   start_790X = ((char *) (-3 + stob_788X));
-  s48_trace_locationsB(start_790X, (start_790X + (-8 & (7 + ((long)(((unsigned long)h_789X)>>8))))));
+  s48_trace_locationsB(start_790X, (start_790X + (-8 & (7 + (PS_SHIFT_RIGHT_LOGICAL_INLINE(h_789X, 8))))));
   return;}
 }
 void s48_trace_continuation_contentsB(char * contents_pointer_791X, char * code_pointer_792X, long mask_size_793X)
@@ -6620,8 +6620,8 @@ void s48_trace_continuation_contentsB(char * contents_pointer_791X, char * code_
  {  mask_pointer_794X = code_pointer_792X + -7;
   arg1K0 = (mask_pointer_794X + (0 - mask_size_793X));
   arg1K1 = contents_pointer_791X;
-  goto L17483;}
- L17483: {
+  goto L17487;}
+ L17487: {
   mask_ptr_795X = arg1K0;
   trace_ptr_796X = arg1K1;
   if ((mask_ptr_795X == mask_pointer_794X)) {
@@ -6629,23 +6629,23 @@ void s48_trace_continuation_contentsB(char * contents_pointer_791X, char * code_
   else {
     arg0K0 = (*((unsigned char *) mask_ptr_795X));
     arg1K1 = trace_ptr_796X;
-    goto L17491;}}
- L17491: {
+    goto L17495;}}
+ L17495: {
   mask_797X = arg0K0;
   ptr_798X = arg1K1;
   if ((0 == mask_797X)) {
     arg1K0 = (mask_ptr_795X + 1);
     arg1K1 = (trace_ptr_796X + 64);
-    goto L17483;}
+    goto L17487;}
   else {
     if ((1 == (1 & mask_797X))) {s48_trace_locationsB(ptr_798X, (ptr_798X + 8));
-      goto L17507;}
+      goto L17511;}
     else {
-      goto L17507;}}}
- L17507: {
-  arg0K0 = (((mask_797X)>>1));
+      goto L17511;}}}
+ L17511: {
+  arg0K0 = (PS_SHIFT_RIGHT_INLINE(mask_797X, 1));
   arg1K1 = (ptr_798X + 8);
-  goto L17491;}
+  goto L17495;}
 }void
 s48_heap_init(void)
 {
@@ -6683,5 +6683,5 @@ SoffsetS = 0;
 SinitializingPS = 1;
 SstatusS = NO_ERRORS;
 image_start_address = 0;
-Hthe_record_type280 = 1;
+Hthe_record_type270 = 1;
 }
