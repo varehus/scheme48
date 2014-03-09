@@ -7,6 +7,8 @@ Recent changes to Scheme 48.
 - A bug fix from SRFI 13 was imported (in `string-trim-right').
 - =DESTDIR= is now used consistently in the Makefile.
 - A bug in `integer->errno' was fixed. (William Vining)
+- Various problems that broke the VM when compiled with Clang were
+  fixed.
 * 2012-12-31 (version 1.9)
 ** Additions
 - A new C FFI as added, thanks to Crestani, Harald Glab-Plhak.  The
