@@ -788,25 +788,25 @@ static long close_channelB(long channel_81X)
   x_83X = *((long *) ((((char *) (-3 + channel_81X))) + 20));
   if ((5 == x_83X)) {
     v_84X = ps_abort_fd_op(os_index_82X);enqueue_channelB(os_index_82X, v_84X, 1);
-    goto L17485;}
+    goto L17517;}
   else {
-    goto L17485;}}
- L17485: {
+    goto L17517;}}
+ L17517: {
   v_85X = *((long *) (((char *) (-3 + channel_81X))));
   if ((4 == v_85X)) {
-    goto L17500;}
+    goto L17532;}
   else {
     if ((12 == (*((long *) (((char *) (-3 + channel_81X))))))) {
-      goto L17500;}
+      goto L17532;}
     else {
       v_86X = ps_close_fd(os_index_82X);
       arg0K0 = v_86X;
-      goto L17507;}}}
- L17500: {
+      goto L17539;}}}
+ L17532: {
   v_87X = ps_close_fd(os_index_82X);
   arg0K0 = v_87X;
-  goto L17507;}
- L17507: {
+  goto L17539;}
+ L17539: {
   status_88X = arg0K0;
   *((Svm_channelsS) + os_index_82X) = 1;
   addr_89X = ((char *) (-3 + channel_81X));S48_WRITE_BARRIER(channel_81X, addr_89X, 0);
@@ -826,17 +826,17 @@ static void copy_vm_string_to_stringUlatin_1B(long vm_string_90X, long start_91X
   long bits_95X;
   long i_94X;
  {  arg0K0 = 0;
-  goto L18278;}
- L18278: {
+  goto L18310;}
+ L18310: {
   i_94X = arg0K0;
   if ((i_94X < count_92X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L18320;}
+    goto L18352;}
   else {
     return;}}
- L18320: {
+ L18352: {
   bits_95X = arg0K0;
   j_96X = arg0K1;
   scalar_value_97X = arg0K2;
@@ -845,19 +845,19 @@ static void copy_vm_string_to_stringUlatin_1B(long vm_string_90X, long start_91X
     arg0K0 = (8 + bits_95X);
     arg0K1 = (1 + j_96X);
     arg0K2 = (x_98X + scalar_value_97X);
-    goto L18320;}
+    goto L18352;}
   else {
     if ((255 < scalar_value_97X)) {
       arg2K0 = 63;
-      goto L18296;}
+      goto L18328;}
     else {
       arg2K0 = (((char) scalar_value_97X));
-      goto L18296;}}}
- L18296: {
+      goto L18328;}}}
+ L18328: {
   v_99X = arg2K0;
   *(string_93X + (i_94X + start_91X)) = v_99X;
   arg0K0 = (1 + i_94X);
-  goto L18278;}
+  goto L18310;}
 }
 static void decodeUutf_8B(char * p_100X, long s_101X, long size_102X)
 {
@@ -877,8 +877,8 @@ static void decodeUutf_8B(char * p_100X, long s_101X, long size_102X)
   long index_103X;
  {  arg0K0 = 0;
   arg0K1 = 0;
-  goto L19075;}
- L19075: {
+  goto L19107;}
+ L19107: {
   index_103X = arg0K0;
   target_index_104X = arg0K1;
   if ((index_103X < size_102X)) {decode_scalar_valueUutf_8((p_100X + index_103X), (size_102X - index_103X), &incompleteP_105X, &value_106X, &count_107X);
@@ -886,15 +886,15 @@ static void decodeUutf_8B(char * p_100X, long s_101X, long size_102X)
       arg0K0 = 0;
       arg0K1 = 0;
       arg0K2 = 63;
-      goto L19206;}
+      goto L19238;}
     else {
       arg0K0 = 0;
       arg0K1 = 0;
       arg0K2 = value_106X;
-      goto L19223;}}
+      goto L19255;}}
   else {
     return;}}
- L19206: {
+ L19238: {
   bits_108X = arg0K0;
   j_109X = arg0K1;
   shifted_110X = arg0K2;
@@ -903,10 +903,10 @@ static void decodeUutf_8B(char * p_100X, long s_101X, long size_102X)
     arg0K0 = (8 + bits_108X);
     arg0K1 = (1 + j_109X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_110X, 8));
-    goto L19206;}
+    goto L19238;}
   else {
     return;}}
- L19223: {
+ L19255: {
   bits_111X = arg0K0;
   j_112X = arg0K1;
   shifted_113X = arg0K2;
@@ -915,11 +915,11 @@ static void decodeUutf_8B(char * p_100X, long s_101X, long size_102X)
     arg0K0 = (8 + bits_111X);
     arg0K1 = (1 + j_112X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_113X, 8));
-    goto L19223;}
+    goto L19255;}
   else {
     arg0K0 = (index_103X + count_107X);
     arg0K1 = (1 + target_index_104X);
-    goto L19075;}}
+    goto L19107;}}
 }
 static void decodeUutf_16beB(char * p_114X, long s_115X, long size_116X)
 {
@@ -939,8 +939,8 @@ static void decodeUutf_16beB(char * p_114X, long s_115X, long size_116X)
   long index_117X;
  {  arg0K0 = 0;
   arg0K1 = 0;
-  goto L19274;}
- L19274: {
+  goto L19306;}
+ L19306: {
   index_117X = arg0K0;
   target_index_118X = arg0K1;
   if ((index_117X < size_116X)) {decode_scalar_valueUutf_16be((p_114X + index_117X), (size_116X - index_117X), &incompleteP_119X, &value_120X, &count_121X);
@@ -948,15 +948,15 @@ static void decodeUutf_16beB(char * p_114X, long s_115X, long size_116X)
       arg0K0 = 0;
       arg0K1 = 0;
       arg0K2 = 63;
-      goto L19405;}
+      goto L19437;}
     else {
       arg0K0 = 0;
       arg0K1 = 0;
       arg0K2 = value_120X;
-      goto L19422;}}
+      goto L19454;}}
   else {
     return;}}
- L19405: {
+ L19437: {
   bits_122X = arg0K0;
   j_123X = arg0K1;
   shifted_124X = arg0K2;
@@ -965,10 +965,10 @@ static void decodeUutf_16beB(char * p_114X, long s_115X, long size_116X)
     arg0K0 = (8 + bits_122X);
     arg0K1 = (1 + j_123X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_124X, 8));
-    goto L19405;}
+    goto L19437;}
   else {
     return;}}
- L19422: {
+ L19454: {
   bits_125X = arg0K0;
   j_126X = arg0K1;
   shifted_127X = arg0K2;
@@ -977,11 +977,11 @@ static void decodeUutf_16beB(char * p_114X, long s_115X, long size_116X)
     arg0K0 = (8 + bits_125X);
     arg0K1 = (1 + j_126X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_127X, 8));
-    goto L19422;}
+    goto L19454;}
   else {
     arg0K0 = (index_117X + count_121X);
     arg0K1 = (1 + target_index_118X);
-    goto L19274;}}
+    goto L19306;}}
 }
 static void decodeUutf_16leB(char * p_128X, long s_129X, long size_130X)
 {
@@ -1001,8 +1001,8 @@ static void decodeUutf_16leB(char * p_128X, long s_129X, long size_130X)
   long index_131X;
  {  arg0K0 = 0;
   arg0K1 = 0;
-  goto L19473;}
- L19473: {
+  goto L19505;}
+ L19505: {
   index_131X = arg0K0;
   target_index_132X = arg0K1;
   if ((index_131X < size_130X)) {decode_scalar_valueUutf_16le((p_128X + index_131X), (size_130X - index_131X), &incompleteP_133X, &value_134X, &count_135X);
@@ -1010,15 +1010,15 @@ static void decodeUutf_16leB(char * p_128X, long s_129X, long size_130X)
       arg0K0 = 0;
       arg0K1 = 0;
       arg0K2 = 63;
-      goto L19604;}
+      goto L19636;}
     else {
       arg0K0 = 0;
       arg0K1 = 0;
       arg0K2 = value_134X;
-      goto L19621;}}
+      goto L19653;}}
   else {
     return;}}
- L19604: {
+ L19636: {
   bits_136X = arg0K0;
   j_137X = arg0K1;
   shifted_138X = arg0K2;
@@ -1027,10 +1027,10 @@ static void decodeUutf_16leB(char * p_128X, long s_129X, long size_130X)
     arg0K0 = (8 + bits_136X);
     arg0K1 = (1 + j_137X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_138X, 8));
-    goto L19604;}
+    goto L19636;}
   else {
     return;}}
- L19621: {
+ L19653: {
   bits_139X = arg0K0;
   j_140X = arg0K1;
   shifted_141X = arg0K2;
@@ -1039,11 +1039,11 @@ static void decodeUutf_16leB(char * p_128X, long s_129X, long size_130X)
     arg0K0 = (8 + bits_139X);
     arg0K1 = (1 + j_140X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_141X, 8));
-    goto L19621;}
+    goto L19653;}
   else {
     arg0K0 = (index_131X + count_135X);
     arg0K1 = (1 + target_index_132X);
-    goto L19473;}}
+    goto L19505;}}
 }
 static char not_record_typeP(long thing_142X)
 {
@@ -1069,12 +1069,12 @@ static long enter_bignum(char * external_bignum_144X)
  {  desc_145X = 3 + (((long) external_bignum_144X));
   if ((3 == (3 & desc_145X))) {
     if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + desc_145X))))), 2))))) {
-      goto L20321;}
+      goto L20353;}
     else {
-      goto L20335;}}
+      goto L20367;}}
   else {
-    goto L20335;}}
- L20321: {
+    goto L20367;}}
+ L20353: {
   if ((3 == (3 & desc_145X))) {
     if ((0 == (128 & (*((long *) (((char *) (-7 + desc_145X)))))))) {
       *((long *) (((char *) (-7 + desc_145X)))) = (long) ((128 | (*((long *) (((char *) (-7 + desc_145X)))))));
@@ -1083,9 +1083,9 @@ static long enter_bignum(char * external_bignum_144X)
       return desc_145X;}}
   else {
     return desc_145X;}}
- L20335: {
+ L20367: {
   ps_error("not a bignum", 1, desc_145X);
-  goto L20321;}
+  goto L20353;}
 }
 static char integerE(long x_146X, long y_147X)
 {
@@ -1144,27 +1144,27 @@ static long add_log_entryAgc(long proposal_index_148X, long i_149X, long stob_15
     Stemp1S = value_152X;
     if ((1 == log_size_155X)) {
       arg0K0 = 17;
-      goto L16300;}
+      goto L16332;}
     else {
       arg0K0 = (-1 + (PS_SHIFT_LEFT_INLINE(log_size_155X, 1)));
-      goto L16300;}}
+      goto L16332;}}
   else {
     arg0K0 = proposal_154X;
     arg0K1 = stob_150X;
     arg0K2 = value_152X;
-    goto L21592;}}
- L16300: {
+    goto L21624;}}
+ L16332: {
   new_size_156X = arg0K0;
   len_in_bytes_157X = PS_SHIFT_LEFT_INLINE(new_size_156X, 2);
   addr_158X = s48_allocate_tracedAgc((4 + len_in_bytes_157X));
   if ((addr_158X == NULL)) {
     arg0K0 = 1;
-    goto L16346;}
+    goto L16378;}
   else {
     *((long *) addr_158X) = (long) ((10 + (PS_SHIFT_LEFT_INLINE(len_in_bytes_157X, 8))));
     arg0K0 = (3 + (((long) (addr_158X + 4))));
-    goto L16346;}}
- L21592: {
+    goto L16378;}}
+ L21624: {
   proposal_159X = arg0K0;
   stob_160X = arg0K1;
   value_161X = arg0K2;
@@ -1177,39 +1177,39 @@ static long add_log_entryAgc(long proposal_index_148X, long i_149X, long stob_15
   *((long *) addr_165X) = (long) (value_161X);
   if (verifyP_153X) {
     arg0K0 = value_161X;
-    goto L21613;}
+    goto L21645;}
   else {
     arg0K0 = 29;
-    goto L21613;}}
- L16346: {
+    goto L21645;}}
+ L16378: {
   vector_166X = arg0K0;
   if ((1 == vector_166X)) {
     ps_error("Out of space, unable to allocate", 0);
     arg0K0 = vector_166X;
-    goto L16304;}
+    goto L16336;}
   else {
     arg0K0 = vector_166X;
-    goto L16304;}}
- L21613: {
+    goto L16336;}}
+ L21645: {
   value_167X = arg0K0;
   addr_168X = (((char *) (-3 + log_162X))) + (12 + (PS_SHIFT_LEFT_INLINE(i_149X, 2)));S48_WRITE_BARRIER(log_162X, addr_168X, value_167X);
   *((long *) addr_168X) = (long) (value_167X);
   addr_169X = (((char *) (-3 + log_162X))) + (16 + (PS_SHIFT_LEFT_INLINE(i_149X, 2)));S48_WRITE_BARRIER(log_162X, addr_169X, 1);
   *((long *) addr_169X) = (long) (1);
   return value_161X;}
- L16304: {
+ L16336: {
   new_170X = arg0K0;
   proposal_171X = *((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12));
   if ((1 < log_size_155X)) {
     stob_172X = *((long *) ((((char *) (-3 + proposal_171X))) + 4));
     memmove((void *)(((char *) (-3 + new_170X))), (void *)(((char *) (-3 + stob_172X))),(-4 + (PS_SHIFT_LEFT_INLINE(log_size_155X, 2))));
-    goto L16324;}
+    goto L16356;}
   else {
-    goto L16324;}}
- L16324: {
+    goto L16356;}}
+ L16356: {
   arg0K0 = (4 + log_size_155X);
-  goto L16328;}
- L16328: {
+  goto L16360;}
+ L16360: {
   i_173X = arg0K0;
   if ((i_173X == new_size_156X)) {
     addr_174X = (((char *) (-3 + proposal_171X))) + (PS_SHIFT_LEFT_INLINE(proposal_index_148X, 2));S48_WRITE_BARRIER(proposal_171X, addr_174X, new_170X);
@@ -1222,12 +1222,12 @@ static long add_log_entryAgc(long proposal_index_148X, long i_149X, long stob_15
     arg0K0 = v_176X;
     arg0K1 = value_175X;
     arg0K2 = value_177X;
-    goto L21592;}
+    goto L21624;}
   else {
     addr_178X = (((char *) (-3 + new_170X))) + (PS_SHIFT_LEFT_INLINE(i_173X, 2));S48_WRITE_BARRIER(new_170X, addr_178X, 0);
     *((long *) addr_178X) = (long) (0);
     arg0K0 = (1 + i_173X);
-    goto L16328;}}
+    goto L16360;}}
 }
 static long make_channel(long a_179X, long b_180X, long c_181X, long d_182X, long e_183X, long f_184X, long g_185X, long key_186X)
 {
@@ -1263,35 +1263,35 @@ static long enter_stringAgc_n(char *string_189X, long len_190X)
   addr_192X = s48_allocate_untracedAgc((4 + len_191X));
   if ((addr_192X == NULL)) {
     arg0K0 = 1;
-    goto L22341;}
+    goto L22373;}
   else {
     *((long *) addr_192X) = (long) ((66 + (PS_SHIFT_LEFT_INLINE(len_191X, 8))));
     arg0K0 = (3 + (((long) (addr_192X + 4))));
-    goto L22341;}}
- L22341: {
+    goto L22373;}}
+ L22373: {
   string_193X = arg0K0;
   if ((1 == string_193X)) {
     ps_error("Out of space, unable to allocate", 0);
     arg0K0 = string_193X;
-    goto L22332;}
+    goto L22364;}
   else {
     arg0K0 = string_193X;
-    goto L22332;}}
- L22332: {
+    goto L22364;}}
+ L22364: {
   s_194X = arg0K0;
   arg0K0 = 0;
-  goto L22364;}
- L22364: {
+  goto L22396;}
+ L22396: {
   i_195X = arg0K0;
   if ((i_195X < len_190X)) {
     c_196X = ((unsigned char) (*(string_189X + i_195X)));
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = c_196X;
-    goto L22375;}
+    goto L22407;}
   else {
     return s_194X;}}
- L22375: {
+ L22407: {
   bits_197X = arg0K0;
   j_198X = arg0K1;
   shifted_199X = arg0K2;
@@ -1300,10 +1300,10 @@ static long enter_stringAgc_n(char *string_189X, long len_190X)
     arg0K0 = (8 + bits_197X);
     arg0K1 = (1 + j_198X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_199X, 8));
-    goto L22375;}
+    goto L22407;}
   else {
     arg0K0 = (1 + i_195X);
-    goto L22364;}}
+    goto L22396;}}
 }
 static long write_vm_string(long vm_string_200X, FILE * out_201X)
 {
@@ -1320,18 +1320,18 @@ static long write_vm_string(long vm_string_200X, FILE * out_201X)
  {  v_202X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_200X))))), 8)) / 4;
   arg0K0 = v_202X;
   arg0K1 = 0;
-  goto L22811;}
- L22811: {
+  goto L22843;}
+ L22843: {
   size_203X = arg0K0;
   i_204X = arg0K1;
   if ((i_204X < size_203X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L22844;}
+    goto L22876;}
   else {
     return 0;}}
- L22844: {
+ L22876: {
   bits_205X = arg0K0;
   j_206X = arg0K1;
   scalar_value_207X = arg0K2;
@@ -1340,13 +1340,13 @@ static long write_vm_string(long vm_string_200X, FILE * out_201X)
     arg0K0 = (8 + bits_205X);
     arg0K1 = (1 + j_206X);
     arg0K2 = (x_208X + scalar_value_207X);
-    goto L22844;}
+    goto L22876;}
   else {
     { long ignoreXX;
     PS_WRITE_CHAR((((char) scalar_value_207X)), out_201X, ignoreXX) }
     arg0K0 = size_203X;
     arg0K1 = (1 + i_204X);
-    goto L22811;}}
+    goto L22843;}}
 }
 static long Haction5350(long s_209X)
 {
@@ -1363,18 +1363,18 @@ static long Haction5350(long s_209X)
  {  end_210X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + s_209X))))), 8)) / 4;
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L22942;}
- L22942: {
+  goto L22974;}
+ L22974: {
   i_211X = arg0K0;
   ans_212X = arg0K1;
   if ((i_211X < end_210X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L22971;}
+    goto L23003;}
   else {
     return (ans_212X % 16777216);}}
- L22971: {
+ L23003: {
   bits_213X = arg0K0;
   j_214X = arg0K1;
   scalar_value_215X = arg0K2;
@@ -1383,11 +1383,11 @@ static long Haction5350(long s_209X)
     arg0K0 = (8 + bits_213X);
     arg0K1 = (1 + j_214X);
     arg0K2 = (x_216X + scalar_value_215X);
-    goto L22971;}
+    goto L23003;}
   else {
     arg0K0 = (1 + i_211X);
     arg0K1 = (16777215 & ((37 * ans_212X) + scalar_value_215X));
-    goto L22942;}}
+    goto L22974;}}
 }
 static long current_code_vector(void)
 {
@@ -1409,46 +1409,46 @@ static long current_code_vector(void)
   code_218X = Slast_code_calledS;
   start_219X = ((char *) (-3 + code_218X));
   if ((code_pointer_217X < start_219X)) {
-    goto L23520;}
+    goto L23552;}
   else {
     header_220X = *((long *) (((char *) (-7 + code_218X))));
     if ((3 == (3 & header_220X))) {
       arg0K0 = header_220X;
-      goto L23541;}
+      goto L23573;}
     else {
       arg0K0 = code_218X;
-      goto L23541;}}}
- L23520: {
+      goto L23573;}}}
+ L23552: {
   code_pointer_221X = Slast_code_pointer_resumedS;
   pointer_222X = code_pointer_221X + -5;
   code_223X = 3 + (((long) (code_pointer_221X + (0 - ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) pointer_222X)), 8)) + (*((unsigned char *) (pointer_222X + 1))))))));
   code_pointer_224X = Scode_pointerS;
   start_225X = ((char *) (-3 + code_223X));
   if ((code_pointer_224X < start_225X)) {
-    goto L23528;}
+    goto L23560;}
   else {
     header_226X = *((long *) (((char *) (-7 + code_223X))));
     if ((3 == (3 & header_226X))) {
       arg0K0 = header_226X;
-      goto L23562;}
+      goto L23594;}
     else {
       arg0K0 = code_223X;
-      goto L23562;}}}
- L23541: {
+      goto L23594;}}}
+ L23573: {
   x_227X = arg0K0;
   if ((code_pointer_217X < (start_219X + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_227X))))), 8))))) {
     return (Slast_code_calledS);}
   else {
-    goto L23520;}}
- L23528: {
+    goto L23552;}}
+ L23560: {
   ps_error("VM error: unable to locate current code vector", 3, (((long) (Scode_pointerS))), (Slast_code_calledS), (((long) (Slast_code_pointer_resumedS))));
   return v_228X;}
- L23562: {
+ L23594: {
   x_229X = arg0K0;
   if ((code_pointer_224X < (start_225X + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_229X))))), 8))))) {
     return code_223X;}
   else {
-    goto L23528;}}
+    goto L23560;}}
 }
 static void channel_close_error(long status_230X, long index_231X, long id_232X)
 {
@@ -1461,22 +1461,22 @@ static void channel_close_error(long status_230X, long index_231X, long id_232X)
   if ((3 == (3 & id_232X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + id_232X))))), 2))))) {
       ps_write_string((((char *)(((char *) (-3 + id_232X))))), (stderr));
-      goto L23990;}
+      goto L24022;}
     else {
-      goto L23978;}}
+      goto L24010;}}
   else {
-    goto L23978;}}
- L23990: {
+    goto L24010;}}
+ L24022: {
   { long ignoreXX;
   PS_WRITE_CHAR(10, (stderr), ignoreXX) }
   return;}
- L23978: {
+ L24010: {
   if ((0 == (3 & id_232X))) {
     ps_write_integer((PS_SHIFT_RIGHT_INLINE(index_231X, 2)), (stderr));
-    goto L23990;}
+    goto L24022;}
   else {
     ps_write_string("<strange id>", (stderr));
-    goto L23990;}}
+    goto L24022;}}
 }
 static long integer_bit_count(long x_233X)
 {
@@ -1493,21 +1493,21 @@ static long integer_bit_count(long x_233X)
  {  if ((0 == (3 & x_233X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L26177;}
+    goto L26209;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_233X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L26177;}}
- L26177: {
+    goto L26209;}}
+ L26209: {
   length_234X = arg0K0;
   extra_235X = arg0K1;
   if ((length_234X < 1)) {
     arg0K0 = 1;
-    goto L26179;}
+    goto L26211;}
   else {
     arg0K0 = length_234X;
-    goto L26179;}}
- L26179: {
+    goto L26211;}}
+ L26211: {
   v_236X = arg0K0;
   Stemp0S = x_233X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE(((1 + (PS_SHIFT_RIGHT_INLINE((11 + (PS_SHIFT_LEFT_INLINE(v_236X, 2))), 2))) + extra_235X), 2)));
   value_237X = Stemp0S;
@@ -1515,11 +1515,11 @@ static long integer_bit_count(long x_233X)
   if ((0 == (3 & value_237X))) {
     v_238X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_237X, 2)));
     arg3K0 = v_238X;
-    goto L26169;}
+    goto L26201;}
   else {
     arg3K0 = (((char *) (-3 + value_237X)));
-    goto L26169;}}
- L26169: {
+    goto L26201;}}
+ L26201: {
   v_239X = arg3K0;
   n_240X = s48_bignum_bit_count(v_239X);
   return (PS_SHIFT_LEFT_INLINE(n_240X, 2));}
@@ -1546,32 +1546,32 @@ static long integer_add(long x_241X, long y_242X)
  {  if ((0 == (3 & x_241X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23479;}
+    goto L23511;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_241X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23479;}}
- L23479: {
+    goto L23511;}}
+ L23511: {
   length0_243X = arg0K0;
   extra0_244X = arg0K1;
   if ((0 == (3 & y_242X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23487;}
+    goto L23519;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + y_242X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23487;}}
- L23487: {
+    goto L23519;}}
+ L23519: {
   length1_245X = arg0K0;
   extra1_246X = arg0K1;
   if ((length0_243X < length1_245X)) {
     arg0K0 = length1_245X;
-    goto L23509;}
+    goto L23541;}
   else {
     arg0K0 = length0_243X;
-    goto L23509;}}
- L23509: {
+    goto L23541;}}
+ L23541: {
   v_247X = arg0K0;
   Stemp0S = x_241X;
   Stemp1S = y_242X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((((1 + (PS_SHIFT_RIGHT_INLINE((11 + (PS_SHIFT_LEFT_INLINE(v_247X, 2))), 2))) + extra0_244X) + extra1_246X), 2)));
@@ -1580,22 +1580,22 @@ static long integer_add(long x_241X, long y_242X)
   if ((0 == (3 & value_248X))) {
     v_249X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_248X, 2)));
     arg3K0 = v_249X;
-    goto L26317;}
+    goto L26349;}
   else {
     arg3K0 = (((char *) (-3 + value_248X)));
-    goto L26317;}}
- L26317: {
+    goto L26349;}}
+ L26349: {
   x_250X = arg3K0;
   value_251X = Stemp1S;
   Stemp1S = 1;
   if ((0 == (3 & value_251X))) {
     v_252X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_251X, 2)));
     arg3K0 = v_252X;
-    goto L26321;}
+    goto L26353;}
   else {
     arg3K0 = (((char *) (-3 + value_251X)));
-    goto L26321;}}
- L26321: {
+    goto L26353;}}
+ L26353: {
   y_253X = arg3K0;
   external_bignum_254X = (char *)s48_bignum_add(x_250X, y_253X);
   v_255X = s48_bignum_fits_in_word_p(external_bignum_254X, 30, 1);
@@ -1627,32 +1627,32 @@ static long integer_subtract(long x_257X, long y_258X)
  {  if ((0 == (3 & x_257X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23436;}
+    goto L23468;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_257X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23436;}}
- L23436: {
+    goto L23468;}}
+ L23468: {
   length0_259X = arg0K0;
   extra0_260X = arg0K1;
   if ((0 == (3 & y_258X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23444;}
+    goto L23476;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + y_258X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23444;}}
- L23444: {
+    goto L23476;}}
+ L23476: {
   length1_261X = arg0K0;
   extra1_262X = arg0K1;
   if ((length0_259X < length1_261X)) {
     arg0K0 = length1_261X;
-    goto L23466;}
+    goto L23498;}
   else {
     arg0K0 = length0_259X;
-    goto L23466;}}
- L23466: {
+    goto L23498;}}
+ L23498: {
   v_263X = arg0K0;
   Stemp0S = x_257X;
   Stemp1S = y_258X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((((1 + (PS_SHIFT_RIGHT_INLINE((11 + (PS_SHIFT_LEFT_INLINE(v_263X, 2))), 2))) + extra0_260X) + extra1_262X), 2)));
@@ -1661,22 +1661,22 @@ static long integer_subtract(long x_257X, long y_258X)
   if ((0 == (3 & value_264X))) {
     v_265X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_264X, 2)));
     arg3K0 = v_265X;
-    goto L26391;}
+    goto L26423;}
   else {
     arg3K0 = (((char *) (-3 + value_264X)));
-    goto L26391;}}
- L26391: {
+    goto L26423;}}
+ L26423: {
   x_266X = arg3K0;
   value_267X = Stemp1S;
   Stemp1S = 1;
   if ((0 == (3 & value_267X))) {
     v_268X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_267X, 2)));
     arg3K0 = v_268X;
-    goto L26395;}
+    goto L26427;}
   else {
     arg3K0 = (((char *) (-3 + value_267X)));
-    goto L26395;}}
- L26395: {
+    goto L26427;}}
+ L26427: {
   y_269X = arg3K0;
   external_bignum_270X = (char *)s48_bignum_subtract(x_266X, y_269X);
   v_271X = s48_bignum_fits_in_word_p(external_bignum_270X, 30, 1);
@@ -1707,23 +1707,23 @@ static long integer_multiply(long x_273X, long y_274X)
  {  if ((0 == (3 & x_273X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23399;}
+    goto L23431;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_273X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23399;}}
- L23399: {
+    goto L23431;}}
+ L23431: {
   length0_275X = arg0K0;
   extra0_276X = arg0K1;
   if ((0 == (3 & y_274X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23407;}
+    goto L23439;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + y_274X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23407;}}
- L23407: {
+    goto L23439;}}
+ L23439: {
   length1_277X = arg0K0;
   extra1_278X = arg0K1;
   Stemp0S = x_273X;
@@ -1733,22 +1733,22 @@ static long integer_multiply(long x_273X, long y_274X)
   if ((0 == (3 & value_279X))) {
     v_280X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_279X, 2)));
     arg3K0 = v_280X;
-    goto L26465;}
+    goto L26497;}
   else {
     arg3K0 = (((char *) (-3 + value_279X)));
-    goto L26465;}}
- L26465: {
+    goto L26497;}}
+ L26497: {
   x_281X = arg3K0;
   value_282X = Stemp1S;
   Stemp1S = 1;
   if ((0 == (3 & value_282X))) {
     v_283X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_282X, 2)));
     arg3K0 = v_283X;
-    goto L26469;}
+    goto L26501;}
   else {
     arg3K0 = (((char *) (-3 + value_282X)));
-    goto L26469;}}
- L26469: {
+    goto L26501;}}
+ L26501: {
   y_284X = arg3K0;
   external_bignum_285X = (char *)s48_bignum_multiply(x_281X, y_284X);
   v_286X = s48_bignum_fits_in_word_p(external_bignum_285X, 30, 1);
@@ -1800,21 +1800,21 @@ static char integer_divide(long x_288X, long y_289X, long *TT0, long *TT1, long 
  {  if ((0 == (3 & x_288X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23004;}
+    goto L23036;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_288X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23004;}}
- L23004: {
+    goto L23036;}}
+ L23036: {
   length0_290X = arg0K0;
   extra0_291X = arg0K1;
   if ((0 == (3 & y_289X))) {
     arg0K0 = 3;
-    goto L23012;}
+    goto L23044;}
   else {
     arg0K0 = 0;
-    goto L23012;}}
- L23012: {
+    goto L23044;}}
+ L23044: {
   extra1_292X = arg0K0;
   Stemp0S = x_288X;
   Stemp1S = y_289X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((((6 + (-2 & (PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_LEFT_INLINE(length0_290X, 2))), 1)))) + extra0_291X) + extra1_292X), 2)));
@@ -1823,22 +1823,22 @@ static char integer_divide(long x_288X, long y_289X, long *TT0, long *TT1, long 
   if ((0 == (3 & value_293X))) {
     v_294X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_293X, 2)));
     arg3K0 = v_294X;
-    goto L26541;}
+    goto L26573;}
   else {
     arg3K0 = (((char *) (-3 + value_293X)));
-    goto L26541;}}
- L26541: {
+    goto L26573;}}
+ L26573: {
   x_295X = arg3K0;
   value_296X = Stemp1S;
   Stemp1S = 1;
   if ((0 == (3 & value_296X))) {
     v_297X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_296X, 2)));
     arg3K0 = v_297X;
-    goto L26545;}
+    goto L26577;}
   else {
     arg3K0 = (((char *) (-3 + value_296X)));
-    goto L26545;}}
- L26545: {
+    goto L26577;}}
+ L26577: {
   y_298X = arg3K0;
   div_by_zeroP_299X = s48_bignum_divide(x_295X, y_298X, &quot_300X, &rem_301X);
   if (div_by_zeroP_299X) {
@@ -1846,22 +1846,22 @@ static char integer_divide(long x_288X, long y_289X, long *TT0, long *TT1, long 
     if (v_302X) {
       n_303X = s48_bignum_to_long(y_298X);
       arg0K0 = (PS_SHIFT_LEFT_INLINE(n_303X, 2));
-      goto L26567;}
+      goto L26599;}
     else {
       v_304X = enter_bignum(y_298X);
       arg0K0 = v_304X;
-      goto L26567;}}
+      goto L26599;}}
   else {
     v_305X = s48_bignum_fits_in_word_p(y_298X, 30, 1);
     if (v_305X) {
       n_306X = s48_bignum_to_long(y_298X);
       arg0K0 = (PS_SHIFT_LEFT_INLINE(n_306X, 2));
-      goto L26576;}
+      goto L26608;}
     else {
       v_307X = enter_bignum(y_298X);
       arg0K0 = v_307X;
-      goto L26576;}}}
- L26567: {
+      goto L26608;}}}
+ L26599: {
   v_308X = arg0K0;
   v_309X = s48_bignum_fits_in_word_p(x_295X, 30, 1);
   if (v_309X) {
@@ -1878,29 +1878,29 @@ static char integer_divide(long x_288X, long y_289X, long *TT0, long *TT1, long 
     *TT2 = v_311X;
     *TT3 = v_308X;
     return 1;}}
- L26576: {
+ L26608: {
   v_312X = arg0K0;
   v_313X = s48_bignum_fits_in_word_p(rem_301X, 30, 1);
   if (v_313X) {
     n_314X = s48_bignum_to_long(rem_301X);
     arg0K0 = (PS_SHIFT_LEFT_INLINE(n_314X, 2));
-    goto L26572;}
+    goto L26604;}
   else {
     v_315X = enter_bignum(rem_301X);
     arg0K0 = v_315X;
-    goto L26572;}}
- L26572: {
+    goto L26604;}}
+ L26604: {
   v_316X = arg0K0;
   v_317X = s48_bignum_fits_in_word_p(quot_300X, 30, 1);
   if (v_317X) {
     n_318X = s48_bignum_to_long(quot_300X);
     arg0K0 = (PS_SHIFT_LEFT_INLINE(n_318X, 2));
-    goto L26570;}
+    goto L26602;}
   else {
     v_319X = enter_bignum(quot_300X);
     arg0K0 = v_319X;
-    goto L26570;}}
- L26570: {
+    goto L26602;}}
+ L26602: {
   v_320X = arg0K0;
   v_321X = s48_bignum_fits_in_word_p(x_295X, 30, 1);
   if (v_321X) {
@@ -1935,21 +1935,21 @@ static long integer_bitwise_not(long x_324X)
  {  if ((0 == (3 & x_324X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L26838;}
+    goto L26870;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_324X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L26838;}}
- L26838: {
+    goto L26870;}}
+ L26870: {
   length_325X = arg0K0;
   extra_326X = arg0K1;
   if ((length_325X < 1)) {
     arg0K0 = 1;
-    goto L26840;}
+    goto L26872;}
   else {
     arg0K0 = length_325X;
-    goto L26840;}}
- L26840: {
+    goto L26872;}}
+ L26872: {
   v_327X = arg0K0;
   Stemp0S = x_324X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE(((1 + (PS_SHIFT_RIGHT_INLINE((11 + (PS_SHIFT_LEFT_INLINE(v_327X, 2))), 2))) + extra_326X), 2)));
   value_328X = Stemp0S;
@@ -1957,11 +1957,11 @@ static long integer_bitwise_not(long x_324X)
   if ((0 == (3 & value_328X))) {
     v_329X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_328X, 2)));
     arg3K0 = v_329X;
-    goto L26830;}
+    goto L26862;}
   else {
     arg3K0 = (((char *) (-3 + value_328X)));
-    goto L26830;}}
- L26830: {
+    goto L26862;}}
+ L26862: {
   v_330X = arg3K0;
   external_bignum_331X = (char *) s48_bignum_bitwise_not(v_330X);
   v_332X = s48_bignum_fits_in_word_p(external_bignum_331X, 30, 1);
@@ -1993,32 +1993,32 @@ static long integer_bitwise_and(long x_334X, long y_335X)
  {  if ((0 == (3 & x_334X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23218;}
+    goto L23250;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_334X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23218;}}
- L23218: {
+    goto L23250;}}
+ L23250: {
   length0_336X = arg0K0;
   extra0_337X = arg0K1;
   if ((0 == (3 & y_335X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23226;}
+    goto L23258;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + y_335X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23226;}}
- L23226: {
+    goto L23258;}}
+ L23258: {
   length1_338X = arg0K0;
   extra1_339X = arg0K1;
   if ((length0_336X < length1_338X)) {
     arg0K0 = length1_338X;
-    goto L23248;}
+    goto L23280;}
   else {
     arg0K0 = length0_336X;
-    goto L23248;}}
- L23248: {
+    goto L23280;}}
+ L23280: {
   v_340X = arg0K0;
   Stemp0S = x_334X;
   Stemp1S = y_335X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((((1 + (PS_SHIFT_RIGHT_INLINE((11 + (PS_SHIFT_LEFT_INLINE(v_340X, 2))), 2))) + extra0_337X) + extra1_339X), 2)));
@@ -2027,22 +2027,22 @@ static long integer_bitwise_and(long x_334X, long y_335X)
   if ((0 == (3 & value_341X))) {
     v_342X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_341X, 2)));
     arg3K0 = v_342X;
-    goto L26897;}
+    goto L26929;}
   else {
     arg3K0 = (((char *) (-3 + value_341X)));
-    goto L26897;}}
- L26897: {
+    goto L26929;}}
+ L26929: {
   x_343X = arg3K0;
   value_344X = Stemp1S;
   Stemp1S = 1;
   if ((0 == (3 & value_344X))) {
     v_345X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_344X, 2)));
     arg3K0 = v_345X;
-    goto L26901;}
+    goto L26933;}
   else {
     arg3K0 = (((char *) (-3 + value_344X)));
-    goto L26901;}}
- L26901: {
+    goto L26933;}}
+ L26933: {
   y_346X = arg3K0;
   external_bignum_347X = (char *) s48_bignum_bitwise_and(x_343X, y_346X);
   v_348X = s48_bignum_fits_in_word_p(external_bignum_347X, 30, 1);
@@ -2074,32 +2074,32 @@ static long integer_bitwise_ior(long x_350X, long y_351X)
  {  if ((0 == (3 & x_350X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23175;}
+    goto L23207;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_350X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23175;}}
- L23175: {
+    goto L23207;}}
+ L23207: {
   length0_352X = arg0K0;
   extra0_353X = arg0K1;
   if ((0 == (3 & y_351X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23183;}
+    goto L23215;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + y_351X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23183;}}
- L23183: {
+    goto L23215;}}
+ L23215: {
   length1_354X = arg0K0;
   extra1_355X = arg0K1;
   if ((length0_352X < length1_354X)) {
     arg0K0 = length1_354X;
-    goto L23205;}
+    goto L23237;}
   else {
     arg0K0 = length0_352X;
-    goto L23205;}}
- L23205: {
+    goto L23237;}}
+ L23237: {
   v_356X = arg0K0;
   Stemp0S = x_350X;
   Stemp1S = y_351X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((((1 + (PS_SHIFT_RIGHT_INLINE((11 + (PS_SHIFT_LEFT_INLINE(v_356X, 2))), 2))) + extra0_353X) + extra1_355X), 2)));
@@ -2108,22 +2108,22 @@ static long integer_bitwise_ior(long x_350X, long y_351X)
   if ((0 == (3 & value_357X))) {
     v_358X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_357X, 2)));
     arg3K0 = v_358X;
-    goto L26971;}
+    goto L27003;}
   else {
     arg3K0 = (((char *) (-3 + value_357X)));
-    goto L26971;}}
- L26971: {
+    goto L27003;}}
+ L27003: {
   x_359X = arg3K0;
   value_360X = Stemp1S;
   Stemp1S = 1;
   if ((0 == (3 & value_360X))) {
     v_361X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_360X, 2)));
     arg3K0 = v_361X;
-    goto L26975;}
+    goto L27007;}
   else {
     arg3K0 = (((char *) (-3 + value_360X)));
-    goto L26975;}}
- L26975: {
+    goto L27007;}}
+ L27007: {
   y_362X = arg3K0;
   external_bignum_363X = (char *) s48_bignum_bitwise_ior(x_359X, y_362X);
   v_364X = s48_bignum_fits_in_word_p(external_bignum_363X, 30, 1);
@@ -2155,32 +2155,32 @@ static long integer_bitwise_xor(long x_366X, long y_367X)
  {  if ((0 == (3 & x_366X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23132;}
+    goto L23164;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_366X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23132;}}
- L23132: {
+    goto L23164;}}
+ L23164: {
   length0_368X = arg0K0;
   extra0_369X = arg0K1;
   if ((0 == (3 & y_367X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23140;}
+    goto L23172;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + y_367X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23140;}}
- L23140: {
+    goto L23172;}}
+ L23172: {
   length1_370X = arg0K0;
   extra1_371X = arg0K1;
   if ((length0_368X < length1_370X)) {
     arg0K0 = length1_370X;
-    goto L23162;}
+    goto L23194;}
   else {
     arg0K0 = length0_368X;
-    goto L23162;}}
- L23162: {
+    goto L23194;}}
+ L23194: {
   v_372X = arg0K0;
   Stemp0S = x_366X;
   Stemp1S = y_367X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((((1 + (PS_SHIFT_RIGHT_INLINE((11 + (PS_SHIFT_LEFT_INLINE(v_372X, 2))), 2))) + extra0_369X) + extra1_371X), 2)));
@@ -2189,22 +2189,22 @@ static long integer_bitwise_xor(long x_366X, long y_367X)
   if ((0 == (3 & value_373X))) {
     v_374X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_373X, 2)));
     arg3K0 = v_374X;
-    goto L27045;}
+    goto L27077;}
   else {
     arg3K0 = (((char *) (-3 + value_373X)));
-    goto L27045;}}
- L27045: {
+    goto L27077;}}
+ L27077: {
   x_375X = arg3K0;
   value_376X = Stemp1S;
   Stemp1S = 1;
   if ((0 == (3 & value_376X))) {
     v_377X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_376X, 2)));
     arg3K0 = v_377X;
-    goto L27049;}
+    goto L27081;}
   else {
     arg3K0 = (((char *) (-3 + value_376X)));
-    goto L27049;}}
- L27049: {
+    goto L27081;}}
+ L27081: {
   y_378X = arg3K0;
   external_bignum_379X = (char *) s48_bignum_bitwise_xor(x_375X, y_378X);
   v_380X = s48_bignum_fits_in_word_p(external_bignum_379X, 30, 1);
@@ -2234,21 +2234,21 @@ static long Hinteger_op8731(long x_382X, long y_383X)
  {  if ((0 == (3 & x_382X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L27135;}
+    goto L27167;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_382X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L27135;}}
- L27135: {
+    goto L27167;}}
+ L27167: {
   length0_384X = arg0K0;
   extra0_385X = arg0K1;
   if ((0 == (3 & y_383X))) {
     arg0K0 = 3;
-    goto L27137;}
+    goto L27169;}
   else {
     arg0K0 = 0;
-    goto L27137;}}
- L27137: {
+    goto L27169;}}
+ L27169: {
   extra1_386X = arg0K0;
   Stemp0S = x_382X;
   Stemp1S = y_383X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((((6 + (-2 & (PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_LEFT_INLINE(length0_384X, 2))), 1)))) + extra0_385X) + extra1_386X), 2)));
@@ -2257,22 +2257,22 @@ static long Hinteger_op8731(long x_382X, long y_383X)
   if ((0 == (3 & value_387X))) {
     v_388X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_387X, 2)));
     arg3K0 = v_388X;
-    goto L27119;}
+    goto L27151;}
   else {
     arg3K0 = (((char *) (-3 + value_387X)));
-    goto L27119;}}
- L27119: {
+    goto L27151;}}
+ L27151: {
   x_389X = arg3K0;
   value_390X = Stemp1S;
   Stemp1S = 1;
   if ((0 == (3 & value_390X))) {
     v_391X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_390X, 2)));
     arg3K0 = v_391X;
-    goto L27123;}
+    goto L27155;}
   else {
     arg3K0 = (((char *) (-3 + value_390X)));
-    goto L27123;}}
- L27123: {
+    goto L27155;}}
+ L27155: {
   y_392X = arg3K0;
   external_bignum_393X = (char *)s48_bignum_quotient(x_389X, y_392X);
   v_394X = s48_bignum_fits_in_word_p(external_bignum_393X, 30, 1);
@@ -2302,21 +2302,21 @@ static long Hinteger_op8662(long x_396X, long y_397X)
  {  if ((0 == (3 & x_396X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L27226;}
+    goto L27258;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_396X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L27226;}}
- L27226: {
+    goto L27258;}}
+ L27258: {
   length0_398X = arg0K0;
   extra0_399X = arg0K1;
   if ((0 == (3 & y_397X))) {
     arg0K0 = 3;
-    goto L27228;}
+    goto L27260;}
   else {
     arg0K0 = 0;
-    goto L27228;}}
- L27228: {
+    goto L27260;}}
+ L27260: {
   extra1_400X = arg0K0;
   Stemp0S = x_396X;
   Stemp1S = y_397X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((((6 + (-2 & (PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_LEFT_INLINE(length0_398X, 2))), 1)))) + extra0_399X) + extra1_400X), 2)));
@@ -2325,22 +2325,22 @@ static long Hinteger_op8662(long x_396X, long y_397X)
   if ((0 == (3 & value_401X))) {
     v_402X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_401X, 2)));
     arg3K0 = v_402X;
-    goto L27210;}
+    goto L27242;}
   else {
     arg3K0 = (((char *) (-3 + value_401X)));
-    goto L27210;}}
- L27210: {
+    goto L27242;}}
+ L27242: {
   x_403X = arg3K0;
   value_404X = Stemp1S;
   Stemp1S = 1;
   if ((0 == (3 & value_404X))) {
     v_405X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_404X, 2)));
     arg3K0 = v_405X;
-    goto L27214;}
+    goto L27246;}
   else {
     arg3K0 = (((char *) (-3 + value_404X)));
-    goto L27214;}}
- L27214: {
+    goto L27246;}}
+ L27246: {
   y_406X = arg3K0;
   external_bignum_407X = (char *)s48_bignum_remainder(x_403X, y_406X);
   v_408X = s48_bignum_fits_in_word_p(external_bignum_407X, 30, 1);
@@ -2362,8 +2362,8 @@ static char for_each_imported_binding(char (*proc_410X)(long))
   long table_411X;
  {  table_411X = Simported_bindingsS;
   arg0K0 = 0;
-  goto L24157;}
- L24157: {
+  goto L24189;}
+ L24189: {
   i_412X = arg0K0;
   temp_413X = 1024 == i_412X;
   if (temp_413X) {
@@ -2372,25 +2372,25 @@ static char for_each_imported_binding(char (*proc_410X)(long))
     link_414X = *((long *) ((((char *) (-3 + table_411X))) + (PS_SHIFT_LEFT_INLINE(i_412X, 2))));
     if ((0 == (3 & link_414X))) {
       arg0K0 = (3 + (-4 & link_414X));
-      goto L24129;}
+      goto L24161;}
     else {
       arg0K0 = link_414X;
-      goto L24129;}}}
- L24129: {
+      goto L24161;}}}
+ L24161: {
   entry_415X = arg0K0;
   if ((1 == entry_415X)) {
     arg0K0 = (1 + i_412X);
-    goto L24157;}
+    goto L24189;}
   else {
     x_416X = (*proc_410X)(entry_415X);
     if (x_416X) {
       link_417X = *((long *) ((((char *) (-3 + entry_415X))) + 12));
       if ((0 == (3 & link_417X))) {
         arg0K0 = (3 + (-4 & link_417X));
-        goto L24129;}
+        goto L24161;}
       else {
         arg0K0 = link_417X;
-        goto L24129;}}
+        goto L24161;}}
     else {
       return 1;}}}
 }
@@ -2413,31 +2413,31 @@ static long really_preserve_continuation(long key_418X)
   char * cont_420X;
   long temp_419X;
  {  if (((ScontS) == (Sbottom_of_stackS))) {
-    goto L29062;}
+    goto L29094;}
   else {
     temp_419X = Sheap_continuationS;
     arg3K0 = (ScontS);
     arg0K1 = 1;
-    goto L29032;}}
- L29062: {
+    goto L29064;}}
+ L29094: {
   return (Sheap_continuationS);}
- L29032: {
+ L29064: {
   cont_420X = arg3K0;
   previous_421X = arg0K1;
   if ((cont_420X == (Sbottom_of_stackS))) {
     *((long *) ((((char *) (-3 + previous_421X))) + 8)) = (long) (temp_419X);
     ScontS = (Sbottom_of_stackS);
-    goto L29062;}
+    goto L29094;}
   else {
     pointer_422X = (((char *) (*((long *) cont_420X)))) + -2;
     size_423X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) pointer_422X)), 8)) + (*((unsigned char *) (pointer_422X + 1)));
     if ((65535 == size_423X)) {
       arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) (cont_420X + 4))), 2));
-      goto L25333;}
+      goto L25365;}
     else {
       arg0K0 = size_423X;
-      goto L25333;}}}
- L25333: {
+      goto L25365;}}}
+ L25365: {
   size_424X = arg0K0;
   len_425X = 12 + (PS_SHIFT_LEFT_INLINE(size_424X, 2));
   addr_426X = s48_allocate_small((4 + len_425X));
@@ -2455,16 +2455,16 @@ static long really_preserve_continuation(long key_418X)
       *((long *) ((((char *) (-3 + previous_421X))) + 8)) = (long) (new_427X);
       arg3K0 = next_431X;
       arg0K1 = new_427X;
-      goto L29032;}
+      goto L29064;}
     else {
-      goto L29050;}}
+      goto L29082;}}
   else {
-    goto L29050;}}
- L29050: {
+    goto L29082;}}
+ L29082: {
   Sheap_continuationS = new_427X;
   arg3K0 = next_431X;
   arg0K1 = new_427X;
-  goto L29032;}
+  goto L29064;}
 }
 static void push_exception_setupB(long exception_432X, long instruction_size_433X)
 {
@@ -2495,7 +2495,7 @@ static void push_exception_setupB(long exception_432X, long instruction_size_433
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) ((((long) code_pointer_435X)));
     ScontS = (SstackS);
-    goto L29578;}
+    goto L29610;}
   else {
     code_439X = current_code_vector();
     bc_pc_440X = (Scode_pointerS) - (((char *) (-3 + code_439X)));
@@ -2525,8 +2525,8 @@ static void push_exception_setupB(long exception_432X, long instruction_size_433
     *((long *) (SstackS)) = (long) ((((long) code_pointer_442X)));
     ScontS = (SstackS);
     Snative_exception_contS = 0;
-    goto L29578;}}
- L29578: {
+    goto L29610;}}
+ L29610: {
   n_445X = *((unsigned char *) (Scode_pointerS));
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(n_445X, 2)));
@@ -2555,23 +2555,23 @@ static long Hlookup853(long table_446X, long string_447X, long key_448X)
   link_451X = *((long *) ((((char *) (-3 + table_446X))) + (PS_SHIFT_LEFT_INLINE(index_450X, 2))));
   if ((0 == (3 & link_451X))) {
     arg0K0 = (3 + (-4 & link_451X));
-    goto L30474;}
+    goto L30506;}
   else {
     arg0K0 = link_451X;
-    goto L30474;}}
- L30474: {
+    goto L30506;}}
+ L30506: {
   bucket_452X = arg0K0;
   arg0K0 = bucket_452X;
-  goto L30480;}
- L30480: {
+  goto L30512;}
+ L30512: {
   foo_453X = arg0K0;
   if ((1 == foo_453X)) {
     if ((3 == (3 & bucket_452X))) {
       arg0K0 = (-4 & bucket_452X);
-      goto L30485;}
+      goto L30517;}
     else {
       arg0K0 = bucket_452X;
-      goto L30485;}}
+      goto L30517;}}
   else {
     s2_454X = *((long *) (((char *) (-3 + foo_453X))));
     len_455X = PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + string_447X))))), 8);
@@ -2579,10 +2579,10 @@ static long Hlookup853(long table_446X, long string_447X, long key_448X)
       if (((!memcmp((void *)(((char *) (-3 + s2_454X))), (void *)(((char *) (-3 + string_447X))),len_455X)))) {
         return foo_453X;}
       else {
-        goto L30500;}}
+        goto L30532;}}
     else {
-      goto L30500;}}}
- L30485: {
+      goto L30532;}}}
+ L30517: {
   next_456X = arg0K0;
   addr_457X = s48_allocate_small(20);
   *((long *) addr_457X) = (long) (4154);
@@ -2593,19 +2593,19 @@ static long Hlookup853(long table_446X, long string_447X, long key_448X)
   *((long *) ((((char *) (-3 + x_458X))) + 12)) = (long) (next_456X);
   if ((3 == (3 & x_458X))) {
     arg0K0 = (-4 & x_458X);
-    goto L30491;}
+    goto L30523;}
   else {
     arg0K0 = x_458X;
-    goto L30491;}}
- L30500: {
+    goto L30523;}}
+ L30532: {
   link_459X = *((long *) ((((char *) (-3 + foo_453X))) + 12));
   if ((0 == (3 & link_459X))) {
     arg0K0 = (3 + (-4 & link_459X));
-    goto L30480;}
+    goto L30512;}
   else {
     arg0K0 = link_459X;
-    goto L30480;}}
- L30491: {
+    goto L30512;}}
+ L30523: {
   value_460X = arg0K0;
   addr_461X = (((char *) (-3 + table_446X))) + (PS_SHIFT_LEFT_INLINE(index_450X, 2));S48_WRITE_BARRIER(table_446X, addr_461X, value_460X);
   *((long *) addr_461X) = (long) (value_460X);
@@ -2632,23 +2632,23 @@ static long Hlookup834(long table_462X, long string_463X, long key_464X)
   link_467X = *((long *) ((((char *) (-3 + table_462X))) + (PS_SHIFT_LEFT_INLINE(index_466X, 2))));
   if ((0 == (3 & link_467X))) {
     arg0K0 = (3 + (-4 & link_467X));
-    goto L30617;}
+    goto L30649;}
   else {
     arg0K0 = link_467X;
-    goto L30617;}}
- L30617: {
+    goto L30649;}}
+ L30649: {
   bucket_468X = arg0K0;
   arg0K0 = bucket_468X;
-  goto L30623;}
- L30623: {
+  goto L30655;}
+ L30655: {
   foo_469X = arg0K0;
   if ((1 == foo_469X)) {
     if ((3 == (3 & bucket_468X))) {
       arg0K0 = (-4 & bucket_468X);
-      goto L30628;}
+      goto L30660;}
     else {
       arg0K0 = bucket_468X;
-      goto L30628;}}
+      goto L30660;}}
   else {
     s2_470X = *((long *) (((char *) (-3 + foo_469X))));
     len_471X = PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + string_463X))))), 8);
@@ -2656,10 +2656,10 @@ static long Hlookup834(long table_462X, long string_463X, long key_464X)
       if (((!memcmp((void *)(((char *) (-3 + s2_470X))), (void *)(((char *) (-3 + string_463X))),len_471X)))) {
         return foo_469X;}
       else {
-        goto L30643;}}
+        goto L30675;}}
     else {
-      goto L30643;}}}
- L30628: {
+      goto L30675;}}}
+ L30660: {
   next_472X = arg0K0;
   addr_473X = s48_allocate_small(20);
   *((long *) addr_473X) = (long) (4154);
@@ -2670,19 +2670,19 @@ static long Hlookup834(long table_462X, long string_463X, long key_464X)
   *((long *) ((((char *) (-3 + x_474X))) + 12)) = (long) (next_472X);
   if ((3 == (3 & x_474X))) {
     arg0K0 = (-4 & x_474X);
-    goto L30634;}
+    goto L30666;}
   else {
     arg0K0 = x_474X;
-    goto L30634;}}
- L30643: {
+    goto L30666;}}
+ L30675: {
   link_475X = *((long *) ((((char *) (-3 + foo_469X))) + 12));
   if ((0 == (3 & link_475X))) {
     arg0K0 = (3 + (-4 & link_475X));
-    goto L30623;}
+    goto L30655;}
   else {
     arg0K0 = link_475X;
-    goto L30623;}}
- L30634: {
+    goto L30655;}}
+ L30666: {
   value_476X = arg0K0;
   addr_477X = (((char *) (-3 + table_462X))) + (PS_SHIFT_LEFT_INLINE(index_466X, 2));S48_WRITE_BARRIER(table_462X, addr_477X, value_476X);
   *((long *) addr_477X) = (long) (value_476X);
@@ -2740,8 +2740,8 @@ static void HtopD12305(char majorP_478X, char in_troubleP_479X)
   long table_480X;
  {  table_480X = s48_trace_value((Sthe_symbol_tableS));
   arg0K0 = 0;
-  goto L32248;}
- L32248: {
+  goto L32280;}
+ L32280: {
   i_481X = arg0K0;
   if ((1024 == i_481X)) {
     Sthe_symbol_tableS = table_480X;
@@ -2754,13 +2754,13 @@ static void HtopD12305(char majorP_478X, char in_troubleP_479X)
     arg0K0 = v_484X;
     arg0K1 = 25;
     arg0K2 = 25;
-    goto L17099;}
+    goto L17131;}
   else {
     foo_link_485X = *((long *) ((((char *) (-3 + table_480X))) + (PS_SHIFT_LEFT_INLINE(i_481X, 2))));
     arg0K0 = foo_link_485X;
     arg0K1 = 1;
-    goto L21196;}}
- L17099: {
+    goto L21228;}}
+ L17131: {
   alist_486X = arg0K0;
   okay_487X = arg0K1;
   goners_488X = arg0K2;
@@ -2768,10 +2768,10 @@ static void HtopD12305(char majorP_478X, char in_troubleP_479X)
     l2_489X = Sfinalize_theseS;
     if ((25 == goners_488X)) {
       arg0K0 = l2_489X;
-      goto L17106;}
+      goto L17138;}
     else {
       arg0K0 = goners_488X;
-      goto L17161;}}
+      goto L17193;}}
   else {
     alist_490X = s48_trace_value(alist_486X);
     pair_491X = s48_trace_value((*((long *) (((char *) (-3 + alist_490X))))));
@@ -2789,45 +2789,45 @@ static void HtopD12305(char majorP_478X, char in_troubleP_479X)
       arg0K0 = next_493X;
       arg0K1 = alist_490X;
       arg0K2 = goners_488X;
-      goto L17099;}
+      goto L17131;}
     else {
       addr_499X = (((char *) (-3 + alist_490X))) + 4;S48_WRITE_BARRIER(alist_490X, addr_499X, goners_488X);
       *((long *) addr_499X) = (long) (goners_488X);
       arg0K0 = next_493X;
       arg0K1 = okay_487X;
       arg0K2 = alist_490X;
-      goto L17099;}}}
- L21196: {
+      goto L17131;}}}
+ L21228: {
   foo_link_500X = arg0K0;
   okay_link_501X = arg0K1;
   if ((0 == (3 & foo_link_500X))) {
     arg0K0 = (3 + (-4 & foo_link_500X));
-    goto L21198;}
+    goto L21230;}
   else {
     arg0K0 = foo_link_500X;
-    goto L21198;}}
- L17106: {
+    goto L21230;}}
+ L17138: {
   v_502X = arg0K0;
   Sfinalize_theseS = v_502X;
   arg0K0 = 0;
-  goto L17231;}
- L17161: {
+  goto L17263;}
+ L17193: {
   l_503X = arg0K0;
   if ((25 == (*((long *) ((((char *) (-3 + l_503X))) + 4))))) {
     addr_504X = (((char *) (-3 + l_503X))) + 4;S48_WRITE_BARRIER(l_503X, addr_504X, l2_489X);
     *((long *) addr_504X) = (long) (l2_489X);
     arg0K0 = goners_488X;
-    goto L17106;}
+    goto L17138;}
   else {
     arg0K0 = (*((long *) ((((char *) (-3 + l_503X))) + 4)));
-    goto L17161;}}
- L21198: {
+    goto L17193;}}
+ L21230: {
   foo_505X = arg0K0;
   if ((1 == foo_505X)) {
     addr_506X = (((char *) (-3 + table_480X))) + (PS_SHIFT_LEFT_INLINE(i_481X, 2));S48_WRITE_BARRIER(table_480X, addr_506X, okay_link_501X);
     *((long *) addr_506X) = (long) (okay_link_501X);
     arg0K0 = (1 + i_481X);
-    goto L32248;}
+    goto L32280;}
   else {
     v_507X = s48_extantP(foo_505X);
     if (v_507X) {
@@ -2838,67 +2838,67 @@ static void HtopD12305(char majorP_478X, char in_troubleP_479X)
       if ((3 == (3 & new_foo_508X))) {
         arg0K0 = next_link_509X;
         arg0K1 = (-4 & new_foo_508X);
-        goto L21196;}
+        goto L21228;}
       else {
         arg0K0 = next_link_509X;
         arg0K1 = new_foo_508X;
-        goto L21196;}}
+        goto L21228;}}
     else {
       arg0K0 = (*((long *) ((((char *) (-3 + foo_505X))) + 4)));
       arg0K1 = okay_link_501X;
-      goto L21196;}}}
- L17231: {
+      goto L21228;}}}
+ L17263: {
   i_511X = arg0K0;
   if ((i_511X == (Snumber_of_channelsS))) {
     arg0K0 = 0;
-    goto L30096;}
+    goto L30128;}
   else {
     channel_512X = *((Svm_channelsS) + i_511X);
     if ((1 == channel_512X)) {
-      goto L17259;}
+      goto L17291;}
     else {
       if ((0 == (*((long *) (((char *) (-3 + channel_512X))))))) {
-        goto L17259;}
+        goto L17291;}
       else {
         val_513X = s48_trace_value((*((long *) ((((char *) (-3 + channel_512X))) + 4))));
         addr_514X = (((char *) (-3 + channel_512X))) + 4;S48_WRITE_BARRIER(channel_512X, addr_514X, val_513X);
         *((long *) addr_514X) = (long) (val_513X);
-        goto L17259;}}}}
- L30096: {
+        goto L17291;}}}}
+ L30128: {
   i_515X = arg0K0;
   if ((i_515X == (Snumber_of_channelsS))) {
     Sgc_in_troublePS = in_troubleP_479X;
     if (majorP_478X) {
       arg0K0 = 3;
-      goto L31457;}
+      goto L31489;}
     else {
       arg0K0 = 2;
-      goto L31457;}}
+      goto L31489;}}
   else {
     channel_516X = *((Svm_channelsS) + i_515X);
     if ((1 == channel_516X)) {
-      goto L30130;}
+      goto L30162;}
     else {
       v_517X = s48_extantP(channel_516X);
       if (v_517X) {
         v_518X = s48_trace_value(channel_516X);
         arg0K0 = v_518X;
-        goto L30123;}
+        goto L30155;}
       else {
         if ((0 == (*((long *) (((char *) (-3 + channel_516X))))))) {
           arg0K0 = 1;
-          goto L30123;}
+          goto L30155;}
         else {
           status_519X = close_channelB(channel_516X);
           id_520X = *((long *) ((((char *) (-3 + channel_516X))) + 4));
           if ((status_519X == NO_ERRORS)) {
-            goto L30154;}
+            goto L30186;}
           else {channel_close_error(status_519X, (*((long *) ((((char *) (-3 + channel_516X))) + 8))), id_520X);
-            goto L30154;}}}}}}
- L17259: {
+            goto L30186;}}}}}}
+ L17291: {
   arg0K0 = (1 + i_511X);
-  goto L17231;}
- L31457: {
+  goto L17263;}
+ L31489: {
   interrupt_521X = arg0K0;
   PS_SHIFT_LEFT(1, interrupt_521X, x_522X)
   Spending_interruptsS = ((Spending_interruptsS) | x_522X);
@@ -2912,41 +2912,41 @@ static void HtopD12305(char majorP_478X, char in_troubleP_479X)
   else {
     s48_Sstack_limitS = (((char *) -1));
     return;}}
- L30130: {
+ L30162: {
   arg0K0 = (1 + i_515X);
-  goto L30096;}
- L30123: {
+  goto L30128;}
+ L30155: {
   new_523X = arg0K0;
   *((Svm_channelsS) + i_515X) = new_523X;
-  goto L30130;}
- L30154: {
+  goto L30162;}
+ L30186: {
   if ((1 == (*((long *) ((((char *) (-3 + channel_516X))) + 12))))) {
     id_524X = *((long *) ((((char *) (-3 + channel_516X))) + 4));
     ps_write_string("Channel closed: ", (stderr));
     if ((0 == (3 & id_524X))) {
       ps_write_integer((PS_SHIFT_RIGHT_INLINE(id_524X, 2)), (stderr));
-      goto L25826;}
+      goto L25858;}
     else {
       if ((3 == (3 & id_524X))) {
         if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + id_524X))))), 2))))) {write_vm_string(id_524X, (stderr));
-          goto L25826;}
+          goto L25858;}
         else {
-          goto L25822;}}
+          goto L25854;}}
       else {
-        goto L25822;}}}
+        goto L25854;}}}
   else {
     arg0K0 = 1;
-    goto L30123;}}
- L25826: {
+    goto L30155;}}
+ L25858: {
   ps_write_string(" ", (stderr));
   ps_write_integer((PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + channel_516X))) + 8))), 2)), (stderr));
   { long ignoreXX;
   PS_WRITE_CHAR(10, (stderr), ignoreXX) }
   arg0K0 = 1;
-  goto L30123;}
- L25822: {
+  goto L30155;}
+ L25854: {
   ps_write_string("<strange id>", (stderr));
-  goto L25826;}
+  goto L25858;}
 }
 static void HtopD12316(void)
 {
@@ -3082,7 +3082,7 @@ static void HtopD12316(void)
     v_550X = s48_trace_value(v_549X);SHARED_SETB((Sfinalize_theseS), v_550X);
     v_551X = SHARED_REF((Sfinalizer_alistS));
     arg0K0 = v_551X;
-    goto L13793;}
+    goto L13825;}
   else {
     cell_552X = ((char *) (*((long *) (frame_530X + 8))));
     x2_553X = s48_trace_value((*((long *) cell_552X)));
@@ -3100,7 +3100,7 @@ static void HtopD12316(void)
     *((long *) cell_555X) = (long) (x2_556X);
     arg0K0 = (1 + i_554X);
     goto L11932;}}
- L13793: {
+ L13825: {
   alist_557X = arg0K0;
   if ((25 == alist_557X)) {
     v_558X = s48_trace_value((Spending_channels_headS));
@@ -3109,21 +3109,21 @@ static void HtopD12316(void)
     Spending_channels_tailS = v_559X;
     table_560X = s48_trace_value((Simported_bindingsS));
     arg0K0 = 0;
-    goto L28769;}
+    goto L28801;}
   else {
     pair_561X = *((long *) (((char *) (-3 + alist_557X))));
     x_562X = s48_extantP((*((long *) (((char *) (-3 + pair_561X))))));
     if (x_562X) {
-      goto L13818;}
+      goto L13850;}
     else {s48_trace_stob_contentsB((*((long *) (((char *) (-3 + pair_561X))))));
-      goto L13818;}}}
- L28769: {
+      goto L13850;}}}
+ L28801: {
   i_563X = arg0K0;
   if ((1024 == i_563X)) {
     Simported_bindingsS = table_560X;
     table_564X = s48_trace_value((Sexported_bindingsS));
     arg0K0 = 0;
-    goto L28790;}
+    goto L28822;}
   else {
     merged_arg0K0 = (*((long *) ((((char *) (-3 + table_560X))) + (PS_SHIFT_LEFT_INLINE(i_563X, 2)))));
 #ifdef USE_DIRECT_THREADING
@@ -3137,14 +3137,14 @@ static void HtopD12316(void)
     addr_566X = (((char *) (-3 + table_560X))) + (PS_SHIFT_LEFT_INLINE(i_563X, 2));S48_WRITE_BARRIER(table_560X, addr_566X, value_565X);
     *((long *) addr_566X) = (long) (value_565X);
     arg0K0 = (1 + i_563X);
-    goto L28769;}}
- L13818: {
+    goto L28801;}}
+ L13850: {
   val_567X = s48_trace_value((*((long *) ((((char *) (-3 + pair_561X))) + 4))));
   addr_568X = (((char *) (-3 + pair_561X))) + 4;S48_WRITE_BARRIER(pair_561X, addr_568X, val_567X);
   *((long *) addr_568X) = (long) (val_567X);
   arg0K0 = (*((long *) ((((char *) (-3 + alist_557X))) + 4)));
-  goto L13793;}
- L28790: {
+  goto L13825;}
+ L28822: {
   i_569X = arg0K0;
   if ((1024 == i_569X)) {
     Sexported_bindingsS = table_564X;
@@ -3152,7 +3152,7 @@ static void HtopD12316(void)
       arg3K0 = (Sstack_beginS);
       goto L8429;}
     else {
-      goto L21429;}}
+      goto L21461;}}
   else {
     merged_arg0K0 = (*((long *) ((((char *) (-3 + table_564X))) + (PS_SHIFT_LEFT_INLINE(i_569X, 2)))));
 #ifdef USE_DIRECT_THREADING
@@ -3166,7 +3166,7 @@ static void HtopD12316(void)
     addr_571X = (((char *) (-3 + table_564X))) + (PS_SHIFT_LEFT_INLINE(i_569X, 2));S48_WRITE_BARRIER(table_564X, addr_571X, value_570X);
     *((long *) addr_571X) = (long) (value_570X);
     arg0K0 = (1 + i_569X);
-    goto L28790;}}
+    goto L28822;}}
  L8429: {
   a_572X = arg3K0;
   if ((252645135 == (*((long *) a_572X)))) {
@@ -3183,14 +3183,14 @@ static void HtopD12316(void)
       { long ignoreXX;
       PS_WRITE_CHAR(10, (stderr), ignoreXX) }
       Sstack_warningPS = 0;
-      goto L21429;}
+      goto L21461;}
     else {
-      goto L21429;}}}
- L21429: {
+      goto L21461;}}}
+ L21461: {
 s48_trace_locationsB((SstackS), ((SstackS) + (-4 & ((ScontS) - (SstackS)))));
   arg3K0 = (ScontS);
-  goto L21439;}
- L21439: {
+  goto L21471;}
+ L21471: {
   cont_574X = arg3K0;
   pointer_575X = ((char *) (*((long *) cont_574X)));
   pointer_576X = pointer_575X + -5;
@@ -3205,16 +3205,16 @@ s48_trace_locationsB((SstackS), ((SstackS) + (-4 & ((ScontS) - (SstackS)))));
     size_583X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) pointer_582X)), 8)) + (*((unsigned char *) (pointer_582X + 1)));
     if ((65535 == size_583X)) {
       arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) (cont_574X + 4))), 2));
-      goto L15810;}
+      goto L15842;}
     else {
       arg0K0 = size_583X;
-      goto L15810;}}
+      goto L15842;}}
   else {s48_trace_continuation_contentsB(contents_pointer_581X, code_pointer_578X, mask_size_579X);
-    goto L21449;}}
- L15810: {
+    goto L21481;}}
+ L15842: {
   cells_584X = arg0K0;s48_trace_locationsB(contents_pointer_581X, (contents_pointer_581X + (PS_SHIFT_LEFT_INLINE(cells_584X, 2))));
-  goto L21449;}
- L21449: {
+  goto L21481;}
+ L21481: {
   if ((cont_574X == (Sbottom_of_stackS))) {
     v_585X = s48_trace_value((Sheap_continuationS));
     Sheap_continuationS = v_585X;
@@ -3228,29 +3228,29 @@ s48_trace_locationsB((SstackS), ((SstackS) + (-4 & ((ScontS) - (SstackS)))));
     size_589X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) pointer_588X)), 8)) + (*((unsigned char *) (pointer_588X + 1)));
     if ((65535 == size_589X)) {
       arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) (cont_574X + 4))), 2));
-      goto L21487;}
+      goto L21519;}
     else {
       arg0K0 = size_589X;
-      goto L21487;}}}
- L21487: {
+      goto L21519;}}}
+ L21519: {
   v_590X = arg0K0;
   arg3K0 = (cont_574X + (4 + (PS_SHIFT_LEFT_INLINE(v_590X, 2))));
-  goto L21439;}
+  goto L21471;}
  Hentry_tracer1025525: {
   foo_link_526X = merged_arg0K0;{
   arg0K0 = foo_link_526X;
   arg0K1 = 1;
-  goto L21268;}
- L21268: {
+  goto L21300;}
+ L21300: {
   foo_link_591X = arg0K0;
   done_link_592X = arg0K1;
   if ((0 == (3 & foo_link_591X))) {
     arg0K0 = (3 + (-4 & foo_link_591X));
-    goto L21270;}
+    goto L21302;}
   else {
     arg0K0 = foo_link_591X;
-    goto L21270;}}
- L21270: {
+    goto L21302;}}
+ L21302: {
   foo_593X = arg0K0;
   if ((1 == foo_593X)) {
     Hentry_tracer10255250_return_value = done_link_592X;
@@ -3268,11 +3268,11 @@ s48_trace_locationsB((SstackS), ((SstackS) + (-4 & ((ScontS) - (SstackS)))));
     if ((3 == (3 & new_foo_594X))) {
       arg0K0 = next_link_595X;
       arg0K1 = (-4 & new_foo_594X);
-      goto L21268;}
+      goto L21300;}
     else {
       arg0K0 = next_link_595X;
       arg0K1 = new_foo_594X;
-      goto L21268;}}}
+      goto L21300;}}}
 #ifndef USE_DIRECT_THREADING
  Hentry_tracer1025525_return:
   switch (Hentry_tracer1025525_return_tag) {
@@ -3644,12 +3644,12 @@ long s48_allocate_string(long len_636X)
   addr_638X = s48_allocate_untracedAgc((4 + len_637X));
   if ((addr_638X == NULL)) {
     arg0K0 = 1;
-    goto L16180;}
+    goto L16212;}
   else {
     *((long *) addr_638X) = (long) ((66 + (PS_SHIFT_LEFT_INLINE(len_637X, 8))));
     arg0K0 = (3 + (((long) (addr_638X + 4))));
-    goto L16180;}}
- L16180: {
+    goto L16212;}}
+ L16212: {
   string_639X = arg0K0;
   if ((1 == string_639X)) {
     ps_error("Out of space, unable to allocate", 0);
@@ -3668,25 +3668,25 @@ long s48_set_channel_os_index(long channel_640X, long os_index_641X)
   char temp_642X;
  {  temp_642X = os_index_641X < (Snumber_of_channelsS);
   if (temp_642X) {
-    goto L17390;}
+    goto L17422;}
   else {
     x_643X = add_more_channels(os_index_641X);
     if (x_643X) {
-      goto L17390;}
+      goto L17422;}
     else {
       return 40;}}}
- L17390: {
+ L17422: {
   if ((1 == (*((Svm_channelsS) + os_index_641X)))) {
     old_index_644X = PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + channel_640X))) + 8))), 2);
     x_645X = *((long *) ((((char *) (-3 + channel_640X))) + 20));
     if ((5 == x_645X)) {
       v_646X = ps_abort_fd_op(old_index_644X);enqueue_channelB(old_index_644X, v_646X, 1);
-      goto L17376;}
+      goto L17408;}
     else {
-      goto L17376;}}
+      goto L17408;}}
   else {
     return 48;}}
- L17376: {
+ L17408: {
   *((Svm_channelsS) + old_index_644X) = 1;
   *((Svm_channelsS) + os_index_641X) = channel_640X;
   val_647X = PS_SHIFT_LEFT_INLINE(os_index_641X, 2);
@@ -3706,10 +3706,10 @@ long s48_integer_or_floanum_L(long x_649X, long y_650X)
       else {
         return 1;}}
     else {
-      goto L20644;}}
+      goto L20676;}}
   else {
-    goto L20644;}}
- L20644: {
+    goto L20676;}}
+ L20676: {
   if ((0 == (3 & x_649X))) {
     if ((0 == (3 & y_650X))) {
       if ((x_649X < y_650X)) {
@@ -3748,10 +3748,10 @@ long s48_integer_or_floanum_G(long x_654X, long y_655X)
       else {
         return 1;}}
     else {
-      goto L20773;}}
+      goto L20805;}}
   else {
-    goto L20773;}}
- L20773: {
+    goto L20805;}}
+ L20805: {
   if ((0 == (3 & y_655X))) {
     if ((0 == (3 & x_654X))) {
       if ((y_655X < x_654X)) {
@@ -3788,10 +3788,10 @@ long s48_integer_or_floanum_LE(long x_659X, long y_660X)
       else {
         return 5;}}
     else {
-      goto L20902;}}
+      goto L20934;}}
   else {
-    goto L20902;}}
- L20902: {
+    goto L20934;}}
+ L20934: {
   b_661X = integerLE(x_659X, y_660X);
   if (b_661X) {
     return 5;}
@@ -3808,10 +3808,10 @@ long s48_integer_or_floanum_GE(long x_662X, long y_663X)
       else {
         return 5;}}
     else {
-      goto L20979;}}
+      goto L21011;}}
   else {
-    goto L20979;}}
- L20979: {
+    goto L21011;}}
+ L21011: {
   b_664X = integerGE(x_662X, y_663X);
   if (b_664X) {
     return 5;}
@@ -3843,45 +3843,45 @@ long s48_enter_string_utf_8(char * p_669X)
  {  size_670X = strlen((char *) (((char *)p_669X)));
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L22414;}
- L22414: {
+  goto L22446;}
+ L22446: {
   index_671X = arg0K0;
   target_index_672X = arg0K1;
   if ((index_671X < size_670X)) {decode_scalar_valueUutf_8((p_669X + index_671X), (size_670X - index_671X), &incompleteP_673X, &value_674X, &count_675X);
     if (incompleteP_673X) {
       arg0K0 = index_671X;
       arg0K1 = target_index_672X;
-      goto L22391;}
+      goto L22423;}
     else {
       arg0K0 = (index_671X + count_675X);
       arg0K1 = (1 + target_index_672X);
-      goto L22414;}}
+      goto L22446;}}
   else {
     arg0K0 = index_671X;
     arg0K1 = target_index_672X;
-    goto L22391;}}
- L22391: {
+    goto L22423;}}
+ L22423: {
   consumed_676X = arg0K0;
   decoded_677X = arg0K1;
   len_678X = PS_SHIFT_LEFT_INLINE(decoded_677X, 2);
   addr_679X = s48_allocate_untracedAgc((4 + len_678X));
   if ((addr_679X == NULL)) {
     arg0K0 = 1;
-    goto L22429;}
+    goto L22461;}
   else {
     *((long *) addr_679X) = (long) ((66 + (PS_SHIFT_LEFT_INLINE(len_678X, 8))));
     arg0K0 = (3 + (((long) (addr_679X + 4))));
-    goto L22429;}}
- L22429: {
+    goto L22461;}}
+ L22461: {
   string_680X = arg0K0;
   if ((1 == string_680X)) {
     ps_error("Out of space, unable to allocate", 0);
     arg0K0 = string_680X;
-    goto L22397;}
+    goto L22429;}
   else {
     arg0K0 = string_680X;
-    goto L22397;}}
- L22397: {
+    goto L22429;}}
+ L22429: {
   vm_681X = arg0K0;decodeUutf_8B(p_669X, vm_681X, consumed_676X);
   return vm_681X;}
 }
@@ -3902,45 +3902,45 @@ long s48_enter_string_utf_8_n(char * p_682X, long size_683X)
   long index_684X;
  {  arg0K0 = 0;
   arg0K1 = 0;
-  goto L22471;}
- L22471: {
+  goto L22503;}
+ L22503: {
   index_684X = arg0K0;
   target_index_685X = arg0K1;
   if ((index_684X < size_683X)) {decode_scalar_valueUutf_8((p_682X + index_684X), (size_683X - index_684X), &incompleteP_686X, &value_687X, &count_688X);
     if (incompleteP_686X) {
       arg0K0 = index_684X;
       arg0K1 = target_index_685X;
-      goto L22451;}
+      goto L22483;}
     else {
       arg0K0 = (index_684X + count_688X);
       arg0K1 = (1 + target_index_685X);
-      goto L22471;}}
+      goto L22503;}}
   else {
     arg0K0 = index_684X;
     arg0K1 = target_index_685X;
-    goto L22451;}}
- L22451: {
+    goto L22483;}}
+ L22483: {
   consumed_689X = arg0K0;
   decoded_690X = arg0K1;
   len_691X = PS_SHIFT_LEFT_INLINE(decoded_690X, 2);
   addr_692X = s48_allocate_untracedAgc((4 + len_691X));
   if ((addr_692X == NULL)) {
     arg0K0 = 1;
-    goto L22486;}
+    goto L22518;}
   else {
     *((long *) addr_692X) = (long) ((66 + (PS_SHIFT_LEFT_INLINE(len_691X, 8))));
     arg0K0 = (3 + (((long) (addr_692X + 4))));
-    goto L22486;}}
- L22486: {
+    goto L22518;}}
+ L22518: {
   string_693X = arg0K0;
   if ((1 == string_693X)) {
     ps_error("Out of space, unable to allocate", 0);
     arg0K0 = string_693X;
-    goto L22457;}
+    goto L22489;}
   else {
     arg0K0 = string_693X;
-    goto L22457;}}
- L22457: {
+    goto L22489;}}
+ L22489: {
   vm_694X = arg0K0;decodeUutf_8B(p_682X, vm_694X, consumed_689X);
   return vm_694X;}
 }
@@ -3963,59 +3963,59 @@ long s48_enter_string_utf_16beU(char * p_695X)
   char *s_696X;
  {  s_696X = ((char *)p_695X);
   arg0K0 = 0;
-  goto L22529;}
- L22529: {
+  goto L22561;}
+ L22561: {
   i_697X = arg0K0;
   if ((0 == (((unsigned char) (*(s_696X + i_697X)))))) {
     if ((0 == (((unsigned char) (*(s_696X + (1 + i_697X))))))) {
       arg0K0 = 0;
       arg0K1 = 0;
-      goto L22547;}
+      goto L22579;}
     else {
-      goto L22530;}}
+      goto L22562;}}
   else {
-    goto L22530;}}
- L22547: {
+    goto L22562;}}
+ L22579: {
   index_698X = arg0K0;
   target_index_699X = arg0K1;
   if ((index_698X < i_697X)) {decode_scalar_valueUutf_16be((p_695X + index_698X), (i_697X - index_698X), &incompleteP_700X, &value_701X, &count_702X);
     if (incompleteP_700X) {
       arg0K0 = index_698X;
       arg0K1 = target_index_699X;
-      goto L22509;}
+      goto L22541;}
     else {
       arg0K0 = (index_698X + count_702X);
       arg0K1 = (1 + target_index_699X);
-      goto L22547;}}
+      goto L22579;}}
   else {
     arg0K0 = index_698X;
     arg0K1 = target_index_699X;
-    goto L22509;}}
- L22530: {
+    goto L22541;}}
+ L22562: {
   arg0K0 = (2 + i_697X);
-  goto L22529;}
- L22509: {
+  goto L22561;}
+ L22541: {
   consumed_703X = arg0K0;
   decoded_704X = arg0K1;
   len_705X = PS_SHIFT_LEFT_INLINE(decoded_704X, 2);
   addr_706X = s48_allocate_untracedAgc((4 + len_705X));
   if ((addr_706X == NULL)) {
     arg0K0 = 1;
-    goto L22562;}
+    goto L22594;}
   else {
     *((long *) addr_706X) = (long) ((66 + (PS_SHIFT_LEFT_INLINE(len_705X, 8))));
     arg0K0 = (3 + (((long) (addr_706X + 4))));
-    goto L22562;}}
- L22562: {
+    goto L22594;}}
+ L22594: {
   string_707X = arg0K0;
   if ((1 == string_707X)) {
     ps_error("Out of space, unable to allocate", 0);
     arg0K0 = string_707X;
-    goto L22515;}
+    goto L22547;}
   else {
     arg0K0 = string_707X;
-    goto L22515;}}
- L22515: {
+    goto L22547;}}
+ L22547: {
   vm_708X = arg0K0;decodeUutf_16beB(p_695X, vm_708X, consumed_703X);
   return vm_708X;}
 }
@@ -4036,45 +4036,45 @@ long s48_enter_string_utf_16be_nU(char * p_709X, long size_710X)
   long index_711X;
  {  arg0K0 = 0;
   arg0K1 = 0;
-  goto L22604;}
- L22604: {
+  goto L22636;}
+ L22636: {
   index_711X = arg0K0;
   target_index_712X = arg0K1;
   if ((index_711X < size_710X)) {decode_scalar_valueUutf_16be((p_709X + index_711X), (size_710X - index_711X), &incompleteP_713X, &value_714X, &count_715X);
     if (incompleteP_713X) {
       arg0K0 = index_711X;
       arg0K1 = target_index_712X;
-      goto L22584;}
+      goto L22616;}
     else {
       arg0K0 = (index_711X + count_715X);
       arg0K1 = (1 + target_index_712X);
-      goto L22604;}}
+      goto L22636;}}
   else {
     arg0K0 = index_711X;
     arg0K1 = target_index_712X;
-    goto L22584;}}
- L22584: {
+    goto L22616;}}
+ L22616: {
   consumed_716X = arg0K0;
   decoded_717X = arg0K1;
   len_718X = PS_SHIFT_LEFT_INLINE(decoded_717X, 2);
   addr_719X = s48_allocate_untracedAgc((4 + len_718X));
   if ((addr_719X == NULL)) {
     arg0K0 = 1;
-    goto L22619;}
+    goto L22651;}
   else {
     *((long *) addr_719X) = (long) ((66 + (PS_SHIFT_LEFT_INLINE(len_718X, 8))));
     arg0K0 = (3 + (((long) (addr_719X + 4))));
-    goto L22619;}}
- L22619: {
+    goto L22651;}}
+ L22651: {
   string_720X = arg0K0;
   if ((1 == string_720X)) {
     ps_error("Out of space, unable to allocate", 0);
     arg0K0 = string_720X;
-    goto L22590;}
+    goto L22622;}
   else {
     arg0K0 = string_720X;
-    goto L22590;}}
- L22590: {
+    goto L22622;}}
+ L22622: {
   vm_721X = arg0K0;decodeUutf_16beB(p_709X, vm_721X, consumed_716X);
   return vm_721X;}
 }
@@ -4097,59 +4097,59 @@ long s48_enter_string_utf_16leU(char * p_722X)
   char *s_723X;
  {  s_723X = ((char *)p_722X);
   arg0K0 = 0;
-  goto L22662;}
- L22662: {
+  goto L22694;}
+ L22694: {
   i_724X = arg0K0;
   if ((0 == (((unsigned char) (*(s_723X + i_724X)))))) {
     if ((0 == (((unsigned char) (*(s_723X + (1 + i_724X))))))) {
       arg0K0 = 0;
       arg0K1 = 0;
-      goto L22680;}
+      goto L22712;}
     else {
-      goto L22663;}}
+      goto L22695;}}
   else {
-    goto L22663;}}
- L22680: {
+    goto L22695;}}
+ L22712: {
   index_725X = arg0K0;
   target_index_726X = arg0K1;
   if ((index_725X < i_724X)) {decode_scalar_valueUutf_16le((p_722X + index_725X), (i_724X - index_725X), &incompleteP_727X, &value_728X, &count_729X);
     if (incompleteP_727X) {
       arg0K0 = index_725X;
       arg0K1 = target_index_726X;
-      goto L22642;}
+      goto L22674;}
     else {
       arg0K0 = (index_725X + count_729X);
       arg0K1 = (1 + target_index_726X);
-      goto L22680;}}
+      goto L22712;}}
   else {
     arg0K0 = index_725X;
     arg0K1 = target_index_726X;
-    goto L22642;}}
- L22663: {
+    goto L22674;}}
+ L22695: {
   arg0K0 = (2 + i_724X);
-  goto L22662;}
- L22642: {
+  goto L22694;}
+ L22674: {
   consumed_730X = arg0K0;
   decoded_731X = arg0K1;
   len_732X = PS_SHIFT_LEFT_INLINE(decoded_731X, 2);
   addr_733X = s48_allocate_untracedAgc((4 + len_732X));
   if ((addr_733X == NULL)) {
     arg0K0 = 1;
-    goto L22695;}
+    goto L22727;}
   else {
     *((long *) addr_733X) = (long) ((66 + (PS_SHIFT_LEFT_INLINE(len_732X, 8))));
     arg0K0 = (3 + (((long) (addr_733X + 4))));
-    goto L22695;}}
- L22695: {
+    goto L22727;}}
+ L22727: {
   string_734X = arg0K0;
   if ((1 == string_734X)) {
     ps_error("Out of space, unable to allocate", 0);
     arg0K0 = string_734X;
-    goto L22648;}
+    goto L22680;}
   else {
     arg0K0 = string_734X;
-    goto L22648;}}
- L22648: {
+    goto L22680;}}
+ L22680: {
   vm_735X = arg0K0;decodeUutf_16leB(p_722X, vm_735X, consumed_730X);
   return vm_735X;}
 }
@@ -4170,45 +4170,45 @@ long s48_enter_string_utf_16le_nU(char * p_736X, long size_737X)
   long index_738X;
  {  arg0K0 = 0;
   arg0K1 = 0;
-  goto L22737;}
- L22737: {
+  goto L22769;}
+ L22769: {
   index_738X = arg0K0;
   target_index_739X = arg0K1;
   if ((index_738X < size_737X)) {decode_scalar_valueUutf_16le((p_736X + index_738X), (size_737X - index_738X), &incompleteP_740X, &value_741X, &count_742X);
     if (incompleteP_740X) {
       arg0K0 = index_738X;
       arg0K1 = target_index_739X;
-      goto L22717;}
+      goto L22749;}
     else {
       arg0K0 = (index_738X + count_742X);
       arg0K1 = (1 + target_index_739X);
-      goto L22737;}}
+      goto L22769;}}
   else {
     arg0K0 = index_738X;
     arg0K1 = target_index_739X;
-    goto L22717;}}
- L22717: {
+    goto L22749;}}
+ L22749: {
   consumed_743X = arg0K0;
   decoded_744X = arg0K1;
   len_745X = PS_SHIFT_LEFT_INLINE(decoded_744X, 2);
   addr_746X = s48_allocate_untracedAgc((4 + len_745X));
   if ((addr_746X == NULL)) {
     arg0K0 = 1;
-    goto L22752;}
+    goto L22784;}
   else {
     *((long *) addr_746X) = (long) ((66 + (PS_SHIFT_LEFT_INLINE(len_745X, 8))));
     arg0K0 = (3 + (((long) (addr_746X + 4))));
-    goto L22752;}}
- L22752: {
+    goto L22784;}}
+ L22784: {
   string_747X = arg0K0;
   if ((1 == string_747X)) {
     ps_error("Out of space, unable to allocate", 0);
     arg0K0 = string_747X;
-    goto L22723;}
+    goto L22755;}
   else {
     arg0K0 = string_747X;
-    goto L22723;}}
- L22723: {
+    goto L22755;}}
+ L22755: {
   vm_748X = arg0K0;decodeUutf_16leB(p_736X, vm_748X, consumed_743X);
   return vm_748X;}
 }
@@ -4220,21 +4220,21 @@ long s48_integer_or_floanum_E(long x_749X, long y_750X)
  {  if ((3 == (3 & x_749X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + x_749X))))), 2))))) {
       arg4K0 = ((*((double *) (((char *) (-3 + x_749X))))) == (*((double *) (((char *) (-3 + y_750X))))));
-      goto L23781;}
+      goto L23813;}
     else {
-      goto L23777;}}
+      goto L23809;}}
   else {
-    goto L23777;}}
- L23781: {
+    goto L23809;}}
+ L23813: {
   b_751X = arg4K0;
   if (b_751X) {
     return 5;}
   else {
     return 1;}}
- L23777: {
+ L23809: {
   v_752X = integerE(x_749X, y_750X);
   arg4K0 = v_752X;
-  goto L23781;}
+  goto L23813;}
 }
 void s48_close_channel(long os_index_753X)
 {
@@ -4271,30 +4271,30 @@ void s48_string_set(long s_757X, long i_758X, long c_759X)
   long v_760X;
  {  if ((3 == (3 & s_757X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + s_757X))))), 2))))) {
-      goto L27358;}
+      goto L27390;}
     else {s48_argument_type_violation(s_757X);
-      goto L27358;}}
+      goto L27390;}}
   else {s48_argument_type_violation(s_757X);
-    goto L27358;}}
- L27358: {
+    goto L27390;}}
+ L27390: {
   v_760X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + s_757X))))), 8)) / 4;
   max_761X = -1 + v_760X;
   if ((i_758X < 0)) {
-    goto L27380;}
+    goto L27412;}
   else {
     if ((max_761X < i_758X)) {
-      goto L27380;}
+      goto L27412;}
     else {
-      goto L27360;}}}
- L27380: {
+      goto L27392;}}}
+ L27412: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(i_758X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_761X, 2)));
-  goto L27360;}
- L27360: {
+  goto L27392;}
+ L27392: {
   arg0K0 = 0;
   arg0K1 = 0;
   arg0K2 = c_759X;
-  goto L27400;}
- L27400: {
+  goto L27432;}
+ L27432: {
   bits_762X = arg0K0;
   j_763X = arg0K1;
   shifted_764X = arg0K2;
@@ -4303,7 +4303,7 @@ s48_range_violation((PS_SHIFT_LEFT_INLINE(i_758X, 2)), 0, (PS_SHIFT_LEFT_INLINE(
     arg0K0 = (8 + bits_762X);
     arg0K1 = (1 + j_763X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_764X, 8));
-    goto L27400;}
+    goto L27432;}
   else {
     return;}}
 }
@@ -4320,30 +4320,30 @@ long s48_string_ref(long s_765X, long i_766X)
   long v_767X;
  {  if ((3 == (3 & s_765X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + s_765X))))), 2))))) {
-      goto L27422;}
+      goto L27454;}
     else {s48_argument_type_violation(s_765X);
-      goto L27422;}}
+      goto L27454;}}
   else {s48_argument_type_violation(s_765X);
-    goto L27422;}}
- L27422: {
+    goto L27454;}}
+ L27454: {
   v_767X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + s_765X))))), 8)) / 4;
   max_768X = -1 + v_767X;
   if ((i_766X < 0)) {
-    goto L27444;}
+    goto L27476;}
   else {
     if ((max_768X < i_766X)) {
-      goto L27444;}
+      goto L27476;}
     else {
-      goto L27424;}}}
- L27444: {
+      goto L27456;}}}
+ L27476: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(i_766X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_768X, 2)));
-  goto L27424;}
- L27424: {
+  goto L27456;}
+ L27456: {
   arg0K0 = 0;
   arg0K1 = 0;
   arg0K2 = 0;
-  goto L27463;}
- L27463: {
+  goto L27495;}
+ L27495: {
   bits_769X = arg0K0;
   j_770X = arg0K1;
   scalar_value_771X = arg0K2;
@@ -4352,7 +4352,7 @@ s48_range_violation((PS_SHIFT_LEFT_INLINE(i_766X, 2)), 0, (PS_SHIFT_LEFT_INLINE(
     arg0K0 = (8 + bits_769X);
     arg0K1 = (1 + j_770X);
     arg0K2 = (x_772X + scalar_value_771X);
-    goto L27463;}
+    goto L27495;}
   else {
     return scalar_value_771X;}}
 }
@@ -4361,12 +4361,12 @@ long s48_string_length(long s_773X)
 
  {  if ((3 == (3 & s_773X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + s_773X))))), 2))))) {
-      goto L27482;}
+      goto L27514;}
     else {s48_argument_type_violation(s_773X);
-      goto L27482;}}
+      goto L27514;}}
   else {s48_argument_type_violation(s_773X);
-    goto L27482;}}
- L27482: {
+    goto L27514;}}
+ L27514: {
   return ((PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + s_773X))))), 8)) / 4);}
 }
 void s48_copy_latin_1_to_string_n(char *string_774X, long len_775X, long vm_string_776X)
@@ -4382,37 +4382,37 @@ void s48_copy_latin_1_to_string_n(char *string_774X, long len_775X, long vm_stri
   long max_777X;
  {  if ((3 == (3 & vm_string_776X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_776X))))), 2))))) {
-      goto L27510;}
+      goto L27542;}
     else {s48_argument_type_violation(vm_string_776X);
-      goto L27510;}}
+      goto L27542;}}
   else {s48_argument_type_violation(vm_string_776X);
-    goto L27510;}}
- L27510: {
+    goto L27542;}}
+ L27542: {
   max_777X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_776X))))), 8)) / 4;
   if ((len_775X < 0)) {
-    goto L27534;}
+    goto L27566;}
   else {
     if ((max_777X < len_775X)) {
-      goto L27534;}
+      goto L27566;}
     else {
-      goto L27514;}}}
- L27534: {
+      goto L27546;}}}
+ L27566: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(len_775X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_777X, 2)));
-  goto L27514;}
- L27514: {
+  goto L27546;}
+ L27546: {
   arg0K0 = 0;
-  goto L27552;}
- L27552: {
+  goto L27584;}
+ L27584: {
   i_778X = arg0K0;
   if ((i_778X < len_775X)) {
     c_779X = ((unsigned char) (*(string_774X + i_778X)));
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = c_779X;
-    goto L27563;}
+    goto L27595;}
   else {
     return;}}
- L27563: {
+ L27595: {
   bits_780X = arg0K0;
   j_781X = arg0K1;
   shifted_782X = arg0K2;
@@ -4421,10 +4421,10 @@ s48_range_violation((PS_SHIFT_LEFT_INLINE(len_775X, 2)), 0, (PS_SHIFT_LEFT_INLIN
     arg0K0 = (8 + bits_780X);
     arg0K1 = (1 + j_781X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_782X, 8));
-    goto L27563;}
+    goto L27595;}
   else {
     arg0K0 = (1 + i_778X);
-    goto L27552;}}
+    goto L27584;}}
 }
 void s48_copy_latin_1_to_string(char *string_783X, long vm_string_784X)
 {
@@ -4440,38 +4440,38 @@ void s48_copy_latin_1_to_string(char *string_783X, long vm_string_784X)
   long max_785X;
  {  if ((3 == (3 & vm_string_784X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_784X))))), 2))))) {
-      goto L27586;}
+      goto L27618;}
     else {s48_argument_type_violation(vm_string_784X);
-      goto L27586;}}
+      goto L27618;}}
   else {s48_argument_type_violation(vm_string_784X);
-    goto L27586;}}
- L27586: {
+    goto L27618;}}
+ L27618: {
   max_785X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_784X))))), 8)) / 4;
   i_786X = strlen((char *) string_783X);
   if ((i_786X < 0)) {
-    goto L27612;}
+    goto L27644;}
   else {
     if ((max_785X < i_786X)) {
-      goto L27612;}
+      goto L27644;}
     else {
-      goto L27592;}}}
- L27612: {
+      goto L27624;}}}
+ L27644: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(i_786X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_785X, 2)));
-  goto L27592;}
- L27592: {
+  goto L27624;}
+ L27624: {
   arg0K0 = 0;
-  goto L27630;}
- L27630: {
+  goto L27662;}
+ L27662: {
   i_787X = arg0K0;
   if ((i_787X < (strlen((char *) string_783X)))) {
     c_788X = ((unsigned char) (*(string_783X + i_787X)));
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = c_788X;
-    goto L27641;}
+    goto L27673;}
   else {
     return;}}
- L27641: {
+ L27673: {
   bits_789X = arg0K0;
   j_790X = arg0K1;
   shifted_791X = arg0K2;
@@ -4480,22 +4480,22 @@ s48_range_violation((PS_SHIFT_LEFT_INLINE(i_786X, 2)), 0, (PS_SHIFT_LEFT_INLINE(
     arg0K0 = (8 + bits_789X);
     arg0K1 = (1 + j_790X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_791X, 8));
-    goto L27641;}
+    goto L27673;}
   else {
     arg0K0 = (1 + i_787X);
-    goto L27630;}}
+    goto L27662;}}
 }
 void s48_copy_string_to_latin_1(long vm_string_792X, char *string_793X)
 {
   long v_794X;
  {  if ((3 == (3 & vm_string_792X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_792X))))), 2))))) {
-      goto L27664;}
+      goto L27696;}
     else {s48_argument_type_violation(vm_string_792X);
-      goto L27664;}}
+      goto L27696;}}
   else {s48_argument_type_violation(vm_string_792X);
-    goto L27664;}}
- L27664: {
+    goto L27696;}}
+ L27696: {
   v_794X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_792X))))), 8)) / 4;
   copy_vm_string_to_stringUlatin_1B(vm_string_792X, 0, v_794X, string_793X);
   return;}
@@ -4508,36 +4508,36 @@ void s48_copy_string_to_latin_1_n(long vm_string_795X, long start_796X, long cou
   long v_799X;
  {  if ((3 == (3 & vm_string_795X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_795X))))), 2))))) {
-      goto L27695;}
+      goto L27727;}
     else {s48_argument_type_violation(vm_string_795X);
-      goto L27695;}}
+      goto L27727;}}
   else {s48_argument_type_violation(vm_string_795X);
-    goto L27695;}}
- L27695: {
+    goto L27727;}}
+ L27727: {
   v_799X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_795X))))), 8)) / 4;
   max_800X = -1 + v_799X;
   if ((start_796X < 0)) {
-    goto L27721;}
+    goto L27753;}
   else {
     if ((max_800X < start_796X)) {
-      goto L27721;}
+      goto L27753;}
     else {
-      goto L27697;}}}
- L27721: {
+      goto L27729;}}}
+ L27753: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(start_796X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_800X, 2)));
-  goto L27697;}
- L27697: {
+  goto L27729;}
+ L27729: {
   v_801X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_795X))))), 8)) / 4;
   max_802X = v_801X - start_796X;
   if ((count_797X < 0)) {
-    goto L27738;}
+    goto L27770;}
   else {
     if ((max_802X < count_797X)) {
-      goto L27738;}
+      goto L27770;}
     else {
       copy_vm_string_to_stringUlatin_1B(vm_string_795X, start_796X, count_797X, string_798X);
       return;}}}
- L27738: {
+ L27770: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(count_797X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_802X, 2)));
   copy_vm_string_to_stringUlatin_1B(vm_string_795X, start_796X, count_797X, string_798X);
   return;}
@@ -4558,27 +4558,27 @@ long s48_string_utf_8_length(long vm_string_803X)
   long count_804X;
  {  if ((3 == (3 & vm_string_803X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_803X))))), 2))))) {
-      goto L27767;}
+      goto L27799;}
     else {s48_argument_type_violation(vm_string_803X);
-      goto L27767;}}
+      goto L27799;}}
   else {s48_argument_type_violation(vm_string_803X);
-    goto L27767;}}
- L27767: {
+    goto L27799;}}
+ L27799: {
   count_804X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_803X))))), 8)) / 4;
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L27794;}
- L27794: {
+  goto L27826;}
+ L27826: {
   encoding_length_805X = arg0K0;
   char_index_806X = arg0K1;
   if ((char_index_806X < count_804X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L27803;}
+    goto L27835;}
   else {
     return encoding_length_805X;}}
- L27803: {
+ L27835: {
   bits_807X = arg0K0;
   j_808X = arg0K1;
   scalar_value_809X = arg0K2;
@@ -4587,11 +4587,11 @@ long s48_string_utf_8_length(long vm_string_803X)
     arg0K0 = (8 + bits_807X);
     arg0K1 = (1 + j_808X);
     arg0K2 = (x_810X + scalar_value_809X);
-    goto L27803;}
+    goto L27835;}
   else {encode_scalar_valueUutf_8(scalar_value_809X, (((char *) 0)), 0, &out_of_spaceP_811X, &count_812X);
     arg0K0 = (encoding_length_805X + count_812X);
     arg0K1 = (1 + char_index_806X);
-    goto L27794;}}
+    goto L27826;}}
 }
 long s48_string_utf_8_length_n(long vm_string_813X, long start_index_814X, long count_815X)
 {
@@ -4612,52 +4612,52 @@ long s48_string_utf_8_length_n(long vm_string_813X, long start_index_814X, long 
   long v_816X;
  {  if ((3 == (3 & vm_string_813X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_813X))))), 2))))) {
-      goto L27825;}
+      goto L27857;}
     else {s48_argument_type_violation(vm_string_813X);
-      goto L27825;}}
+      goto L27857;}}
   else {s48_argument_type_violation(vm_string_813X);
-    goto L27825;}}
- L27825: {
+    goto L27857;}}
+ L27857: {
   v_816X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_813X))))), 8)) / 4;
   max_817X = -1 + v_816X;
   if ((start_index_814X < 0)) {
-    goto L27851;}
+    goto L27883;}
   else {
     if ((max_817X < start_index_814X)) {
-      goto L27851;}
+      goto L27883;}
     else {
-      goto L27827;}}}
- L27851: {
+      goto L27859;}}}
+ L27883: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(start_index_814X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_817X, 2)));
-  goto L27827;}
- L27827: {
+  goto L27859;}
+ L27859: {
   v_818X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_813X))))), 8)) / 4;
   max_819X = v_818X - start_index_814X;
   if ((count_815X < 0)) {
-    goto L27868;}
+    goto L27900;}
   else {
     if ((max_819X < count_815X)) {
-      goto L27868;}
+      goto L27900;}
     else {
-      goto L27831;}}}
- L27868: {
+      goto L27863;}}}
+ L27900: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(count_815X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_819X, 2)));
-  goto L27831;}
- L27831: {
+  goto L27863;}
+ L27863: {
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L27887;}
- L27887: {
+  goto L27919;}
+ L27919: {
   encoding_length_820X = arg0K0;
   char_index_821X = arg0K1;
   if ((char_index_821X < count_815X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L27896;}
+    goto L27928;}
   else {
     return encoding_length_820X;}}
- L27896: {
+ L27928: {
   bits_822X = arg0K0;
   j_823X = arg0K1;
   scalar_value_824X = arg0K2;
@@ -4666,11 +4666,11 @@ s48_range_violation((PS_SHIFT_LEFT_INLINE(count_815X, 2)), 0, (PS_SHIFT_LEFT_INL
     arg0K0 = (8 + bits_822X);
     arg0K1 = (1 + j_823X);
     arg0K2 = (x_825X + scalar_value_824X);
-    goto L27896;}
+    goto L27928;}
   else {encode_scalar_valueUutf_8(scalar_value_824X, (((char *) 0)), 0, &out_of_spaceP_826X, &count_827X);
     arg0K0 = (encoding_length_820X + count_827X);
     arg0K1 = (1 + char_index_821X);
-    goto L27887;}}
+    goto L27919;}}
 }
 long s48_copy_string_to_utf_8(long vm_string_828X, char * string_829X)
 {
@@ -4688,27 +4688,27 @@ long s48_copy_string_to_utf_8(long vm_string_828X, char * string_829X)
   long count_830X;
  {  if ((3 == (3 & vm_string_828X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_828X))))), 2))))) {
-      goto L27925;}
+      goto L27957;}
     else {s48_argument_type_violation(vm_string_828X);
-      goto L27925;}}
+      goto L27957;}}
   else {s48_argument_type_violation(vm_string_828X);
-    goto L27925;}}
- L27925: {
+    goto L27957;}}
+ L27957: {
   count_830X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_828X))))), 8)) / 4;
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L27953;}
- L27953: {
+  goto L27985;}
+ L27985: {
   source_index_831X = arg0K0;
   target_index_832X = arg0K1;
   if ((source_index_831X < count_830X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L27962;}
+    goto L27994;}
   else {
     return target_index_832X;}}
- L27962: {
+ L27994: {
   bits_833X = arg0K0;
   j_834X = arg0K1;
   scalar_value_835X = arg0K2;
@@ -4717,11 +4717,11 @@ long s48_copy_string_to_utf_8(long vm_string_828X, char * string_829X)
     arg0K0 = (8 + bits_833X);
     arg0K1 = (1 + j_834X);
     arg0K2 = (x_836X + scalar_value_835X);
-    goto L27962;}
+    goto L27994;}
   else {encode_scalar_valueUutf_8(scalar_value_835X, (string_829X + target_index_832X), 4, &out_of_spaceP_837X, &count_838X);
     arg0K0 = (1 + source_index_831X);
     arg0K1 = (target_index_832X + count_838X);
-    goto L27953;}}
+    goto L27985;}}
 }
 long s48_copy_string_to_utf_8_n(long vm_string_839X, long start_840X, long count_841X, char * string_842X)
 {
@@ -4742,52 +4742,52 @@ long s48_copy_string_to_utf_8_n(long vm_string_839X, long start_840X, long count
   long v_843X;
  {  if ((3 == (3 & vm_string_839X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_839X))))), 2))))) {
-      goto L27985;}
+      goto L28017;}
     else {s48_argument_type_violation(vm_string_839X);
-      goto L27985;}}
+      goto L28017;}}
   else {s48_argument_type_violation(vm_string_839X);
-    goto L27985;}}
- L27985: {
+    goto L28017;}}
+ L28017: {
   v_843X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_839X))))), 8)) / 4;
   max_844X = -1 + v_843X;
   if ((start_840X < 0)) {
-    goto L28011;}
+    goto L28043;}
   else {
     if ((max_844X < start_840X)) {
-      goto L28011;}
+      goto L28043;}
     else {
-      goto L27987;}}}
- L28011: {
+      goto L28019;}}}
+ L28043: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(start_840X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_844X, 2)));
-  goto L27987;}
- L27987: {
+  goto L28019;}
+ L28019: {
   v_845X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_839X))))), 8)) / 4;
   max_846X = v_845X - start_840X;
   if ((count_841X < 0)) {
-    goto L28028;}
+    goto L28060;}
   else {
     if ((max_846X < count_841X)) {
-      goto L28028;}
+      goto L28060;}
     else {
-      goto L27991;}}}
- L28028: {
+      goto L28023;}}}
+ L28060: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(count_841X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_846X, 2)));
-  goto L27991;}
- L27991: {
+  goto L28023;}
+ L28023: {
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L28048;}
- L28048: {
+  goto L28080;}
+ L28080: {
   source_index_847X = arg0K0;
   target_index_848X = arg0K1;
   if ((source_index_847X < count_841X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L28057;}
+    goto L28089;}
   else {
     return target_index_848X;}}
- L28057: {
+ L28089: {
   bits_849X = arg0K0;
   j_850X = arg0K1;
   scalar_value_851X = arg0K2;
@@ -4796,11 +4796,11 @@ s48_range_violation((PS_SHIFT_LEFT_INLINE(count_841X, 2)), 0, (PS_SHIFT_LEFT_INL
     arg0K0 = (8 + bits_849X);
     arg0K1 = (1 + j_850X);
     arg0K2 = (x_852X + scalar_value_851X);
-    goto L28057;}
+    goto L28089;}
   else {encode_scalar_valueUutf_8(scalar_value_851X, (string_842X + target_index_848X), 4, &out_of_spaceP_853X, &count_854X);
     arg0K0 = (1 + source_index_847X);
     arg0K1 = (target_index_848X + count_854X);
-    goto L28048;}}
+    goto L28080;}}
 }
 long s48_string_utf_16be_length(long vm_string_855X)
 {
@@ -4818,27 +4818,27 @@ long s48_string_utf_16be_length(long vm_string_855X)
   long count_856X;
  {  if ((3 == (3 & vm_string_855X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_855X))))), 2))))) {
-      goto L28085;}
+      goto L28117;}
     else {s48_argument_type_violation(vm_string_855X);
-      goto L28085;}}
+      goto L28117;}}
   else {s48_argument_type_violation(vm_string_855X);
-    goto L28085;}}
- L28085: {
+    goto L28117;}}
+ L28117: {
   count_856X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_855X))))), 8)) / 4;
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L28112;}
- L28112: {
+  goto L28144;}
+ L28144: {
   encoding_length_857X = arg0K0;
   char_index_858X = arg0K1;
   if ((char_index_858X < count_856X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L28121;}
+    goto L28153;}
   else {
     return (encoding_length_857X / 2);}}
- L28121: {
+ L28153: {
   bits_859X = arg0K0;
   j_860X = arg0K1;
   scalar_value_861X = arg0K2;
@@ -4847,11 +4847,11 @@ long s48_string_utf_16be_length(long vm_string_855X)
     arg0K0 = (8 + bits_859X);
     arg0K1 = (1 + j_860X);
     arg0K2 = (x_862X + scalar_value_861X);
-    goto L28121;}
+    goto L28153;}
   else {encode_scalar_valueUutf_16be(scalar_value_861X, (((char *) 0)), 0, &out_of_spaceP_863X, &count_864X);
     arg0K0 = (encoding_length_857X + count_864X);
     arg0K1 = (1 + char_index_858X);
-    goto L28112;}}
+    goto L28144;}}
 }
 long s48_string_utf_16be_length_n(long vm_string_865X, long start_index_866X, long count_867X)
 {
@@ -4872,52 +4872,52 @@ long s48_string_utf_16be_length_n(long vm_string_865X, long start_index_866X, lo
   long v_868X;
  {  if ((3 == (3 & vm_string_865X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_865X))))), 2))))) {
-      goto L28143;}
+      goto L28175;}
     else {s48_argument_type_violation(vm_string_865X);
-      goto L28143;}}
+      goto L28175;}}
   else {s48_argument_type_violation(vm_string_865X);
-    goto L28143;}}
- L28143: {
+    goto L28175;}}
+ L28175: {
   v_868X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_865X))))), 8)) / 4;
   max_869X = -1 + v_868X;
   if ((start_index_866X < 0)) {
-    goto L28169;}
+    goto L28201;}
   else {
     if ((max_869X < start_index_866X)) {
-      goto L28169;}
+      goto L28201;}
     else {
-      goto L28145;}}}
- L28169: {
+      goto L28177;}}}
+ L28201: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(start_index_866X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_869X, 2)));
-  goto L28145;}
- L28145: {
+  goto L28177;}
+ L28177: {
   v_870X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_865X))))), 8)) / 4;
   max_871X = v_870X - start_index_866X;
   if ((count_867X < 0)) {
-    goto L28186;}
+    goto L28218;}
   else {
     if ((max_871X < count_867X)) {
-      goto L28186;}
+      goto L28218;}
     else {
-      goto L28149;}}}
- L28186: {
+      goto L28181;}}}
+ L28218: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(count_867X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_871X, 2)));
-  goto L28149;}
- L28149: {
+  goto L28181;}
+ L28181: {
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L28205;}
- L28205: {
+  goto L28237;}
+ L28237: {
   encoding_length_872X = arg0K0;
   char_index_873X = arg0K1;
   if ((char_index_873X < count_867X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L28214;}
+    goto L28246;}
   else {
     return (encoding_length_872X / 2);}}
- L28214: {
+ L28246: {
   bits_874X = arg0K0;
   j_875X = arg0K1;
   scalar_value_876X = arg0K2;
@@ -4926,11 +4926,11 @@ s48_range_violation((PS_SHIFT_LEFT_INLINE(count_867X, 2)), 0, (PS_SHIFT_LEFT_INL
     arg0K0 = (8 + bits_874X);
     arg0K1 = (1 + j_875X);
     arg0K2 = (x_877X + scalar_value_876X);
-    goto L28214;}
+    goto L28246;}
   else {encode_scalar_valueUutf_16be(scalar_value_876X, (((char *) 0)), 0, &out_of_spaceP_878X, &count_879X);
     arg0K0 = (encoding_length_872X + count_879X);
     arg0K1 = (1 + char_index_873X);
-    goto L28205;}}
+    goto L28237;}}
 }
 long s48_copy_string_to_utf_16beU(long vm_string_880X, char * string_881X)
 {
@@ -4948,27 +4948,27 @@ long s48_copy_string_to_utf_16beU(long vm_string_880X, char * string_881X)
   long count_882X;
  {  if ((3 == (3 & vm_string_880X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_880X))))), 2))))) {
-      goto L28243;}
+      goto L28275;}
     else {s48_argument_type_violation(vm_string_880X);
-      goto L28243;}}
+      goto L28275;}}
   else {s48_argument_type_violation(vm_string_880X);
-    goto L28243;}}
- L28243: {
+    goto L28275;}}
+ L28275: {
   count_882X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_880X))))), 8)) / 4;
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L28271;}
- L28271: {
+  goto L28303;}
+ L28303: {
   source_index_883X = arg0K0;
   target_index_884X = arg0K1;
   if ((source_index_883X < count_882X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L28280;}
+    goto L28312;}
   else {
     return (target_index_884X / 2);}}
- L28280: {
+ L28312: {
   bits_885X = arg0K0;
   j_886X = arg0K1;
   scalar_value_887X = arg0K2;
@@ -4977,11 +4977,11 @@ long s48_copy_string_to_utf_16beU(long vm_string_880X, char * string_881X)
     arg0K0 = (8 + bits_885X);
     arg0K1 = (1 + j_886X);
     arg0K2 = (x_888X + scalar_value_887X);
-    goto L28280;}
+    goto L28312;}
   else {encode_scalar_valueUutf_16be(scalar_value_887X, (string_881X + target_index_884X), 4, &out_of_spaceP_889X, &count_890X);
     arg0K0 = (1 + source_index_883X);
     arg0K1 = (target_index_884X + count_890X);
-    goto L28271;}}
+    goto L28303;}}
 }
 long s48_copy_string_to_utf_16be_nU(long vm_string_891X, long start_892X, long count_893X, char * string_894X)
 {
@@ -5002,52 +5002,52 @@ long s48_copy_string_to_utf_16be_nU(long vm_string_891X, long start_892X, long c
   long v_895X;
  {  if ((3 == (3 & vm_string_891X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_891X))))), 2))))) {
-      goto L28303;}
+      goto L28335;}
     else {s48_argument_type_violation(vm_string_891X);
-      goto L28303;}}
+      goto L28335;}}
   else {s48_argument_type_violation(vm_string_891X);
-    goto L28303;}}
- L28303: {
+    goto L28335;}}
+ L28335: {
   v_895X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_891X))))), 8)) / 4;
   max_896X = -1 + v_895X;
   if ((start_892X < 0)) {
-    goto L28329;}
+    goto L28361;}
   else {
     if ((max_896X < start_892X)) {
-      goto L28329;}
+      goto L28361;}
     else {
-      goto L28305;}}}
- L28329: {
+      goto L28337;}}}
+ L28361: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(start_892X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_896X, 2)));
-  goto L28305;}
- L28305: {
+  goto L28337;}
+ L28337: {
   v_897X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_891X))))), 8)) / 4;
   max_898X = v_897X - start_892X;
   if ((count_893X < 0)) {
-    goto L28346;}
+    goto L28378;}
   else {
     if ((max_898X < count_893X)) {
-      goto L28346;}
+      goto L28378;}
     else {
-      goto L28309;}}}
- L28346: {
+      goto L28341;}}}
+ L28378: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(count_893X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_898X, 2)));
-  goto L28309;}
- L28309: {
+  goto L28341;}
+ L28341: {
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L28366;}
- L28366: {
+  goto L28398;}
+ L28398: {
   source_index_899X = arg0K0;
   target_index_900X = arg0K1;
   if ((source_index_899X < count_893X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L28375;}
+    goto L28407;}
   else {
     return (target_index_900X / 2);}}
- L28375: {
+ L28407: {
   bits_901X = arg0K0;
   j_902X = arg0K1;
   scalar_value_903X = arg0K2;
@@ -5056,11 +5056,11 @@ s48_range_violation((PS_SHIFT_LEFT_INLINE(count_893X, 2)), 0, (PS_SHIFT_LEFT_INL
     arg0K0 = (8 + bits_901X);
     arg0K1 = (1 + j_902X);
     arg0K2 = (x_904X + scalar_value_903X);
-    goto L28375;}
+    goto L28407;}
   else {encode_scalar_valueUutf_16be(scalar_value_903X, (string_894X + target_index_900X), 4, &out_of_spaceP_905X, &count_906X);
     arg0K0 = (1 + source_index_899X);
     arg0K1 = (target_index_900X + count_906X);
-    goto L28366;}}
+    goto L28398;}}
 }
 long s48_string_utf_16le_length(long vm_string_907X)
 {
@@ -5078,27 +5078,27 @@ long s48_string_utf_16le_length(long vm_string_907X)
   long count_908X;
  {  if ((3 == (3 & vm_string_907X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_907X))))), 2))))) {
-      goto L28403;}
+      goto L28435;}
     else {s48_argument_type_violation(vm_string_907X);
-      goto L28403;}}
+      goto L28435;}}
   else {s48_argument_type_violation(vm_string_907X);
-    goto L28403;}}
- L28403: {
+    goto L28435;}}
+ L28435: {
   count_908X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_907X))))), 8)) / 4;
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L28430;}
- L28430: {
+  goto L28462;}
+ L28462: {
   encoding_length_909X = arg0K0;
   char_index_910X = arg0K1;
   if ((char_index_910X < count_908X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L28439;}
+    goto L28471;}
   else {
     return (encoding_length_909X / 2);}}
- L28439: {
+ L28471: {
   bits_911X = arg0K0;
   j_912X = arg0K1;
   scalar_value_913X = arg0K2;
@@ -5107,11 +5107,11 @@ long s48_string_utf_16le_length(long vm_string_907X)
     arg0K0 = (8 + bits_911X);
     arg0K1 = (1 + j_912X);
     arg0K2 = (x_914X + scalar_value_913X);
-    goto L28439;}
+    goto L28471;}
   else {encode_scalar_valueUutf_16le(scalar_value_913X, (((char *) 0)), 0, &out_of_spaceP_915X, &count_916X);
     arg0K0 = (encoding_length_909X + count_916X);
     arg0K1 = (1 + char_index_910X);
-    goto L28430;}}
+    goto L28462;}}
 }
 long s48_string_utf_16le_length_n(long vm_string_917X, long start_index_918X, long count_919X)
 {
@@ -5132,52 +5132,52 @@ long s48_string_utf_16le_length_n(long vm_string_917X, long start_index_918X, lo
   long v_920X;
  {  if ((3 == (3 & vm_string_917X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_917X))))), 2))))) {
-      goto L28461;}
+      goto L28493;}
     else {s48_argument_type_violation(vm_string_917X);
-      goto L28461;}}
+      goto L28493;}}
   else {s48_argument_type_violation(vm_string_917X);
-    goto L28461;}}
- L28461: {
+    goto L28493;}}
+ L28493: {
   v_920X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_917X))))), 8)) / 4;
   max_921X = -1 + v_920X;
   if ((start_index_918X < 0)) {
-    goto L28487;}
+    goto L28519;}
   else {
     if ((max_921X < start_index_918X)) {
-      goto L28487;}
+      goto L28519;}
     else {
-      goto L28463;}}}
- L28487: {
+      goto L28495;}}}
+ L28519: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(start_index_918X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_921X, 2)));
-  goto L28463;}
- L28463: {
+  goto L28495;}
+ L28495: {
   v_922X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_917X))))), 8)) / 4;
   max_923X = v_922X - start_index_918X;
   if ((count_919X < 0)) {
-    goto L28504;}
+    goto L28536;}
   else {
     if ((max_923X < count_919X)) {
-      goto L28504;}
+      goto L28536;}
     else {
-      goto L28467;}}}
- L28504: {
+      goto L28499;}}}
+ L28536: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(count_919X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_923X, 2)));
-  goto L28467;}
- L28467: {
+  goto L28499;}
+ L28499: {
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L28523;}
- L28523: {
+  goto L28555;}
+ L28555: {
   encoding_length_924X = arg0K0;
   char_index_925X = arg0K1;
   if ((char_index_925X < count_919X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L28532;}
+    goto L28564;}
   else {
     return (encoding_length_924X / 2);}}
- L28532: {
+ L28564: {
   bits_926X = arg0K0;
   j_927X = arg0K1;
   scalar_value_928X = arg0K2;
@@ -5186,11 +5186,11 @@ s48_range_violation((PS_SHIFT_LEFT_INLINE(count_919X, 2)), 0, (PS_SHIFT_LEFT_INL
     arg0K0 = (8 + bits_926X);
     arg0K1 = (1 + j_927X);
     arg0K2 = (x_929X + scalar_value_928X);
-    goto L28532;}
+    goto L28564;}
   else {encode_scalar_valueUutf_16le(scalar_value_928X, (((char *) 0)), 0, &out_of_spaceP_930X, &count_931X);
     arg0K0 = (encoding_length_924X + count_931X);
     arg0K1 = (1 + char_index_925X);
-    goto L28523;}}
+    goto L28555;}}
 }
 long s48_copy_string_to_utf_16leU(long vm_string_932X, char * string_933X)
 {
@@ -5208,27 +5208,27 @@ long s48_copy_string_to_utf_16leU(long vm_string_932X, char * string_933X)
   long count_934X;
  {  if ((3 == (3 & vm_string_932X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_932X))))), 2))))) {
-      goto L28561;}
+      goto L28593;}
     else {s48_argument_type_violation(vm_string_932X);
-      goto L28561;}}
+      goto L28593;}}
   else {s48_argument_type_violation(vm_string_932X);
-    goto L28561;}}
- L28561: {
+    goto L28593;}}
+ L28593: {
   count_934X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_932X))))), 8)) / 4;
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L28589;}
- L28589: {
+  goto L28621;}
+ L28621: {
   source_index_935X = arg0K0;
   target_index_936X = arg0K1;
   if ((source_index_935X < count_934X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L28598;}
+    goto L28630;}
   else {
     return (target_index_936X / 2);}}
- L28598: {
+ L28630: {
   bits_937X = arg0K0;
   j_938X = arg0K1;
   scalar_value_939X = arg0K2;
@@ -5237,11 +5237,11 @@ long s48_copy_string_to_utf_16leU(long vm_string_932X, char * string_933X)
     arg0K0 = (8 + bits_937X);
     arg0K1 = (1 + j_938X);
     arg0K2 = (x_940X + scalar_value_939X);
-    goto L28598;}
+    goto L28630;}
   else {encode_scalar_valueUutf_16le(scalar_value_939X, (string_933X + target_index_936X), 4, &out_of_spaceP_941X, &count_942X);
     arg0K0 = (1 + source_index_935X);
     arg0K1 = (target_index_936X + count_942X);
-    goto L28589;}}
+    goto L28621;}}
 }
 long s48_copy_string_to_utf_16le_nU(long vm_string_943X, long start_944X, long count_945X, char * string_946X)
 {
@@ -5262,52 +5262,52 @@ long s48_copy_string_to_utf_16le_nU(long vm_string_943X, long start_944X, long c
   long v_947X;
  {  if ((3 == (3 & vm_string_943X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + vm_string_943X))))), 2))))) {
-      goto L28621;}
+      goto L28653;}
     else {s48_argument_type_violation(vm_string_943X);
-      goto L28621;}}
+      goto L28653;}}
   else {s48_argument_type_violation(vm_string_943X);
-    goto L28621;}}
- L28621: {
+    goto L28653;}}
+ L28653: {
   v_947X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_943X))))), 8)) / 4;
   max_948X = -1 + v_947X;
   if ((start_944X < 0)) {
-    goto L28647;}
+    goto L28679;}
   else {
     if ((max_948X < start_944X)) {
-      goto L28647;}
+      goto L28679;}
     else {
-      goto L28623;}}}
- L28647: {
+      goto L28655;}}}
+ L28679: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(start_944X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_948X, 2)));
-  goto L28623;}
- L28623: {
+  goto L28655;}
+ L28655: {
   v_949X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + vm_string_943X))))), 8)) / 4;
   max_950X = v_949X - start_944X;
   if ((count_945X < 0)) {
-    goto L28664;}
+    goto L28696;}
   else {
     if ((max_950X < count_945X)) {
-      goto L28664;}
+      goto L28696;}
     else {
-      goto L28627;}}}
- L28664: {
+      goto L28659;}}}
+ L28696: {
 s48_range_violation((PS_SHIFT_LEFT_INLINE(count_945X, 2)), 0, (PS_SHIFT_LEFT_INLINE(max_950X, 2)));
-  goto L28627;}
- L28627: {
+  goto L28659;}
+ L28659: {
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L28684;}
- L28684: {
+  goto L28716;}
+ L28716: {
   source_index_951X = arg0K0;
   target_index_952X = arg0K1;
   if ((source_index_951X < count_945X)) {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = 0;
-    goto L28693;}
+    goto L28725;}
   else {
     return (target_index_952X / 2);}}
- L28693: {
+ L28725: {
   bits_953X = arg0K0;
   j_954X = arg0K1;
   scalar_value_955X = arg0K2;
@@ -5316,11 +5316,11 @@ s48_range_violation((PS_SHIFT_LEFT_INLINE(count_945X, 2)), 0, (PS_SHIFT_LEFT_INL
     arg0K0 = (8 + bits_953X);
     arg0K1 = (1 + j_954X);
     arg0K2 = (x_956X + scalar_value_955X);
-    goto L28693;}
+    goto L28725;}
   else {encode_scalar_valueUutf_16le(scalar_value_955X, (string_946X + target_index_952X), 4, &out_of_spaceP_957X, &count_958X);
     arg0K0 = (1 + source_index_951X);
     arg0K1 = (target_index_952X + count_958X);
-    goto L28684;}}
+    goto L28716;}}
 }
 void check_stack(void)
 {
@@ -5351,34 +5351,34 @@ void check_stack(void)
   long x_960X;
   char * index_959X;
  {  arg3K0 = (SstackS);
-  goto L28808;}
- L28808: {
+  goto L28840;}
+ L28840: {
   index_959X = arg3K0;
   if ((index_959X < ((SstackS) + (-4 & ((ScontS) - (SstackS)))))) {
     x_960X = *((long *) index_959X);
     if ((2 == (3 & x_960X))) {
-      goto L28870;}
+      goto L28902;}
     else {
       if ((3 == (3 & x_960X))) {
         x_961X = s48_stob_in_heapP(x_960X);
         if (x_961X) {
-          goto L28817;}
+          goto L28849;}
         else {
-          goto L28870;}}
+          goto L28902;}}
       else {
-        goto L28817;}}}
+        goto L28849;}}}
   else {
     arg3K0 = (ScontS);
-    goto L28912;}}
- L28870: {
+    goto L28944;}}
+ L28902: {
   ps_write_string("bad descriptor in stack", (stderr));
   ps_write_integer(x_960X, (stderr));
   ps_write_integer((*((long *) (((char *) 0)))), (stderr));
-  goto L28817;}
- L28817: {
+  goto L28849;}
+ L28849: {
   arg3K0 = (index_959X + 4);
-  goto L28808;}
- L28912: {
+  goto L28840;}
+ L28944: {
   cont_962X = arg3K0;
   if ((cont_962X == (Sbottom_of_stackS))) {
     return;}
@@ -5391,16 +5391,16 @@ void check_stack(void)
       size_967X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) pointer_966X)), 8)) + (*((unsigned char *) (pointer_966X + 1)));
       if ((65535 == size_967X)) {
         arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) (cont_962X + 4))), 2));
-        goto L21410;}
+        goto L21442;}
       else {
         arg0K0 = size_967X;
-        goto L21410;}}
+        goto L21442;}}
     else {
       mask_pointer_968X = code_pointer_963X + -7;
       arg3K0 = (mask_pointer_968X + (0 - mask_size_964X));
       arg3K1 = contents_pointer_965X;
       goto L8845;}}}
- L21410: {
+ L21442: {
   v_969X = arg0K0;
   arg3K0 = contents_pointer_965X;
   goto L8786;}
@@ -5408,7 +5408,7 @@ void check_stack(void)
   mask_ptr_970X = arg3K0;
   trace_ptr_971X = arg3K1;
   if ((mask_ptr_970X == mask_pointer_968X)) {
-    goto L24389;}
+    goto L24421;}
   else {
     arg0K0 = (*((unsigned char *) mask_ptr_970X));
     arg3K1 = trace_ptr_971X;
@@ -5429,16 +5429,16 @@ void check_stack(void)
       else {
         goto L8791;}}}
   else {
-    goto L24389;}}
- L24389: {
+    goto L24421;}}
+ L24421: {
   pointer_975X = (((char *) (*((long *) cont_962X)))) + -2;
   size_976X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) pointer_975X)), 8)) + (*((unsigned char *) (pointer_975X + 1)));
   if ((65535 == size_976X)) {
     arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) (cont_962X + 4))), 2));
-    goto L24394;}
+    goto L24426;}
   else {
     arg0K0 = size_976X;
-    goto L24394;}}
+    goto L24426;}}
  L8853: {
   mask_977X = arg0K0;
   ptr_978X = arg3K1;
@@ -5470,10 +5470,10 @@ void check_stack(void)
  L8791: {
   arg3K0 = (addr_972X + 4);
   goto L8786;}
- L24394: {
+ L24426: {
   v_981X = arg0K0;
   arg3K0 = (cont_962X + (4 + (PS_SHIFT_LEFT_INLINE(v_981X, 2))));
-  goto L28912;}
+  goto L28944;}
  L8910: {
   ps_write_string("bad descriptor in stack", (stderr));
   ps_write_integer(x_979X, (stderr));
@@ -5496,37 +5496,37 @@ long s48_really_add_channel(long mode_982X, long id_983X, long os_index_984X)
  {s48_make_availableAgc(32);
   temp_985X = os_index_984X < (Snumber_of_channelsS);
   if (temp_985X) {
-    goto L28977;}
+    goto L29009;}
   else {
     x_986X = add_more_channels(os_index_984X);
     if (x_986X) {
-      goto L28977;}
+      goto L29009;}
     else {
       arg0K0 = 1;
       arg0K1 = 10;
-      goto L28951;}}}
- L28977: {
+      goto L28983;}}}
+ L29009: {
   if ((1 == (*((Svm_channelsS) + os_index_984X)))) {
     channel_987X = make_channel((-4 & mode_982X), id_983X, (PS_SHIFT_LEFT_INLINE(os_index_984X, 2)), 1, 1, 1, 1, 0);
     *((Svm_channelsS) + os_index_984X) = channel_987X;
     arg0K0 = channel_987X;
     arg0K1 = 10;
-    goto L28951;}
+    goto L28983;}
   else {
     arg0K0 = 1;
     arg0K1 = 12;
-    goto L28951;}}
- L28951: {
+    goto L28983;}}
+ L28983: {
   channel_988X = arg0K0;
   status_989X = arg0K1;
   if ((3 == (3 & channel_988X))) {
     if ((6 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + channel_988X))))), 2))))) {
       return channel_988X;}
     else {
-      goto L28959;}}
+      goto L28991;}}
   else {
-    goto L28959;}}
- L28959: {
+    goto L28991;}}
+ L28991: {
   return (PS_SHIFT_LEFT_INLINE(status_989X, 2));}
 }
 long s48_enter_string_latin_1(char *s_990X)
@@ -5544,13 +5544,13 @@ long s48_enter_integer(long x_992X)
   char * v_993X;
  {s48_make_availableAgc(16);
   if ((536870911 < x_992X)) {
-    goto L29834;}
+    goto L29866;}
   else {
     if ((x_992X < -536870912)) {
-      goto L29834;}
+      goto L29866;}
     else {
       return (PS_SHIFT_LEFT_INLINE(x_992X, 2));}}}
- L29834: {
+ L29866: {
   v_993X = (char *) s48_long_to_bignum(x_992X);
   return enter_bignum(v_993X);}
 }
@@ -5679,10 +5679,10 @@ void s48_setup_external_exception(long why_1029X, long nargs_1030X)
  {push_exception_setupB(why_1029X, 1);
   if ((10 < nargs_1030X)) {
     ps_error("too many arguments from external exception", 0);
-    goto L30902;}
+    goto L30934;}
   else {
-    goto L30902;}}
- L30902: {
+    goto L30934;}}
+ L30934: {
   Sexternal_exception_nargsS = nargs_1030X;
   Sexternal_exceptionPS = 1;
   return;}
@@ -5707,118 +5707,118 @@ long message_element(long thing_1031X, FILE * out_1032X)
           if ((0 < (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 8))), 2)))) {
             x_1034X = not_record_typeP((*((long *) (((char *) (-3 + thing_1031X))))));
             if (x_1034X) {
-              goto L30943;}
+              goto L30975;}
             else {
               ps_write_string("#{", out_1032X);write_vm_string((*((long *) (((char *) (-3 + (*((long *) ((((char *) (-3 + (*((long *) (((char *) (-3 + thing_1031X)))))))) + 12)))))))), out_1032X);
               PS_WRITE_CHAR(125, out_1032X, v_1035X)
               return v_1035X;}}
           else {
-            goto L30943;}}
+            goto L30975;}}
         else {
-          goto L30943;}}
+          goto L30975;}}
       else {
-        goto L30943;}}}}
- L30943: {
+        goto L30975;}}}}
+ L30975: {
   if ((3 == (3 & thing_1031X))) {
     if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
       return write_vm_string(thing_1031X, out_1032X);}
-    else {
-      goto L30947;}}
-  else {
-    goto L30947;}}
- L30947: {
-  if ((3 == (3 & thing_1031X))) {
-    if ((1 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
-      return write_vm_string((*((long *) (((char *) (-3 + thing_1031X))))), out_1032X);}
-    else {
-      goto L30953;}}
-  else {
-    goto L30953;}}
- L30953: {
-  if ((1 == thing_1031X)) {
-    goto L30958;}
-  else {
-    if ((5 == thing_1031X)) {
-      goto L30958;}
-    else {
-      if ((25 == thing_1031X)) {
-        arg5K0 = "()";
-        goto L30997;}
-      else {
-        if ((3 == (3 & thing_1031X))) {
-          if ((0 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
-            arg5K0 = "(...)";
-            goto L30997;}
-          else {
-            goto L30971;}}
-        else {
-          goto L30971;}}}}}
- L30958: {
-  if ((1 == thing_1031X)) {
-    arg5K0 = "#f";
-    goto L30997;}
-  else {
-    arg5K0 = "#t";
-    goto L30997;}}
- L30997: {
-  v_1036X = arg5K0;
-  return (ps_write_string(v_1036X, out_1032X));}
- L30971: {
-  if ((3 == (3 & thing_1031X))) {
-    if ((2 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
-      arg5K0 = "#(...)";
-      goto L30997;}
-    else {
-      goto L30975;}}
-  else {
-    goto L30975;}}
- L30975: {
-  if ((3 == (3 & thing_1031X))) {
-    if ((3 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
-      arg5K0 = "#{procedure}";
-      goto L30997;}
     else {
       goto L30979;}}
   else {
     goto L30979;}}
  L30979: {
   if ((3 == (3 & thing_1031X))) {
+    if ((1 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
+      return write_vm_string((*((long *) (((char *) (-3 + thing_1031X))))), out_1032X);}
+    else {
+      goto L30985;}}
+  else {
+    goto L30985;}}
+ L30985: {
+  if ((1 == thing_1031X)) {
+    goto L30990;}
+  else {
+    if ((5 == thing_1031X)) {
+      goto L30990;}
+    else {
+      if ((25 == thing_1031X)) {
+        arg5K0 = "()";
+        goto L31029;}
+      else {
+        if ((3 == (3 & thing_1031X))) {
+          if ((0 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
+            arg5K0 = "(...)";
+            goto L31029;}
+          else {
+            goto L31003;}}
+        else {
+          goto L31003;}}}}}
+ L30990: {
+  if ((1 == thing_1031X)) {
+    arg5K0 = "#f";
+    goto L31029;}
+  else {
+    arg5K0 = "#t";
+    goto L31029;}}
+ L31029: {
+  v_1036X = arg5K0;
+  return (ps_write_string(v_1036X, out_1032X));}
+ L31003: {
+  if ((3 == (3 & thing_1031X))) {
+    if ((2 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
+      arg5K0 = "#(...)";
+      goto L31029;}
+    else {
+      goto L31007;}}
+  else {
+    goto L31007;}}
+ L31007: {
+  if ((3 == (3 & thing_1031X))) {
+    if ((3 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
+      arg5K0 = "#{procedure}";
+      goto L31029;}
+    else {
+      goto L31011;}}
+  else {
+    goto L31011;}}
+ L31011: {
+  if ((3 == (3 & thing_1031X))) {
     if ((12 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
       arg5K0 = "#{template}";
-      goto L30997;}
+      goto L31029;}
     else {
-      goto L30983;}}
+      goto L31015;}}
   else {
-    goto L30983;}}
- L30983: {
+    goto L31015;}}
+ L31015: {
   if ((3 == (3 & thing_1031X))) {
     if ((4 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
       arg5K0 = "#{location}";
-      goto L30997;}
+      goto L31029;}
     else {
-      goto L30987;}}
+      goto L31019;}}
   else {
-    goto L30987;}}
- L30987: {
+    goto L31019;}}
+ L31019: {
   if ((3 == (3 & thing_1031X))) {
     if ((17 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
       arg5K0 = "#{code-vector}";
-      goto L30997;}
+      goto L31029;}
     else {
-      goto L30991;}}
+      goto L31023;}}
   else {
-    goto L30991;}}
- L30991: {
+    goto L31023;}}
+ L31023: {
   if ((3 == (3 & thing_1031X))) {
     if ((10 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thing_1031X))))), 2))))) {
       arg5K0 = "#{continuation}";
-      goto L30997;}
+      goto L31029;}
     else {
       arg5K0 = "???";
-      goto L30997;}}
+      goto L31029;}}
   else {
     arg5K0 = "???";
-    goto L30997;}}
+    goto L31029;}}
 }
 long s48_integer_quotient(long x_1037X, long y_1038X)
 {
@@ -5842,15 +5842,15 @@ void s48_copy_stack_into_heap(void)
   arg_count_1041X = PS_SHIFT_RIGHT_INLINE(((ScontS) - (SstackS)), 2);
   top_1042X = SstackS;
   if ((1 == (((long) (ScontS))))) {
-    goto L31350;}
+    goto L31382;}
   else {really_preserve_continuation(0);
-    goto L31350;}}
- L31350: {
+    goto L31382;}}
+ L31382: {
   SstackS = (ScontS);
   arg3K0 = ((SstackS) + -4);
   arg3K1 = (top_1042X + (-4 + (PS_SHIFT_LEFT_INLINE(arg_count_1041X, 2))));
-  goto L31379;}
- L31379: {
+  goto L31411;}
+ L31411: {
   loc_1043X = arg3K0;
   arg_1044X = arg3K1;
   if ((arg_1044X < top_1042X)) {
@@ -5860,7 +5860,7 @@ void s48_copy_stack_into_heap(void)
     *((long *) loc_1043X) = (long) ((*((long *) arg_1044X)));
     arg3K0 = (loc_1043X + -4);
     arg3K1 = (arg_1044X + -4);
-    goto L31379;}}
+    goto L31411;}}
 }
 long s48_get_imported_binding(char *name_1045X)
 {
@@ -5960,22 +5960,22 @@ void s48_initialize_vm(char * stack_begin_1054X, long stack_size_1055X)
       if ((maybe_1059X == 1)) {
         ps_error("insufficient heap space to build symbol table", 0);
         arg0K0 = maybe_1059X;
-        goto L31523;}
+        goto L31555;}
       else {
         arg0K0 = maybe_1059X;
-        goto L31523;}}
+        goto L31555;}}
     else {
       arg0K0 = maybe_1058X;
-      goto L31523;}}
+      goto L31555;}}
   else {
     Sthe_symbol_tableS = symbol_table_1056X;
-    goto L32275;}}
- L31523: {
+    goto L32307;}}
+ L31555: {
   symbols_1060X = arg0K0;
   n_1061X = PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + symbols_1060X))))), 8))), 2);
   arg0K0 = 0;
-  goto L31544;}
- L32275: {
+  goto L31576;}
+ L32307: {
   imported_bindings_1062X = s48_initial_imported_bindings();
   exported_bindings_1063X = s48_initial_exported_bindings();
   if ((1 == imported_bindings_1062X)) {
@@ -5997,15 +5997,15 @@ void s48_initialize_vm(char * stack_begin_1054X, long stack_size_1055X)
    make_hash_tableAgc_return_2:
     v_1065X = make_hash_tableAgc0_return_value;
     Sexported_bindingsS = v_1065X;
-    goto L32281;}
+    goto L32313;}
   else {
     Simported_bindingsS = imported_bindings_1062X;
     Sexported_bindingsS = exported_bindings_1063X;
-    goto L32281;}}
- L31544: {
+    goto L32313;}}
+ L31576: {
   i_1066X = arg0K0;
   if ((i_1066X == n_1061X)) {
-    goto L32275;}
+    goto L32307;}
   else {
     table_1067X = Sthe_symbol_tableS;
     foo_1068X = *((long *) ((((char *) (-3 + symbols_1060X))) + (PS_SHIFT_LEFT_INLINE(i_1066X, 2))));
@@ -6016,34 +6016,34 @@ void s48_initialize_vm(char * stack_begin_1054X, long stack_size_1055X)
     *((long *) addr_1072X) = (long) (val_1071X);
     if ((3 == (3 & foo_1068X))) {
       arg0K0 = (-4 & foo_1068X);
-      goto L30424;}
+      goto L30456;}
     else {
       arg0K0 = foo_1068X;
-      goto L30424;}}}
- L32281: {
+      goto L30456;}}}
+ L32313: {
   Sevent_typesS = ((struct event_type**)malloc(sizeof(struct event_type*) * (Snumber_of_event_typesS)));
   if ((NULL == (Sevent_typesS))) {
     ps_error("out of memory, unable to continue", 0);
-    goto L32315;}
+    goto L32347;}
   else {
-    goto L32315;}}
- L30424: {
+    goto L32347;}}
+ L30456: {
   value_1073X = arg0K0;
   addr_1074X = (((char *) (-3 + table_1067X))) + (PS_SHIFT_LEFT_INLINE(index_1070X, 2));S48_WRITE_BARRIER(table_1067X, addr_1074X, value_1073X);
   *((long *) addr_1074X) = (long) (value_1073X);
   arg0K0 = (1 + i_1066X);
-  goto L31544;}
- L32315: {
+  goto L31576;}
+ L32347: {
   event_types_count_1075X = Snumber_of_event_typesS;
   Snumber_of_event_typesS = 0;
   Sunused_event_types_headS = (NULL);
   x_1076X = add_external_event_types(event_types_count_1075X);
   if (x_1076X) {
-    goto L32322;}
+    goto L32354;}
   else {
     ps_error("out of memory, unable to continue", 0);
-    goto L32322;}}
- L32322: {
+    goto L32354;}}
+ L32354: {
   Spending_event_types_headS = (NULL);
   Spending_event_types_tailS = (NULL);
   Spending_event_types_readyS = (NULL);
@@ -6053,16 +6053,16 @@ void s48_initialize_vm(char * stack_begin_1054X, long stack_size_1055X)
       ps_error("out of memory, unable to continue", 0);
       arg3K0 = stack_1077X;
       arg0K1 = 8128;
-      goto L25456;}
+      goto L25488;}
     else {
       arg3K0 = stack_1077X;
       arg0K1 = 8128;
-      goto L25456;}}
+      goto L25488;}}
   else {
     arg3K0 = stack_begin_1054X;
     arg0K1 = stack_size_1055X;
-    goto L25456;}}
- L25456: {
+    goto L25488;}}
+ L25488: {
   start_1078X = arg3K0;
   size_1079X = arg0K1;
   Sstack_beginS = start_1078X;
@@ -6072,8 +6072,8 @@ void s48_initialize_vm(char * stack_begin_1054X, long stack_size_1055X)
   SstackS = (Sstack_endS);
   ScontS = (((char *) 1));
   arg3K0 = start_1078X;
-  goto L25486;}
- L25486: {
+  goto L25518;}
+ L25518: {
   a_1080X = arg3K0;
   if ((a_1080X == (Sstack_endS))) {s48_make_availableAgc(20);
     blank_return_code_1081X = make_blank_return_code(71, 65535, 0, 1, 0);
@@ -6105,25 +6105,25 @@ void s48_initialize_vm(char * stack_begin_1054X, long stack_size_1055X)
     addr_1088X = s48_allocate_tracedAgc(8);
     if ((addr_1088X == NULL)) {
       arg0K0 = 1;
-      goto L32360;}
+      goto L32392;}
     else {
       *((long *) addr_1088X) = (long) (1034);
       arg0K0 = (3 + (((long) (addr_1088X + 4))));
-      goto L32360;}}
+      goto L32392;}}
   else {
     *((long *) a_1080X) = (long) (252645135);
     arg3K0 = (a_1080X + 4);
-    goto L25486;}}
- L32360: {
+    goto L25518;}}
+ L32392: {
   vector_1089X = arg0K0;
   if ((1 == vector_1089X)) {
     ps_error("Out of space, unable to allocate", 0);
     arg0K0 = vector_1089X;
-    goto L32347;}
+    goto L32379;}
   else {
     arg0K0 = vector_1089X;
-    goto L32347;}}
- L32347: {
+    goto L32379;}}
+ L32379: {
   v_1090X = arg0K0;
   Sempty_logS = v_1090X;
   x_1091X = Sempty_logS;
@@ -6134,25 +6134,25 @@ void s48_initialize_vm(char * stack_begin_1054X, long stack_size_1055X)
 { addr_1093X = s48_allocate_tracedAgc(4100);
   if ((addr_1093X == NULL)) {
     arg0K0 = 1;
-    goto L16210;}
+    goto L16242;}
   else {
     *((long *) addr_1093X) = (long) (1048586);
     arg0K0 = (3 + (((long) (addr_1093X + 4))));
-    goto L16210;}}
- L16210: {
+    goto L16242;}}
+ L16242: {
   vector_1094X = arg0K0;
   if ((1 == vector_1094X)) {
     ps_error("Out of space, unable to allocate", 0);
     arg0K0 = vector_1094X;
-    goto L16198;}
+    goto L16230;}
   else {
     arg0K0 = vector_1094X;
-    goto L16198;}}
- L16198: {
+    goto L16230;}}
+ L16230: {
   table_1095X = arg0K0;
   arg0K0 = 0;
-  goto L16233;}
- L16233: {
+  goto L16265;}
+ L16265: {
   i_1096X = arg0K0;
   if ((1024 == i_1096X)) {
     make_hash_tableAgc0_return_value = table_1095X;
@@ -6166,7 +6166,7 @@ void s48_initialize_vm(char * stack_begin_1054X, long stack_size_1055X)
     addr_1097X = (((char *) (-3 + table_1095X))) + (PS_SHIFT_LEFT_INLINE(i_1096X, 2));S48_WRITE_BARRIER(table_1095X, addr_1097X, 1);
     *((long *) addr_1097X) = (long) (1);
     arg0K0 = (1 + i_1096X);
-    goto L16233;}}
+    goto L16265;}}
 #ifndef USE_DIRECT_THREADING
  make_hash_tableAgc_return:
   switch (make_hash_tableAgc_return_tag) {
@@ -6798,15 +6798,15 @@ long s48_restart(long proc_1100X, long nargs_1101X)
   long val_2354X;
   long v_2353X;
   char * v_2352X;
-  char * v_2351X;
-  long value_2350X;
-  long needed_2349X;
-  long y_2348X;
-  long y_2347X;
-  long x_2346X;
-  long val_2345X;
-  long v_2344X;
-  char * v_2343X;
+  long val_2351X;
+  long v_2350X;
+  char * v_2349X;
+  char * v_2348X;
+  long value_2347X;
+  long needed_2346X;
+  long y_2345X;
+  long y_2344X;
+  long x_2343X;
   long val_2342X;
   long v_2341X;
   char * v_2340X;
@@ -7118,9 +7118,9 @@ long s48_restart(long proc_1100X, long nargs_1101X)
   long needed_2034X;
   long y_2033X;
   long x_2032X;
-  long result_2031X;
+  long x_2031X;
   long x_2030X;
-  long x_2029X;
+  long result_2029X;
   long x_2028X;
   long count_2027X;
   long value_2026X;
@@ -8027,24 +8027,24 @@ long s48_restart(long proc_1100X, long nargs_1101X)
           arg0K1 = 25;
           arg0K2 = 0;
           arg0K3 = -1;
-          goto L66500;}
+          goto L66534;}
         else {
           arg0K0 = 3;
           arg0K1 = nargs_1101X;
           arg0K2 = 25;
           arg0K3 = 0;
-          goto L33486;}}
+          goto L33518;}}
       else {
         arg0K0 = 3;
         arg0K1 = nargs_1101X;
         arg0K2 = 25;
         arg0K3 = 0;
-        goto L33486;}}
+        goto L33518;}}
     else {
-      goto L33646;}}
+      goto L33678;}}
   else {
-    goto L33646;}}
- L66500: {
+    goto L33678;}}
+ L66534: {
   stack_arg_count_1134X = arg0K0;
   list_args_1135X = arg0K1;
   list_arg_count_1136X = arg0K2;
@@ -8054,8 +8054,8 @@ long s48_restart(long proc_1100X, long nargs_1101X)
   arg0K0 = (*((unsigned char *) ((((char *) (-3 + code_1138X))) + 1)));
   arg0K1 = 64;
   arg4K2 = 0;
-  goto L66526;}
- L33486: {
+  goto L66560;}
+ L33518: {
   exception_1140X = arg0K0;
   stack_arg_count_1141X = arg0K1;
   list_args_1142X = arg0K2;
@@ -8086,11 +8086,11 @@ long s48_restart(long proc_1100X, long nargs_1101X)
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (args_1145X);
   arg0K0 = 2;
-  goto L33796;}
- L33646: {
+  goto L33828;}
+ L33678: {
   ps_error("s48-restart called with non-procedure", 1, proc_1100X);
   return v_1147X;}
- L66526: {
+ L66560: {
   protocol_1148X = arg0K0;
   stack_space_1149X = arg0K1;
   nativeP_1150X = arg4K2;
@@ -8103,16 +8103,16 @@ long s48_restart(long proc_1100X, long nargs_1101X)
           arg0K1 = stack_arg_count_1134X;
           arg0K2 = list_args_1135X;
           arg0K3 = list_arg_count_1136X;
-          goto L33486;}
+          goto L33518;}
         else {
           if ((handler_tag_1137X < 0)) {
             ps_error("wrong number of arguments to interrupt handler", 1, (-2 - handler_tag_1137X));
             arg0K0 = v_1152X;
-            goto L70968;}
+            goto L71002;}
           else {
             ps_error("wrong number of arguments to exception handler", 1, handler_tag_1137X);
             arg0K0 = v_1153X;
-            goto L70968;}}}
+            goto L71002;}}}
       else {
         merged_arg0K0 = list_args_1135X;
         merged_arg0K1 = list_arg_count_1136X;
@@ -8127,7 +8127,7 @@ long s48_restart(long proc_1100X, long nargs_1101X)
         arg0K1 = 6;
         arg0K2 = skip_1151X;
         arg0K3 = (*((long *) (((char *) (-3 + (SvalS))))));
-        goto L32468;}}
+        goto L32500;}}
     else {
       if ((0 == (*((unsigned char *) ((((char *) (-3 + code_1138X))) + 2))))) {
         if ((-1 == handler_tag_1137X)) {
@@ -8135,19 +8135,19 @@ long s48_restart(long proc_1100X, long nargs_1101X)
           arg0K1 = stack_arg_count_1134X;
           arg0K2 = list_args_1135X;
           arg0K3 = list_arg_count_1136X;
-          goto L33486;}
+          goto L33518;}
         else {
           if ((handler_tag_1137X < 0)) {
             ps_error("wrong number of arguments to interrupt handler", 1, (-2 - handler_tag_1137X));
             arg0K0 = v_1154X;
-            goto L70968;}
+            goto L71002;}
           else {
             ps_error("wrong number of arguments to exception handler", 1, handler_tag_1137X);
             arg0K0 = v_1155X;
-            goto L70968;}}}
+            goto L71002;}}}
       else {
         arg0K0 = 6;
-        goto L66568;}}}
+        goto L66602;}}}
   else {
     if ((63 < protocol_1148X)) {
       if ((65 == protocol_1148X)) {
@@ -8158,16 +8158,16 @@ long s48_restart(long proc_1100X, long nargs_1101X)
             arg0K1 = stack_arg_count_1134X;
             arg0K2 = list_args_1135X;
             arg0K3 = list_arg_count_1136X;
-            goto L33486;}
+            goto L33518;}
           else {
             if ((handler_tag_1137X < 0)) {
               ps_error("wrong number of arguments to interrupt handler", 1, (-2 - handler_tag_1137X));
               arg0K0 = v_1157X;
-              goto L70968;}
+              goto L71002;}
             else {
               ps_error("wrong number of arguments to exception handler", 1, handler_tag_1137X);
               arg0K0 = v_1158X;
-              goto L70968;}}}
+              goto L71002;}}}
         else {
           merged_arg0K0 = wants_stack_args_1156X;
           merged_arg0K1 = stack_arg_count_1134X;
@@ -8181,7 +8181,7 @@ long s48_restart(long proc_1100X, long nargs_1101X)
           goto rest_list_setupAgc;
          rest_list_setupAgc_return_0:
           arg0K0 = 4;
-          goto L66529;}}
+          goto L66563;}}
       else {
         if ((68 == protocol_1148X)) {
           if ((total_arg_count_1139X < (*((unsigned char *) ((((char *) (-3 + code_1138X))) + 2))))) {
@@ -8190,31 +8190,31 @@ long s48_restart(long proc_1100X, long nargs_1101X)
               arg0K1 = stack_arg_count_1134X;
               arg0K2 = list_args_1135X;
               arg0K3 = list_arg_count_1136X;
-              goto L33486;}
+              goto L33518;}
             else {
               if ((handler_tag_1137X < 0)) {
                 ps_error("wrong number of arguments to interrupt handler", 1, (-2 - handler_tag_1137X));
                 arg0K0 = v_1159X;
-                goto L70968;}
+                goto L71002;}
               else {
                 ps_error("wrong number of arguments to exception handler", 1, handler_tag_1137X);
                 arg0K0 = v_1160X;
-                goto L70968;}}}
+                goto L71002;}}}
           else {
             arg0K0 = 3;
-            goto L66568;}}
+            goto L66602;}}
         else {
           if ((127 < protocol_1148X)) {
             arg0K0 = (127 & protocol_1148X);
             arg0K1 = stack_space_1149X;
             arg4K2 = 1;
-            goto L66526;}
+            goto L66560;}
           else {
             if ((64 == protocol_1148X)) {
               if ((((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((((char *) (-3 + code_1138X))) + 2))), 8)) + (*((unsigned char *) ((((char *) (-3 + code_1138X))) + 3)))) == total_arg_count_1139X)) {
                 if ((0 == list_arg_count_1136X)) {
                   arg0K0 = 4;
-                  goto L66529;}
+                  goto L66563;}
                 else {
                   merged_arg0K0 = list_args_1135X;
                   merged_arg0K1 = list_arg_count_1136X;
@@ -8226,23 +8226,23 @@ long s48_restart(long proc_1100X, long nargs_1101X)
                   goto push_list;
                  push_list_return_1:
                   arg0K0 = 4;
-                  goto L66529;}}
+                  goto L66563;}}
               else {
                 if ((-1 == handler_tag_1137X)) {
                   arg0K0 = 4;
                   arg0K1 = stack_arg_count_1134X;
                   arg0K2 = list_args_1135X;
                   arg0K3 = list_arg_count_1136X;
-                  goto L33486;}
+                  goto L33518;}
                 else {
                   if ((handler_tag_1137X < 0)) {
                     ps_error("wrong number of arguments to interrupt handler", 1, (-2 - handler_tag_1137X));
                     arg0K0 = v_1161X;
-                    goto L70968;}
+                    goto L71002;}
                   else {
                     ps_error("wrong number of arguments to exception handler", 1, handler_tag_1137X);
                     arg0K0 = v_1162X;
-                    goto L70968;}}}}
+                    goto L71002;}}}}
             else {
               if ((67 == protocol_1148X)) {
                 length_1163X = PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + code_1138X))))), 8);
@@ -8250,7 +8250,7 @@ long s48_restart(long proc_1100X, long nargs_1101X)
                 arg0K0 = (*((unsigned char *) ((((char *) (-3 + code_1138X))) + (-3 + length_1163X))));
                 arg0K1 = ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((((char *) (-3 + code_1138X))) + index_1164X))), 8)) + (*((unsigned char *) ((((char *) (-3 + code_1138X))) + (1 + index_1164X)))));
                 arg4K2 = nativeP_1150X;
-                goto L66526;}
+                goto L66560;}
               else {
                 ps_error("unknown protocol", 1, protocol_1148X);
                 if ((-1 == handler_tag_1137X)) {
@@ -8258,21 +8258,21 @@ long s48_restart(long proc_1100X, long nargs_1101X)
                   arg0K1 = stack_arg_count_1134X;
                   arg0K2 = list_args_1135X;
                   arg0K3 = list_arg_count_1136X;
-                  goto L33486;}
+                  goto L33518;}
                 else {
                   if ((handler_tag_1137X < 0)) {
                     ps_error("wrong number of arguments to interrupt handler", 1, (-2 - handler_tag_1137X));
                     arg0K0 = v_1165X;
-                    goto L70968;}
+                    goto L71002;}
                   else {
                     ps_error("wrong number of arguments to exception handler", 1, handler_tag_1137X);
                     arg0K0 = v_1166X;
-                    goto L70968;}}}}}}}}
+                    goto L71002;}}}}}}}}
     else {
       if ((protocol_1148X == total_arg_count_1139X)) {
         if ((0 == list_arg_count_1136X)) {
           arg0K0 = 2;
-          goto L66529;}
+          goto L66563;}
         else {
           merged_arg0K0 = list_args_1135X;
           merged_arg0K1 = list_arg_count_1136X;
@@ -8284,39 +8284,39 @@ long s48_restart(long proc_1100X, long nargs_1101X)
           goto push_list;
          push_list_return_2:
           arg0K0 = 2;
-          goto L66529;}}
+          goto L66563;}}
       else {
         if ((-1 == handler_tag_1137X)) {
           arg0K0 = 4;
           arg0K1 = stack_arg_count_1134X;
           arg0K2 = list_args_1135X;
           arg0K3 = list_arg_count_1136X;
-          goto L33486;}
+          goto L33518;}
         else {
           if ((handler_tag_1137X < 0)) {
             ps_error("wrong number of arguments to interrupt handler", 1, (-2 - handler_tag_1137X));
             arg0K0 = v_1167X;
-            goto L70968;}
+            goto L71002;}
           else {
             ps_error("wrong number of arguments to exception handler", 1, handler_tag_1137X);
             arg0K0 = v_1168X;
-            goto L70968;}}}}}}
- L33796: {
+            goto L71002;}}}}}}
+ L33828: {
   nargs_1169X = arg0K0;
   opcode_1170X = PS_SHIFT_RIGHT_INLINE((*((long *) ((SstackS) + (4 + (PS_SHIFT_LEFT_INLINE(nargs_1169X, 2)))))), 2);
   handlers_1171X = SHARED_REF((Sexception_handlersS));
   if ((3 == (3 & handlers_1171X))) {
     if ((2 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + handlers_1171X))))), 2))))) {
-      goto L33861;}
+      goto L33893;}
     else {
-      goto L33944;}}
+      goto L33976;}}
   else {
-    goto L33944;}}
- L70968: {
+    goto L33976;}}
+ L71002: {
   retval_1172X = arg0K0;
   SstackS = (ScontS);
   return retval_1172X;}
- L32468: {
+ L32500: {
   code_1173X = arg0K0;
   envUtemp_offset_1174X = arg0K1;
   used_1175X = arg0K2;
@@ -8328,24 +8328,24 @@ long s48_restart(long proc_1100X, long nargs_1101X)
     *((long *) (SstackS)) = (long) (x_1178X);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (template_1176X);
-    goto L32472;}
+    goto L32504;}
   else {
     if ((1 == spec_1177X)) {
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (template_1176X);
-      goto L32472;}
+      goto L32504;}
     else {
       if ((2 == spec_1177X)) {
         x_1179X = *((long *) ((((char *) (-3 + (SvalS)))) + 4));
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1179X);
-        goto L32472;}
+        goto L32504;}
       else {
         if ((4 == spec_1177X)) {
           x_1180X = SvalS;
           SstackS = ((SstackS) + -4);
           *((long *) (SstackS)) = (long) (x_1180X);
-          goto L32472;}
+          goto L32504;}
         else {
           if ((6 == spec_1177X)) {
             x_1181X = SvalS;
@@ -8354,7 +8354,7 @@ long s48_restart(long proc_1100X, long nargs_1101X)
             x_1182X = *((long *) ((((char *) (-3 + (SvalS)))) + 4));
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (x_1182X);
-            goto L32472;}
+            goto L32504;}
           else {
             if ((5 == spec_1177X)) {
               x_1183X = SvalS;
@@ -8362,7 +8362,7 @@ long s48_restart(long proc_1100X, long nargs_1101X)
               *((long *) (SstackS)) = (long) (x_1183X);
               SstackS = ((SstackS) + -4);
               *((long *) (SstackS)) = (long) (template_1176X);
-              goto L32472;}
+              goto L32504;}
             else {
               if ((7 == spec_1177X)) {
                 x_1184X = SvalS;
@@ -8373,22 +8373,22 @@ long s48_restart(long proc_1100X, long nargs_1101X)
                 *((long *) (SstackS)) = (long) (x_1185X);
                 SstackS = ((SstackS) + -4);
                 *((long *) (SstackS)) = (long) (template_1176X);
-                goto L32472;}
+                goto L32504;}
               else {
-                goto L32472;}}}}}}}}
- L66568: {
+                goto L32504;}}}}}}}}
+ L66602: {
   skip_1186X = arg0K0;
   if ((total_arg_count_1139X < 3)) {
     arg0K0 = total_arg_count_1139X;
-    goto L66576;}
+    goto L66610;}
   else {
     if ((2 < stack_arg_count_1134X)) {
       arg0K0 = stack_arg_count_1134X;
-      goto L66576;}
+      goto L66610;}
     else {
       arg0K0 = 2;
-      goto L66576;}}}
- L66529: {
+      goto L66610;}}}
+ L66563: {
   skip_1187X = arg0K0;
   if (nativeP_1150X) {
     merged_arg0K0 = stack_space_1149X;
@@ -8411,29 +8411,29 @@ long s48_restart(long proc_1100X, long nargs_1101X)
       v_1189X = pending_interruptP0_return_value;
       if (v_1189X) {
         arg0K0 = skip_1187X;
-        goto L33084;}
+        goto L33116;}
       else {
-        goto L66696;}}
+        goto L66730;}}
     else {
-      goto L66696;}}
+      goto L66730;}}
   else {
     template_1190X = *((long *) (((char *) (-3 + (SvalS)))));
     arg0K0 = (*((long *) (((char *) (-3 + template_1190X)))));
     arg0K1 = skip_1187X;
     arg0K2 = template_1190X;
     arg0K3 = stack_space_1149X;
-    goto L36681;}}
- L33861: {
+    goto L36713;}}
+ L33893: {
   SvalS = (*((long *) ((((char *) (-3 + handlers_1171X))) + (PS_SHIFT_LEFT_INLINE(opcode_1170X, 2)))));
   obj_1191X = SvalS;
   if ((3 == (3 & obj_1191X))) {
     if ((3 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + obj_1191X))))), 2))))) {
-      goto L33878;}
+      goto L33910;}
     else {
-      goto L33958;}}
+      goto L33990;}}
   else {
-    goto L33958;}}
- L33944: {
+    goto L33990;}}
+ L33976: {
   merged_arg5K0 = "exception-handlers is not a vector";
 #ifdef USE_DIRECT_THREADING
   loseD0_return_address = &&loseD0_return_0;
@@ -8442,8 +8442,8 @@ long s48_restart(long proc_1100X, long nargs_1101X)
 #endif
   goto loseD0;
  loseD0_return_0:
-  goto L33861;}
- L32472: {
+  goto L33893;}
+ L32504: {
   Slast_code_calledS = code_1173X;
   Scode_pointerS = ((((char *) (-3 + code_1173X))) + used_1175X);
   if (((SstackS) < (s48_Sstack_limitS))) {
@@ -8453,30 +8453,30 @@ long s48_restart(long proc_1100X, long nargs_1101X)
       if (((SstackS) < (Sreal_stack_limitS))) {
         ps_error("VM's stack is too small (how can this happen?)", 0);
         if (interruptP_1192X) {
-          goto L32479;}
+          goto L32511;}
         else {
-          goto L32486;}}
+          goto L32518;}}
       else {
         if (interruptP_1192X) {
-          goto L32479;}
+          goto L32511;}
         else {
-          goto L32486;}}}
+          goto L32518;}}}
     else {
       if (interruptP_1192X) {
-        goto L32479;}
+        goto L32511;}
       else {
-        goto L32486;}}}
+        goto L32518;}}}
   else {
-    goto L32486;}}
- L66576: {
+    goto L32518;}}
+ L66610: {
   final_stack_arg_count_1193X = arg0K0;
   if ((stack_arg_count_1134X < final_stack_arg_count_1193X)) {
     arg0K0 = final_stack_arg_count_1193X;
-    goto L66580;}
+    goto L66614;}
   else {
     arg0K0 = stack_arg_count_1134X;
-    goto L66580;}}
- L33084: {
+    goto L66614;}}
+ L33116: {
   protocol_skip_1194X = arg0K0;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(protocol_skip_1194X, 2)));
@@ -8499,12 +8499,12 @@ long s48_restart(long proc_1100X, long nargs_1101X)
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((((long) ((((char *) (-3 + code_1200X))) + 13))));
   ScontS = (SstackS);
-  goto L32818;}
- L66696: {
+  goto L32850;}
+ L66730: {
   v_1202X = s48_call_native_procedure((SvalS), skip_1187X);
   arg0K0 = v_1202X;
-  goto L65708;}
- L36681: {
+  goto L65742;}
+ L36713: {
   code_1203X = arg0K0;
   used_1204X = arg0K1;
   template_1205X = arg0K2;
@@ -8516,24 +8516,24 @@ long s48_restart(long proc_1100X, long nargs_1101X)
     *((long *) (SstackS)) = (long) (x_1208X);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (template_1205X);
-    goto L36685;}
+    goto L36717;}
   else {
     if ((1 == spec_1207X)) {
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (template_1205X);
-      goto L36685;}
+      goto L36717;}
     else {
       if ((2 == spec_1207X)) {
         x_1209X = *((long *) ((((char *) (-3 + (SvalS)))) + 4));
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1209X);
-        goto L36685;}
+        goto L36717;}
       else {
         if ((4 == spec_1207X)) {
           x_1210X = SvalS;
           SstackS = ((SstackS) + -4);
           *((long *) (SstackS)) = (long) (x_1210X);
-          goto L36685;}
+          goto L36717;}
         else {
           if ((6 == spec_1207X)) {
             x_1211X = SvalS;
@@ -8542,7 +8542,7 @@ long s48_restart(long proc_1100X, long nargs_1101X)
             x_1212X = *((long *) ((((char *) (-3 + (SvalS)))) + 4));
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (x_1212X);
-            goto L36685;}
+            goto L36717;}
           else {
             if ((5 == spec_1207X)) {
               x_1213X = SvalS;
@@ -8550,7 +8550,7 @@ long s48_restart(long proc_1100X, long nargs_1101X)
               *((long *) (SstackS)) = (long) (x_1213X);
               SstackS = ((SstackS) + -4);
               *((long *) (SstackS)) = (long) (template_1205X);
-              goto L36685;}
+              goto L36717;}
             else {
               if ((7 == spec_1207X)) {
                 x_1214X = SvalS;
@@ -8561,16 +8561,16 @@ long s48_restart(long proc_1100X, long nargs_1101X)
                 *((long *) (SstackS)) = (long) (x_1215X);
                 SstackS = ((SstackS) + -4);
                 *((long *) (SstackS)) = (long) (template_1205X);
-                goto L36685;}
+                goto L36717;}
               else {
-                goto L36685;}}}}}}}}
- L33878: {
+                goto L36717;}}}}}}}}
+ L33910: {
   arg0K0 = (2 + nargs_1169X);
   arg0K1 = 25;
   arg0K2 = 0;
   arg0K3 = opcode_1170X;
-  goto L66500;}
- L33958: {
+  goto L66534;}
+ L33990: {
   merged_arg5K0 = "exception handler is not a closure";
 #ifdef USE_DIRECT_THREADING
   loseD0_return_address = &&loseD0_return_1;
@@ -8579,8 +8579,8 @@ long s48_restart(long proc_1100X, long nargs_1101X)
 #endif
   goto loseD0;
  loseD0_return_1:
-  goto L33878;}
- L32479: {
+  goto L33910;}
+ L32511: {
 
 #ifdef USE_DIRECT_THREADING
   pending_interruptP_return_address = &&pending_interruptP_return_1;
@@ -8591,13 +8591,13 @@ long s48_restart(long proc_1100X, long nargs_1101X)
  pending_interruptP_return_1:
   v_1216X = pending_interruptP0_return_value;
   if (v_1216X) {
-    goto L32995;}
+    goto L33027;}
   else {
-    goto L32486;}}
- L32486: {
+    goto L32518;}}
+ L32518: {
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L66580: {
+  goto L36269;}
+ L66614: {
   v_1217X = arg0K0;
   merged_arg0K0 = v_1217X;
   merged_arg0K1 = stack_arg_count_1134X;
@@ -8615,17 +8615,17 @@ long s48_restart(long proc_1100X, long nargs_1101X)
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(total_arg_count_1139X, 2)));
   arg0K0 = skip_1186X;
-  goto L66529;}
- L32818: {
+  goto L66563;}
+ L32850: {
   n_1218X = (Spending_interruptsS) & (Senabled_interruptsS);
   arg0K0 = 0;
   arg0K1 = 1;
-  goto L32871;}
- L65708: {
+  goto L32903;}
+ L65742: {
   tag_1219X = arg0K0;
   arg0K0 = tag_1219X;
-  goto L65712;}
- L36685: {
+  goto L65746;}
+ L36717: {
   Slast_code_calledS = code_1203X;
   Scode_pointerS = ((((char *) (-3 + code_1203X))) + (1 + used_1204X));
   merged_arg0K0 = needed_stack_space_1206X;
@@ -8647,12 +8647,12 @@ long s48_restart(long proc_1100X, long nargs_1101X)
    pending_interruptP_return_2:
     v_1221X = pending_interruptP0_return_value;
     if (v_1221X) {
-      goto L32995;}
+      goto L33027;}
     else {
-      goto L36699;}}
+      goto L36731;}}
   else {
-    goto L36699;}}
- L32995: {
+    goto L36731;}}
+ L33027: {
   x_1222X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_1222X);
@@ -8678,55 +8678,55 @@ long s48_restart(long proc_1100X, long nargs_1101X)
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((((long) ((((char *) (-3 + code_1229X))) + 13))));
   ScontS = (SstackS);
-  goto L32818;}
- L36237: {
+  goto L32850;}
+ L36269: {
   code_pointer_1231X = arg3K0;
 #ifdef USE_DIRECT_THREADING
-  static void *Jtable36237[] = { &&Jlabel36237_0, 
-    &&Jlabel36237_1, &&Jlabel36237_2, &&Jlabel36237_3, &&Jlabel36237_4, &&Jlabel36237_5, &&Jlabel36237_6, 
-    &&Jlabel36237_7, &&Jlabel36237_8, &&Jlabel36237_9, &&Jlabel36237_10, &&Jlabel36237_11, &&Jlabel36237_12, 
-    &&Jlabel36237_13, &&Jlabel36237_14, &&Jlabel36237_15, &&Jlabel36237_16, &&Jlabel36237_17, &&Jlabel36237_18, 
-    &&Jlabel36237_19, &&Jlabel36237_20, &&Jlabel36237_21, &&Jlabel36237_22, &&Jlabel36237_23, &&Jlabel36237_24, 
-    &&Jlabel36237_25, &&Jlabel36237_26, &&Jlabel36237_27, &&Jlabel36237_28, &&Jlabel36237_29, &&Jlabel36237_30, 
-    &&Jlabel36237_31, &&Jlabel36237_32, &&Jlabel36237_33, &&Jlabel36237_34, &&Jlabel36237_35, &&Jlabel36237_36, 
-    &&Jlabel36237_37, &&Jlabel36237_38, &&Jlabel36237_39, &&Jlabel36237_40, &&Jlabel36237_41, &&Jlabel36237_42, 
-    &&Jlabel36237_43, &&Jlabel36237_44, &&Jlabel36237_45, &&Jlabel36237_46, &&Jlabel36237_47, &&Jlabel36237_48, 
-    &&Jlabel36237_49, &&Jlabel36237_50, &&Jlabel36237_51, &&Jlabel36237_52, &&Jlabel36237_53, &&Jlabel36237_54, 
-    &&Jlabel36237_55, &&Jlabel36237_56, &&Jlabel36237_57, &&Jlabel36237_58, &&Jlabel36237_59, &&Jlabel36237_60, 
-    &&Jlabel36237_61, &&Jlabel36237_62, &&Jlabel36237_63, &&Jlabel36237_64, &&Jlabel36237_65, &&Jlabel36237_66, 
-    &&Jlabel36237_67, &&Jlabel36237_68, &&Jlabel36237_69, &&Jlabel36237_70, &&Jlabel36237_71, &&Jlabel36237_72, 
-    &&Jlabel36237_73, &&Jlabel36237_74, &&Jlabel36237_75, &&Jlabel36237_76, &&Jlabel36237_77, &&Jlabel36237_78, 
-    &&Jlabel36237_79, &&Jlabel36237_80, &&Jlabel36237_81, &&Jlabel36237_82, &&Jlabel36237_83, &&Jlabel36237_84, 
-    &&Jlabel36237_85, &&Jlabel36237_86, &&Jlabel36237_87, &&Jlabel36237_88, &&Jlabel36237_89, &&Jlabel36237_90, 
-    &&Jlabel36237_91, &&Jlabel36237_92, &&Jlabel36237_93, &&Jlabel36237_94, &&Jlabel36237_95, &&Jlabel36237_96, 
-    &&Jlabel36237_97, &&Jlabel36237_98, &&Jlabel36237_99, &&Jlabel36237_100, &&Jlabel36237_101, &&Jlabel36237_102, 
-    &&Jlabel36237_103, &&Jlabel36237_104, &&Jlabel36237_105, &&Jlabel36237_106, &&Jlabel36237_107, &&Jlabel36237_108, 
-    &&Jlabel36237_109, &&Jlabel36237_110, &&Jlabel36237_111, &&Jlabel36237_112, &&Jlabel36237_113, &&Jlabel36237_114, 
-    &&Jlabel36237_115, &&Jlabel36237_116, &&Jlabel36237_117, &&Jlabel36237_118, &&Jlabel36237_119, &&Jlabel36237_120, 
-    &&Jlabel36237_121, &&Jlabel36237_122, &&Jlabel36237_123, &&Jlabel36237_124, &&Jlabel36237_125, &&Jlabel36237_126, 
-    &&Jlabel36237_127, &&Jlabel36237_128, &&Jlabel36237_129, &&Jlabel36237_130, &&Jlabel36237_131, &&Jlabel36237_132, 
-    &&Jlabel36237_133, &&Jlabel36237_134, &&Jlabel36237_135, &&Jlabel36237_136, &&Jlabel36237_137, &&Jlabel36237_138, 
-    &&Jlabel36237_139, &&Jlabel36237_140, &&Jlabel36237_141, &&Jlabel36237_142, &&Jlabel36237_143, &&Jlabel36237_144, 
-    &&Jlabel36237_145, &&Jlabel36237_146, &&Jlabel36237_147, &&Jlabel36237_148, &&Jlabel36237_149, &&Jlabel36237_150, 
-    &&Jlabel36237_151, &&Jlabel36237_152, &&Jlabel36237_153, &&Jlabel36237_154, &&Jlabel36237_155, &&Jlabel36237_156, 
-    &&Jlabel36237_157, &&Jlabel36237_158, &&Jlabel36237_159, &&Jlabel36237_160, &&Jlabel36237_161, &&Jlabel36237_162, 
-    &&Jlabel36237_163, &&Jlabel36237_164, &&Jlabel36237_165, &&Jlabel36237_166, &&Jlabel36237_167, &&Jlabel36237_168, 
-    &&Jlabel36237_169, &&Jlabel36237_170, &&Jlabel36237_171, &&Jlabel36237_172, &&Jlabel36237_173, &&Jlabel36237_174, 
-    &&Jlabel36237_175, &&Jlabel36237_176, &&Jlabel36237_177, &&Jlabel36237_178, &&Jlabel36237_179, &&Jlabel36237_180, 
-    &&Jlabel36237_181, &&Jlabel36237_182, &&Jlabel36237_183, &&Jlabel36237_184, &&Jlabel36237_185, &&Jlabel36237_186, 
-    &&Jlabel36237_187, &&Jlabel36237_188, &&Jlabel36237_189, &&Jlabel36237_190, &&Jlabel36237_191, &&Jlabel36237_192, 
-    &&Jlabel36237_193, &&Jlabel36237_194, &&Jlabel36237_195, &&Jlabel36237_196, &&Jlabel36237_197, &&Jlabel36237_198, 
-    &&Jlabel36237_199, &&Jlabel36237_200, &&Jlabel36237_201, &&Jlabel36237_202, &&Jlabel36237_203, &&Jlabel36237_204 };
-  goto *Jtable36237[(*((unsigned char *) code_pointer_1231X))];
+  static void *Jtable36269[] = { &&Jlabel36269_0, 
+    &&Jlabel36269_1, &&Jlabel36269_2, &&Jlabel36269_3, &&Jlabel36269_4, &&Jlabel36269_5, &&Jlabel36269_6, 
+    &&Jlabel36269_7, &&Jlabel36269_8, &&Jlabel36269_9, &&Jlabel36269_10, &&Jlabel36269_11, &&Jlabel36269_12, 
+    &&Jlabel36269_13, &&Jlabel36269_14, &&Jlabel36269_15, &&Jlabel36269_16, &&Jlabel36269_17, &&Jlabel36269_18, 
+    &&Jlabel36269_19, &&Jlabel36269_20, &&Jlabel36269_21, &&Jlabel36269_22, &&Jlabel36269_23, &&Jlabel36269_24, 
+    &&Jlabel36269_25, &&Jlabel36269_26, &&Jlabel36269_27, &&Jlabel36269_28, &&Jlabel36269_29, &&Jlabel36269_30, 
+    &&Jlabel36269_31, &&Jlabel36269_32, &&Jlabel36269_33, &&Jlabel36269_34, &&Jlabel36269_35, &&Jlabel36269_36, 
+    &&Jlabel36269_37, &&Jlabel36269_38, &&Jlabel36269_39, &&Jlabel36269_40, &&Jlabel36269_41, &&Jlabel36269_42, 
+    &&Jlabel36269_43, &&Jlabel36269_44, &&Jlabel36269_45, &&Jlabel36269_46, &&Jlabel36269_47, &&Jlabel36269_48, 
+    &&Jlabel36269_49, &&Jlabel36269_50, &&Jlabel36269_51, &&Jlabel36269_52, &&Jlabel36269_53, &&Jlabel36269_54, 
+    &&Jlabel36269_55, &&Jlabel36269_56, &&Jlabel36269_57, &&Jlabel36269_58, &&Jlabel36269_59, &&Jlabel36269_60, 
+    &&Jlabel36269_61, &&Jlabel36269_62, &&Jlabel36269_63, &&Jlabel36269_64, &&Jlabel36269_65, &&Jlabel36269_66, 
+    &&Jlabel36269_67, &&Jlabel36269_68, &&Jlabel36269_69, &&Jlabel36269_70, &&Jlabel36269_71, &&Jlabel36269_72, 
+    &&Jlabel36269_73, &&Jlabel36269_74, &&Jlabel36269_75, &&Jlabel36269_76, &&Jlabel36269_77, &&Jlabel36269_78, 
+    &&Jlabel36269_79, &&Jlabel36269_80, &&Jlabel36269_81, &&Jlabel36269_82, &&Jlabel36269_83, &&Jlabel36269_84, 
+    &&Jlabel36269_85, &&Jlabel36269_86, &&Jlabel36269_87, &&Jlabel36269_88, &&Jlabel36269_89, &&Jlabel36269_90, 
+    &&Jlabel36269_91, &&Jlabel36269_92, &&Jlabel36269_93, &&Jlabel36269_94, &&Jlabel36269_95, &&Jlabel36269_96, 
+    &&Jlabel36269_97, &&Jlabel36269_98, &&Jlabel36269_99, &&Jlabel36269_100, &&Jlabel36269_101, &&Jlabel36269_102, 
+    &&Jlabel36269_103, &&Jlabel36269_104, &&Jlabel36269_105, &&Jlabel36269_106, &&Jlabel36269_107, &&Jlabel36269_108, 
+    &&Jlabel36269_109, &&Jlabel36269_110, &&Jlabel36269_111, &&Jlabel36269_112, &&Jlabel36269_113, &&Jlabel36269_114, 
+    &&Jlabel36269_115, &&Jlabel36269_116, &&Jlabel36269_117, &&Jlabel36269_118, &&Jlabel36269_119, &&Jlabel36269_120, 
+    &&Jlabel36269_121, &&Jlabel36269_122, &&Jlabel36269_123, &&Jlabel36269_124, &&Jlabel36269_125, &&Jlabel36269_126, 
+    &&Jlabel36269_127, &&Jlabel36269_128, &&Jlabel36269_129, &&Jlabel36269_130, &&Jlabel36269_131, &&Jlabel36269_132, 
+    &&Jlabel36269_133, &&Jlabel36269_134, &&Jlabel36269_135, &&Jlabel36269_136, &&Jlabel36269_137, &&Jlabel36269_138, 
+    &&Jlabel36269_139, &&Jlabel36269_140, &&Jlabel36269_141, &&Jlabel36269_142, &&Jlabel36269_143, &&Jlabel36269_144, 
+    &&Jlabel36269_145, &&Jlabel36269_146, &&Jlabel36269_147, &&Jlabel36269_148, &&Jlabel36269_149, &&Jlabel36269_150, 
+    &&Jlabel36269_151, &&Jlabel36269_152, &&Jlabel36269_153, &&Jlabel36269_154, &&Jlabel36269_155, &&Jlabel36269_156, 
+    &&Jlabel36269_157, &&Jlabel36269_158, &&Jlabel36269_159, &&Jlabel36269_160, &&Jlabel36269_161, &&Jlabel36269_162, 
+    &&Jlabel36269_163, &&Jlabel36269_164, &&Jlabel36269_165, &&Jlabel36269_166, &&Jlabel36269_167, &&Jlabel36269_168, 
+    &&Jlabel36269_169, &&Jlabel36269_170, &&Jlabel36269_171, &&Jlabel36269_172, &&Jlabel36269_173, &&Jlabel36269_174, 
+    &&Jlabel36269_175, &&Jlabel36269_176, &&Jlabel36269_177, &&Jlabel36269_178, &&Jlabel36269_179, &&Jlabel36269_180, 
+    &&Jlabel36269_181, &&Jlabel36269_182, &&Jlabel36269_183, &&Jlabel36269_184, &&Jlabel36269_185, &&Jlabel36269_186, 
+    &&Jlabel36269_187, &&Jlabel36269_188, &&Jlabel36269_189, &&Jlabel36269_190, &&Jlabel36269_191, &&Jlabel36269_192, 
+    &&Jlabel36269_193, &&Jlabel36269_194, &&Jlabel36269_195, &&Jlabel36269_196, &&Jlabel36269_197, &&Jlabel36269_198, 
+    &&Jlabel36269_199, &&Jlabel36269_200, &&Jlabel36269_201, &&Jlabel36269_202, &&Jlabel36269_203, &&Jlabel36269_204 };
+  goto *Jtable36269[(*((unsigned char *) code_pointer_1231X))];
 #else
   switch ((*((unsigned char *) code_pointer_1231X))) {
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_0:
-Jlabel36237_31:
-Jlabel36237_45:
-Jlabel36237_141:
+Jlabel36269_0:
+Jlabel36269_31:
+Jlabel36269_45:
+Jlabel36269_141:
 #else
     case 0 : 
     case 31 : 
@@ -8738,13 +8738,13 @@ Jlabel36237_141:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(n_1232X, 2)));
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_1:
+Jlabel36269_1:
 #else
     case 1 : 
 #endif
@@ -8752,13 +8752,13 @@ Jlabel36237_1:
       SvalS = (-512 + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 2)));
       Scode_pointerS = ((Scode_pointerS) + 2);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_2:
+Jlabel36269_2:
 #else
     case 2 : 
 #endif
@@ -8769,13 +8769,13 @@ Jlabel36237_2:
       SvalS = (-512 + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 2)));
       Scode_pointerS = ((Scode_pointerS) + 2);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_3:
+Jlabel36269_3:
 #else
     case 3 : 
 #endif
@@ -8785,13 +8785,13 @@ Jlabel36237_3:
       *((long *) (SstackS)) = (long) (x_1234X);
       Scode_pointerS = ((Scode_pointerS) + 2);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_4:
+Jlabel36269_4:
 #else
     case 4 : 
 #endif
@@ -8808,17 +8808,17 @@ Jlabel36237_4:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(index_1236X, 2)));
         arg0K0 = 3;
-        goto L33796;}
+        goto L33828;}
       else {
         Scode_pointerS = ((Scode_pointerS) + 5);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}}
+        goto L36269;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_5:
+Jlabel36269_5:
 #else
     case 5 : 
 #endif
@@ -8837,7 +8837,7 @@ Jlabel36237_5:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1241X);
         arg0K0 = 4;
-        goto L33796;}
+        goto L33828;}
       else {
         val_1242X = SvalS;
         addr_1243X = (((char *) (-3 + location_1240X))) + 4;S48_WRITE_BARRIER(location_1240X, addr_1243X, val_1242X);
@@ -8845,13 +8845,13 @@ Jlabel36237_5:
         SvalS = 13;
         Scode_pointerS = ((Scode_pointerS) + 5);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}}
+        goto L36269;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_6:
+Jlabel36269_6:
 #else
     case 6 : 
 #endif
@@ -8867,19 +8867,19 @@ Jlabel36237_6:
         arg0K1 = 0;
         arg0K2 = 2;
         arg0K3 = total_count_1244X;
-        goto L14603;}
+        goto L14635;}
       else {
         template_1249X = *((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 3))), 2))));
         arg0K0 = closures_1245X;
         arg0K1 = 0;
         arg0K2 = 3;
-        goto L25059;}}
+        goto L25091;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_7:
+Jlabel36269_7:
 #else
     case 7 : 
 #endif
@@ -8895,19 +8895,19 @@ Jlabel36237_7:
         arg0K1 = 0;
         arg0K2 = 4;
         arg0K3 = total_count_1250X;
-        goto L15398;}
+        goto L15430;}
       else {
         template_1255X = *((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 5))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 6)))), 2))));
         arg0K0 = closures_1251X;
         arg0K1 = 0;
         arg0K2 = 6;
-        goto L25135;}}
+        goto L25167;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_8:
+Jlabel36269_8:
 #else
     case 8 : 
 #endif
@@ -8919,13 +8919,13 @@ Jlabel36237_8:
       SvalS = 13;
       Scode_pointerS = ((Scode_pointerS) + 3);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_9:
+Jlabel36269_9:
 #else
     case 9 : 
 #endif
@@ -8937,13 +8937,13 @@ Jlabel36237_9:
       SvalS = 13;
       Scode_pointerS = ((Scode_pointerS) + 5);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_10:
+Jlabel36269_10:
 #else
     case 10 : 
 #endif
@@ -8951,13 +8951,13 @@ Jlabel36237_10:
       SvalS = (*((long *) ((((char *) (-3 + (*((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 2)))))))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 2))), 2)))));
       Scode_pointerS = ((Scode_pointerS) + 3);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_11:
+Jlabel36269_11:
 #else
     case 11 : 
 #endif
@@ -8965,13 +8965,13 @@ Jlabel36237_11:
       SvalS = (*((long *) ((((char *) (-3 + (*((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2)))), 2)))))))) + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 3))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 4)))), 2)))));
       Scode_pointerS = ((Scode_pointerS) + 5);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_12:
+Jlabel36269_12:
 #else
     case 12 : 
 #endif
@@ -8984,13 +8984,13 @@ Jlabel36237_12:
       closure_1266X = 3 + (((long) (addr_1265X + 4)));
       *((long *) (((char *) (-3 + closure_1266X)))) = (long) ((SvalS));
       arg0K0 = free_count_1262X;
-      goto L38888;}
+      goto L38920;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_13:
+Jlabel36269_13:
 #else
     case 13 : 
 #endif
@@ -9000,13 +9000,13 @@ Jlabel36237_13:
       *((long *) (SstackS)) = (long) (x_1267X);
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_14:
+Jlabel36269_14:
 #else
     case 14 : 
 #endif
@@ -9015,13 +9015,13 @@ Jlabel36237_14:
       *((long *) (SstackS)) = (long) (1);
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_15:
+Jlabel36269_15:
 #else
     case 15 : 
 #endif
@@ -9031,13 +9031,13 @@ Jlabel36237_15:
       SvalS = value_1268X;
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_16:
+Jlabel36269_16:
 #else
     case 16 : 
 #endif
@@ -9045,25 +9045,25 @@ Jlabel36237_16:
       SstackS = ((SstackS) + (0 - (PS_SHIFT_LEFT_INLINE((0 - ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2))))), 2))));
       Scode_pointerS = ((Scode_pointerS) + 3);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_17:
+Jlabel36269_17:
 #else
     case 17 : 
 #endif
       {
       arg0K0 = ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2))));
-      goto L67265;}
+      goto L67299;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_18:
+Jlabel36269_18:
 #else
     case 18 : 
 #endif
@@ -9071,13 +9071,13 @@ Jlabel36237_18:
       SvalS = (*((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 2)))));
       Scode_pointerS = ((Scode_pointerS) + 2);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_19:
+Jlabel36269_19:
 #else
     case 19 : 
 #endif
@@ -9088,13 +9088,13 @@ Jlabel36237_19:
       SvalS = (*((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 2)))));
       Scode_pointerS = ((Scode_pointerS) + 2);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_20:
+Jlabel36269_20:
 #else
     case 20 : 
 #endif
@@ -9104,13 +9104,13 @@ Jlabel36237_20:
       *((long *) (SstackS)) = (long) (x_1270X);
       Scode_pointerS = ((Scode_pointerS) + 2);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_21:
+Jlabel36269_21:
 #else
     case 21 : 
 #endif
@@ -9118,13 +9118,13 @@ Jlabel36237_21:
       SvalS = (*((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2)))), 2)))));
       Scode_pointerS = ((Scode_pointerS) + 3);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_22:
+Jlabel36269_22:
 #else
     case 22 : 
 #endif
@@ -9132,13 +9132,13 @@ Jlabel36237_22:
       *((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 2)))) = (long) ((SvalS));
       Scode_pointerS = ((Scode_pointerS) + 2);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_23:
+Jlabel36269_23:
 #else
     case 23 : 
 #endif
@@ -9146,13 +9146,13 @@ Jlabel36237_23:
       *((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2)))), 2)))) = (long) ((SvalS));
       Scode_pointerS = ((Scode_pointerS) + 3);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_24:
+Jlabel36269_24:
 #else
     case 24 : 
 #endif
@@ -9160,13 +9160,13 @@ Jlabel36237_24:
       SvalS = (*((long *) ((((char *) (-3 + (*((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 2)))))))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 2))), 2)))));
       Scode_pointerS = ((Scode_pointerS) + 3);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_25:
+Jlabel36269_25:
 #else
     case 25 : 
 #endif
@@ -9177,13 +9177,13 @@ Jlabel36237_25:
       SvalS = (*((long *) ((((char *) (-3 + (*((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 2)))))))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 2))), 2)))));
       Scode_pointerS = ((Scode_pointerS) + 3);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_26:
+Jlabel36269_26:
 #else
     case 26 : 
 #endif
@@ -9193,13 +9193,13 @@ Jlabel36237_26:
       *((long *) (SstackS)) = (long) (x_1272X);
       Scode_pointerS = ((Scode_pointerS) + 3);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_27:
+Jlabel36269_27:
 #else
     case 27 : 
 #endif
@@ -9207,13 +9207,13 @@ Jlabel36237_27:
       SvalS = (*((long *) ((((char *) (-3 + (*((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2)))), 2)))))))) + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 3))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 4)))), 2)))));
       Scode_pointerS = ((Scode_pointerS) + 5);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_28:
+Jlabel36269_28:
 #else
     case 28 : 
 #endif
@@ -9223,13 +9223,13 @@ Jlabel36237_28:
       *((long *) (SstackS)) = (long) (x_1273X);
       n_moves_1274X = *((unsigned char *) ((Scode_pointerS) + 1));
       arg0K0 = 0;
-      goto L38222;}
+      goto L38254;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_29:
+Jlabel36269_29:
 #else
     case 29 : 
 #endif
@@ -9239,13 +9239,13 @@ Jlabel36237_29:
       *((long *) (SstackS)) = (long) (x_1275X);
       n_moves_1276X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2)));
       arg0K0 = 0;
-      goto L38139;}
+      goto L38171;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_30:
+Jlabel36269_30:
 #else
     case 30 : 
 #endif
@@ -9254,17 +9254,17 @@ Jlabel36237_30:
       top_1278X = SstackS;
       if ((1 == (((long) (ScontS))))) {
         arg0K0 = 1;
-        goto L31400;}
+        goto L31432;}
       else {
         v_1279X = really_preserve_continuation(0);
         arg0K0 = v_1279X;
-        goto L31400;}}
+        goto L31432;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_32:
+Jlabel36269_32:
 #else
     case 32 : 
 #endif
@@ -9274,13 +9274,13 @@ Jlabel36237_32:
       ScontS = ((SstackS) + (PS_SHIFT_LEFT_INLINE(stack_arg_count_1280X, 2)));
       *((long *) (ScontS)) = (long) ((((long) code_pointer_1281X)));
       arg0K0 = stack_arg_count_1280X;
-      goto L66427;}
+      goto L66461;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_33:
+Jlabel36269_33:
 #else
     case 33 : 
 #endif
@@ -9295,13 +9295,13 @@ Jlabel36237_33:
       goto move_args_above_contB;
      move_args_above_contB_return_0:
       arg0K0 = stack_arg_count_1282X;
-      goto L66427;}
+      goto L66461;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_34:
+Jlabel36269_34:
 #else
     case 34 : 
 #endif
@@ -9317,18 +9317,18 @@ Jlabel36237_34:
 #endif
         goto move_args_above_contB;
        move_args_above_contB_return_1:
-        goto L33599;}
+        goto L33631;}
       else {
         code_pointer_1285X = (Scode_pointerS) + return_pointer_offset_1284X;
         ScontS = ((SstackS) + (PS_SHIFT_LEFT_INLINE(stack_arg_count_1283X, 2)));
         *((long *) (ScontS)) = (long) ((((long) code_pointer_1285X)));
-        goto L33599;}}
+        goto L33631;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_35:
+Jlabel36269_35:
 #else
     case 35 : 
 #endif
@@ -9336,16 +9336,16 @@ Jlabel36237_35:
       v_1286X = *((unsigned char *) ((Scode_pointerS) + 4));
       if ((0 == v_1286X)) {
         arg0K0 = 2;
-        goto L67357;}
+        goto L67391;}
       else {
         arg0K0 = 4;
-        goto L67357;}}
+        goto L67391;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_36:
+Jlabel36269_36:
 #else
     case 36 : 
 #endif
@@ -9353,16 +9353,16 @@ Jlabel36237_36:
       v_1287X = *((unsigned char *) ((Scode_pointerS) + 4));
       if ((0 == v_1287X)) {
         arg0K0 = 2;
-        goto L32751;}
+        goto L32783;}
       else {
         arg0K0 = 4;
-        goto L32751;}}
+        goto L32783;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_37:
+Jlabel36269_37:
 #else
     case 37 : 
 #endif
@@ -9370,16 +9370,16 @@ Jlabel36237_37:
       v_1288X = *((unsigned char *) ((Scode_pointerS) + 5));
       if ((0 == v_1288X)) {
         arg0K0 = 2;
-        goto L32703;}
+        goto L32735;}
       else {
         arg0K0 = 4;
-        goto L32703;}}
+        goto L32735;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_38:
+Jlabel36269_38:
 #else
     case 38 : 
 #endif
@@ -9395,17 +9395,17 @@ Jlabel36237_38:
        pending_interruptP_return_3:
         v_1290X = pending_interruptP0_return_value;
         if (v_1290X) {
-          goto L32995;}
+          goto L33027;}
         else {
-          goto L67370;}}
+          goto L67404;}}
       else {
-        goto L67370;}}
+        goto L67404;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_39:
+Jlabel36269_39:
 #else
     case 39 : 
 #endif
@@ -9437,7 +9437,7 @@ Jlabel36237_39:
           arg0K0 = stack_nargs_1292X;
           arg0K1 = list_args_1291X;
           arg0K2 = length_1294X;
-          goto L65449;}
+          goto L65483;}
         else {
           code_pointer_1296X = (Scode_pointerS) + return_pointer_offset_1295X;
           ScontS = ((SstackS) + (PS_SHIFT_LEFT_INLINE(stack_nargs_1292X, 2)));
@@ -9445,7 +9445,7 @@ Jlabel36237_39:
           arg0K0 = stack_nargs_1292X;
           arg0K1 = list_args_1291X;
           arg0K2 = length_1294X;
-          goto L65449;}}
+          goto L65483;}}
       else {
         merged_arg0K0 = list_args_1291X;
         merged_arg0K1 = stack_nargs_1292X;
@@ -9463,13 +9463,13 @@ Jlabel36237_39:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (args_1297X);
         arg0K0 = 2;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_40:
+Jlabel36269_40:
 #else
     case 40 : 
 #endif
@@ -9494,22 +9494,22 @@ Jlabel36237_40:
         SstackS = ((SstackS) + 4);
         arg0K0 = v_1302X;
         arg0K1 = (-2 + stack_nargs_1300X);
-        goto L23642;}
+        goto L23674;}
       else {
         if ((25 == (*((long *) ((((char *) (-3 + rest_list_1301X))) + 4))))) {
           arg0K0 = (*((long *) (((char *) (-3 + rest_list_1301X)))));
           arg0K1 = (-1 + stack_nargs_1300X);
-          goto L23642;}
+          goto L23674;}
         else {
           arg0K0 = (*((long *) ((((char *) (-3 + (*((long *) ((((char *) (-3 + rest_list_1301X))) + 4)))))) + 4)));
           arg0K1 = rest_list_1301X;
-          goto L23687;}}}
+          goto L23719;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_41:
+Jlabel36269_41:
 #else
     case 41 : 
 #endif
@@ -9527,28 +9527,28 @@ Jlabel36237_41:
 #endif
           goto copy_continuation_from_heapB;
          copy_continuation_from_heapB_return_0:
-          goto L33557;}
+          goto L33589;}
         else {
-          goto L33566;}}
+          goto L33598;}}
       else {
-        goto L33566;}}
+        goto L33598;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_42:
+Jlabel36269_42:
 #else
     case 42 : 
 #endif
       {
-      goto L66038;}
+      goto L66072;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_43:
+Jlabel36269_43:
 #else
     case 43 : 
 #endif
@@ -9556,13 +9556,13 @@ Jlabel36237_43:
       arg0K0 = ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2))));
       arg0K1 = 25;
       arg0K2 = 0;
-      goto L33224;}
+      goto L33256;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_44:
+Jlabel36269_44:
 #else
     case 44 : 
 #endif
@@ -9577,13 +9577,13 @@ Jlabel36237_44:
       arg0K0 = stack_nargs_1306X;
       arg0K1 = rest_list_1307X;
       arg0K2 = ((PS_SHIFT_RIGHT_INLINE(p_1304X, 2)) - stack_nargs_1306X);
-      goto L33224;}
+      goto L33256;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_46:
+Jlabel36269_46:
 #else
     case 46 : 
 #endif
@@ -9601,18 +9601,18 @@ Jlabel36237_46:
 #endif
         goto move_args_above_contB;
        move_args_above_contB_return_4:
-        goto L37880;}
+        goto L37912;}
       else {
         code_pointer_1312X = (Scode_pointerS) + return_pointer_offset_1311X;
         ScontS = ((SstackS) + (PS_SHIFT_LEFT_INLINE(nargs_1310X, 2)));
         *((long *) (ScontS)) = (long) ((((long) code_pointer_1312X)));
-        goto L37880;}}
+        goto L37912;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_47:
+Jlabel36269_47:
 #else
     case 47 : 
 #endif
@@ -9620,56 +9620,56 @@ Jlabel36237_47:
       if ((1 == (SvalS))) {
         Scode_pointerS = ((Scode_pointerS) + ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2)))));
         arg3K0 = (Scode_pointerS);
-        goto L36237;}
+        goto L36269;}
       else {
         Scode_pointerS = ((Scode_pointerS) + 3);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}}
+        goto L36269;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_48:
+Jlabel36269_48:
 #else
     case 48 : 
 #endif
       {
       Scode_pointerS = ((Scode_pointerS) + 3);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_49:
+Jlabel36269_49:
 #else
     case 49 : 
 #endif
       {
       Scode_pointerS = ((Scode_pointerS) + ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2)))));
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_50:
+Jlabel36269_50:
 #else
     case 50 : 
 #endif
       {
       Scode_pointerS = ((Scode_pointerS) + (0 - ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2))))));
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_51:
+Jlabel36269_51:
 #else
     case 51 : 
 #endif
@@ -9679,26 +9679,26 @@ Jlabel36237_51:
         max_1314X = *((unsigned char *) ((Scode_pointerS) + 1));
         val_1315X = PS_SHIFT_RIGHT_INLINE(p_1313X, 2);
         if ((val_1315X < 0)) {
-          goto L36556;}
+          goto L36588;}
         else {
           if ((val_1315X < max_1314X)) {
             index_1316X = 1 + (PS_SHIFT_LEFT_INLINE(val_1315X, 1));
             arg0K0 = ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + (1 + index_1316X)))), 8)) + (*((unsigned char *) ((Scode_pointerS) + (2 + index_1316X)))));
-            goto L36558;}
+            goto L36590;}
           else {
-            goto L36556;}}}
+            goto L36588;}}}
       else {push_exception_setupB(5, 0);
         x_1317X = SvalS;
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1317X);
         arg0K0 = 1;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_52:
+Jlabel36269_52:
 #else
     case 52 : 
 #endif
@@ -9710,7 +9710,7 @@ Jlabel36237_52:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg0_1320X);
         SvalS = (*((long *) (((char *) (-3 + rest_list_1319X)))));
-        goto L37145;}
+        goto L37177;}
       else {
         arg0_1321X = *((long *) ((SstackS) + (4 + (PS_SHIFT_LEFT_INLINE(stack_nargs_1318X, 2)))));
         arg1_1322X = *((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE(stack_nargs_1318X, 2))));
@@ -9719,13 +9719,13 @@ Jlabel36237_52:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg0_1321X);
         SvalS = arg1_1322X;
-        goto L37145;}}
+        goto L37177;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_53:
+Jlabel36269_53:
 #else
     case 53 : 
 #endif
@@ -9735,32 +9735,32 @@ Jlabel36237_53:
         rest_list_1324X = *((long *) ((SstackS) + 4));
         if ((25 == (*((long *) ((((char *) (-3 + rest_list_1324X))) + 4))))) {
           arg0K0 = 1;
-          goto L36454;}
+          goto L36486;}
         else {
           *((long *) ((SstackS) + 4)) = (long) ((*((long *) ((((char *) (-3 + rest_list_1324X))) + 4))));
           *((long *) ((SstackS) + 8)) = (long) ((SvalS));
           arg0K0 = -2;
-          goto L36454;}}
+          goto L36486;}}
       else {
         if ((stack_nargs_1323X == 1)) {
           if ((25 == (*((long *) ((SstackS) + 4))))) {
             arg0K0 = 1;
-            goto L36454;}
+            goto L36486;}
           else {
             *((long *) (SstackS)) = (long) (0);
             *((long *) ((SstackS) + 8)) = (long) ((SvalS));
             arg0K0 = -2;
-            goto L36454;}}
+            goto L36486;}}
         else {
           *((long *) ((SstackS) + (4 + (PS_SHIFT_LEFT_INLINE(stack_nargs_1323X, 2))))) = (long) ((SvalS));
           arg0K0 = -2;
-          goto L36454;}}}
+          goto L36486;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_54:
+Jlabel36269_54:
 #else
     case 54 : 
 #endif
@@ -9768,37 +9768,37 @@ Jlabel36237_54:
       if ((1 == (SvalS))) {
         Scode_pointerS = ((Scode_pointerS) + 1);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}
+        goto L36269;}
       else {
         x_1325X = PS_SHIFT_RIGHT_INLINE((*((long *) (SstackS))), 2);
         if ((x_1325X == 0)) {
           rest_list_1326X = *((long *) ((SstackS) + 4));
           if ((25 == (*((long *) ((((char *) (-3 + rest_list_1326X))) + 4))))) {
             arg0K0 = 1;
-            goto L37036;}
+            goto L37068;}
           else {
             *((long *) ((SstackS) + 4)) = (long) ((*((long *) ((((char *) (-3 + rest_list_1326X))) + 4))));
             *((long *) ((SstackS) + 8)) = (long) ((*((long *) (((char *) (-3 + rest_list_1326X))))));
             arg0K0 = -2;
-            goto L37036;}}
+            goto L37068;}}
         else {
           if ((x_1325X == 1)) {
             if ((25 == (*((long *) ((SstackS) + 4))))) {
               arg0K0 = 1;
-              goto L37036;}
+              goto L37068;}
             else {
               *((long *) (SstackS)) = (long) (0);
               arg0K0 = -2;
-              goto L37036;}}
+              goto L37068;}}
           else {
             arg0K0 = -2;
-            goto L37036;}}}}
+            goto L37068;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_55:
+Jlabel36269_55:
 #else
     case 55 : 
 #endif
@@ -9808,16 +9808,16 @@ Jlabel36237_55:
       x_1328X = SvalS;
       if ((arg2_1327X == x_1328X)) {
         arg0K0 = 5;
-        goto L67418;}
+        goto L67452;}
       else {
         arg0K0 = 1;
-        goto L67418;}}
+        goto L67452;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_56:
+Jlabel36269_56:
 #else
     case 56 : 
 #endif
@@ -9825,109 +9825,109 @@ Jlabel36237_56:
       x_1329X = SvalS;
       if ((0 == (3 & x_1329X))) {
         arg0K0 = 5;
-        goto L67430;}
+        goto L67464;}
       else {
         if ((3 == (3 & x_1329X))) {
           if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + x_1329X))))), 2))))) {
             arg0K0 = 5;
-            goto L67430;}
+            goto L67464;}
           else {
-            goto L21059;}}
+            goto L21091;}}
         else {
-          goto L21059;}}}
+          goto L21091;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_57:
+Jlabel36269_57:
 #else
     case 57 : 
 #endif
       {
       n_1330X = SvalS;
       if ((0 == (3 & n_1330X))) {
-        goto L56372;}
+        goto L56404;}
       else {
         if ((3 == (3 & n_1330X))) {
           if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1330X))))), 2))))) {
-            goto L56372;}
+            goto L56404;}
           else {
-            goto L56373;}}
+            goto L56405;}}
         else {
-          goto L56373;}}}
+          goto L56405;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_58:
+Jlabel36269_58:
 #else
     case 58 : 
 #endif
       {
       n_1331X = SvalS;
       if ((0 == (3 & n_1331X))) {
-        goto L56529;}
+        goto L56561;}
       else {
         if ((3 == (3 & n_1331X))) {
           if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1331X))))), 2))))) {
-            goto L56529;}
+            goto L56561;}
           else {
-            goto L56522;}}
+            goto L56554;}}
         else {
-          goto L56522;}}}
+          goto L56554;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_59:
+Jlabel36269_59:
 #else
     case 59 : 
 #endif
       {
       arg0K0 = (SvalS);
-      goto L56732;}
+      goto L56764;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_60:
+Jlabel36269_60:
 #else
     case 60 : 
 #endif
       {
       arg0K0 = (SvalS);
-      goto L56732;}
+      goto L56764;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_61:
+Jlabel36269_61:
 #else
     case 61 : 
 #endif
       {
       n_1332X = SvalS;
       if ((0 == (3 & n_1332X))) {
-        goto L47869;}
+        goto L47901;}
       else {
         if ((3 == (3 & n_1332X))) {
           if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1332X))))), 2))))) {
-            goto L47869;}
+            goto L47901;}
           else {
-            goto L47870;}}
+            goto L47902;}}
         else {
-          goto L47870;}}}
+          goto L47902;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_62:
+Jlabel36269_62:
 #else
     case 62 : 
 #endif
@@ -9936,13 +9936,13 @@ Jlabel36237_62:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1333X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_63:
+Jlabel36269_63:
 #else
     case 63 : 
 #endif
@@ -9951,13 +9951,13 @@ Jlabel36237_63:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1334X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_64:
+Jlabel36269_64:
 #else
     case 64 : 
 #endif
@@ -9968,30 +9968,30 @@ Jlabel36237_64:
       if ((0 == (3 & (arg2_1335X | y_1336X)))) {s48_make_availableAgc(16);
         x_1337X = (PS_SHIFT_RIGHT_INLINE(arg2_1335X, 2)) + (PS_SHIFT_RIGHT_INLINE(y_1336X, 2));
         if ((536870911 < x_1337X)) {
-          goto L47995;}
+          goto L48027;}
         else {
           if ((x_1337X < -536870912)) {
-            goto L47995;}
+            goto L48027;}
           else {
             arg0K0 = (PS_SHIFT_LEFT_INLINE(x_1337X, 2));
-            goto L47941;}}}
+            goto L47973;}}}
       else {
         if ((0 == (3 & arg2_1335X))) {
-          goto L47947;}
+          goto L47979;}
         else {
           if ((3 == (3 & arg2_1335X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1335X))))), 2))))) {
-              goto L47947;}
+              goto L47979;}
             else {
-              goto L47956;}}
+              goto L47988;}}
           else {
-            goto L47956;}}}}
+            goto L47988;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_65:
+Jlabel36269_65:
 #else
     case 65 : 
 #endif
@@ -10010,21 +10010,21 @@ Jlabel36237_65:
           goto L12468;}}
       else {
         if ((0 == (3 & arg2_1338X))) {
-          goto L58516;}
+          goto L58548;}
         else {
           if ((3 == (3 & arg2_1338X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1338X))))), 2))))) {
-              goto L58516;}
+              goto L58548;}
             else {
-              goto L58525;}}
+              goto L58557;}}
           else {
-            goto L58525;}}}}
+            goto L58557;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_66:
+Jlabel36269_66:
 #else
     case 66 : 
 #endif
@@ -10035,30 +10035,30 @@ Jlabel36237_66:
       if ((0 == (3 & (arg2_1342X | y_1343X)))) {s48_make_availableAgc(16);
         x_1344X = (PS_SHIFT_RIGHT_INLINE(arg2_1342X, 2)) - (PS_SHIFT_RIGHT_INLINE(y_1343X, 2));
         if ((536870911 < x_1344X)) {
-          goto L48284;}
+          goto L48316;}
         else {
           if ((x_1344X < -536870912)) {
-            goto L48284;}
+            goto L48316;}
           else {
             arg0K0 = (PS_SHIFT_LEFT_INLINE(x_1344X, 2));
-            goto L48230;}}}
+            goto L48262;}}}
       else {
         if ((0 == (3 & arg2_1342X))) {
-          goto L48236;}
+          goto L48268;}
         else {
           if ((3 == (3 & arg2_1342X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1342X))))), 2))))) {
-              goto L48236;}
+              goto L48268;}
             else {
-              goto L48245;}}
+              goto L48277;}}
           else {
-            goto L48245;}}}}
+            goto L48277;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_67:
+Jlabel36269_67:
 #else
     case 67 : 
 #endif
@@ -10072,7 +10072,7 @@ Jlabel36237_67:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (y_1346X);
         arg0K0 = 2;
-        goto L33796;}
+        goto L33828;}
       else {
         if ((0 == (3 & (arg2_1345X | y_1346X)))) {
           if ((0 == y_1346X)) {push_exception_setupB(5, 1);
@@ -10081,7 +10081,7 @@ Jlabel36237_67:
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (y_1346X);
             arg0K0 = 2;
-            goto L33796;}
+            goto L33828;}
           else {
             a_1347X = PS_SHIFT_RIGHT_INLINE(arg2_1345X, 2);
             b_1348X = PS_SHIFT_RIGHT_INLINE(y_1346X, 2);
@@ -10093,21 +10093,21 @@ Jlabel36237_67:
               goto L12726;}}}
         else {
           if ((0 == (3 & arg2_1345X))) {
-            goto L58769;}
+            goto L58801;}
           else {
             if ((3 == (3 & arg2_1345X))) {
               if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1345X))))), 2))))) {
-                goto L58769;}
+                goto L58801;}
               else {
-                goto L58806;}}
+                goto L58838;}}
             else {
-              goto L58806;}}}}}
+              goto L58838;}}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_68:
+Jlabel36269_68:
 #else
     case 68 : 
 #endif
@@ -10118,27 +10118,27 @@ Jlabel36237_68:
       if ((0 == (3 & (arg2_1349X | y_1350X)))) {
         if ((arg2_1349X == y_1350X)) {
           arg0K0 = 5;
-          goto L48515;}
+          goto L48547;}
         else {
           arg0K0 = 1;
-          goto L48515;}}
+          goto L48547;}}
       else {
         if ((0 == (3 & arg2_1349X))) {
-          goto L48521;}
+          goto L48553;}
         else {
           if ((3 == (3 & arg2_1349X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1349X))))), 2))))) {
-              goto L48521;}
+              goto L48553;}
             else {
-              goto L48532;}}
+              goto L48564;}}
           else {
-            goto L48532;}}}}
+            goto L48564;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_69:
+Jlabel36269_69:
 #else
     case 69 : 
 #endif
@@ -10149,27 +10149,27 @@ Jlabel36237_69:
       if ((0 == (3 & (arg2_1351X | y_1352X)))) {
         if ((arg2_1351X < y_1352X)) {
           arg0K0 = 5;
-          goto L48775;}
+          goto L48807;}
         else {
           arg0K0 = 1;
-          goto L48775;}}
+          goto L48807;}}
       else {
         if ((0 == (3 & arg2_1351X))) {
-          goto L48781;}
+          goto L48813;}
         else {
           if ((3 == (3 & arg2_1351X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1351X))))), 2))))) {
-              goto L48781;}
+              goto L48813;}
             else {
-              goto L48792;}}
+              goto L48824;}}
           else {
-            goto L48792;}}}}
+            goto L48824;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_70:
+Jlabel36269_70:
 #else
     case 70 : 
 #endif
@@ -10180,27 +10180,27 @@ Jlabel36237_70:
       if ((0 == (3 & (arg2_1353X | y_1354X)))) {
         if ((y_1354X < arg2_1353X)) {
           arg0K0 = 5;
-          goto L49098;}
+          goto L49130;}
         else {
           arg0K0 = 1;
-          goto L49098;}}
+          goto L49130;}}
       else {
         if ((0 == (3 & arg2_1353X))) {
-          goto L49104;}
+          goto L49136;}
         else {
           if ((3 == (3 & arg2_1353X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1353X))))), 2))))) {
-              goto L49104;}
+              goto L49136;}
             else {
-              goto L49115;}}
+              goto L49147;}}
           else {
-            goto L49115;}}}}
+            goto L49147;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_71:
+Jlabel36269_71:
 #else
     case 71 : 
 #endif
@@ -10211,27 +10211,27 @@ Jlabel36237_71:
       if ((0 == (3 & (arg2_1355X | y_1356X)))) {
         if ((y_1356X < arg2_1355X)) {
           arg0K0 = 1;
-          goto L49421;}
+          goto L49453;}
         else {
           arg0K0 = 5;
-          goto L49421;}}
+          goto L49453;}}
       else {
         if ((0 == (3 & arg2_1355X))) {
-          goto L49427;}
+          goto L49459;}
         else {
           if ((3 == (3 & arg2_1355X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1355X))))), 2))))) {
-              goto L49427;}
+              goto L49459;}
             else {
-              goto L49438;}}
+              goto L49470;}}
           else {
-            goto L49438;}}}}
+            goto L49470;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_72:
+Jlabel36269_72:
 #else
     case 72 : 
 #endif
@@ -10242,27 +10242,27 @@ Jlabel36237_72:
       if ((0 == (3 & (arg2_1357X | y_1358X)))) {
         if ((arg2_1357X < y_1358X)) {
           arg0K0 = 1;
-          goto L49715;}
+          goto L49747;}
         else {
           arg0K0 = 5;
-          goto L49715;}}
+          goto L49747;}}
       else {
         if ((0 == (3 & arg2_1357X))) {
-          goto L49721;}
+          goto L49753;}
         else {
           if ((3 == (3 & arg2_1357X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1357X))))), 2))))) {
-              goto L49721;}
+              goto L49753;}
             else {
-              goto L49732;}}
+              goto L49764;}}
           else {
-            goto L49732;}}}}
+            goto L49764;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_73:
+Jlabel36269_73:
 #else
     case 73 : 
 #endif
@@ -10276,7 +10276,7 @@ Jlabel36237_73:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (y_1360X);
         arg0K0 = 2;
-        goto L33796;}
+        goto L33828;}
       else {
         if ((0 == (3 & (arg2_1359X | y_1360X)))) {
           if ((0 == y_1360X)) {
@@ -10284,33 +10284,33 @@ Jlabel36237_73:
             SvalS = val_1361X;
             Scode_pointerS = ((Scode_pointerS) + 1);
             arg3K0 = (Scode_pointerS);
-            goto L36237;}
+            goto L36269;}
           else {
             a_1362X = PS_SHIFT_RIGHT_INLINE(arg2_1359X, 2);
             b_1363X = PS_SHIFT_RIGHT_INLINE(y_1360X, 2);
             if ((a_1362X < 0)) {
               arg0K0 = (0 - a_1362X);
-              goto L13141;}
+              goto L13173;}
             else {
               arg0K0 = a_1362X;
-              goto L13141;}}}
+              goto L13173;}}}
         else {
           if ((0 == (3 & arg2_1359X))) {
-            goto L50021;}
+            goto L50053;}
           else {
             if ((3 == (3 & arg2_1359X))) {
               if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1359X))))), 2))))) {
-                goto L50021;}
+                goto L50053;}
               else {
-                goto L50030;}}
+                goto L50062;}}
             else {
-              goto L50030;}}}}}
+              goto L50062;}}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_74:
+Jlabel36269_74:
 #else
     case 74 : 
 #endif
@@ -10324,7 +10324,7 @@ Jlabel36237_74:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (y_1365X);
         arg0K0 = 2;
-        goto L33796;}
+        goto L33828;}
       else {
         if ((0 == (3 & (arg2_1364X | y_1365X)))) {
           if ((0 == y_1365X)) {
@@ -10332,137 +10332,137 @@ Jlabel36237_74:
             SvalS = val_1366X;
             Scode_pointerS = ((Scode_pointerS) + 1);
             arg3K0 = (Scode_pointerS);
-            goto L36237;}
+            goto L36269;}
           else {
             a_1367X = PS_SHIFT_RIGHT_INLINE(arg2_1364X, 2);
             if ((a_1367X < 0)) {
               arg0K0 = (0 - a_1367X);
-              goto L50235;}
+              goto L50267;}
             else {
               arg0K0 = a_1367X;
-              goto L50235;}}}
+              goto L50267;}}}
         else {
           if ((0 == (3 & arg2_1364X))) {
-            goto L50197;}
+            goto L50229;}
           else {
             if ((3 == (3 & arg2_1364X))) {
               if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1364X))))), 2))))) {
-                goto L50197;}
+                goto L50229;}
               else {
-                goto L50206;}}
+                goto L50238;}}
             else {
-              goto L50206;}}}}}
+              goto L50238;}}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_75:
+Jlabel36269_75:
 #else
     case 75 : 
 #endif
       {
       n_1368X = SvalS;
       if ((0 == (3 & n_1368X))) {
-        goto L50384;}
+        goto L50416;}
       else {
         if ((3 == (3 & n_1368X))) {
           if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1368X))))), 2))))) {
-            goto L50384;}
+            goto L50416;}
           else {
-            goto L50385;}}
+            goto L50417;}}
         else {
-          goto L50385;}}}
+          goto L50417;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_76:
+Jlabel36269_76:
 #else
     case 76 : 
 #endif
       {
       n_1369X = SvalS;
       if ((0 == (3 & n_1369X))) {
-        goto L50439;}
+        goto L50471;}
       else {
         if ((3 == (3 & n_1369X))) {
           if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1369X))))), 2))))) {
-            goto L50439;}
+            goto L50471;}
           else {
-            goto L50440;}}
+            goto L50472;}}
         else {
-          goto L50440;}}}
+          goto L50472;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_77:
+Jlabel36269_77:
 #else
     case 77 : 
 #endif
       {
       n_1370X = SvalS;
       if ((0 == (3 & n_1370X))) {
-        goto L50494;}
+        goto L50526;}
       else {
         if ((3 == (3 & n_1370X))) {
           if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1370X))))), 2))))) {
-            goto L50494;}
+            goto L50526;}
           else {
-            goto L50497;}}
+            goto L50529;}}
         else {
-          goto L50497;}}}
+          goto L50529;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_78:
+Jlabel36269_78:
 #else
     case 78 : 
 #endif
       {
       n_1371X = SvalS;
       if ((0 == (3 & n_1371X))) {
-        goto L50554;}
+        goto L50586;}
       else {
         if ((3 == (3 & n_1371X))) {
           if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1371X))))), 2))))) {
-            goto L50554;}
+            goto L50586;}
           else {
-            goto L50555;}}
+            goto L50587;}}
         else {
-          goto L50555;}}}
+          goto L50587;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_79:
+Jlabel36269_79:
 #else
     case 79 : 
 #endif
       {
       n_1372X = SvalS;
       if ((0 == (3 & n_1372X))) {
-        goto L50609;}
+        goto L50641;}
       else {
         if ((3 == (3 & n_1372X))) {
           if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1372X))))), 2))))) {
-            goto L50609;}
+            goto L50641;}
           else {
-            goto L50612;}}
+            goto L50644;}}
         else {
-          goto L50612;}}}
+          goto L50644;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_80:
+Jlabel36269_80:
 #else
     case 80 : 
 #endif
@@ -10471,13 +10471,13 @@ Jlabel36237_80:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1373X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_81:
+Jlabel36269_81:
 #else
     case 81 : 
 #endif
@@ -10486,13 +10486,13 @@ Jlabel36237_81:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1374X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_82:
+Jlabel36269_82:
 #else
     case 82 : 
 #endif
@@ -10501,13 +10501,13 @@ Jlabel36237_82:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1375X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_83:
+Jlabel36269_83:
 #else
     case 83 : 
 #endif
@@ -10516,13 +10516,13 @@ Jlabel36237_83:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1376X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_84:
+Jlabel36269_84:
 #else
     case 84 : 
 #endif
@@ -10531,13 +10531,13 @@ Jlabel36237_84:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1377X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_85:
+Jlabel36269_85:
 #else
     case 85 : 
 #endif
@@ -10546,13 +10546,13 @@ Jlabel36237_85:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1378X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_86:
+Jlabel36269_86:
 #else
     case 86 : 
 #endif
@@ -10561,13 +10561,13 @@ Jlabel36237_86:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1379X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_87:
+Jlabel36269_87:
 #else
     case 87 : 
 #endif
@@ -10576,55 +10576,55 @@ Jlabel36237_87:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1380X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_88:
+Jlabel36269_88:
 #else
     case 88 : 
 #endif
       {
       x_1381X = SvalS;
       if ((0 == (3 & x_1381X))) {
-        goto L60096;}
+        goto L60130;}
       else {
         if ((3 == (3 & x_1381X))) {
           if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + x_1381X))))), 2))))) {
-            goto L60096;}
+            goto L60130;}
           else {
-            goto L60099;}}
+            goto L60133;}}
         else {
-          goto L60099;}}}
+          goto L60133;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_89:
+Jlabel36269_89:
 #else
     case 89 : 
 #endif
       {
       x_1382X = SvalS;
       if ((0 == (3 & x_1382X))) {
-        goto L63554;}
+        goto L63588;}
       else {
         if ((3 == (3 & x_1382X))) {
           if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + x_1382X))))), 2))))) {
-            goto L63554;}
+            goto L63588;}
           else {
-            goto L63557;}}
+            goto L63591;}}
         else {
-          goto L63557;}}}
+          goto L63591;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_90:
+Jlabel36269_90:
 #else
     case 90 : 
 #endif
@@ -10633,13 +10633,13 @@ Jlabel36237_90:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1383X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_91:
+Jlabel36269_91:
 #else
     case 91 : 
 #endif
@@ -10652,13 +10652,13 @@ Jlabel36237_91:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1385X);
       arg0K0 = 2;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_92:
+Jlabel36269_92:
 #else
     case 92 : 
 #endif
@@ -10671,13 +10671,13 @@ Jlabel36237_92:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1387X);
       arg0K0 = 2;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_93:
+Jlabel36269_93:
 #else
     case 93 : 
 #endif
@@ -10690,13 +10690,13 @@ Jlabel36237_93:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1389X);
       arg0K0 = 2;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_94:
+Jlabel36269_94:
 #else
     case 94 : 
 #endif
@@ -10706,24 +10706,24 @@ Jlabel36237_94:
         SvalS = (~ (3 | x_1390X));
         Scode_pointerS = ((Scode_pointerS) + 1);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}
+        goto L36269;}
       else {
         if ((0 == (3 & x_1390X))) {
-          goto L50755;}
+          goto L50787;}
         else {
           if ((3 == (3 & x_1390X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + x_1390X))))), 2))))) {
-              goto L50755;}
+              goto L50787;}
             else {
-              goto L50758;}}
+              goto L50790;}}
           else {
-            goto L50758;}}}}
+            goto L50790;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_95:
+Jlabel36269_95:
 #else
     case 95 : 
 #endif
@@ -10733,27 +10733,27 @@ Jlabel36237_95:
         x_1392X = PS_SHIFT_RIGHT_INLINE(x_1391X, 2);
         if ((x_1392X < 0)) {
           arg0K0 = (~ x_1392X);
-          goto L50846;}
+          goto L50878;}
         else {
           arg0K0 = x_1392X;
-          goto L50846;}}
+          goto L50878;}}
       else {
         if ((0 == (3 & x_1391X))) {
-          goto L50829;}
+          goto L50861;}
         else {
           if ((3 == (3 & x_1391X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + x_1391X))))), 2))))) {
-              goto L50829;}
+              goto L50861;}
             else {
-              goto L50832;}}
+              goto L50864;}}
           else {
-            goto L50832;}}}}
+            goto L50864;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_96:
+Jlabel36269_96:
 #else
     case 96 : 
 #endif
@@ -10765,24 +10765,24 @@ Jlabel36237_96:
         SvalS = (arg2_1393X & y_1394X);
         Scode_pointerS = ((Scode_pointerS) + 1);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}
+        goto L36269;}
       else {
         if ((0 == (3 & arg2_1393X))) {
-          goto L50931;}
+          goto L50963;}
         else {
           if ((3 == (3 & arg2_1393X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1393X))))), 2))))) {
-              goto L50931;}
+              goto L50963;}
             else {
-              goto L50940;}}
+              goto L50972;}}
           else {
-            goto L50940;}}}}
+            goto L50972;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_97:
+Jlabel36269_97:
 #else
     case 97 : 
 #endif
@@ -10794,24 +10794,24 @@ Jlabel36237_97:
         SvalS = (arg2_1395X | y_1396X);
         Scode_pointerS = ((Scode_pointerS) + 1);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}
+        goto L36269;}
       else {
         if ((0 == (3 & arg2_1395X))) {
-          goto L51094;}
+          goto L51126;}
         else {
           if ((3 == (3 & arg2_1395X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1395X))))), 2))))) {
-              goto L51094;}
+              goto L51126;}
             else {
-              goto L51103;}}
+              goto L51135;}}
           else {
-            goto L51103;}}}}
+            goto L51135;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_98:
+Jlabel36269_98:
 #else
     case 98 : 
 #endif
@@ -10823,24 +10823,24 @@ Jlabel36237_98:
         SvalS = (arg2_1397X ^ y_1398X);
         Scode_pointerS = ((Scode_pointerS) + 1);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}
+        goto L36269;}
       else {
         if ((0 == (3 & arg2_1397X))) {
-          goto L51257;}
+          goto L51289;}
         else {
           if ((3 == (3 & arg2_1397X))) {
             if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1397X))))), 2))))) {
-              goto L51257;}
+              goto L51289;}
             else {
-              goto L51266;}}
+              goto L51298;}}
           else {
-            goto L51266;}}}}
+            goto L51298;}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_99:
+Jlabel36269_99:
 #else
     case 99 : 
 #endif
@@ -10857,39 +10857,39 @@ Jlabel36237_99:
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (y_1400X);
             arg0K0 = 2;
-            goto L33796;}
+            goto L33828;}
           else {
             if ((0 == (3 & arg2_1399X))) {
               if ((arg2_1399X < 0)) {
                 arg0K0 = -4;
-                goto L47649;}
+                goto L47681;}
               else {
                 arg0K0 = 0;
-                goto L47649;}}
+                goto L47681;}}
             else {
               if ((3 == (3 & arg2_1399X))) {
                 if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1399X))))), 2))))) {
                   v_1402X = s48_bignum_test((((char *) (-3 + arg2_1399X))));
                   if ((1 == v_1402X)) {
                     arg0K0 = 0;
-                    goto L47665;}
+                    goto L47697;}
                   else {
                     arg0K0 = -4;
-                    goto L47665;}}
+                    goto L47697;}}
                 else {
-                  goto L47666;}}
+                  goto L47698;}}
               else {
-                goto L47666;}}}}
+                goto L47698;}}}}
         else {
-          goto L59156;}}
+          goto L59188;}}
       else {
-        goto L59156;}}
+        goto L59188;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_100:
+Jlabel36269_100:
 #else
     case 100 : 
 #endif
@@ -10897,16 +10897,16 @@ Jlabel36237_100:
       x_1403X = SvalS;
       if ((9 == (255 & x_1403X))) {
         arg0K0 = 5;
-        goto L67689;}
+        goto L67723;}
       else {
         arg0K0 = 1;
-        goto L67689;}}
+        goto L67723;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_101:
+Jlabel36269_101:
 #else
     case 101 : 
 #endif
@@ -10918,20 +10918,20 @@ Jlabel36237_101:
           x_1405X = SvalS;
           if ((arg2_1404X == x_1405X)) {
             arg0K0 = 5;
-            goto L56173;}
+            goto L56205;}
           else {
             arg0K0 = 1;
-            goto L56173;}}
+            goto L56205;}}
         else {
-          goto L56144;}}
+          goto L56176;}}
       else {
-        goto L56144;}}
+        goto L56176;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_102:
+Jlabel36269_102:
 #else
     case 102 : 
 #endif
@@ -10943,20 +10943,20 @@ Jlabel36237_102:
           x_1407X = SvalS;
           if ((arg2_1406X < x_1407X)) {
             arg0K0 = 5;
-            goto L56081;}
+            goto L56113;}
           else {
             arg0K0 = 1;
-            goto L56081;}}
+            goto L56113;}}
         else {
-          goto L56052;}}
+          goto L56084;}}
       else {
-        goto L56052;}}
+        goto L56084;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_103:
+Jlabel36269_103:
 #else
     case 103 : 
 #endif
@@ -10965,19 +10965,19 @@ Jlabel36237_103:
         SvalS = (-4 & (PS_SHIFT_RIGHT_INLINE((SvalS), 6)));
         Scode_pointerS = ((Scode_pointerS) + 1);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}
+        goto L36269;}
       else {push_exception_setupB(5, 1);
         x_1408X = SvalS;
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1408X);
         arg0K0 = 1;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_104:
+Jlabel36269_104:
 #else
     case 104 : 
 #endif
@@ -10985,30 +10985,30 @@ Jlabel36237_104:
       if ((0 == (3 & (SvalS)))) {
         x_1409X = PS_SHIFT_RIGHT_INLINE((SvalS), 2);
         if ((x_1409X < 0)) {
-          goto L60405;}
+          goto L60439;}
         else {
           if ((55295 < x_1409X)) {
             if ((x_1409X < 57344)) {
-              goto L60405;}
+              goto L60439;}
             else {
               if ((1114111 < x_1409X)) {
-                goto L60405;}
+                goto L60439;}
               else {
-                goto L60411;}}}
+                goto L60445;}}}
           else {
-            goto L60411;}}}
+            goto L60445;}}}
       else {push_exception_setupB(5, 1);
         x_1410X = SvalS;
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1410X);
         arg0K0 = 1;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_105:
+Jlabel36269_105:
 #else
     case 105 : 
 #endif
@@ -11017,34 +11017,34 @@ Jlabel36237_105:
         x_1411X = PS_SHIFT_RIGHT_INLINE((SvalS), 2);
         if ((x_1411X < 0)) {
           arg0K0 = 1;
-          goto L55979;}
+          goto L56011;}
         else {
           if ((55295 < x_1411X)) {
             if ((x_1411X < 57344)) {
               arg0K0 = 1;
-              goto L55979;}
+              goto L56011;}
             else {
               if ((1114111 < x_1411X)) {
                 arg0K0 = 1;
-                goto L55979;}
+                goto L56011;}
               else {
                 arg0K0 = 5;
-                goto L55979;}}}
+                goto L56011;}}}
           else {
             arg0K0 = 5;
-            goto L55979;}}}
+            goto L56011;}}}
       else {push_exception_setupB(5, 1);
         x_1412X = SvalS;
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1412X);
         arg0K0 = 1;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_106:
+Jlabel36269_106:
 #else
     case 106 : 
 #endif
@@ -11052,16 +11052,16 @@ Jlabel36237_106:
       x_1413X = SvalS;
       if ((21 == x_1413X)) {
         arg0K0 = 5;
-        goto L67722;}
+        goto L67756;}
       else {
         arg0K0 = 1;
-        goto L67722;}}
+        goto L67756;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_107:
+Jlabel36269_107:
 #else
     case 107 : 
 #endif
@@ -11071,19 +11071,19 @@ Jlabel36237_107:
       if ((3 == (3 & x_1414X))) {
         if (((31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + x_1414X))))), 2))) == type_1415X)) {
           arg0K0 = 5;
-          goto L67736;}
+          goto L67770;}
         else {
           arg0K0 = 1;
-          goto L67736;}}
+          goto L67770;}}
       else {
         arg0K0 = 1;
-        goto L67736;}}
+        goto L67770;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_108:
+Jlabel36269_108:
 #else
     case 108 : 
 #endif
@@ -11095,17 +11095,17 @@ Jlabel36237_108:
           SvalS = (-4 & (3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + stob_1416X))))), 8))));
           Scode_pointerS = ((Scode_pointerS) + 2);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
-          goto L39018;}}
+          goto L39050;}}
       else {
-        goto L39018;}}
+        goto L39050;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_109:
+Jlabel36269_109:
 #else
     case 109 : 
 #endif
@@ -11117,17 +11117,17 @@ Jlabel36237_109:
       *((long *) addr_1421X) = (long) ((2 + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE(len_1420X, 6)) + type_1419X), 2))));
       new_1422X = 3 + (((long) (addr_1421X + 4)));
       if ((len_1418X < 1)) {
-        goto L39123;}
+        goto L39155;}
       else {
         *((long *) ((((char *) (-3 + new_1422X))) + (-4 + (PS_SHIFT_LEFT_INLINE(len_1418X, 2))))) = (long) ((SvalS));
         arg0K0 = (-2 + len_1418X);
-        goto L39107;}}
+        goto L39139;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_110:
+Jlabel36269_110:
 #else
     case 110 : 
 #endif
@@ -11146,13 +11146,13 @@ Jlabel36237_110:
       rest_list_1431X = *((long *) (SstackS));
       SstackS = ((SstackS) + 4);
       arg0K0 = (-1 + stack_nargs_1430X);
-      goto L39241;}
+      goto L39273;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_111:
+Jlabel36269_111:
 #else
     case 111 : 
 #endif
@@ -11165,17 +11165,17 @@ Jlabel36237_111:
           SvalS = (*((long *) ((((char *) (-3 + stob_1432X))) + (PS_SHIFT_LEFT_INLINE(offset_1434X, 2)))));
           Scode_pointerS = ((Scode_pointerS) + 3);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
-          goto L39409;}}
+          goto L39441;}}
       else {
-        goto L39409;}}
+        goto L39441;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_112:
+Jlabel36269_112:
 #else
     case 112 : 
 #endif
@@ -11191,10 +11191,10 @@ Jlabel36237_112:
             if ((0 == (128 & (*((long *) (((char *) (-7 + arg2_1435X)))))))) {
               v_1439X = *((unsigned char *) ((Scode_pointerS) + 3));
               if ((0 == v_1439X)) {
-                goto L39551;}
+                goto L39583;}
               else {
                 if ((1 == (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12))))) {
-                  goto L39551;}
+                  goto L39583;}
                 else {
                   merged_arg0K0 = arg2_1435X;
                   merged_arg0K1 = (PS_SHIFT_LEFT_INLINE(offset_1438X, 2));
@@ -11206,21 +11206,21 @@ Jlabel36237_112:
 #endif
                   goto proposal_d_write;
                  proposal_d_write_return_0:
-                  goto L39560;}}}
+                  goto L39592;}}}
             else {
-              goto L39519;}}
+              goto L39551;}}
           else {
-            goto L39519;}}
+            goto L39551;}}
         else {
-          goto L39576;}}
+          goto L39608;}}
       else {
-        goto L39576;}}
+        goto L39608;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_113:
+Jlabel36269_113:
 #else
     case 113 : 
 #endif
@@ -11232,21 +11232,21 @@ Jlabel36237_113:
       if ((0 == (3 & arg2_1440X))) {
         len_1443X = PS_SHIFT_RIGHT_INLINE(arg2_1440X, 2);
         if ((len_1443X < 0)) {
-          goto L39777;}
+          goto L39809;}
         else {
           if ((4194304 < len_1443X)) {
-            goto L39777;}
+            goto L39809;}
           else {
             Stemp0S = init_1441X;
             len_in_bytes_1444X = PS_SHIFT_LEFT_INLINE(len_1443X, 2);
             addr_1445X = s48_allocate_tracedAgc((4 + len_in_bytes_1444X));
             if ((addr_1445X == NULL)) {
               arg0K0 = 1;
-              goto L39794;}
+              goto L39826;}
             else {
               *((long *) addr_1445X) = (long) ((2 + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE(len_in_bytes_1444X, 6)) + type_1442X), 2))));
               arg0K0 = (3 + (((long) (addr_1445X + 4))));
-              goto L39794;}}}}
+              goto L39826;}}}}
       else {push_exception_setupB(5, 2);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(type_1442X, 2)));
@@ -11255,13 +11255,13 @@ Jlabel36237_113:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (init_1441X);
         arg0K0 = 3;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_114:
+Jlabel36269_114:
 #else
     case 114 : 
 #endif
@@ -11276,15 +11276,15 @@ Jlabel36237_114:
             len_1449X = PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg2_1446X))))), 8))), 2);
             index_1450X = PS_SHIFT_RIGHT_INLINE(index_1447X, 2);
             if ((index_1450X < 0)) {
-              goto L40067;}
+              goto L40099;}
             else {
               if ((index_1450X < len_1449X)) {
                 v_1451X = *((unsigned char *) ((Scode_pointerS) + 2));
                 if ((0 == v_1451X)) {
-                  goto L40057;}
+                  goto L40089;}
                 else {
                   if ((1 == (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12))))) {
-                    goto L40057;}
+                    goto L40089;}
                   else {
                     merged_arg0K0 = arg2_1446X;
                     merged_arg0K1 = index_1447X;
@@ -11297,21 +11297,21 @@ Jlabel36237_114:
                    proposal_d_read_return_0:
                     v_1452X = proposal_d_read0_return_value;
                     arg0K0 = v_1452X;
-                    goto L40066;}}}
+                    goto L40098;}}}
               else {
-                goto L40067;}}}
+                goto L40099;}}}
           else {
-            goto L40022;}}
+            goto L40054;}}
         else {
-          goto L40022;}}
+          goto L40054;}}
       else {
-        goto L40022;}}
+        goto L40054;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_115:
+Jlabel36269_115:
 #else
     case 115 : 
 #endif
@@ -11330,15 +11330,15 @@ Jlabel36237_115:
                 len_1457X = PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg3_1454X))))), 8))), 2);
                 index_1458X = PS_SHIFT_RIGHT_INLINE(arg2_1453X, 2);
                 if ((index_1458X < 0)) {
-                  goto L40360;}
+                  goto L40392;}
                 else {
                   if ((index_1458X < len_1457X)) {
                     v_1459X = *((unsigned char *) ((Scode_pointerS) + 2));
                     if ((0 == v_1459X)) {
-                      goto L40350;}
+                      goto L40382;}
                     else {
                       if ((1 == (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12))))) {
-                        goto L40350;}
+                        goto L40382;}
                       else {
                         merged_arg0K0 = arg3_1454X;
                         merged_arg0K1 = arg2_1453X;
@@ -11350,25 +11350,25 @@ Jlabel36237_115:
 #endif
                         goto proposal_d_write;
                        proposal_d_write_return_1:
-                        goto L40359;}}}
+                        goto L40391;}}}
                   else {
-                    goto L40360;}}}
+                    goto L40392;}}}
               else {
-                goto L40313;}}
+                goto L40345;}}
             else {
-              goto L40313;}}
+              goto L40345;}}
           else {
-            goto L40297;}}
+            goto L40329;}}
         else {
-          goto L40297;}}
+          goto L40329;}}
       else {
-        goto L40297;}}
+        goto L40329;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_116:
+Jlabel36269_116:
 #else
     case 116 : 
 #endif
@@ -11376,17 +11376,17 @@ Jlabel36237_116:
       addr_1460X = s48_allocate_untracedAgc(12);
       if ((addr_1460X == NULL)) {
         arg0K0 = 1;
-        goto L67779;}
+        goto L67813;}
       else {
         *((long *) addr_1460X) = (long) (2122);
         arg0K0 = (3 + (((long) (addr_1460X + 4))));
-        goto L67779;}}
+        goto L67813;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_117:
+Jlabel36269_117:
 #else
     case 117 : 
 #endif
@@ -11397,19 +11397,19 @@ Jlabel36237_117:
         len_1462X = PS_SHIFT_RIGHT_INLINE(arg2_1461X, 2);
         init_1463X = PS_SHIFT_RIGHT_INLINE((SvalS), 2);
         if ((len_1462X < 0)) {
-          goto L51553;}
+          goto L51585;}
         else {
           if ((4194304 < (PS_SHIFT_RIGHT_INLINE((3 + len_1462X), 2)))) {
-            goto L51553;}
+            goto L51585;}
           else {
             addr_1464X = s48_allocate_untracedAgc((4 + len_1462X));
             if ((addr_1464X == NULL)) {
               arg0K0 = 1;
-              goto L51578;}
+              goto L51610;}
             else {
               *((long *) addr_1464X) = (long) ((70 + (PS_SHIFT_LEFT_INLINE(len_1462X, 8))));
               arg0K0 = (3 + (((long) (addr_1464X + 4))));
-              goto L51578;}}}}
+              goto L51610;}}}}
       else {push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg2_1461X);
@@ -11417,13 +11417,13 @@ Jlabel36237_117:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1465X);
         arg0K0 = 2;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_118:
+Jlabel36269_118:
 #else
     case 118 : 
 #endif
@@ -11434,17 +11434,17 @@ Jlabel36237_118:
           SvalS = (PS_SHIFT_LEFT_INLINE((PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + (SvalS)))))), 8)), 2));
           Scode_pointerS = ((Scode_pointerS) + 1);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
-          goto L64829;}}
+          goto L64863;}}
       else {
-        goto L64829;}}
+        goto L64863;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_119:
+Jlabel36269_119:
 #else
     case 119 : 
 #endif
@@ -11457,27 +11457,27 @@ Jlabel36237_119:
             index_1468X = PS_SHIFT_RIGHT_INLINE((SvalS), 2);
             len_1469X = PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg2_1467X))))), 8);
             if ((index_1468X < 0)) {
-              goto L60548;}
+              goto L60582;}
             else {
               if ((index_1468X < len_1469X)) {
                 SvalS = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((((char *) (-3 + arg2_1467X))) + index_1468X))), 2));
                 Scode_pointerS = ((Scode_pointerS) + 1);
                 arg3K0 = (Scode_pointerS);
-                goto L36237;}
+                goto L36269;}
               else {
-                goto L60548;}}}
+                goto L60582;}}}
           else {
-            goto L64235;}}
+            goto L64269;}}
         else {
-          goto L64235;}}
+          goto L64269;}}
       else {
-        goto L64235;}}
+        goto L64269;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_120:
+Jlabel36269_120:
 #else
     case 120 : 
 #endif
@@ -11495,32 +11495,32 @@ Jlabel36237_120:
               if ((0 == (128 & (*((long *) (((char *) (-7 + arg3_1471X)))))))) {
                 len_1474X = PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg3_1471X))))), 8);
                 if ((index_1472X < 0)) {
-                  goto L57752;}
+                  goto L57784;}
                 else {
                   if ((index_1472X < len_1474X)) {
                     *((unsigned char *) ((((char *) (-3 + arg3_1471X))) + index_1472X)) = (unsigned char) (Kchar_1473X);
                     SvalS = 13;
                     Scode_pointerS = ((Scode_pointerS) + 1);
                     arg3K0 = (Scode_pointerS);
-                    goto L36237;}
+                    goto L36269;}
                   else {
-                    goto L57752;}}}
+                    goto L57784;}}}
               else {
-                goto L57731;}}
+                goto L57763;}}
             else {
-              goto L57731;}}
+              goto L57763;}}
           else {
-            goto L62895;}}
+            goto L62929;}}
         else {
-          goto L62895;}}
+          goto L62929;}}
       else {
-        goto L62895;}}
+        goto L62929;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_121:
+Jlabel36269_121:
 #else
     case 121 : 
 #endif
@@ -11533,22 +11533,22 @@ Jlabel36237_121:
         x_1478X = s48_gc_can_allocate_unmovableP();
         if (x_1478X) {
           if ((len_1476X < 0)) {
-            goto L51764;}
+            goto L51796;}
           else {
             if ((4194304 < (PS_SHIFT_RIGHT_INLINE((3 + len_1476X), 2)))) {
-              goto L51764;}
+              goto L51796;}
             else {
               addr_1479X = s48_allocate_untraced_unmovableAgc((4 + len_1476X));
               if ((addr_1479X == NULL)) {
                 arg0K0 = 1;
-                goto L51789;}
+                goto L51821;}
               else {
                 *((long *) addr_1479X) = (long) ((70 + (PS_SHIFT_LEFT_INLINE(len_1476X, 8))));
                 arg0K0 = (3 + (((long) (addr_1479X + 4))));
-                goto L51789;}}}}
+                goto L51821;}}}}
         else {push_exception_setupB(15, 1);
           arg0K0 = 0;
-          goto L33796;}}
+          goto L33828;}}
       else {push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg2_1475X);
@@ -11556,13 +11556,13 @@ Jlabel36237_121:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1480X);
         arg0K0 = 2;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_122:
+Jlabel36269_122:
 #else
     case 122 : 
 #endif
@@ -11574,30 +11574,30 @@ Jlabel36237_122:
           len_1482X = PS_SHIFT_RIGHT_INLINE(arg2_1481X, 2);
           init_1483X = PS_SHIFT_RIGHT_INLINE((SvalS), 8);
           if ((len_1482X < 0)) {
-            goto L51983;}
+            goto L52015;}
           else {
             if ((4194304 < (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_LEFT_INLINE(len_1482X, 2))), 2)))) {
-              goto L51983;}
+              goto L52015;}
             else {
               len_1484X = PS_SHIFT_LEFT_INLINE(len_1482X, 2);
               addr_1485X = s48_allocate_untracedAgc((4 + len_1484X));
               if ((addr_1485X == NULL)) {
                 arg0K0 = 1;
-                goto L52008;}
+                goto L52040;}
               else {
                 *((long *) addr_1485X) = (long) ((66 + (PS_SHIFT_LEFT_INLINE(len_1484X, 8))));
                 arg0K0 = (3 + (((long) (addr_1485X + 4))));
-                goto L52008;}}}}
+                goto L52040;}}}}
         else {
-          goto L60704;}}
+          goto L60738;}}
       else {
-        goto L60704;}}
+        goto L60738;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_123:
+Jlabel36269_123:
 #else
     case 123 : 
 #endif
@@ -11609,17 +11609,17 @@ Jlabel36237_123:
           SvalS = (PS_SHIFT_LEFT_INLINE(x_1487X, 2));
           Scode_pointerS = ((Scode_pointerS) + 1);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
-          goto L64879;}}
+          goto L64913;}}
       else {
-        goto L64879;}}
+        goto L64913;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_124:
+Jlabel36269_124:
 #else
     case 124 : 
 #endif
@@ -11632,27 +11632,27 @@ Jlabel36237_124:
             index_1489X = PS_SHIFT_RIGHT_INLINE((SvalS), 2);
             len_1490X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg2_1488X))))), 8)) / 4;
             if ((index_1489X < 0)) {
-              goto L60769;}
+              goto L60803;}
             else {
               if ((index_1489X < len_1490X)) {
                 arg0K0 = 0;
                 arg0K1 = 0;
                 arg0K2 = 0;
-                goto L60797;}
+                goto L60831;}
               else {
-                goto L60769;}}}
+                goto L60803;}}}
           else {
-            goto L64353;}}
+            goto L64387;}}
         else {
-          goto L64353;}}
+          goto L64387;}}
       else {
-        goto L64353;}}
+        goto L64387;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_125:
+Jlabel36269_125:
 #else
     case 125 : 
 #endif
@@ -11671,33 +11671,33 @@ Jlabel36237_125:
                 if ((0 == (128 & (*((long *) (((char *) (-7 + arg3_1492X)))))))) {
                   len_1495X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg3_1492X))))), 8)) / 4;
                   if ((index_1493X < 0)) {
-                    goto L57907;}
+                    goto L57939;}
                   else {
                     if ((index_1493X < len_1495X)) {
                       arg0K0 = 0;
                       arg0K1 = 0;
                       arg0K2 = Kchar_1494X;
-                      goto L57971;}
+                      goto L58003;}
                     else {
-                      goto L57907;}}}
+                      goto L57939;}}}
                 else {
-                  goto L57886;}}
+                  goto L57918;}}
               else {
-                goto L57886;}}
+                goto L57918;}}
             else {
-              goto L63025;}}
+              goto L63059;}}
           else {
-            goto L63025;}}
+            goto L63059;}}
         else {
-          goto L63025;}}
+          goto L63059;}}
       else {
-        goto L63025;}}
+        goto L63059;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_126:
+Jlabel36269_126:
 #else
     case 126 : 
 #endif
@@ -11720,51 +11720,51 @@ Jlabel36237_126:
                   to_index_1501X = PS_SHIFT_RIGHT_INLINE(arg2_1496X, 2);
                   count_1502X = PS_SHIFT_RIGHT_INLINE((SvalS), 2);
                   if ((from_index_1500X < 0)) {
-                    goto L40710;}
+                    goto L40742;}
                   else {
                     y_1503X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg5_1499X))))), 8)) / 4;
                     if ((y_1503X < (from_index_1500X + count_1502X))) {
-                      goto L40710;}
+                      goto L40742;}
                     else {
                       if ((to_index_1501X < 0)) {
-                        goto L40710;}
+                        goto L40742;}
                       else {
                         y_1504X = (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg3_1497X))))), 8)) / 4;
                         if ((y_1504X < (to_index_1501X + count_1502X))) {
-                          goto L40710;}
+                          goto L40742;}
                         else {
                           if ((3 == (3 & arg3_1497X))) {
                             if ((0 == (128 & (*((long *) (((char *) (-7 + arg3_1497X)))))))) {
                               if ((count_1502X < 0)) {
-                                goto L40710;}
+                                goto L40742;}
                               else {
                                 memmove((void *)((((char *) (-3 + arg3_1497X))) + (PS_SHIFT_LEFT_INLINE(to_index_1501X, 2))), (void *)((((char *) (-3 + arg5_1499X))) + (PS_SHIFT_LEFT_INLINE(from_index_1500X, 2))),(PS_SHIFT_LEFT_INLINE(count_1502X, 2)));
                                 SvalS = 13;
                                 Scode_pointerS = ((Scode_pointerS) + 1);
                                 arg3K0 = (Scode_pointerS);
-                                goto L36237;}}
+                                goto L36269;}}
                             else {
-                              goto L40710;}}
+                              goto L40742;}}
                           else {
-                            goto L40710;}}}}}}
+                            goto L40742;}}}}}}
                 else {
-                  goto L46607;}}
+                  goto L46639;}}
               else {
-                goto L46607;}}
+                goto L46639;}}
             else {
-              goto L46607;}}
+              goto L46639;}}
           else {
-            goto L46607;}}
+            goto L46639;}}
         else {
-          goto L46607;}}
+          goto L46639;}}
       else {
-        goto L46607;}}
+        goto L46639;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_127:
+Jlabel36269_127:
 #else
     case 127 : 
 #endif
@@ -11779,20 +11779,20 @@ Jlabel36237_127:
           link_1510X = *((long *) ((((char *) (-3 + table_1506X))) + (PS_SHIFT_LEFT_INLINE(index_1509X, 2))));
           if ((0 == (3 & link_1510X))) {
             arg0K0 = (3 + (-4 & link_1510X));
-            goto L30760;}
+            goto L30792;}
           else {
             arg0K0 = link_1510X;
-            goto L30760;}}
+            goto L30792;}}
         else {
-          goto L47811;}}
+          goto L47843;}}
       else {
-        goto L47811;}}
+        goto L47843;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_128:
+Jlabel36269_128:
 #else
     case 128 : 
 #endif
@@ -11805,23 +11805,23 @@ Jlabel36237_128:
           if ((17 == (255 & descriptor_1513X))) {
             if ((529 == (*((long *) ((((char *) (-3 + x_1512X))) + 4))))) {
               arg0K0 = 5;
-              goto L62581;}
+              goto L62615;}
             else {
               arg0K0 = 1;
-              goto L62581;}}
+              goto L62615;}}
           else {
             arg0K0 = 5;
-            goto L62581;}}
+            goto L62615;}}
         else {
-          goto L62562;}}
+          goto L62596;}}
       else {
-        goto L62562;}}
+        goto L62596;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_129:
+Jlabel36269_129:
 #else
     case 129 : 
 #endif
@@ -11832,22 +11832,22 @@ Jlabel36237_129:
         if ((4 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1514X))))), 2))))) {
           x_1515X = SvalS;
           if ((1 == x_1515X)) {
-            goto L57509;}
+            goto L57541;}
           else {
             if ((5 == x_1515X)) {
-              goto L57509;}
+              goto L57541;}
             else {
-              goto L57516;}}}
+              goto L57548;}}}
         else {
-          goto L57516;}}
+          goto L57548;}}
       else {
-        goto L57516;}}
+        goto L57548;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_130:
+Jlabel36269_130:
 #else
     case 130 : 
 #endif
@@ -11856,19 +11856,19 @@ Jlabel36237_130:
       if ((3 == (3 & x_1516X))) {
         if ((0 == (128 & (*((long *) (((char *) (-7 + x_1516X)))))))) {
           arg0K0 = 1;
-          goto L67858;}
+          goto L67892;}
         else {
           arg0K0 = 5;
-          goto L67858;}}
+          goto L67892;}}
       else {
         arg0K0 = 5;
-        goto L67858;}}
+        goto L67892;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_131:
+Jlabel36269_131:
 #else
     case 131 : 
 #endif
@@ -11877,17 +11877,17 @@ Jlabel36237_131:
       if ((3 == (3 & x_1517X))) {
         if ((0 == (128 & (*((long *) (((char *) (-7 + x_1517X)))))))) {
           *((long *) (((char *) (-7 + x_1517X)))) = (long) ((128 | (*((long *) (((char *) (-7 + x_1517X)))))));
-          goto L67871;}
+          goto L67905;}
         else {
-          goto L67871;}}
+          goto L67905;}}
       else {
-        goto L67871;}}
+        goto L67905;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_132:
+Jlabel36269_132:
 #else
     case 132 : 
 #endif
@@ -11902,23 +11902,23 @@ Jlabel36237_132:
         mode_1521X = PS_SHIFT_RIGHT_INLINE(arg2_1518X, 2);
         close_silentlyP_1522X = SvalS;
         if ((1 == mode_1521X)) {
-          goto L52434;}
+          goto L52466;}
         else {
           if ((2 == mode_1521X)) {
-            goto L52434;}
+            goto L52466;}
           else {
             if ((3 == mode_1521X)) {
-              goto L52434;}
+              goto L52466;}
             else {
               if ((4 == mode_1521X)) {
-                goto L52434;}
+                goto L52466;}
               else {push_exception_setupB(5, 1);
                 SstackS = ((SstackS) + -4);
                 *((long *) (SstackS)) = (long) (arg4_1520X);
                 SstackS = ((SstackS) + -4);
                 *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(mode_1521X, 2)));
                 arg0K0 = 2;
-                goto L33796;}}}}}
+                goto L33828;}}}}}
       else {push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg4_1520X);
@@ -11930,13 +11930,13 @@ Jlabel36237_132:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1523X);
         arg0K0 = 4;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_133:
+Jlabel36269_133:
 #else
     case 133 : 
 #endif
@@ -11949,31 +11949,31 @@ Jlabel36237_133:
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (channel_1525X);
             arg0K0 = 1;
-            goto L33796;}
+            goto L33828;}
           else {
             status_1526X = close_channelB(channel_1525X);
             if ((status_1526X == NO_ERRORS)) {
               SvalS = 13;
               Scode_pointerS = ((Scode_pointerS) + 1);
               arg3K0 = (Scode_pointerS);
-              goto L36237;}
+              goto L36269;}
             else {push_exception_setupB(25, 1);
               SstackS = ((SstackS) + -4);
               *((long *) (SstackS)) = (long) (channel_1525X);
               SstackS = ((SstackS) + -4);
               *((long *) (SstackS)) = (long) (status_1526X);
               arg0K0 = 2;
-              goto L33796;}}}
+              goto L33828;}}}
         else {
-          goto L67888;}}
+          goto L67922;}}
       else {
-        goto L67888;}}
+        goto L67922;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_134:
+Jlabel36269_134:
 #else
     case 134 : 
 #endif
@@ -11991,24 +11991,24 @@ Jlabel36237_134:
           if ((0 == (3 & (arg3_1528X | arg2_1527X)))) {
             x_1531X = SvalS;
             if ((1 == x_1531X)) {
-              goto L61061;}
+              goto L61095;}
             else {
               if ((5 == x_1531X)) {
-                goto L61061;}
+                goto L61095;}
               else {
-                goto L61072;}}}
+                goto L61106;}}}
           else {
-            goto L61072;}}
+            goto L61106;}}
         else {
-          goto L61072;}}
+          goto L61106;}}
       else {
-        goto L61072;}}
+        goto L61106;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_135:
+Jlabel36269_135:
 #else
     case 135 : 
 #endif
@@ -12029,7 +12029,7 @@ Jlabel36237_135:
               if ((3 == (3 & arg3_1533X))) {
                 if ((17 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg3_1533X))))), 2))))) {
                   if (((PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg3_1533X))))), 8)) < (start_1535X + count_1536X))) {
-                    goto L53067;}
+                    goto L53099;}
                   else {
                     got_1538X = ps_write_fd((PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + arg4_1534X))) + 8))), 2)), ((((char *) (-3 + arg3_1533X))) + start_1535X), count_1536X, &pendingP_1539X, &status_1540X);
                     if ((status_1540X == NO_ERRORS)) {
@@ -12037,35 +12037,35 @@ Jlabel36237_135:
                         addr_1541X = (((char *) (-3 + arg4_1534X))) + 20;S48_WRITE_BARRIER(arg4_1534X, addr_1541X, 5);
                         *((long *) addr_1541X) = (long) (5);
                         arg0K0 = 1;
-                        goto L53066;}
+                        goto L53098;}
                       else {
                         arg0K0 = (PS_SHIFT_LEFT_INLINE(got_1538X, 2));
-                        goto L53066;}}
+                        goto L53098;}}
                     else {
                       addr_1542X = s48_allocate_small(8);
                       *((long *) addr_1542X) = (long) (1046);
                       x_1543X = 3 + (((long) (addr_1542X + 4)));
                       *((long *) (((char *) (-3 + x_1543X)))) = (long) ((PS_SHIFT_LEFT_INLINE(status_1540X, 2)));
                       arg0K0 = x_1543X;
-                      goto L53066;}}}
+                      goto L53098;}}}
                 else {
-                  goto L53067;}}
+                  goto L53099;}}
               else {
-                goto L53067;}}
+                goto L53099;}}
             else {
-              goto L53067;}}
+              goto L53099;}}
           else {
-            goto L61275;}}
+            goto L61309;}}
         else {
-          goto L61275;}}
+          goto L61309;}}
       else {
-        goto L61275;}}
+        goto L61309;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_136:
+Jlabel36269_136:
 #else
     case 136 : 
 #endif
@@ -12077,33 +12077,33 @@ Jlabel36237_136:
           SvalS = (PS_SHIFT_LEFT_INLINE(x_1545X, 2));
           Scode_pointerS = ((Scode_pointerS) + 1);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
           if ((1 == param_1544X)) {
             x_1546X = ps_io_crlf_p();
             if (x_1546X) {
               arg0K0 = 5;
-              goto L64050;}
+              goto L64084;}
             else {
               arg0K0 = 1;
-              goto L64050;}}
+              goto L64084;}}
           else {push_exception_setupB(18, 1);
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(param_1544X, 2)));
             arg0K0 = 1;
-            goto L33796;}}}
+            goto L33828;}}}
       else {push_exception_setupB(5, 1);
         x_1547X = SvalS;
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1547X);
         arg0K0 = 1;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_137:
+Jlabel36269_137:
 #else
     case 137 : 
 #endif
@@ -12116,33 +12116,33 @@ Jlabel36237_137:
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (channel_1549X);
             arg0K0 = 1;
-            goto L33796;}
+            goto L33828;}
           else {
             readyP_1550X = ps_check_fd((PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + channel_1549X))) + 8))), 2)), (4 == (*((long *) (((char *) (-3 + channel_1549X)))))), &status_1551X);
             if ((status_1551X == NO_ERRORS)) {
               if (readyP_1550X) {
                 arg0K0 = 5;
-                goto L57062;}
+                goto L57094;}
               else {
                 arg0K0 = 1;
-                goto L57062;}}
+                goto L57094;}}
             else {push_exception_setupB(25, 1);
               SstackS = ((SstackS) + -4);
               *((long *) (SstackS)) = (long) (channel_1549X);
               SstackS = ((SstackS) + -4);
               *((long *) (SstackS)) = (long) (status_1551X);
               arg0K0 = 2;
-              goto L33796;}}}
+              goto L33828;}}}
         else {
-          goto L67921;}}
+          goto L67955;}}
       else {
-        goto L67921;}}
+        goto L67955;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_138:
+Jlabel36269_138:
 #else
     case 138 : 
 #endif
@@ -12157,7 +12157,7 @@ Jlabel36237_138:
             *((long *) addr_1555X) = (long) (1);
             n_1556X = ps_abort_fd_op((PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + channel_1553X))) + 8))), 2)));
             arg0K0 = (PS_SHIFT_LEFT_INLINE(n_1556X, 2));
-            goto L61423;}
+            goto L61457;}
           else {
             if ((channel_1553X == head_1554X)) {
               channel_1557X = Spending_channels_headS;
@@ -12167,36 +12167,36 @@ Jlabel36237_138:
               *((long *) addr_1559X) = (long) (1);
               if ((1 == next_1558X)) {
                 Spending_channels_tailS = 1;
-                goto L17657;}
+                goto L17689;}
               else {
-                goto L17657;}}
+                goto L17689;}}
             else {
               arg0K0 = (*((long *) ((((char *) (-3 + head_1554X))) + 16)));
               arg0K1 = head_1554X;
-              goto L17675;}}}
+              goto L17707;}}}
         else {
-          goto L61406;}}
+          goto L61440;}}
       else {
-        goto L61406;}}
+        goto L61440;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_139:
+Jlabel36269_139:
 #else
     case 139 : 
 #endif
       {s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((3 * (Snumber_of_channelsS)), 2)));
       arg0K0 = (-1 + (Snumber_of_channelsS));
       arg0K1 = 25;
-      goto L24789;}
+      goto L24821;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_140:
+Jlabel36269_140:
 #else
     case 140 : 
 #endif
@@ -12208,13 +12208,13 @@ Jlabel36237_140:
       SvalS = weak_pointer_1561X;
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_142:
+Jlabel36269_142:
 #else
     case 142 : 
 #endif
@@ -12222,40 +12222,40 @@ Jlabel36237_142:
       SvalS = (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12)));
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_143:
+Jlabel36269_143:
 #else
     case 143 : 
 #endif
       {
       proposal_1562X = SvalS;
       if ((1 == proposal_1562X)) {
-        goto L53288;}
+        goto L53320;}
       else {
         if ((3 == (3 & proposal_1562X))) {
           if ((2 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + proposal_1562X))))), 2))))) {
             if ((4 == (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + proposal_1562X))))), 8))), 2)))) {
               if ((1 == (*((long *) (((char *) (-3 + proposal_1562X))))))) {
-                goto L53288;}
+                goto L53320;}
               else {
-                goto L53319;}}
+                goto L53351;}}
             else {
-              goto L53319;}}
+              goto L53351;}}
           else {
-            goto L53319;}}
+            goto L53351;}}
         else {
-          goto L53319;}}}
+          goto L53351;}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_144:
+Jlabel36269_144:
 #else
     case 144 : 
 #endif
@@ -12263,17 +12263,17 @@ Jlabel36237_144:
       proposal_1563X = *((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12));
       if ((1 == proposal_1563X)) {push_exception_setupB(27, 1);
         arg0K0 = 0;
-        goto L33796;}
+        goto L33828;}
       else {GET_PROPOSAL_LOCK();
         log_1564X = *((long *) ((((char *) (-3 + proposal_1563X))) + 4));
         arg0K0 = 0;
-        goto L14777;}}
+        goto L14809;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_145:
+Jlabel36269_145:
 #else
     case 145 : 
 #endif
@@ -12286,7 +12286,7 @@ Jlabel36237_145:
           x_1568X = *((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12));
           if ((1 == x_1568X)) {
             arg0K0 = (*((long *) ((((char *) (-3 + stob_1565X))) + (PS_SHIFT_LEFT_INLINE(offset_1567X, 2)))));
-            goto L40994;}
+            goto L41026;}
           else {
             merged_arg0K0 = stob_1565X;
             merged_arg0K1 = (PS_SHIFT_LEFT_INLINE(offset_1567X, 2));
@@ -12299,17 +12299,17 @@ Jlabel36237_145:
            proposal_d_read_return_1:
             v_1569X = proposal_d_read0_return_value;
             arg0K0 = v_1569X;
-            goto L40994;}}
+            goto L41026;}}
         else {
-          goto L40995;}}
+          goto L41027;}}
       else {
-        goto L40995;}}
+        goto L41027;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_146:
+Jlabel36269_146:
 #else
     case 146 : 
 #endif
@@ -12333,53 +12333,53 @@ Jlabel36237_146:
                   count_1576X = PS_SHIFT_RIGHT_INLINE((SvalS), 2);
                   v_1577X = *((unsigned char *) ((Scode_pointerS) + 1));
                   if ((from_index_1574X < 0)) {
-                    goto L41088;}
+                    goto L41120;}
                   else {
                     if (((PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg5_1573X))))), 8)) < (from_index_1574X + count_1576X))) {
-                      goto L41088;}
+                      goto L41120;}
                     else {
                       if ((to_index_1575X < 0)) {
-                        goto L41088;}
+                        goto L41120;}
                       else {
                         if (((PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg3_1571X))))), 8)) < (to_index_1575X + count_1576X))) {
-                          goto L41088;}
+                          goto L41120;}
                         else {
                           if ((count_1576X < 0)) {
-                            goto L41088;}
+                            goto L41120;}
                           else {
                             if ((3 == (3 & arg3_1571X))) {
                               if ((0 == (128 & (*((long *) (((char *) (-7 + arg3_1571X)))))))) {
                                 if ((0 == v_1577X)) {
-                                  goto L41164;}
+                                  goto L41196;}
                                 else {
                                   if ((1 == (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12))))) {
-                                    goto L41164;}
+                                    goto L41196;}
                                   else {
                                     arg0K0 = 4096;
                                     arg0K1 = (*((long *) ((((char *) (-3 + (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12)))))) + 12)));
-                                    goto L41307;}}}
+                                    goto L41339;}}}
                               else {
-                                goto L41132;}}
+                                goto L41164;}}
                             else {
-                              goto L41132;}}}}}}}
+                              goto L41164;}}}}}}}
                 else {
-                  goto L46873;}}
+                  goto L46905;}}
               else {
-                goto L46873;}}
+                goto L46905;}}
             else {
-              goto L46873;}}
+              goto L46905;}}
           else {
-            goto L46873;}}
+            goto L46905;}}
         else {
-          goto L46873;}}
+          goto L46905;}}
       else {
-        goto L46873;}}
+        goto L46905;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_147:
+Jlabel36269_147:
 #else
     case 147 : 
 #endif
@@ -12392,32 +12392,32 @@ Jlabel36237_147:
             index_1579X = PS_SHIFT_RIGHT_INLINE((SvalS), 2);
             len_1580X = PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg2_1578X))))), 8);
             if ((index_1579X < 0)) {
-              goto L41534;}
+              goto L41566;}
             else {
               if ((index_1579X < len_1580X)) {
                 x_1581X = *((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12));
                 if ((1 == x_1581X)) {
                   arg0K0 = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((((char *) (-3 + arg2_1578X))) + index_1579X))), 2));
-                  goto L41533;}
+                  goto L41565;}
                 else {
                   index_1582X = PS_SHIFT_LEFT_INLINE(index_1579X, 2);
                   log_1583X = *((long *) ((((char *) (-3 + (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12)))))) + 8));
                   arg0K0 = 0;
-                  goto L24530;}}
+                  goto L24562;}}
               else {
-                goto L41534;}}}
+                goto L41566;}}}
           else {
-            goto L47069;}}
+            goto L47101;}}
         else {
-          goto L47069;}}
+          goto L47101;}}
       else {
-        goto L47069;}}
+        goto L47101;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_148:
+Jlabel36269_148:
 #else
     case 148 : 
 #endif
@@ -12436,20 +12436,20 @@ Jlabel36237_148:
                 if ((0 == (3 & byte_1587X))) {
                   len_1588X = PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg3_1585X))))), 8);
                   if ((index_1586X < 0)) {
-                    goto L41664;}
+                    goto L41696;}
                   else {
                     if ((index_1586X < len_1588X)) {
                       x_1589X = *((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12));
                       if ((1 == x_1589X)) {
                         *((unsigned char *) ((((char *) (-3 + arg3_1585X))) + index_1586X)) = (unsigned char) ((PS_SHIFT_RIGHT_INLINE(byte_1587X, 2)));
-                        goto L41663;}
+                        goto L41695;}
                       else {
                         index_1590X = PS_SHIFT_LEFT_INLINE(index_1586X, 2);
                         log_1591X = *((long *) ((((char *) (-3 + (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12)))))) + 8));
                         arg0K0 = 0;
-                        goto L24706;}}
+                        goto L24738;}}
                     else {
-                      goto L41664;}}}
+                      goto L41696;}}}
                 else {push_exception_setupB(5, 1);
                   SstackS = ((SstackS) + -4);
                   *((long *) (SstackS)) = (long) (arg3_1585X);
@@ -12458,23 +12458,23 @@ Jlabel36237_148:
                   SstackS = ((SstackS) + -4);
                   *((long *) (SstackS)) = (long) (byte_1587X);
                   arg0K0 = 3;
-                  goto L33796;}}
+                  goto L33828;}}
               else {
-                goto L41613;}}
+                goto L41645;}}
             else {
-              goto L41613;}}
+              goto L41645;}}
           else {
-            goto L47174;}}
+            goto L47206;}}
         else {
-          goto L47174;}}
+          goto L47206;}}
       else {
-        goto L47174;}}
+        goto L47206;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_149:
+Jlabel36269_149:
 #else
     case 149 : 
 #endif
@@ -12482,13 +12482,13 @@ Jlabel36237_149:
       SvalS = 529;
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_150:
+Jlabel36269_150:
 #else
     case 150 : 
 #endif
@@ -12496,13 +12496,13 @@ Jlabel36237_150:
       SvalS = 13;
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_151:
+Jlabel36269_151:
 #else
     case 151 : 
 #endif
@@ -12511,13 +12511,13 @@ Jlabel36237_151:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (x_1592X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_152:
+Jlabel36269_152:
 #else
     case 152 : 
 #endif
@@ -12525,13 +12525,13 @@ Jlabel36237_152:
       SvalS = 1;
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_153:
+Jlabel36269_153:
 #else
     case 153 : 
 #endif
@@ -12539,13 +12539,13 @@ Jlabel36237_153:
       SvalS = 21;
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_154:
+Jlabel36269_154:
 #else
     case 154 : 
 #endif
@@ -12575,47 +12575,47 @@ Jlabel36237_154:
                           SvalS = 13;
                           Scode_pointerS = ((Scode_pointerS) + 1);
                           arg3K0 = (Scode_pointerS);
-                          goto L36237;}
+                          goto L36269;}
                         else {
                           arg0K0 = status_1602X;
-                          goto L58140;}}
+                          goto L58172;}}
                       else {
                         close_status_1603X = ps_close(port_1598X);
                         if ((close_status_1603X == NO_ERRORS)) {
                           arg0K0 = status_1601X;
-                          goto L58140;}
+                          goto L58172;}
                         else {
                           arg0K0 = close_status_1603X;
-                          goto L58140;}}}
+                          goto L58172;}}}
                     else {
                       close_status_1604X = ps_close(port_1598X);
                       if ((close_status_1604X == NO_ERRORS)) {
                         arg0K0 = status_1600X;
-                        goto L58140;}
+                        goto L58172;}
                       else {
                         arg0K0 = close_status_1604X;
-                        goto L58140;}}}
+                        goto L58172;}}}
                   else {
                     arg0K0 = status_1599X;
-                    goto L58140;}}
+                    goto L58172;}}
                 else {
-                  goto L63210;}}
+                  goto L63244;}}
               else {
-                goto L63210;}}
+                goto L63244;}}
             else {
-              goto L63210;}}
+              goto L63244;}}
           else {
-            goto L63210;}}
+            goto L63244;}}
         else {
-          goto L63210;}}
+          goto L63244;}}
       else {
-        goto L63210;}}
+        goto L63244;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_155:
+Jlabel36269_155:
 #else
     case 155 : 
 #endif
@@ -12623,13 +12623,13 @@ Jlabel36237_155:
       SvalS = 13;s48_collect(1);
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_156:
+Jlabel36269_156:
 #else
     case 156 : 
 #endif
@@ -12641,17 +12641,17 @@ Jlabel36237_156:
           SvalS = (PS_SHIFT_LEFT_INLINE(x_1606X, 2));
           Scode_pointerS = ((Scode_pointerS) + 1);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
-          goto L63918;}}
+          goto L63952;}}
       else {
-        goto L63918;}}
+        goto L63952;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_157:
+Jlabel36269_157:
 #else
     case 157 : 
 #endif
@@ -12676,19 +12676,19 @@ Jlabel36237_157:
             SvalS = 13;
             Scode_pointerS = ((Scode_pointerS) + 1);
             arg3K0 = (Scode_pointerS);
-            goto L36237;}
+            goto L36269;}
           else {
-            goto L58396;}}
+            goto L58428;}}
         else {
-          goto L58396;}}
+          goto L58428;}}
       else {
-        goto L58396;}}
+        goto L58428;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_158:
+Jlabel36269_158:
 #else
     case 158 : 
 #endif
@@ -12702,41 +12702,41 @@ Jlabel36237_158:
           SvalS = (-4 & other_1616X);
           Scode_pointerS = ((Scode_pointerS) + 1);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
           if ((0 == key_1615X)) {
             x_1617X = s48_available();
             SvalS = (PS_SHIFT_LEFT_INLINE(x_1617X, 2));
             Scode_pointerS = ((Scode_pointerS) + 1);
             arg3K0 = (Scode_pointerS);
-            goto L36237;}
+            goto L36269;}
           else {
             if ((1 == key_1615X)) {
               bytes_1618X = s48_heap_size();
               SvalS = (-4 & (3 + bytes_1618X));
               Scode_pointerS = ((Scode_pointerS) + 1);
               arg3K0 = (Scode_pointerS);
-              goto L36237;}
+              goto L36269;}
             else {
               if ((2 == key_1615X)) {
                 x_1619X = s48_max_heap_size();
                 SvalS = (PS_SHIFT_LEFT_INLINE(x_1619X, 2));
                 Scode_pointerS = ((Scode_pointerS) + 1);
                 arg3K0 = (Scode_pointerS);
-                goto L36237;}
+                goto L36269;}
               else {
                 if ((3 == key_1615X)) {
                   SvalS = (PS_SHIFT_LEFT_INLINE(((Sstack_endS) - (Sstack_beginS)), 2));
                   Scode_pointerS = ((Scode_pointerS) + 1);
                   arg3K0 = (Scode_pointerS);
-                  goto L36237;}
+                  goto L36269;}
                 else {
                   if ((4 == key_1615X)) {
                     x_1620X = s48_gc_count();
                     SvalS = (PS_SHIFT_LEFT_INLINE(x_1620X, 2));
                     Scode_pointerS = ((Scode_pointerS) + 1);
                     arg3K0 = (Scode_pointerS);
-                    goto L36237;}
+                    goto L36269;}
                   else {
                     if ((5 == key_1615X)) {push_exception_setupB(15, 1);
                       SstackS = ((SstackS) + -4);
@@ -12744,14 +12744,14 @@ Jlabel36237_158:
                       SstackS = ((SstackS) + -4);
                       *((long *) (SstackS)) = (long) (other_1616X);
                       arg0K0 = 2;
-                      goto L33796;}
+                      goto L33828;}
                     else {push_exception_setupB(18, 1);
                       SstackS = ((SstackS) + -4);
                       *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(key_1615X, 2)));
                       SstackS = ((SstackS) + -4);
                       *((long *) (SstackS)) = (long) (other_1616X);
                       arg0K0 = 2;
-                      goto L33796;}}}}}}}}
+                      goto L33828;}}}}}}}}
       else {push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg2_1614X);
@@ -12759,13 +12759,13 @@ Jlabel36237_158:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1621X);
         arg0K0 = 2;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_159:
+Jlabel36269_159:
 #else
     case 159 : 
 #endif
@@ -12773,19 +12773,19 @@ Jlabel36237_159:
       if ((0 == (3 & (SvalS)))) {
         type_1622X = PS_SHIFT_RIGHT_INLINE((SvalS), 2);
         arg4K0 = 1;
-        goto L61542;}
+        goto L61576;}
       else {push_exception_setupB(5, 1);
         x_1623X = SvalS;
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1623X);
         arg0K0 = 1;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_160:
+Jlabel36269_160:
 #else
     case 160 : 
 #endif
@@ -12793,13 +12793,13 @@ Jlabel36237_160:
       x_1624X = SvalS;
       arg4K0 = 1;
       arg0K1 = x_1624X;
-      goto L68041;}
+      goto L68075;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_161:
+Jlabel36269_161:
 #else
     case 161 : 
 #endif
@@ -12807,13 +12807,13 @@ Jlabel36237_161:
       SvalS = (Scurrent_threadS);
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_162:
+Jlabel36269_162:
 #else
     case 162 : 
 #endif
@@ -12822,13 +12822,13 @@ Jlabel36237_162:
       SvalS = 13;
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_163:
+Jlabel36269_163:
 #else
     case 163 : 
 #endif
@@ -12837,13 +12837,13 @@ Jlabel36237_163:
       SvalS = val_1625X;
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_164:
+Jlabel36269_164:
 #else
     case 164 : 
 #endif
@@ -12851,13 +12851,13 @@ Jlabel36237_164:
       SvalS = 13;
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_165:
+Jlabel36269_165:
 #else
     case 165 : 
 #endif
@@ -12866,23 +12866,23 @@ Jlabel36237_165:
       if ((3 == (3 & obj_1626X))) {
         if ((2 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + obj_1626X))))), 2))))) {
           if (((PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + (SvalS)))))), 8))), 2)) < 205)) {
-            goto L37998;}
+            goto L38030;}
           else {
             temp_1627X = SHARED_REF((Sexception_handlersS));SHARED_SETB((Sexception_handlersS), (SvalS));
             SvalS = temp_1627X;
             Scode_pointerS = ((Scode_pointerS) + 1);
             arg3K0 = (Scode_pointerS);
-            goto L36237;}}
+            goto L36269;}}
         else {
-          goto L37998;}}
+          goto L38030;}}
       else {
-        goto L37998;}}
+        goto L38030;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_166:
+Jlabel36269_166:
 #else
     case 166 : 
 #endif
@@ -12896,25 +12896,25 @@ Jlabel36237_166:
       opcode_1633X = *((unsigned char *) ((((char *) (-3 + code_1629X))) + pc_1632X));
       if ((opcode_1633X < 55)) {
         if ((4 == opcode_1633X)) {
-          goto L36319;}
+          goto L36351;}
         else {
           if ((5 == opcode_1633X)) {
-            goto L36319;}
+            goto L36351;}
           else {
             Slast_code_calledS = code_1629X;
             Scode_pointerS = ((((char *) (-3 + code_1629X))) + pc_1632X);push_exception_setupB(29, 1);
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (exception_1630X);
             arg0K0 = 1;
-            goto L33796;}}}
+            goto L33828;}}}
       else {
-        goto L36319;}}
+        goto L36351;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_167:
+Jlabel36269_167:
 #else
     case 167 : 
 #endif
@@ -12927,25 +12927,25 @@ Jlabel36237_167:
       opcode_1638X = *((unsigned char *) ((((char *) (-3 + bc_code_1636X))) + bc_pc_1637X));
       if ((opcode_1638X < 55)) {
         if ((4 == opcode_1638X)) {
-          goto L34059;}
+          goto L34091;}
         else {
           if ((5 == opcode_1638X)) {
-            goto L34059;}
+            goto L34091;}
           else {
             Slast_code_calledS = bc_code_1636X;
             Scode_pointerS = ((((char *) (-3 + bc_code_1636X))) + bc_pc_1637X);push_exception_setupB(29, 1);
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (exception_1635X);
             arg0K0 = 1;
-            goto L33796;}}}
+            goto L33828;}}}
       else {
-        goto L34059;}}
+        goto L34091;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_168:
+Jlabel36269_168:
 #else
     case 168 : 
 #endif
@@ -12954,23 +12954,23 @@ Jlabel36237_168:
       if ((3 == (3 & obj_1639X))) {
         if ((2 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + obj_1639X))))), 2))))) {
           if (((PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + (SvalS)))))), 8))), 2)) < 7)) {
-            goto L36888;}
+            goto L36920;}
           else {
             temp_1640X = SHARED_REF((Sinterrupt_handlersS));SHARED_SETB((Sinterrupt_handlersS), (SvalS));
             SvalS = temp_1640X;
             Scode_pointerS = ((Scode_pointerS) + 1);
             arg3K0 = (Scode_pointerS);
-            goto L36237;}}
+            goto L36269;}}
         else {
-          goto L36888;}}
+          goto L36920;}}
       else {
-        goto L36888;}}
+        goto L36920;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_169:
+Jlabel36269_169:
 #else
     case 169 : 
 #endif
@@ -12982,18 +12982,18 @@ Jlabel36237_169:
         s48_Sstack_limitS = (Sreal_stack_limitS);
         if ((s48_Spending_eventsPS)) {
           s48_Sstack_limitS = (((char *) -1));
-          goto L68089;}
+          goto L68123;}
         else {
-          goto L68089;}}
+          goto L68123;}}
       else {
         s48_Sstack_limitS = (((char *) -1));
-        goto L68089;}}
+        goto L68123;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_170:
+Jlabel36269_170:
 #else
     case 170 : 
 #endif
@@ -13016,13 +13016,13 @@ Jlabel36237_170:
       SstackS = ((SstackS) + 4);
       SvalS = v_1645X;
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_171:
+Jlabel36269_171:
 #else
     case 171 : 
 #endif
@@ -13042,13 +13042,13 @@ Jlabel36237_171:
       SstackS = ((SstackS) + 4);
       v_1648X = s48_call_native_procedure((SvalS), (PS_SHIFT_RIGHT_INLINE(p_1647X, 2)));
       arg0K0 = v_1648X;
-      goto L65708;}
+      goto L65742;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_172:
+Jlabel36269_172:
 #else
     case 172 : 
 #endif
@@ -13070,13 +13070,13 @@ Jlabel36237_172:
       SvalS = v_1651X;
       v_1652X = s48_jump_to_native_address(return_address_1649X, template_1650X);
       arg0K0 = v_1652X;
-      goto L65708;}
+      goto L65742;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_173:
+Jlabel36269_173:
 #else
     case 173 : 
 #endif
@@ -13088,24 +13088,24 @@ Jlabel36237_173:
           s48_Sstack_limitS = (Sreal_stack_limitS);
           if ((s48_Spending_eventsPS)) {
             s48_Sstack_limitS = (((char *) -1));
-            goto L65044;}
+            goto L65078;}
           else {
-            goto L65044;}}
+            goto L65078;}}
         else {
           s48_Sstack_limitS = (((char *) -1));
-          goto L65044;}}
+          goto L65078;}}
       else {push_exception_setupB(5, 1);
         x_1654X = SvalS;
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1654X);
         arg0K0 = 1;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_174:
+Jlabel36269_174:
 #else
     case 174 : 
 #endif
@@ -13115,20 +13115,20 @@ Jlabel36237_174:
       if ((0 == (3 & arg2_1655X))) {
         x_1656X = SvalS;
         if ((1 == x_1656X)) {
-          goto L62774;}
+          goto L62808;}
         else {
           if ((5 == x_1656X)) {
-            goto L62774;}
+            goto L62808;}
           else {
-            goto L62779;}}}
+            goto L62813;}}}
       else {
-        goto L62779;}}
+        goto L62813;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_175:
+Jlabel36269_175:
 #else
     case 175 : 
 #endif
@@ -13147,16 +13147,16 @@ Jlabel36237_175:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (nargs_1658X);
         arg0K0 = 2;
-        goto L33796;}
+        goto L33828;}
       else {
         arg0K0 = rest_list_1660X;
-        goto L41875;}}
+        goto L41907;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_176:
+Jlabel36269_176:
 #else
     case 176 : 
 #endif
@@ -13175,16 +13175,16 @@ Jlabel36237_176:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (nargs_1663X);
         arg0K0 = 2;
-        goto L33796;}
+        goto L33828;}
       else {
         arg0K0 = rest_list_1665X;
-        goto L42176;}}
+        goto L42208;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_177:
+Jlabel36269_177:
 #else
     case 177 : 
 #endif
@@ -13195,22 +13195,22 @@ Jlabel36237_177:
         if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1667X))))), 2))))) {
           x_1668X = SvalS;
           if ((1 == x_1668X)) {
-            goto L61637;}
+            goto L61671;}
           else {
             if ((5 == x_1668X)) {
-              goto L61637;}
+              goto L61671;}
             else {
-              goto L61642;}}}
+              goto L61676;}}}
         else {
-          goto L61642;}}
+          goto L61676;}}
       else {
-        goto L61642;}}
+        goto L61676;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_178:
+Jlabel36269_178:
 #else
     case 178 : 
 #endif
@@ -13221,34 +13221,34 @@ Jlabel36237_178:
         if ((16 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1669X))))), 2))))) {
           x_1670X = SvalS;
           if ((1 == x_1670X)) {
-            goto L46020;}
+            goto L46052;}
           else {
             if ((5 == x_1670X)) {
-              goto L46020;}
+              goto L46052;}
             else {
-              goto L46025;}}}
+              goto L46057;}}}
         else {
-          goto L46025;}}
+          goto L46057;}}
       else {
-        goto L46025;}}
+        goto L46057;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_179:
+Jlabel36269_179:
 #else
     case 179 : 
 #endif
       {
       arg4K0 = 1;
-      goto L68151;}
+      goto L68185;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_180:
+Jlabel36269_180:
 #else
     case 180 : 
 #endif
@@ -13272,7 +13272,7 @@ Jlabel36237_180:
               goto use_event_type_uidB;
              use_event_type_uidB_return_0:
               arg0K0 = uid_1673X;
-              goto L65352;}
+              goto L65386;}
             else {
               v_1676X = add_external_event_types((1 + uid_1673X));
               if (v_1676X) {
@@ -13288,10 +13288,10 @@ Jlabel36237_180:
                 goto use_event_type_uidB;
                use_event_type_uidB_return_1:
                 arg0K0 = uid_1673X;
-                goto L65352;}
+                goto L65386;}
               else {
                 arg0K0 = -1;
-                goto L65352;}}}
+                goto L65386;}}}
           else {
 #ifdef USE_DIRECT_THREADING
             unused_event_type_uid_return_address = &&unused_event_type_uid_return_0;
@@ -13303,7 +13303,7 @@ Jlabel36237_180:
             uid_1679X = unused_event_type_uid0_return_value;
             if ((-1 == uid_1679X)) {
               arg0K0 = uid_1679X;
-              goto L65352;}
+              goto L65386;}
             else {
               val_1680X = PS_SHIFT_LEFT_INLINE(uid_1679X, 2);
               addr_1681X = (((char *) (-3 + arg_1671X))) + 8;S48_WRITE_BARRIER(arg_1671X, addr_1681X, val_1680X);
@@ -13317,17 +13317,17 @@ Jlabel36237_180:
               goto use_event_type_uidB;
              use_event_type_uidB_return_2:
               arg0K0 = uid_1679X;
-              goto L65352;}}}
+              goto L65386;}}}
         else {
-          goto L65353;}}
+          goto L65387;}}
       else {
-        goto L65353;}}
+        goto L65387;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_181:
+Jlabel36269_181:
 #else
     case 181 : 
 #endif
@@ -13348,13 +13348,13 @@ Jlabel36237_181:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1683X);
         arg0K0 = 1;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_182:
+Jlabel36269_182:
 #else
     case 182 : 
 #endif
@@ -13369,35 +13369,35 @@ Jlabel36237_182:
           SvalS = (PS_SHIFT_LEFT_INLINE(x_1687X, 2));
           Scode_pointerS = ((Scode_pointerS) + 1);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
           if ((0 == option_1685X)) {
             seconds_1688X = s48_run_time(&mseconds_1689X);
             arg0K0 = option_1685X;
             arg0K1 = seconds_1688X;
             arg0K2 = mseconds_1689X;
-            goto L63852;}
+            goto L63886;}
           else {
             if ((1 == option_1685X)) {
               seconds_1690X = s48_real_time(&mseconds_1691X);
               arg0K0 = option_1685X;
               arg0K1 = seconds_1690X;
               arg0K2 = mseconds_1691X;
-              goto L63852;}
+              goto L63886;}
             else {
               if ((3 == option_1685X)) {
                 seconds_1692X = s48_gc_run_time(&mseconds_1693X);
                 arg0K0 = option_1685X;
                 arg0K1 = seconds_1692X;
                 arg0K2 = mseconds_1693X;
-                goto L63852;}
+                goto L63886;}
               else {push_exception_setupB(18, 1);
                 SstackS = ((SstackS) + -4);
                 *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(option_1685X, 2)));
                 SstackS = ((SstackS) + -4);
                 *((long *) (SstackS)) = (long) (other_1686X);
                 arg0K0 = 2;
-                goto L33796;}}}}}
+                goto L33828;}}}}}
       else {push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg2_1684X);
@@ -13405,13 +13405,13 @@ Jlabel36237_182:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1694X);
         arg0K0 = 2;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_183:
+Jlabel36269_183:
 #else
     case 183 : 
 #endif
@@ -13423,7 +13423,7 @@ Jlabel36237_183:
           SvalS = val_1696X;
           Scode_pointerS = ((Scode_pointerS) + 1);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
           if ((1 == key_1695X)) {
             string_1697X = s48_get_os_string_encoding();
@@ -13431,24 +13431,24 @@ Jlabel36237_183:
             SvalS = val_1698X;
             Scode_pointerS = ((Scode_pointerS) + 1);
             arg3K0 = (Scode_pointerS);
-            goto L36237;}
+            goto L36269;}
           else {push_exception_setupB(18, 1);
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(key_1695X, 2)));
             arg0K0 = 1;
-            goto L33796;}}}
+            goto L33828;}}}
       else {push_exception_setupB(5, 1);
         x_1699X = SvalS;
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1699X);
         arg0K0 = 1;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_184:
+Jlabel36269_184:
 #else
     case 184 : 
 #endif
@@ -13463,7 +13463,7 @@ Jlabel36237_184:
           SvalS = (s48_Sextension_valueS);
           Scode_pointerS = ((Scode_pointerS) + 1);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
           if ((1 == status_1703X)) {push_exception_setupB(23, 1);
             SstackS = ((SstackS) + -4);
@@ -13471,14 +13471,14 @@ Jlabel36237_184:
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (value_1702X);
             arg0K0 = 2;
-            goto L33796;}
+            goto L33828;}
           else {push_exception_setupB(24, 1);
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(key_1701X, 2)));
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (value_1702X);
             arg0K0 = 2;
-            goto L33796;}}}
+            goto L33828;}}}
       else {push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg2_1700X);
@@ -13486,13 +13486,13 @@ Jlabel36237_184:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1704X);
         arg0K0 = 2;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_185:
+Jlabel36269_185:
 #else
     case 185 : 
 #endif
@@ -13505,18 +13505,18 @@ Jlabel36237_185:
         s48_Sstack_limitS = (Sreal_stack_limitS);
         if ((s48_Spending_eventsPS)) {
           s48_Sstack_limitS = (((char *) -1));
-          goto L68225;}
+          goto L68259;}
         else {
-          goto L68225;}}
+          goto L68259;}}
       else {
         s48_Sstack_limitS = (((char *) -1));
-        goto L68225;}}
+        goto L68259;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_186:
+Jlabel36269_186:
 #else
     case 186 : 
 #endif
@@ -13533,27 +13533,27 @@ Jlabel36237_186:
               if ((len_1710X == (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_1709X))))), 8)))) {
                 if (((!memcmp((void *)(((char *) (-3 + x_1709X))), (void *)(((char *) (-3 + arg2_1707X))),len_1710X)))) {
                   arg0K0 = 5;
-                  goto L55759;}
+                  goto L55791;}
                 else {
                   arg0K0 = 1;
-                  goto L55759;}}
+                  goto L55791;}}
               else {
                 arg0K0 = 1;
-                goto L55759;}}
+                goto L55791;}}
             else {
-              goto L55724;}}
+              goto L55756;}}
           else {
-            goto L55724;}}
+            goto L55756;}}
         else {
-          goto L55724;}}
+          goto L55756;}}
       else {
-        goto L55724;}}
+        goto L55756;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_187:
+Jlabel36269_187:
 #else
     case 187 : 
 #endif
@@ -13564,11 +13564,11 @@ Jlabel36237_187:
         n_1712X = PS_SHIFT_RIGHT_INLINE((SvalS), 2);
         if ((3 == (3 & arg2_1711X))) {
           if ((0 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1711X))))), 2))))) {
-            goto L54157;}
+            goto L54189;}
           else {
-            goto L54109;}}
+            goto L54141;}}
         else {
-          goto L54109;}}
+          goto L54141;}}
       else {push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg2_1711X);
@@ -13576,13 +13576,13 @@ Jlabel36237_187:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1713X);
         arg0K0 = 2;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_188:
+Jlabel36269_188:
 #else
     case 188 : 
 #endif
@@ -13593,30 +13593,30 @@ Jlabel36237_188:
       arg0K0 = list_1715X;
       arg0K1 = list_1715X;
       arg4K2 = 1;
-      goto L57125;}
+      goto L57157;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_189:
+Jlabel36269_189:
 #else
     case 189 : 
 #endif
       {
       if ((529 == (SvalS))) {push_exception_setupB(0, 1);
         arg0K0 = 0;
-        goto L33796;}
+        goto L33828;}
       else {
         Scode_pointerS = ((Scode_pointerS) + 1);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}}
+        goto L36269;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_190:
+Jlabel36269_190:
 #else
     case 190 : 
 #endif
@@ -13625,34 +13625,34 @@ Jlabel36237_190:
       SstackS = ((SstackS) + 4);
       x_1717X = not_record_typeP(arg2_1716X);
       if (x_1717X) {
-        goto L55570;}
+        goto L55602;}
       else {
         x_1718X = not_record_typeP((SvalS));
         if (x_1718X) {
-          goto L55570;}
+          goto L55602;}
         else {
           x_1719X = SvalS;
           if ((arg2_1716X == x_1719X)) {
             arg0K0 = 5;
-            goto L55611;}
+            goto L55643;}
           else {
             ec2_1720X = PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + x_1719X))) + 32))), 2);
             if (((PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + arg2_1716X))) + 32))), 2)) < ec2_1720X)) {
               arg0K0 = 1;
-              goto L55611;}
+              goto L55643;}
             else {
               if (((*((long *) ((((char *) (-3 + arg2_1716X))) + (44 + (PS_SHIFT_LEFT_INLINE(ec2_1720X, 2)))))) == x_1719X)) {
                 arg0K0 = 5;
-                goto L55611;}
+                goto L55643;}
               else {
                 arg0K0 = 1;
-                goto L55611;}}}}}}
+                goto L55643;}}}}}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_191:
+Jlabel36269_191:
 #else
     case 191 : 
 #endif
@@ -13667,20 +13667,20 @@ Jlabel36237_191:
           if ((9 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg3_1722X))))), 2))))) {
             rt1_1724X = *((long *) (((char *) (-3 + arg3_1722X))));
             if ((rt1_1724X == arg2_1721X)) {
-              goto L42527;}
+              goto L42559;}
             else {
               ec2_1725X = PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + arg2_1721X))) + 32))), 2);
               if (((PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + rt1_1724X))) + 32))), 2)) < ec2_1725X)) {
-                goto L42526;}
+                goto L42558;}
               else {
                 if (((*((long *) ((((char *) (-3 + rt1_1724X))) + (44 + (PS_SHIFT_LEFT_INLINE(ec2_1725X, 2)))))) == arg2_1721X)) {
-                  goto L42527;}
+                  goto L42559;}
                 else {
-                  goto L42526;}}}}
+                  goto L42558;}}}}
           else {
-            goto L42526;}}
+            goto L42558;}}
         else {
-          goto L42526;}}
+          goto L42558;}}
       else {push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg3_1722X);
@@ -13690,13 +13690,13 @@ Jlabel36237_191:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1726X);
         arg0K0 = 3;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_192:
+Jlabel36269_192:
 #else
     case 192 : 
 #endif
@@ -13714,20 +13714,20 @@ Jlabel36237_192:
           if ((9 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg4_1729X))))), 2))))) {
             rt1_1732X = *((long *) (((char *) (-3 + arg4_1729X))));
             if ((rt1_1732X == arg3_1728X)) {
-              goto L42817;}
+              goto L42849;}
             else {
               ec2_1733X = PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + arg3_1728X))) + 32))), 2);
               if (((PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + rt1_1732X))) + 32))), 2)) < ec2_1733X)) {
-                goto L42816;}
+                goto L42848;}
               else {
                 if (((*((long *) ((((char *) (-3 + rt1_1732X))) + (44 + (PS_SHIFT_LEFT_INLINE(ec2_1733X, 2)))))) == arg3_1728X)) {
-                  goto L42817;}
+                  goto L42849;}
                 else {
-                  goto L42816;}}}}
+                  goto L42848;}}}}
           else {
-            goto L42816;}}
+            goto L42848;}}
         else {
-          goto L42816;}}
+          goto L42848;}}
       else {push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg4_1729X);
@@ -13739,13 +13739,13 @@ Jlabel36237_192:
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1734X);
         arg0K0 = 4;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_193:
+Jlabel36269_193:
 #else
     case 193 : 
 #endif
@@ -13770,13 +13770,13 @@ Jlabel36237_193:
                 if ((3 == (3 & arg3_1736X))) {
                   if ((0 == (128 & (*((long *) (((char *) (-7 + arg3_1736X)))))))) {
                     if ((start_1741X < 0)) {
-                      goto L34431;}
+                      goto L34463;}
                     else {
                       if ((count_1742X < 0)) {
-                        goto L34431;}
+                        goto L34463;}
                       else {
                         if (((PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg3_1736X))))), 8)) < (start_1741X + count_1742X))) {
-                          goto L34431;}
+                          goto L34463;}
                         else {
                           buffer_1743X = (((char *) (-3 + arg3_1736X))) + start_1741X;
                           if ((0 == encoding_1739X)) {
@@ -13785,7 +13785,7 @@ Jlabel36237_193:
                               arg4K1 = 1;
                               arg4K2 = 1;
                               arg0K3 = 1;
-                              goto L34460;}
+                              goto L34492;}
                             else {
                               if ((value_1740X < 128)) {
                                 *((unsigned char *) buffer_1743X) = (unsigned char) (value_1740X);
@@ -13793,13 +13793,13 @@ Jlabel36237_193:
                                 arg4K1 = 1;
                                 arg4K2 = 0;
                                 arg0K3 = 1;
-                                goto L34460;}
+                                goto L34492;}
                               else {
                                 arg4K0 = 1;
                                 arg4K1 = 0;
                                 arg4K2 = 0;
                                 arg0K3 = 0;
-                                goto L34460;}}}
+                                goto L34492;}}}
                           else {
                             if ((1 == encoding_1739X)) {
                               if ((count_1742X < 1)) {
@@ -13807,7 +13807,7 @@ Jlabel36237_193:
                                 arg4K1 = 1;
                                 arg4K2 = 1;
                                 arg0K3 = 1;
-                                goto L34460;}
+                                goto L34492;}
                               else {
                                 if ((value_1740X < 256)) {
                                   *((unsigned char *) buffer_1743X) = (unsigned char) (value_1740X);
@@ -13815,13 +13815,13 @@ Jlabel36237_193:
                                   arg4K1 = 1;
                                   arg4K2 = 0;
                                   arg0K3 = 1;
-                                  goto L34460;}
+                                  goto L34492;}
                                 else {
                                   arg4K0 = 1;
                                   arg4K1 = 0;
                                   arg4K2 = 0;
                                   arg0K3 = 0;
-                                  goto L34460;}}}
+                                  goto L34492;}}}
                             else {
                               if ((2 == encoding_1739X)) {
                                 encoding_okP_1744X = encode_scalar_valueUutf_8(value_1740X, buffer_1743X, count_1742X, &out_of_spaceP_1745X, &count_1746X);
@@ -13829,7 +13829,7 @@ Jlabel36237_193:
                                 arg4K1 = encoding_okP_1744X;
                                 arg4K2 = out_of_spaceP_1745X;
                                 arg0K3 = count_1746X;
-                                goto L34460;}
+                                goto L34492;}
                               else {
                                 if ((3 == encoding_1739X)) {
                                   encoding_okP_1747X = encode_scalar_valueUutf_16le(value_1740X, buffer_1743X, count_1742X, &out_of_spaceP_1748X, &count_1749X);
@@ -13837,7 +13837,7 @@ Jlabel36237_193:
                                   arg4K1 = encoding_okP_1747X;
                                   arg4K2 = out_of_spaceP_1748X;
                                   arg0K3 = count_1749X;
-                                  goto L34460;}
+                                  goto L34492;}
                                 else {
                                   if ((4 == encoding_1739X)) {
                                     encoding_okP_1750X = encode_scalar_valueUutf_16be(value_1740X, buffer_1743X, count_1742X, &out_of_spaceP_1751X, &count_1752X);
@@ -13845,7 +13845,7 @@ Jlabel36237_193:
                                     arg4K1 = encoding_okP_1750X;
                                     arg4K2 = out_of_spaceP_1751X;
                                     arg0K3 = count_1752X;
-                                    goto L34460;}
+                                    goto L34492;}
                                   else {
                                     if ((5 == encoding_1739X)) {
                                       if ((count_1742X < 4)) {
@@ -13853,7 +13853,7 @@ Jlabel36237_193:
                                         arg4K1 = 1;
                                         arg4K2 = 1;
                                         arg0K3 = 4;
-                                        goto L34460;}
+                                        goto L34492;}
                                       else {
                                         *((unsigned char *) buffer_1743X) = (unsigned char) ((255 & value_1740X));
                                         *((unsigned char *) (buffer_1743X + 1)) = (unsigned char) ((PS_SHIFT_RIGHT_LOGICAL_INLINE((65280 & value_1740X), 8)));
@@ -13863,7 +13863,7 @@ Jlabel36237_193:
                                         arg4K1 = 1;
                                         arg4K2 = 0;
                                         arg0K3 = 4;
-                                        goto L34460;}}
+                                        goto L34492;}}
                                     else {
                                       if ((6 == encoding_1739X)) {
                                         if ((count_1742X < 4)) {
@@ -13871,7 +13871,7 @@ Jlabel36237_193:
                                           arg4K1 = 1;
                                           arg4K2 = 1;
                                           arg0K3 = 4;
-                                          goto L34460;}
+                                          goto L34492;}
                                         else {
                                           *((unsigned char *) buffer_1743X) = (unsigned char) ((PS_SHIFT_RIGHT_LOGICAL_INLINE(value_1740X, 24)));
                                           *((unsigned char *) (buffer_1743X + 1)) = (unsigned char) ((PS_SHIFT_RIGHT_LOGICAL_INLINE((16711680 & value_1740X), 16)));
@@ -13881,33 +13881,33 @@ Jlabel36237_193:
                                           arg4K1 = 1;
                                           arg4K2 = 0;
                                           arg0K3 = 4;
-                                          goto L34460;}}
+                                          goto L34492;}}
                                       else {
                                         arg4K0 = 0;
                                         arg4K1 = 0;
                                         arg4K2 = 0;
                                         arg0K3 = 0;
-                                        goto L34460;}}}}}}}}}}}
+                                        goto L34492;}}}}}}}}}}}
                   else {
-                    goto L34431;}}
+                    goto L34463;}}
                 else {
-                  goto L34431;}}
+                  goto L34463;}}
               else {
-                goto L35283;}}
+                goto L35315;}}
             else {
-              goto L35283;}}
+              goto L35315;}}
           else {
-            goto L35283;}}
+            goto L35315;}}
         else {
-          goto L35283;}}
+          goto L35315;}}
       else {
-        goto L35283;}}
+        goto L35315;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_194:
+Jlabel36269_194:
 #else
     case 194 : 
 #endif
@@ -13932,88 +13932,88 @@ Jlabel36237_194:
                 if ((3 == (3 & arg3_1754X))) {
                   if ((0 == (128 & (*((long *) (((char *) (-7 + arg3_1754X)))))))) {
                     if ((start_1759X < 0)) {
-                      goto L54312;}
+                      goto L54344;}
                     else {
                       if ((count_1760X < 0)) {
-                        goto L54312;}
+                        goto L54344;}
                       else {
                         if (((PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg3_1754X))))), 8)) < (start_1759X + count_1760X))) {
-                          goto L54312;}
+                          goto L54344;}
                         else {
                           buffer_1761X = (((char *) (-3 + arg3_1754X))) + start_1759X;
                           if ((0 == encoding_1757X)) {
                             if ((count_1760X < 1)) {
-                              goto L54348;}
+                              goto L54380;}
                             else {
                               if ((value_1758X < 128)) {
                                 *((unsigned char *) buffer_1761X) = (unsigned char) (value_1758X);
-                                goto L54348;}
+                                goto L54380;}
                               else {
-                                goto L54348;}}}
+                                goto L54380;}}}
                           else {
                             if ((1 == encoding_1757X)) {
                               if ((count_1760X < 1)) {
-                                goto L54348;}
+                                goto L54380;}
                               else {
                                 if ((value_1758X < 256)) {
                                   *((unsigned char *) buffer_1761X) = (unsigned char) (value_1758X);
-                                  goto L54348;}
+                                  goto L54380;}
                                 else {
-                                  goto L54348;}}}
+                                  goto L54380;}}}
                             else {
                               if ((2 == encoding_1757X)) {encode_scalar_valueUutf_8(value_1758X, buffer_1761X, count_1760X, &out_of_spaceP_1762X, &count_1763X);
-                                goto L54348;}
+                                goto L54380;}
                               else {
                                 if ((3 == encoding_1757X)) {encode_scalar_valueUutf_16le(value_1758X, buffer_1761X, count_1760X, &out_of_spaceP_1764X, &count_1765X);
-                                  goto L54348;}
+                                  goto L54380;}
                                 else {
                                   if ((4 == encoding_1757X)) {encode_scalar_valueUutf_16be(value_1758X, buffer_1761X, count_1760X, &out_of_spaceP_1766X, &count_1767X);
-                                    goto L54348;}
+                                    goto L54380;}
                                   else {
                                     if ((5 == encoding_1757X)) {
                                       if ((count_1760X < 4)) {
-                                        goto L54348;}
+                                        goto L54380;}
                                       else {
                                         *((unsigned char *) buffer_1761X) = (unsigned char) ((255 & value_1758X));
                                         *((unsigned char *) (buffer_1761X + 1)) = (unsigned char) ((PS_SHIFT_RIGHT_LOGICAL_INLINE((65280 & value_1758X), 8)));
                                         *((unsigned char *) (buffer_1761X + 2)) = (unsigned char) ((PS_SHIFT_RIGHT_LOGICAL_INLINE((16711680 & value_1758X), 16)));
                                         *((unsigned char *) (buffer_1761X + 3)) = (unsigned char) ((PS_SHIFT_RIGHT_LOGICAL_INLINE(value_1758X, 24)));
-                                        goto L54348;}}
+                                        goto L54380;}}
                                     else {
                                       if ((6 == encoding_1757X)) {
                                         if ((count_1760X < 4)) {
-                                          goto L54348;}
+                                          goto L54380;}
                                         else {
                                           *((unsigned char *) buffer_1761X) = (unsigned char) ((PS_SHIFT_RIGHT_LOGICAL_INLINE(value_1758X, 24)));
                                           *((unsigned char *) (buffer_1761X + 1)) = (unsigned char) ((PS_SHIFT_RIGHT_LOGICAL_INLINE((16711680 & value_1758X), 16)));
                                           *((unsigned char *) (buffer_1761X + 2)) = (unsigned char) ((PS_SHIFT_RIGHT_LOGICAL_INLINE((65280 & value_1758X), 8)));
                                           *((unsigned char *) (buffer_1761X + 3)) = (unsigned char) ((255 & value_1758X));
-                                          goto L54348;}}
+                                          goto L54380;}}
                                       else {push_exception_setupB(18, 1);
                                         SstackS = ((SstackS) + -4);
                                         *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(encoding_1757X, 2)));
                                         arg0K0 = 1;
-                                        goto L33796;}}}}}}}}}}}
+                                        goto L33828;}}}}}}}}}}}
                   else {
-                    goto L54312;}}
+                    goto L54344;}}
                 else {
-                  goto L54312;}}
+                  goto L54344;}}
               else {
-                goto L62046;}}
+                goto L62080;}}
             else {
-              goto L62046;}}
+              goto L62080;}}
           else {
-            goto L62046;}}
+            goto L62080;}}
         else {
-          goto L62046;}}
+          goto L62080;}}
       else {
-        goto L62046;}}
+        goto L62080;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_195:
+Jlabel36269_195:
 #else
     case 195 : 
 #endif
@@ -14032,13 +14032,13 @@ Jlabel36237_195:
               start_1772X = PS_SHIFT_RIGHT_INLINE(arg2_1768X, 2);
               count_1773X = PS_SHIFT_RIGHT_INLINE((SvalS), 2);
               if ((start_1772X < 0)) {
-                goto L34780;}
+                goto L34812;}
               else {
                 if ((count_1773X < 0)) {
-                  goto L34780;}
+                  goto L34812;}
                 else {
                   if (((PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg3_1769X))))), 8)) < (start_1772X + count_1773X))) {
-                    goto L34780;}
+                    goto L34812;}
                   else {
                     buffer_1774X = (((char *) (-3 + arg3_1769X))) + start_1772X;
                     if ((0 == encoding_1771X)) {
@@ -14047,7 +14047,7 @@ Jlabel36237_195:
                       arg4K2 = 0;
                       arg0K3 = (*((unsigned char *) buffer_1774X));
                       arg0K4 = 1;
-                      goto L34806;}
+                      goto L34838;}
                     else {
                       if ((1 == encoding_1771X)) {
                         arg4K0 = 1;
@@ -14055,7 +14055,7 @@ Jlabel36237_195:
                         arg4K2 = 0;
                         arg0K3 = (*((unsigned char *) buffer_1774X));
                         arg0K4 = 1;
-                        goto L34806;}
+                        goto L34838;}
                       else {
                         if ((2 == encoding_1771X)) {
                           okP_1775X = decode_scalar_valueUutf_8(buffer_1774X, count_1773X, &incompleteP_1776X, &value_1777X, &count_1778X);
@@ -14064,7 +14064,7 @@ Jlabel36237_195:
                           arg4K2 = incompleteP_1776X;
                           arg0K3 = value_1777X;
                           arg0K4 = count_1778X;
-                          goto L34806;}
+                          goto L34838;}
                         else {
                           if ((3 == encoding_1771X)) {
                             okP_1779X = decode_scalar_valueUutf_16le(buffer_1774X, count_1773X, &incompleteP_1780X, &value_1781X, &count_1782X);
@@ -14073,7 +14073,7 @@ Jlabel36237_195:
                             arg4K2 = incompleteP_1780X;
                             arg0K3 = value_1781X;
                             arg0K4 = count_1782X;
-                            goto L34806;}
+                            goto L34838;}
                           else {
                             if ((4 == encoding_1771X)) {
                               okP_1783X = decode_scalar_valueUutf_16be(buffer_1774X, count_1773X, &incompleteP_1784X, &value_1785X, &count_1786X);
@@ -14082,7 +14082,7 @@ Jlabel36237_195:
                               arg4K2 = incompleteP_1784X;
                               arg0K3 = value_1785X;
                               arg0K4 = count_1786X;
-                              goto L34806;}
+                              goto L34838;}
                             else {
                               if ((5 == encoding_1771X)) {
                                 if ((count_1773X < 4)) {
@@ -14091,7 +14091,7 @@ Jlabel36237_195:
                                   arg4K2 = 1;
                                   arg0K3 = 0;
                                   arg0K4 = 4;
-                                  goto L34806;}
+                                  goto L34838;}
                                 else {
                                   code_point_1787X = (((*((unsigned char *) buffer_1774X)) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_1774X + 1))), 8))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_1774X + 2))), 16))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_1774X + 3))), 24));
                                   if ((code_point_1787X < 0)) {
@@ -14100,7 +14100,7 @@ Jlabel36237_195:
                                     arg4K2 = 0;
                                     arg0K3 = 0;
                                     arg0K4 = 0;
-                                    goto L34806;}
+                                    goto L34838;}
                                   else {
                                     if ((55295 < code_point_1787X)) {
                                       if ((code_point_1787X < 57344)) {
@@ -14109,7 +14109,7 @@ Jlabel36237_195:
                                         arg4K2 = 0;
                                         arg0K3 = 0;
                                         arg0K4 = 0;
-                                        goto L34806;}
+                                        goto L34838;}
                                       else {
                                         if ((1114111 < code_point_1787X)) {
                                           arg4K0 = 1;
@@ -14117,21 +14117,21 @@ Jlabel36237_195:
                                           arg4K2 = 0;
                                           arg0K3 = 0;
                                           arg0K4 = 0;
-                                          goto L34806;}
+                                          goto L34838;}
                                         else {
                                           arg4K0 = 1;
                                           arg4K1 = 1;
                                           arg4K2 = 0;
                                           arg0K3 = code_point_1787X;
                                           arg0K4 = 4;
-                                          goto L34806;}}}
+                                          goto L34838;}}}
                                     else {
                                       arg4K0 = 1;
                                       arg4K1 = 1;
                                       arg4K2 = 0;
                                       arg0K3 = code_point_1787X;
                                       arg0K4 = 4;
-                                      goto L34806;}}}}
+                                      goto L34838;}}}}
                               else {
                                 if ((6 == encoding_1771X)) {
                                   if ((count_1773X < 4)) {
@@ -14140,7 +14140,7 @@ Jlabel36237_195:
                                     arg4K2 = 1;
                                     arg0K3 = 0;
                                     arg0K4 = 4;
-                                    goto L34806;}
+                                    goto L34838;}
                                   else {
                                     code_point_1788X = (((PS_SHIFT_LEFT_INLINE((*((unsigned char *) buffer_1774X)), 24)) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_1774X + 1))), 16))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_1774X + 2))), 8))) + (*((unsigned char *) (buffer_1774X + 3)));
                                     if ((code_point_1788X < 0)) {
@@ -14149,7 +14149,7 @@ Jlabel36237_195:
                                       arg4K2 = 0;
                                       arg0K3 = 0;
                                       arg0K4 = 0;
-                                      goto L34806;}
+                                      goto L34838;}
                                     else {
                                       if ((55295 < code_point_1788X)) {
                                         if ((code_point_1788X < 57344)) {
@@ -14158,7 +14158,7 @@ Jlabel36237_195:
                                           arg4K2 = 0;
                                           arg0K3 = 0;
                                           arg0K4 = 0;
-                                          goto L34806;}
+                                          goto L34838;}
                                         else {
                                           if ((1114111 < code_point_1788X)) {
                                             arg4K0 = 1;
@@ -14166,42 +14166,42 @@ Jlabel36237_195:
                                             arg4K2 = 0;
                                             arg0K3 = 0;
                                             arg0K4 = 0;
-                                            goto L34806;}
+                                            goto L34838;}
                                           else {
                                             arg4K0 = 1;
                                             arg4K1 = 1;
                                             arg4K2 = 0;
                                             arg0K3 = code_point_1788X;
                                             arg0K4 = 4;
-                                            goto L34806;}}}
+                                            goto L34838;}}}
                                       else {
                                         arg4K0 = 1;
                                         arg4K1 = 1;
                                         arg4K2 = 0;
                                         arg0K3 = code_point_1788X;
                                         arg0K4 = 4;
-                                        goto L34806;}}}}
+                                        goto L34838;}}}}
                                 else {
                                   arg4K0 = 0;
                                   arg4K1 = 0;
                                   arg4K2 = 0;
                                   arg0K3 = 0;
                                   arg0K4 = 0;
-                                  goto L34806;}}}}}}}}}}}
+                                  goto L34838;}}}}}}}}}}}
             else {
-              goto L35479;}}
+              goto L35511;}}
           else {
-            goto L35479;}}
+            goto L35511;}}
         else {
-          goto L35479;}}
+          goto L35511;}}
       else {
-        goto L35479;}}
+        goto L35511;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_196:
+Jlabel36269_196:
 #else
     case 196 : 
 #endif
@@ -14220,86 +14220,86 @@ Jlabel36237_196:
               start_1793X = PS_SHIFT_RIGHT_INLINE(arg2_1789X, 2);
               count_1794X = PS_SHIFT_RIGHT_INLINE((SvalS), 2);
               if ((start_1793X < 0)) {
-                goto L54766;}
+                goto L54798;}
               else {
                 if ((count_1794X < 0)) {
-                  goto L54766;}
+                  goto L54798;}
                 else {
                   if (((PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg3_1790X))))), 8)) < (start_1793X + count_1794X))) {
-                    goto L54766;}
+                    goto L54798;}
                   else {
                     buffer_1795X = (((char *) (-3 + arg3_1790X))) + start_1793X;
                     if ((0 == encoding_1792X)) {
-                      goto L54919;}
+                      goto L54951;}
                     else {
                       if ((1 == encoding_1792X)) {
-                        goto L54919;}
+                        goto L54951;}
                       else {
                         if ((2 == encoding_1792X)) {decode_scalar_valueUutf_8(buffer_1795X, count_1794X, &incompleteP_1796X, &value_1797X, &count_1798X);
-                          goto L54919;}
+                          goto L54951;}
                         else {
                           if ((3 == encoding_1792X)) {decode_scalar_valueUutf_16le(buffer_1795X, count_1794X, &incompleteP_1799X, &value_1800X, &count_1801X);
-                            goto L54919;}
+                            goto L54951;}
                           else {
                             if ((4 == encoding_1792X)) {decode_scalar_valueUutf_16be(buffer_1795X, count_1794X, &incompleteP_1802X, &value_1803X, &count_1804X);
-                              goto L54919;}
+                              goto L54951;}
                             else {
                               if ((5 == encoding_1792X)) {
                                 if ((count_1794X < 4)) {
-                                  goto L54919;}
+                                  goto L54951;}
                                 else {
                                   code_point_1805X = (((*((unsigned char *) buffer_1795X)) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_1795X + 1))), 8))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_1795X + 2))), 16))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_1795X + 3))), 24));
                                   if ((code_point_1805X < 0)) {
-                                    goto L54919;}
+                                    goto L54951;}
                                   else {
                                     if ((55295 < code_point_1805X)) {
                                       if ((code_point_1805X < 57344)) {
-                                        goto L54919;}
+                                        goto L54951;}
                                       else {
                                         if ((1114111 < code_point_1805X)) {
-                                          goto L54919;}
+                                          goto L54951;}
                                         else {
-                                          goto L54919;}}}
+                                          goto L54951;}}}
                                     else {
-                                      goto L54919;}}}}
+                                      goto L54951;}}}}
                               else {
                                 if ((6 == encoding_1792X)) {
                                   if ((count_1794X < 4)) {
-                                    goto L54919;}
+                                    goto L54951;}
                                   else {
                                     code_point_1806X = (((PS_SHIFT_LEFT_INLINE((*((unsigned char *) buffer_1795X)), 24)) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_1795X + 1))), 16))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_1795X + 2))), 8))) + (*((unsigned char *) (buffer_1795X + 3)));
                                     if ((code_point_1806X < 0)) {
-                                      goto L54919;}
+                                      goto L54951;}
                                     else {
                                       if ((55295 < code_point_1806X)) {
                                         if ((code_point_1806X < 57344)) {
-                                          goto L54919;}
+                                          goto L54951;}
                                         else {
                                           if ((1114111 < code_point_1806X)) {
-                                            goto L54919;}
+                                            goto L54951;}
                                           else {
-                                            goto L54919;}}}
+                                            goto L54951;}}}
                                       else {
-                                        goto L54919;}}}}
+                                        goto L54951;}}}}
                                 else {push_exception_setupB(18, 1);
                                   SstackS = ((SstackS) + -4);
                                   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(encoding_1792X, 2)));
                                   arg0K0 = 1;
-                                  goto L33796;}}}}}}}}}}}
+                                  goto L33828;}}}}}}}}}}}
             else {
-              goto L62242;}}
+              goto L62276;}}
           else {
-            goto L62242;}}
+            goto L62276;}}
         else {
-          goto L62242;}}
+          goto L62276;}}
       else {
-        goto L62242;}}
+        goto L62276;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_197:
+Jlabel36269_197:
 #else
     case 197 : 
 #endif
@@ -14307,7 +14307,7 @@ Jlabel36237_197:
       v_1807X = *((unsigned char *) ((Scode_pointerS) + 1));
       if ((0 == v_1807X)) {
         arg0K0 = (SvalS);
-        goto L43098;}
+        goto L43130;}
       else {
         merged_arg0K0 = 0;
 #ifdef USE_DIRECT_THREADING
@@ -14319,13 +14319,13 @@ Jlabel36237_197:
        get_current_port_return_0:
         v_1808X = get_current_port0_return_value;
         arg0K0 = v_1808X;
-        goto L43098;}}
+        goto L43130;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_198:
+Jlabel36269_198:
 #else
     case 198 : 
 #endif
@@ -14333,7 +14333,7 @@ Jlabel36237_198:
       v_1809X = *((unsigned char *) ((Scode_pointerS) + 1));
       if ((0 == v_1809X)) {
         arg0K0 = (SvalS);
-        goto L43300;}
+        goto L43332;}
       else {
         merged_arg0K0 = 0;
 #ifdef USE_DIRECT_THREADING
@@ -14345,13 +14345,13 @@ Jlabel36237_198:
        get_current_port_return_1:
         v_1810X = get_current_port0_return_value;
         arg0K0 = v_1810X;
-        goto L43300;}}
+        goto L43332;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_199:
+Jlabel36269_199:
 #else
     case 199 : 
 #endif
@@ -14362,7 +14362,7 @@ Jlabel36237_199:
         SstackS = ((SstackS) + 4);
         arg0K0 = v_1812X;
         arg0K1 = (SvalS);
-        goto L43495;}
+        goto L43527;}
       else {
         merged_arg0K0 = 4;
 #ifdef USE_DIRECT_THREADING
@@ -14375,13 +14375,13 @@ Jlabel36237_199:
         v_1813X = get_current_port0_return_value;
         arg0K0 = (SvalS);
         arg0K1 = v_1813X;
-        goto L43495;}}
+        goto L43527;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_200:
+Jlabel36269_200:
 #else
     case 200 : 
 #endif
@@ -14389,7 +14389,7 @@ Jlabel36237_200:
       v_1814X = *((unsigned char *) ((Scode_pointerS) + 1));
       if ((0 == v_1814X)) {
         arg0K0 = (SvalS);
-        goto L43764;}
+        goto L43796;}
       else {
         merged_arg0K0 = 0;
 #ifdef USE_DIRECT_THREADING
@@ -14401,13 +14401,13 @@ Jlabel36237_200:
        get_current_port_return_3:
         v_1815X = get_current_port0_return_value;
         arg0K0 = v_1815X;
-        goto L43764;}}
+        goto L43796;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_201:
+Jlabel36269_201:
 #else
     case 201 : 
 #endif
@@ -14415,7 +14415,7 @@ Jlabel36237_201:
       v_1816X = *((unsigned char *) ((Scode_pointerS) + 1));
       if ((0 == v_1816X)) {
         arg0K0 = (SvalS);
-        goto L44412;}
+        goto L44444;}
       else {
         merged_arg0K0 = 0;
 #ifdef USE_DIRECT_THREADING
@@ -14427,13 +14427,13 @@ Jlabel36237_201:
        get_current_port_return_4:
         v_1817X = get_current_port0_return_value;
         arg0K0 = v_1817X;
-        goto L44412;}}
+        goto L44444;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_202:
+Jlabel36269_202:
 #else
     case 202 : 
 #endif
@@ -14444,7 +14444,7 @@ Jlabel36237_202:
         SstackS = ((SstackS) + 4);
         arg0K0 = v_1819X;
         arg0K1 = (SvalS);
-        goto L44981;}
+        goto L45013;}
       else {
         merged_arg0K0 = 4;
 #ifdef USE_DIRECT_THREADING
@@ -14457,13 +14457,13 @@ Jlabel36237_202:
         v_1820X = get_current_port0_return_value;
         arg0K0 = (SvalS);
         arg0K1 = v_1820X;
-        goto L44981;}}
+        goto L45013;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_203:
+Jlabel36269_203:
 #else
     case 203 : 
 #endif
@@ -14474,23 +14474,23 @@ Jlabel36237_203:
         addr_1823X = s48_allocate_untracedAgc((4 + len_1822X));
         if ((addr_1823X == NULL)) {
           arg0K0 = 1;
-          goto L55249;}
+          goto L55281;}
         else {
           *((long *) addr_1823X) = (long) ((70 + (PS_SHIFT_LEFT_INLINE(len_1822X, 8))));
           arg0K0 = (3 + (((long) (addr_1823X + 4))));
-          goto L55249;}}
+          goto L55281;}}
       else {push_exception_setupB(5, 1);
         x_1824X = SvalS;
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (x_1824X);
         arg0K0 = 1;
-        goto L33796;}}
+        goto L33828;}}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
 
 #ifdef USE_DIRECT_THREADING
-Jlabel36237_204:
+Jlabel36269_204:
 #else
     case 204 : 
 #endif
@@ -14498,7 +14498,7 @@ Jlabel36237_204:
       x_1825X = SvalS;
       out_1826X = stderr;
       arg0K0 = x_1825X;
-      goto L57378;}
+      goto L57410;}
 #ifndef USE_DIRECT_THREADING
       break;
 #endif
@@ -14507,13 +14507,13 @@ Jlabel36237_204:
   }
 #endif
 }
- L32871: {
+ L32903: {
   i_1827X = arg0K0;
   m_1828X = arg0K1;
   if ((0 == (n_1218X & m_1828X))) {
     arg0K0 = (1 + i_1827X);
     arg0K1 = (PS_SHIFT_LEFT_INLINE(m_1828X, 1));
-    goto L32871;}
+    goto L32903;}
   else {
     Spending_interruptsS = ((Spending_interruptsS) & (~ m_1828X));
     handlers_1829X = SHARED_REF((Sinterrupt_handlersS));
@@ -14526,13 +14526,13 @@ Jlabel36237_204:
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(n_1831X, 2)));
       arg0K0 = 2;
-      goto L32828;}
+      goto L32860;}
     else {
       if ((i_1827X == 3)) {
-        goto L17869;}
+        goto L17901;}
       else {
         if ((i_1827X == 2)) {
-          goto L17869;}
+          goto L17901;}
         else {
           if ((i_1827X == 4)) {
             channel_1832X = Spending_channels_headS;
@@ -14543,18 +14543,18 @@ Jlabel36237_204:
             if ((1 == next_1833X)) {
               Spending_channels_tailS = 1;
               arg0K0 = channel_1832X;
-              goto L17886;}
+              goto L17918;}
             else {
               arg0K0 = channel_1832X;
-              goto L17886;}}
+              goto L17918;}}
           else {
             if ((i_1827X == 5)) {
               v_1835X = (Sos_signal_ring_startS) == (Sos_signal_ring_endS);
               if (v_1835X) {
                 ps_error("This cannot happen: OS signal ring empty", 0);
-                goto L18107;}
+                goto L18139;}
               else {
-                goto L18107;}}
+                goto L18139;}}
             else {
               if ((i_1827X == 6)) {
                 uid_1836X = s48_dequeue_external_event(&still_readyP_1837X);
@@ -14566,27 +14566,27 @@ Jlabel36237_204:
                     s48_Sstack_limitS = (Sreal_stack_limitS);
                     if ((s48_Spending_eventsPS)) {
                       s48_Sstack_limitS = (((char *) -1));
-                      goto L17958;}
+                      goto L17990;}
                     else {
-                      goto L17958;}}
+                      goto L17990;}}
                   else {
                     s48_Sstack_limitS = (((char *) -1));
-                    goto L17958;}}
+                    goto L17990;}}
                 else {
-                  goto L17958;}}
+                  goto L17990;}}
               else {
                 n_1838X = Senabled_interruptsS;
                 SstackS = ((SstackS) + -4);
                 *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(n_1838X, 2)));
                 arg0K0 = 1;
-                goto L32828;}}}}}}}}
- L65712: {
+                goto L32860;}}}}}}}}
+ L65746: {
   tag_1839X = arg0K0;
   if ((tag_1839X == 0)) {
     arg0K0 = (s48_Snative_protocolS);
     arg0K1 = 25;
     arg0K2 = 0;
-    goto L33224;}
+    goto L33256;}
   else {
     if ((tag_1839X == 1)) {
       stack_arg_count_1840X = s48_Snative_protocolS;
@@ -14597,19 +14597,19 @@ Jlabel36237_204:
           arg0K1 = 25;
           arg0K2 = 0;
           arg0K3 = -1;
-          goto L66500;}
+          goto L66534;}
         else {
           arg0K0 = 3;
           arg0K1 = stack_arg_count_1840X;
           arg0K2 = 25;
           arg0K3 = 0;
-          goto L33486;}}
+          goto L33518;}}
       else {
         arg0K0 = 3;
         arg0K1 = stack_arg_count_1840X;
         arg0K2 = 25;
         arg0K3 = 0;
-        goto L33486;}}
+        goto L33518;}}
     else {
       if ((tag_1839X == 2)) {
         template_1842X = *((long *) (SstackS));
@@ -14648,20 +14648,20 @@ Jlabel36237_204:
           SstackS = ((SstackS) + -4);
           *((long *) (SstackS)) = (long) ((((long) ((((char *) (-3 + code_1850X))) + 13))));
           ScontS = (SstackS);
-          goto L32818;}
+          goto L32850;}
         else {
           v_1852X = s48_jump_to_native_address(return_address_1843X, template_1842X);
           arg0K0 = v_1852X;
-          goto L65712;}}
+          goto L65746;}}
       else {
         if ((tag_1839X == 3)) {
           ps_error("unexpected native return value", 1, tag_1839X);
           arg0K0 = v_1853X;
-          goto L70968;}
+          goto L71002;}
         else {
           if ((tag_1839X == 4)) {
             arg3K0 = (Scode_pointerS);
-            goto L36237;}
+            goto L36269;}
           else {
             if ((tag_1839X == 5)) {
               maybe_cont_1854X = *((long *) (SstackS));
@@ -14692,14 +14692,14 @@ Jlabel36237_204:
                   arg0K0 = stack_nargs_1855X;
                   arg0K1 = list_args_1856X;
                   arg0K2 = length_1858X;
-                  goto L65449;}
+                  goto L65483;}
                 else {
                   ScontS = ((SstackS) + (PS_SHIFT_LEFT_INLINE(stack_nargs_1855X, 2)));
                   *((long *) (ScontS)) = (long) ((((long) (((char *) maybe_cont_1854X)))));
                   arg0K0 = stack_nargs_1855X;
                   arg0K1 = list_args_1856X;
                   arg0K2 = length_1858X;
-                  goto L65449;}}
+                  goto L65483;}}
               else {
                 merged_arg0K0 = list_args_1856X;
                 merged_arg0K1 = stack_nargs_1855X;
@@ -14717,22 +14717,22 @@ Jlabel36237_204:
                 SstackS = ((SstackS) + -4);
                 *((long *) (SstackS)) = (long) (args_1859X);
                 arg0K0 = 2;
-                goto L33796;}}
+                goto L33828;}}
             else {
               if ((tag_1839X == 6)) {push_exception_setupB(16, 1);
                 x_1861X = SvalS;
                 SstackS = ((SstackS) + -4);
                 *((long *) (SstackS)) = (long) (x_1861X);
                 arg0K0 = 1;
-                goto L33796;}
+                goto L33828;}
               else {
                 ps_error("unexpected native return value", 1, tag_1839X);
                 arg0K0 = v_1862X;
-                goto L70968;}}}}}}}}
- L36699: {
+                goto L71002;}}}}}}}}
+ L36731: {
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L14603: {
+  goto L36269;}
+ L14635: {
   new_env_1863X = arg0K0;
   i_1864X = arg0K1;
   offset_1865X = arg0K2;
@@ -14740,8 +14740,8 @@ Jlabel36237_204:
   arg0K0 = (*((unsigned char *) ((Scode_pointerS) + (1 + offset_1865X))));
   arg0K1 = i_1864X;
   arg0K2 = (1 + offset_1865X);
-  goto L14609;}
- L25059: {
+  goto L14641;}
+ L25091: {
   count_1867X = arg0K0;
   i_1868X = arg0K1;
   offset_1869X = arg0K2;
@@ -14750,7 +14750,7 @@ Jlabel36237_204:
     arg0K1 = i_1868X;
     arg0K2 = offset_1869X;
     arg0K3 = total_count_1244X;
-    goto L14603;}
+    goto L14635;}
   else {
     a_1870X = *((long *) ((((char *) (-3 + template_1249X))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + (1 + offset_1869X)))), 2))));
     addr_1871X = s48_allocate_small(12);
@@ -14763,8 +14763,8 @@ Jlabel36237_204:
     arg0K0 = (-1 + count_1867X);
     arg0K1 = (1 + i_1868X);
     arg0K2 = (1 + offset_1869X);
-    goto L25059;}}
- L15398: {
+    goto L25091;}}
+ L15430: {
   new_env_1874X = arg0K0;
   i_1875X = arg0K1;
   offset_1876X = arg0K2;
@@ -14772,8 +14772,8 @@ Jlabel36237_204:
   arg0K0 = ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + (1 + offset_1876X)))), 8)) + (*((unsigned char *) ((Scode_pointerS) + (2 + offset_1876X)))));
   arg0K1 = i_1875X;
   arg0K2 = (2 + offset_1876X);
-  goto L15404;}
- L25135: {
+  goto L15436;}
+ L25167: {
   count_1878X = arg0K0;
   i_1879X = arg0K1;
   offset_1880X = arg0K2;
@@ -14782,7 +14782,7 @@ Jlabel36237_204:
     arg0K1 = i_1879X;
     arg0K2 = offset_1880X;
     arg0K3 = total_count_1250X;
-    goto L15398;}
+    goto L15430;}
   else {
     a_1881X = *((long *) ((((char *) (-3 + template_1255X))) + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + (1 + offset_1880X)))), 8)) + (*((unsigned char *) ((Scode_pointerS) + (2 + offset_1880X))))), 2))));
     addr_1882X = s48_allocate_small(12);
@@ -14795,32 +14795,32 @@ Jlabel36237_204:
     arg0K0 = (-1 + count_1878X);
     arg0K1 = (1 + i_1879X);
     arg0K2 = (2 + offset_1880X);
-    goto L25135;}}
- L38888: {
+    goto L25167;}}
+ L38920: {
   i_1885X = arg0K0;
   if ((0 == i_1885X)) {
     SvalS = closure_1266X;
     Scode_pointerS = ((Scode_pointerS) + 3);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     value_1886X = *((long *) (SstackS));
     SstackS = ((SstackS) + 4);
     *((long *) ((((char *) (-3 + closure_1266X))) + (PS_SHIFT_LEFT_INLINE(i_1885X, 2)))) = (long) (value_1886X);
     arg0K0 = (-1 + i_1885X);
-    goto L38888;}}
- L67265: {
+    goto L38920;}}
+ L67299: {
   n_1887X = arg0K0;
   if ((0 == n_1887X)) {
     Scode_pointerS = ((Scode_pointerS) + 3);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (1);
     arg0K0 = (-1 + n_1887X);
-    goto L67265;}}
- L38222: {
+    goto L67299;}}
+ L38254: {
   move_1888X = arg0K0;
   if ((move_1888X == n_moves_1274X)) {
     value_1889X = *((long *) (SstackS));
@@ -14828,13 +14828,13 @@ Jlabel36237_204:
     SvalS = value_1889X;
     Scode_pointerS = ((Scode_pointerS) + (2 + (PS_SHIFT_LEFT_INLINE(n_moves_1274X, 1))));
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     index_1890X = 1 + (PS_SHIFT_LEFT_INLINE(move_1888X, 1));
     *((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + (2 + index_1890X)))), 2)))) = (long) ((*((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + (1 + index_1890X)))), 2))))));
     arg0K0 = (1 + move_1888X);
-    goto L38222;}}
- L38139: {
+    goto L38254;}}
+ L38171: {
   move_1891X = arg0K0;
   if ((move_1891X == n_moves_1276X)) {
     value_1892X = *((long *) (SstackS));
@@ -14842,21 +14842,21 @@ Jlabel36237_204:
     SvalS = value_1892X;
     Scode_pointerS = ((Scode_pointerS) + (3 + (PS_SHIFT_LEFT_INLINE(n_moves_1276X, 2))));
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     index_1893X = 2 + (PS_SHIFT_LEFT_INLINE(move_1891X, 2));
     value_1894X = *((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + (1 + index_1893X)))), 8)) + (*((unsigned char *) ((Scode_pointerS) + (2 + index_1893X))))), 2))));
     index_1895X = 2 + index_1893X;
     *((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + (1 + index_1895X)))), 8)) + (*((unsigned char *) ((Scode_pointerS) + (2 + index_1895X))))), 2)))) = (long) (value_1894X);
     arg0K0 = (1 + move_1891X);
-    goto L38139;}}
- L31400: {
+    goto L38171;}}
+ L31432: {
   cont_1896X = arg0K0;
   SstackS = (ScontS);
   arg3K0 = ((SstackS) + -4);
   arg3K1 = (top_1278X + (-4 + (PS_SHIFT_LEFT_INLINE(arg_count_1277X, 2))));
-  goto L31426;}
- L66427: {
+  goto L31458;}
+ L66461: {
   stack_arg_count_1897X = arg0K0;
   obj_1898X = SvalS;
   if ((3 == (3 & obj_1898X))) {
@@ -14869,7 +14869,7 @@ Jlabel36237_204:
         arg0K1 = 2;
         arg0K2 = 3;
         arg0K3 = template_1899X;
-        goto L32468;}
+        goto L32500;}
       else {
         if (((127 & protocol_1901X) == stack_arg_count_1897X)) {
           if (((SstackS) < (s48_Sstack_limitS))) {
@@ -14879,40 +14879,40 @@ Jlabel36237_204:
               if (((SstackS) < (Sreal_stack_limitS))) {
                 ps_error("VM's stack is too small (how can this happen?)", 0);
                 if (interruptP_1902X) {
-                  goto L65913;}
+                  goto L65947;}
                 else {
-                  goto L65920;}}
+                  goto L65954;}}
               else {
                 if (interruptP_1902X) {
-                  goto L65913;}
+                  goto L65947;}
                 else {
-                  goto L65920;}}}
+                  goto L65954;}}}
             else {
               if (interruptP_1902X) {
-                goto L65913;}
+                goto L65947;}
               else {
-                goto L65920;}}}
+                goto L65954;}}}
           else {
-            goto L65920;}}
+            goto L65954;}}
         else {
           arg0K0 = stack_arg_count_1897X;
           arg0K1 = 25;
           arg0K2 = 0;
           arg0K3 = -1;
-          goto L66500;}}}
+          goto L66534;}}}
     else {
       arg0K0 = 3;
       arg0K1 = stack_arg_count_1897X;
       arg0K2 = 25;
       arg0K3 = 0;
-      goto L33486;}}
+      goto L33518;}}
   else {
     arg0K0 = 3;
     arg0K1 = stack_arg_count_1897X;
     arg0K2 = 25;
     arg0K3 = 0;
-    goto L33486;}}
- L33599: {
+    goto L33518;}}
+ L33631: {
   obj_1903X = SvalS;
   if ((3 == (3 & obj_1903X))) {
     if ((3 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + obj_1903X))))), 2))))) {
@@ -14920,20 +14920,20 @@ Jlabel36237_204:
       arg0K1 = 25;
       arg0K2 = 0;
       arg0K3 = -1;
-      goto L66500;}
+      goto L66534;}
     else {
       arg0K0 = 3;
       arg0K1 = stack_arg_count_1283X;
       arg0K2 = 25;
       arg0K3 = 0;
-      goto L33486;}}
+      goto L33518;}}
   else {
     arg0K0 = 3;
     arg0K1 = stack_arg_count_1283X;
     arg0K2 = 25;
     arg0K3 = 0;
-    goto L33486;}}
- L67357: {
+    goto L33518;}}
+ L67391: {
   skip_1904X = arg0K0;
   merged_arg0K0 = (*((unsigned char *) ((Scode_pointerS) + 1)));
 #ifdef USE_DIRECT_THREADING
@@ -14948,8 +14948,8 @@ Jlabel36237_204:
   arg0K1 = skip_1904X;
   arg0K2 = (1 + skip_1904X);
   arg0K3 = template_1905X;
-  goto L32468;}
- L32751: {
+  goto L32500;}
+ L32783: {
   skip_1906X = arg0K0;
   stack_arg_count_1907X = *((unsigned char *) ((Scode_pointerS) + 3));
   code_pointer_1908X = (Scode_pointerS) + ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2))));
@@ -14960,8 +14960,8 @@ Jlabel36237_204:
   arg0K1 = skip_1906X;
   arg0K2 = (1 + skip_1906X);
   arg0K3 = template_1909X;
-  goto L32468;}
- L32703: {
+  goto L32500;}
+ L32735: {
   skip_1910X = arg0K0;
   stack_arg_count_1911X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 3))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 4)));
   return_pointer_offset_1912X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + 1))), 8)) + (*((unsigned char *) ((Scode_pointerS) + 2)));
@@ -14974,17 +14974,17 @@ Jlabel36237_204:
 #endif
     goto move_args_above_contB;
    move_args_above_contB_return_7:
-    goto L32708;}
+    goto L32740;}
   else {
     code_pointer_1913X = (Scode_pointerS) + return_pointer_offset_1912X;
     ScontS = ((SstackS) + (PS_SHIFT_LEFT_INLINE(stack_arg_count_1911X, 2)));
     *((long *) (ScontS)) = (long) ((((long) code_pointer_1913X)));
-    goto L32708;}}
- L67370: {
+    goto L32740;}}
+ L67404: {
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L65449: {
+  goto L36269;}
+ L65483: {
   stack_arg_count_1914X = arg0K0;
   list_args_1915X = arg0K1;
   list_arg_count_1916X = arg0K2;
@@ -14996,19 +14996,19 @@ Jlabel36237_204:
         arg0K1 = 25;
         arg0K2 = 0;
         arg0K3 = -1;
-        goto L66500;}
+        goto L66534;}
       else {
         arg0K0 = 3;
         arg0K1 = stack_arg_count_1914X;
         arg0K2 = 25;
         arg0K3 = 0;
-        goto L33486;}}
+        goto L33518;}}
     else {
       arg0K0 = 3;
       arg0K1 = stack_arg_count_1914X;
       arg0K2 = 25;
       arg0K3 = 0;
-      goto L33486;}}
+      goto L33518;}}
   else {
     obj_1918X = SvalS;
     if ((3 == (3 & obj_1918X))) {
@@ -15017,20 +15017,20 @@ Jlabel36237_204:
         arg0K1 = list_args_1915X;
         arg0K2 = list_arg_count_1916X;
         arg0K3 = -1;
-        goto L66500;}
+        goto L66534;}
       else {
         arg0K0 = 3;
         arg0K1 = stack_arg_count_1914X;
         arg0K2 = list_args_1915X;
         arg0K3 = list_arg_count_1916X;
-        goto L33486;}}
+        goto L33518;}}
     else {
       arg0K0 = 3;
       arg0K1 = stack_arg_count_1914X;
       arg0K2 = list_args_1915X;
       arg0K3 = list_arg_count_1916X;
-      goto L33486;}}}
- L23642: {
+      goto L33518;}}}
+ L23674: {
   list_args_1919X = arg0K0;
   stack_nargs_1920X = arg0K1;
   merged_arg0K0 = list_args_1919X;
@@ -15047,7 +15047,7 @@ Jlabel36237_204:
     arg0K0 = stack_nargs_1920X;
     arg0K1 = list_args_1919X;
     arg0K2 = list_arg_count_1922X;
-    goto L65449;}
+    goto L65483;}
   else {
     merged_arg0K0 = list_args_1919X;
     merged_arg0K1 = stack_nargs_1920X;
@@ -15065,8 +15065,8 @@ Jlabel36237_204:
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (args_1923X);
     arg0K0 = 2;
-    goto L33796;}}
- L23687: {
+    goto L33828;}}
+ L23719: {
   list_1925X = arg0K0;
   follower_1926X = arg0K1;
   if ((25 == list_1925X)) {
@@ -15075,12 +15075,12 @@ Jlabel36237_204:
     *((long *) addr_1928X) = (long) (list_args_1927X);
     arg0K0 = rest_list_1301X;
     arg0K1 = (-1 + stack_nargs_1300X);
-    goto L23642;}
+    goto L23674;}
   else {
     arg0K0 = (*((long *) ((((char *) (-3 + list_1925X))) + 4)));
     arg0K1 = (*((long *) ((((char *) (-3 + follower_1926X))) + 4)));
-    goto L23687;}}
- L33557: {
+    goto L23719;}}
+ L33589: {
   obj_1929X = SvalS;
   if ((3 == (3 & obj_1929X))) {
     if ((3 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + obj_1929X))))), 2))))) {
@@ -15088,40 +15088,40 @@ Jlabel36237_204:
       arg0K1 = 25;
       arg0K2 = 0;
       arg0K3 = -1;
-      goto L66500;}
+      goto L66534;}
     else {
       arg0K0 = 3;
       arg0K1 = 0;
       arg0K2 = 25;
       arg0K3 = 0;
-      goto L33486;}}
+      goto L33518;}}
   else {
     arg0K0 = 3;
     arg0K1 = 0;
     arg0K2 = 25;
     arg0K3 = 0;
-    goto L33486;}}
- L33566: {
+    goto L33518;}}
+ L33598: {
   SstackS = (Sbottom_of_stackS);
   Sheap_continuationS = cont_1303X;
   ScontS = (Sbottom_of_stackS);
-  goto L33557;}
- L66038: {
+  goto L33589;}
+ L66072: {
   code_pointer_1930X = ((char *) (*((long *) (ScontS))));
   protocol_1931X = *((unsigned char *) (code_pointer_1930X + 1));
   if ((1 == protocol_1931X)) {
-    goto L66055;}
+    goto L66089;}
   else {
     if ((66 == protocol_1931X)) {
-      goto L66055;}
+      goto L66089;}
     else {
       if ((129 == protocol_1931X)) {
         arg0K0 = 2;
-        goto L65840;}
+        goto L65874;}
       else {
         if ((194 == protocol_1931X)) {
           arg0K0 = 2;
-          goto L65840;}
+          goto L65874;}
         else {
           if ((71 == protocol_1931X)) {
             cont_1932X = Sheap_continuationS;
@@ -15136,13 +15136,13 @@ Jlabel36237_204:
 #endif
                 goto copy_continuation_from_heapB;
                copy_continuation_from_heapB_return_1:
-                goto L66038;}
+                goto L66072;}
               else {
                 arg0K0 = cont_1932X;
-                goto L34158;}}
+                goto L34190;}}
             else {
               arg0K0 = cont_1932X;
-              goto L34158;}}
+              goto L34190;}}
           else {
             if ((70 == protocol_1931X)) {
               offset_1933X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (code_pointer_1930X + 2))), 8)) + (*((unsigned char *) (code_pointer_1930X + 3)));
@@ -15153,15 +15153,15 @@ Jlabel36237_204:
                 size_1937X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) pointer_1936X)), 8)) + (*((unsigned char *) (pointer_1936X + 1)));
                 if ((65535 == size_1937X)) {
                   arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) (cont_1935X + 4))), 2));
-                  goto L66199;}
+                  goto L66233;}
                 else {
                   arg0K0 = size_1937X;
-                  goto L66199;}}
+                  goto L66233;}}
               else {
                 ScontS = ((ScontS) + 4);
                 *((long *) (ScontS)) = (long) ((((long) (code_pointer_1930X + offset_1933X))));
                 SstackS = (ScontS);
-                goto L66104;}}
+                goto L66138;}}
             else {
               if ((65 == protocol_1931X)) {
                 wants_stack_args_1938X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (code_pointer_1930X + 2))), 8)) + (*((unsigned char *) (code_pointer_1930X + 3)));
@@ -15183,7 +15183,7 @@ Jlabel36237_204:
                   *((long *) (SstackS)) = (long) (x_1941X);
                   Scode_pointerS = ((Scode_pointerS) + 4);
                   arg3K0 = (Scode_pointerS);
-                  goto L36237;}
+                  goto L36269;}
                 else {
                   if ((1 == wants_stack_args_1938X)) {
 #ifdef USE_DIRECT_THREADING
@@ -15200,7 +15200,7 @@ Jlabel36237_204:
                     *((long *) (SstackS)) = (long) (25);
                     Scode_pointerS = ((Scode_pointerS) + 4);
                     arg3K0 = (Scode_pointerS);
-                    goto L36237;}
+                    goto L36269;}
                   else {
                     x_1943X = SvalS;
                     SstackS = ((SstackS) + -4);
@@ -15220,7 +15220,7 @@ Jlabel36237_204:
                     SstackS = ((SstackS) + -4);
                     *((long *) (SstackS)) = (long) (args_1944X);
                     arg0K0 = 2;
-                    goto L33796;}}}
+                    goto L33828;}}}
               else {
                 x_1945X = SvalS;
                 SstackS = ((SstackS) + -4);
@@ -15240,8 +15240,8 @@ Jlabel36237_204:
                 SstackS = ((SstackS) + -4);
                 *((long *) (SstackS)) = (long) (args_1946X);
                 arg0K0 = 2;
-                goto L33796;}}}}}}}}
- L33224: {
+                goto L33828;}}}}}}}}
+ L33256: {
   stack_nargs_1947X = arg0K0;
   list_args_1948X = arg0K1;
   list_arg_count_1949X = arg0K2;
@@ -15253,14 +15253,14 @@ Jlabel36237_204:
         v_1952X = *((long *) (SstackS));
         SstackS = ((SstackS) + 4);
         arg0K0 = v_1952X;
-        goto L33313;}
+        goto L33345;}
       else {
         arg0K0 = (*((long *) (((char *) (-3 + list_args_1948X)))));
-        goto L33313;}}
+        goto L33345;}}
     else {
       arg0K0 = stack_nargs_1947X;
       arg0K1 = list_args_1948X;
-      goto L34241;}}
+      goto L34273;}}
   else {
     if ((66 == protocol_1951X)) {
 #ifdef USE_DIRECT_THREADING
@@ -15271,7 +15271,7 @@ Jlabel36237_204:
       goto pop_continuationB;
      pop_continuationB_return_2:
       arg0K0 = 1;
-      goto L36671;}
+      goto L36703;}
     else {
       if ((127 < protocol_1951X)) {
         if ((129 == protocol_1951X)) {
@@ -15280,10 +15280,10 @@ Jlabel36237_204:
               v_1953X = *((long *) (SstackS));
               SstackS = ((SstackS) + 4);
               arg0K0 = v_1953X;
-              goto L66384;}
+              goto L66418;}
             else {
               arg0K0 = (*((long *) (((char *) (-3 + list_args_1948X)))));
-              goto L66384;}}
+              goto L66418;}}
           else {
             merged_arg0K0 = list_args_1948X;
             merged_arg0K1 = stack_nargs_1947X;
@@ -15300,11 +15300,11 @@ Jlabel36237_204:
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (args_1954X);
             arg0K0 = 2;
-            goto L33796;}}
+            goto L33828;}}
         else {
           if ((194 == protocol_1951X)) {
             arg0K0 = 2;
-            goto L65840;}
+            goto L65874;}
           else {
             ps_error("unknown native return protocol", 1, protocol_1951X);
             merged_arg0K0 = list_args_1948X;
@@ -15322,7 +15322,7 @@ Jlabel36237_204:
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (args_1955X);
             arg0K0 = 2;
-            goto L33796;}}}
+            goto L33828;}}}
       else {
         if ((71 == protocol_1951X)) {
           cont_1956X = Sheap_continuationS;
@@ -15340,11 +15340,11 @@ Jlabel36237_204:
               arg0K0 = stack_nargs_1947X;
               arg0K1 = list_args_1948X;
               arg0K2 = list_arg_count_1949X;
-              goto L33224;}
+              goto L33256;}
             else {
-              goto L33259;}}
+              goto L33291;}}
           else {
-            goto L33259;}}
+            goto L33291;}}
         else {
           if ((70 == protocol_1951X)) {
             SvalS = (*((long *) ((ScontS) + 4)));
@@ -15355,10 +15355,10 @@ Jlabel36237_204:
               size_1960X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) pointer_1959X)), 8)) + (*((unsigned char *) (pointer_1959X + 1)));
               if ((65535 == size_1960X)) {
                 arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) (cont_1958X + 4))), 2));
-                goto L33376;}
+                goto L33408;}
               else {
                 arg0K0 = size_1960X;
-                goto L33376;}}
+                goto L33408;}}
             else {
               ScontS = ((ScontS) + 4);
               *((long *) (ScontS)) = (long) ((((long) (code_pointer_1950X + offset_1957X))));
@@ -15373,7 +15373,7 @@ Jlabel36237_204:
               arg0K0 = stack_nargs_1947X;
               arg0K1 = list_args_1948X;
               arg0K2 = list_arg_count_1949X;
-              goto L65449;}}
+              goto L65483;}}
           else {
             if ((63 < protocol_1951X)) {
               if ((65 == protocol_1951X)) {
@@ -15394,7 +15394,7 @@ Jlabel36237_204:
                   SstackS = ((SstackS) + -4);
                   *((long *) (SstackS)) = (long) (args_1962X);
                   arg0K0 = 2;
-                  goto L33796;}
+                  goto L33828;}
                 else {
                   arg_top_1963X = SstackS;
 #ifdef USE_DIRECT_THREADING
@@ -15406,7 +15406,7 @@ Jlabel36237_204:
                  pop_continuationB_return_3:
                   arg3K0 = ((SstackS) + -4);
                   arg3K1 = (arg_top_1963X + (-4 + (PS_SHIFT_LEFT_INLINE(stack_nargs_1947X, 2))));
-                  goto L37728;}}
+                  goto L37760;}}
               else {
                 if ((64 == protocol_1951X)) {
                   arg0K0 = ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) (code_pointer_1950X + 2))), 8)) + (*((unsigned char *) (code_pointer_1950X + 3))));
@@ -15414,26 +15414,26 @@ Jlabel36237_204:
                   arg0K2 = stack_nargs_1947X;
                   arg0K3 = list_args_1948X;
                   arg0K4 = list_arg_count_1949X;
-                  goto L37580;}
+                  goto L37612;}
                 else {
                   ps_error("unknown protocol", 1, protocol_1951X);
                   arg0K0 = stack_nargs_1947X;
                   arg0K1 = list_args_1948X;
-                  goto L34241;}}}
+                  goto L34273;}}}
             else {
               arg0K0 = protocol_1951X;
               arg0K1 = 1;
               arg0K2 = stack_nargs_1947X;
               arg0K3 = list_args_1948X;
               arg0K4 = list_arg_count_1949X;
-              goto L37580;}}}}}}}
- L37880: {
+              goto L37612;}}}}}}}
+ L37912: {
   if ((nargs_1310X == (*((unsigned char *) ((((char *) (-3 + code_1309X))) + 1))))) {
     arg0K0 = code_1309X;
     arg0K1 = 2;
     arg0K2 = 3;
     arg0K3 = template_1308X;
-    goto L32468;}
+    goto L32500;}
   else {
     v_1964X = *((unsigned char *) ((((char *) (-3 + code_1309X))) + 1));
     if ((67 == v_1964X)) {
@@ -15443,126 +15443,126 @@ Jlabel36237_204:
         arg0K1 = 2;
         arg0K2 = template_1308X;
         arg0K3 = ((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((((char *) (-3 + code_1309X))) + index_1965X))), 8)) + (*((unsigned char *) ((((char *) (-3 + code_1309X))) + (1 + index_1965X)))));
-        goto L36681;}
+        goto L36713;}
       else {
-        goto L37902;}}
+        goto L37934;}}
     else {
-      goto L37902;}}}
- L36556: {
+      goto L37934;}}}
+ L36588: {
   arg0K0 = (2 + (PS_SHIFT_LEFT_INLINE(max_1314X, 1)));
-  goto L36558;}
- L36558: {
+  goto L36590;}
+ L36590: {
   offset_1966X = arg0K0;
   Scode_pointerS = ((Scode_pointerS) + offset_1966X);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L37145: {
+  goto L36269;}
+ L37177: {
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L36454: {
+  goto L36269;}
+ L36486: {
   delta_1967X = arg0K0;
   Scode_pointerS = ((Scode_pointerS) + delta_1967X);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L37036: {
+  goto L36269;}
+ L37068: {
   delta_1968X = arg0K0;
   Scode_pointerS = ((Scode_pointerS) + delta_1968X);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L67418: {
+  goto L36269;}
+ L67452: {
   val_1969X = arg0K0;
   SvalS = val_1969X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L67430: {
+  goto L36269;}
+ L67464: {
   val_1970X = arg0K0;
   SvalS = val_1970X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L21059: {
+  goto L36269;}
+ L21091: {
   if ((3 == (3 & x_1329X))) {
     if ((8 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + x_1329X))))), 2))))) {
       arg0K0 = 5;
-      goto L67430;}
+      goto L67464;}
     else {
-      goto L21065;}}
+      goto L21097;}}
   else {
-    goto L21065;}}
- L56372: {
+    goto L21097;}}
+ L56404: {
   SvalS = 5;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L56373: {
+  goto L36269;}
+ L56405: {
   if ((3 == (3 & n_1330X))) {
     if ((11 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1330X))))), 2))))) {
-      goto L56386;}
+      goto L56418;}
     else {
-      goto L56381;}}
+      goto L56413;}}
   else {
-    goto L56381;}}
- L56529: {
+    goto L56413;}}
+ L56561: {
   SvalS = 5;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L56522: {
+  goto L36269;}
+ L56554: {
   if ((3 == (3 & n_1331X))) {
     if ((8 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1331X))))), 2))))) {
-      goto L56529;}
+      goto L56561;}
     else {
-      goto L56530;}}
+      goto L56562;}}
   else {
-    goto L56530;}}
- L56732: {
+    goto L56562;}}
+ L56764: {
   n_1971X = arg0K0;
   if ((0 == (3 & n_1971X))) {
-    goto L56765;}
+    goto L56797;}
   else {
     if ((3 == (3 & n_1971X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1971X))))), 2))))) {
-        goto L56765;}
+        goto L56797;}
       else {
-        goto L56748;}}
+        goto L56780;}}
     else {
-      goto L56748;}}}
- L47869: {
+      goto L56780;}}}
+ L47901: {
   SvalS = 5;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L47870: {
+  goto L36269;}
+ L47902: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (n_1332X);
   arg0K0 = 1;
-  goto L33796;}
- L47995: {
+  goto L33828;}
+ L48027: {
   v_1972X = (char *) s48_long_to_bignum(x_1337X);
   v_1973X = enter_bignum(v_1972X);
   arg0K0 = v_1973X;
-  goto L47941;}
- L47941: {
+  goto L47973;}
+ L47973: {
   val_1974X = arg0K0;
   SvalS = val_1974X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L47947: {
+  goto L36269;}
+ L47979: {
   if ((0 == (3 & y_1336X))) {
-    goto L47953;}
+    goto L47985;}
   else {
     if ((3 == (3 & y_1336X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1336X))))), 2))))) {
-        goto L47953;}
+        goto L47985;}
       else {
-        goto L47956;}}
+        goto L47988;}}
     else {
-      goto L47956;}}}
- L47956: {
+      goto L47988;}}}
+ L47988: {
   if ((3 == (3 & arg2_1335X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1335X))))), 2))))) {
       if ((3 == (3 & y_1336X))) {
@@ -15582,15 +15582,15 @@ push_exception_setupB(5, 1);
           SvalS = Kdouble_1980X;
           Scode_pointerS = ((Scode_pointerS) + 1);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
-          goto L47970;}}
+          goto L48002;}}
       else {
-        goto L47970;}}
+        goto L48002;}}
     else {
-      goto L47970;}}
+      goto L48002;}}
   else {
-    goto L47970;}}
+    goto L48002;}}
  L12468: {
   a_1981X = arg0K0;
   if ((b_1341X < 0)) {
@@ -15599,18 +15599,18 @@ push_exception_setupB(5, 1);
   else {
     arg0K0 = b_1341X;
     goto L12472;}}
- L58516: {
+ L58548: {
   if ((0 == (3 & y_1339X))) {
-    goto L58522;}
+    goto L58554;}
   else {
     if ((3 == (3 & y_1339X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1339X))))), 2))))) {
-        goto L58522;}
+        goto L58554;}
       else {
-        goto L58525;}}
+        goto L58557;}}
     else {
-      goto L58525;}}}
- L58525: {
+      goto L58557;}}}
+ L58557: {
   if ((3 == (3 & arg2_1338X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1338X))))), 2))))) {
       if ((3 == (3 & y_1339X))) {
@@ -15630,38 +15630,38 @@ push_exception_setupB(5, 1);
           SvalS = Kdouble_1987X;
           Scode_pointerS = ((Scode_pointerS) + 1);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
-          goto L58539;}}
+          goto L58571;}}
       else {
-        goto L58539;}}
+        goto L58571;}}
     else {
-      goto L58539;}}
+      goto L58571;}}
   else {
-    goto L58539;}}
- L48284: {
+    goto L58571;}}
+ L48316: {
   v_1988X = (char *) s48_long_to_bignum(x_1344X);
   v_1989X = enter_bignum(v_1988X);
   arg0K0 = v_1989X;
-  goto L48230;}
- L48230: {
+  goto L48262;}
+ L48262: {
   val_1990X = arg0K0;
   SvalS = val_1990X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L48236: {
+  goto L36269;}
+ L48268: {
   if ((0 == (3 & y_1343X))) {
-    goto L48242;}
+    goto L48274;}
   else {
     if ((3 == (3 & y_1343X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1343X))))), 2))))) {
-        goto L48242;}
+        goto L48274;}
       else {
-        goto L48245;}}
+        goto L48277;}}
     else {
-      goto L48245;}}}
- L48245: {
+      goto L48277;}}}
+ L48277: {
   if ((3 == (3 & arg2_1342X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1342X))))), 2))))) {
       if ((3 == (3 & y_1343X))) {
@@ -15681,15 +15681,15 @@ push_exception_setupB(5, 1);
           SvalS = Kdouble_1996X;
           Scode_pointerS = ((Scode_pointerS) + 1);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
-          goto L48259;}}
+          goto L48291;}}
       else {
-        goto L48259;}}
+        goto L48291;}}
     else {
-      goto L48259;}}
+      goto L48291;}}
   else {
-    goto L48259;}}
+    goto L48291;}}
  L12726: {
   a_1997X = arg0K0;
   if ((b_1348X < 0)) {
@@ -15698,18 +15698,18 @@ push_exception_setupB(5, 1);
   else {
     arg0K0 = b_1348X;
     goto L12730;}}
- L58769: {
+ L58801: {
   if ((0 == (3 & y_1346X))) {
-    goto L58775;}
+    goto L58807;}
   else {
     if ((3 == (3 & y_1346X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1346X))))), 2))))) {
-        goto L58775;}
+        goto L58807;}
       else {
-        goto L58806;}}
+        goto L58838;}}
     else {
-      goto L58806;}}}
- L58806: {
+      goto L58838;}}}
+ L58838: {
   if ((3 == (3 & arg2_1345X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1345X))))), 2))))) {
       if ((3 == (3 & y_1346X))) {
@@ -15729,33 +15729,33 @@ push_exception_setupB(5, 1);
           SvalS = Kdouble_2003X;
           Scode_pointerS = ((Scode_pointerS) + 1);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
-          goto L58820;}}
+          goto L58852;}}
       else {
-        goto L58820;}}
+        goto L58852;}}
     else {
-      goto L58820;}}
+      goto L58852;}}
   else {
-    goto L58820;}}
- L48515: {
+    goto L58852;}}
+ L48547: {
   val_2004X = arg0K0;
   SvalS = val_2004X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L48521: {
+  goto L36269;}
+ L48553: {
   if ((0 == (3 & y_1350X))) {
-    goto L48527;}
+    goto L48559;}
   else {
     if ((3 == (3 & y_1350X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1350X))))), 2))))) {
-        goto L48527;}
+        goto L48559;}
       else {
-        goto L48532;}}
+        goto L48564;}}
     else {
-      goto L48532;}}}
- L48532: {
+      goto L48564;}}}
+ L48564: {
   if ((3 == (3 & arg2_1349X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1349X))))), 2))))) {
       if ((3 == (3 & y_1350X))) {
@@ -15763,36 +15763,36 @@ push_exception_setupB(5, 1);
           b_2005X = (*((double *) (((char *) (-3 + arg2_1349X))))) == (*((double *) (((char *) (-3 + y_1350X)))));
           if (b_2005X) {
             arg0K0 = 5;
-            goto L48547;}
+            goto L48579;}
           else {
             arg0K0 = 1;
-            goto L48547;}}
+            goto L48579;}}
         else {
-          goto L48548;}}
+          goto L48580;}}
       else {
-        goto L48548;}}
+        goto L48580;}}
     else {
-      goto L48548;}}
+      goto L48580;}}
   else {
-    goto L48548;}}
- L48775: {
+    goto L48580;}}
+ L48807: {
   val_2006X = arg0K0;
   SvalS = val_2006X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L48781: {
+  goto L36269;}
+ L48813: {
   if ((0 == (3 & y_1352X))) {
-    goto L48787;}
+    goto L48819;}
   else {
     if ((3 == (3 & y_1352X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1352X))))), 2))))) {
-        goto L48787;}
+        goto L48819;}
       else {
-        goto L48792;}}
+        goto L48824;}}
     else {
-      goto L48792;}}}
- L48792: {
+      goto L48824;}}}
+ L48824: {
   if ((3 == (3 & arg2_1351X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1351X))))), 2))))) {
       if ((3 == (3 & y_1352X))) {
@@ -15800,36 +15800,36 @@ push_exception_setupB(5, 1);
           b_2007X = (*((double *) (((char *) (-3 + arg2_1351X))))) < (*((double *) (((char *) (-3 + y_1352X)))));
           if (b_2007X) {
             arg0K0 = 5;
-            goto L48807;}
+            goto L48839;}
           else {
             arg0K0 = 1;
-            goto L48807;}}
+            goto L48839;}}
         else {
-          goto L48808;}}
+          goto L48840;}}
       else {
-        goto L48808;}}
+        goto L48840;}}
     else {
-      goto L48808;}}
+      goto L48840;}}
   else {
-    goto L48808;}}
- L49098: {
+    goto L48840;}}
+ L49130: {
   val_2008X = arg0K0;
   SvalS = val_2008X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L49104: {
+  goto L36269;}
+ L49136: {
   if ((0 == (3 & y_1354X))) {
-    goto L49110;}
+    goto L49142;}
   else {
     if ((3 == (3 & y_1354X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1354X))))), 2))))) {
-        goto L49110;}
+        goto L49142;}
       else {
-        goto L49115;}}
+        goto L49147;}}
     else {
-      goto L49115;}}}
- L49115: {
+      goto L49147;}}}
+ L49147: {
   if ((3 == (3 & arg2_1353X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1353X))))), 2))))) {
       if ((3 == (3 & y_1354X))) {
@@ -15837,405 +15837,410 @@ push_exception_setupB(5, 1);
           b_2009X = (*((double *) (((char *) (-3 + y_1354X))))) < (*((double *) (((char *) (-3 + arg2_1353X)))));
           if (b_2009X) {
             arg0K0 = 5;
-            goto L49130;}
+            goto L49162;}
           else {
             arg0K0 = 1;
-            goto L49130;}}
+            goto L49162;}}
         else {
-          goto L49131;}}
+          goto L49163;}}
       else {
-        goto L49131;}}
+        goto L49163;}}
     else {
-      goto L49131;}}
+      goto L49163;}}
   else {
-    goto L49131;}}
- L49421: {
+    goto L49163;}}
+ L49453: {
   val_2010X = arg0K0;
   SvalS = val_2010X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L49427: {
+  goto L36269;}
+ L49459: {
   if ((0 == (3 & y_1356X))) {
-    goto L49433;}
+    goto L49465;}
   else {
     if ((3 == (3 & y_1356X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1356X))))), 2))))) {
-        goto L49433;}
+        goto L49465;}
       else {
-        goto L49438;}}
+        goto L49470;}}
     else {
-      goto L49438;}}}
- L49438: {
+      goto L49470;}}}
+ L49470: {
   if ((3 == (3 & arg2_1355X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1355X))))), 2))))) {
       if ((3 == (3 & y_1356X))) {
         if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1356X))))), 2))))) {
           if (((*((double *) (((char *) (-3 + y_1356X))))) < (*((double *) (((char *) (-3 + arg2_1355X))))))) {
             arg0K0 = 1;
-            goto L49453;}
+            goto L49485;}
           else {
             arg0K0 = 5;
-            goto L49453;}}
+            goto L49485;}}
         else {
-          goto L49454;}}
+          goto L49486;}}
       else {
-        goto L49454;}}
+        goto L49486;}}
     else {
-      goto L49454;}}
+      goto L49486;}}
   else {
-    goto L49454;}}
- L49715: {
+    goto L49486;}}
+ L49747: {
   val_2011X = arg0K0;
   SvalS = val_2011X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L49721: {
+  goto L36269;}
+ L49753: {
   if ((0 == (3 & y_1358X))) {
-    goto L49727;}
+    goto L49759;}
   else {
     if ((3 == (3 & y_1358X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1358X))))), 2))))) {
-        goto L49727;}
+        goto L49759;}
       else {
-        goto L49732;}}
+        goto L49764;}}
     else {
-      goto L49732;}}}
- L49732: {
+      goto L49764;}}}
+ L49764: {
   if ((3 == (3 & arg2_1357X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1357X))))), 2))))) {
       if ((3 == (3 & y_1358X))) {
         if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1358X))))), 2))))) {
           if (((*((double *) (((char *) (-3 + arg2_1357X))))) < (*((double *) (((char *) (-3 + y_1358X))))))) {
             arg0K0 = 1;
-            goto L49747;}
+            goto L49779;}
           else {
             arg0K0 = 5;
-            goto L49747;}}
+            goto L49779;}}
         else {
-          goto L49748;}}
+          goto L49780;}}
       else {
-        goto L49748;}}
+        goto L49780;}}
     else {
-      goto L49748;}}
+      goto L49780;}}
   else {
-    goto L49748;}}
- L13141: {
+    goto L49780;}}
+ L13173: {
   a_2012X = arg0K0;
   if ((b_1363X < 0)) {
     arg0K0 = (0 - b_1363X);
-    goto L13145;}
+    goto L13177;}
   else {
     arg0K0 = b_1363X;
-    goto L13145;}}
- L50021: {
+    goto L13177;}}
+ L50053: {
   if ((0 == (3 & y_1360X))) {
-    goto L50027;}
+    goto L50059;}
   else {
     if ((3 == (3 & y_1360X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1360X))))), 2))))) {
-        goto L50027;}
+        goto L50059;}
       else {
-        goto L50030;}}
+        goto L50062;}}
     else {
-      goto L50030;}}}
- L50030: {
+      goto L50062;}}}
+ L50062: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1359X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1360X);
   arg0K0 = 2;
-  goto L33796;}
- L50235: {
+  goto L33828;}
+ L50267: {
   a_2013X = arg0K0;
   n_2014X = PS_SHIFT_RIGHT_INLINE(y_1365X, 2);
   if ((n_2014X < 0)) {
     arg0K0 = (0 - n_2014X);
-    goto L50237;}
+    goto L50269;}
   else {
     arg0K0 = n_2014X;
-    goto L50237;}}
- L50197: {
+    goto L50269;}}
+ L50229: {
   if ((0 == (3 & y_1365X))) {
-    goto L50203;}
+    goto L50235;}
   else {
     if ((3 == (3 & y_1365X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1365X))))), 2))))) {
-        goto L50203;}
+        goto L50235;}
       else {
-        goto L50206;}}
+        goto L50238;}}
     else {
-      goto L50206;}}}
- L50206: {
+      goto L50238;}}}
+ L50238: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1364X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1365X);
   arg0K0 = 2;
-  goto L33796;}
- L50384: {
+  goto L33828;}
+ L50416: {
   SvalS = n_1368X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L50385: {
+  goto L36269;}
+ L50417: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (n_1368X);
   arg0K0 = 1;
-  goto L33796;}
- L50439: {
+  goto L33828;}
+ L50471: {
   SvalS = n_1369X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L50440: {
+  goto L36269;}
+ L50472: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (n_1369X);
   arg0K0 = 1;
-  goto L33796;}
- L50494: {
+  goto L33828;}
+ L50526: {
   SvalS = 4;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L50497: {
+  goto L36269;}
+ L50529: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (n_1370X);
   arg0K0 = 1;
-  goto L33796;}
- L50554: {
+  goto L33828;}
+ L50586: {
   SvalS = n_1371X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L50555: {
+  goto L36269;}
+ L50587: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (n_1371X);
   arg0K0 = 1;
-  goto L33796;}
- L50609: {
+  goto L33828;}
+ L50641: {
   SvalS = 0;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L50612: {
+  goto L36269;}
+ L50644: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (n_1372X);
   arg0K0 = 1;
-  goto L33796;}
- L60096: {
+  goto L33828;}
+ L60130: {
   x_2015X = SvalS;
   if ((0 == (3 & x_2015X))) {
     if ((0 < x_2015X)) {
-      goto L60125;}
+      goto L60159;}
     else {
-      goto L60119;}}
+      goto L60153;}}
   else {
     v_2016X = s48_bignum_test((((char *) (-3 + x_2015X))));
     if ((-1 == v_2016X)) {
-      goto L60119;}
+      goto L60153;}
     else {
-      goto L60125;}}}
- L60099: {
+      goto L60159;}}}
+ L60133: {
 push_exception_setupB(5, 1);
   x_2017X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2017X);
   arg0K0 = 1;
-  goto L33796;}
- L63554: {
+  goto L33828;}
+ L63588: {
   x_2018X = SvalS;
   if ((0 == (3 & x_2018X))) {
     n_2019X = PS_SHIFT_RIGHT_INLINE(x_2018X, 2);
     if ((n_2019X < 0)) {
       arg0K0 = (0 - n_2019X);
-      goto L59106;}
+      goto L59138;}
     else {
       arg0K0 = n_2019X;
-      goto L59106;}}
+      goto L59138;}}
   else {
     if ((0 == (3 & x_2018X))) {
       arg0K0 = 1;
       arg0K1 = 3;
-      goto L26713;}
+      goto L26745;}
     else {
       arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_2018X))))), 8))), 2)));
       arg0K1 = 0;
-      goto L26713;}}}
- L63557: {
+      goto L26745;}}}
+ L63591: {
 push_exception_setupB(5, 1);
   x_2020X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2020X);
   arg0K0 = 1;
-  goto L33796;}
- L50755: {
+  goto L33828;}
+ L50787: {
   val_2021X = integer_bitwise_not(x_1390X);
   SvalS = val_2021X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L50758: {
+  goto L36269;}
+ L50790: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_1390X);
   arg0K0 = 1;
-  goto L33796;}
- L50846: {
+  goto L33828;}
+ L50878: {
   x_2022X = arg0K0;
   arg0K0 = x_2022X;
   arg0K1 = 0;
-  goto L50852;}
- L50829: {
+  goto L50884;}
+ L50861: {
   val_2023X = integer_bit_count(x_1391X);
   SvalS = val_2023X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L50832: {
+  goto L36269;}
+ L50864: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_1391X);
   arg0K0 = 1;
-  goto L33796;}
- L50931: {
+  goto L33828;}
+ L50963: {
   if ((0 == (3 & y_1394X))) {
-    goto L50937;}
+    goto L50969;}
   else {
     if ((3 == (3 & y_1394X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1394X))))), 2))))) {
-        goto L50937;}
+        goto L50969;}
       else {
-        goto L50940;}}
+        goto L50972;}}
     else {
-      goto L50940;}}}
- L50940: {
+      goto L50972;}}}
+ L50972: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1393X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1394X);
   arg0K0 = 2;
-  goto L33796;}
- L51094: {
+  goto L33828;}
+ L51126: {
   if ((0 == (3 & y_1396X))) {
-    goto L51100;}
+    goto L51132;}
   else {
     if ((3 == (3 & y_1396X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1396X))))), 2))))) {
-        goto L51100;}
+        goto L51132;}
       else {
-        goto L51103;}}
+        goto L51135;}}
     else {
-      goto L51103;}}}
- L51103: {
+      goto L51135;}}}
+ L51135: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1395X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1396X);
   arg0K0 = 2;
-  goto L33796;}
- L51257: {
+  goto L33828;}
+ L51289: {
   if ((0 == (3 & y_1398X))) {
-    goto L51263;}
+    goto L51295;}
   else {
     if ((3 == (3 & y_1398X))) {
       if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + y_1398X))))), 2))))) {
-        goto L51263;}
+        goto L51295;}
       else {
-        goto L51266;}}
+        goto L51298;}}
     else {
-      goto L51266;}}}
- L51266: {
+      goto L51298;}}}
+ L51298: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1397X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1398X);
   arg0K0 = 2;
-  goto L33796;}
- L47649: {
+  goto L33828;}
+ L47681: {
   val_2024X = arg0K0;
   SvalS = val_2024X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L47665: {
+  goto L36269;}
+ L47697: {
   val_2025X = arg0K0;
   SvalS = val_2025X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L47666: {
+  goto L36269;}
+ L47698: {
 push_exception_setupB(7, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1399X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1400X);
   arg0K0 = 2;
-  goto L33796;}
- L59156: {
+  goto L33828;}
+ L59188: {
   if ((0 == (3 & y_1400X))) {
     if ((0 == (3 & arg2_1399X))) {
       value_2026X = PS_SHIFT_RIGHT_INLINE(arg2_1399X, 2);
       count_2027X = PS_SHIFT_RIGHT_INLINE(y_1400X, 2);
-      if ((count_2027X < 0)) {
-        PS_SHIFT_RIGHT(value_2026X, (0 - count_2027X), x_2028X)
-        x_2029X = x_2028X;s48_make_availableAgc(16);
-        if ((536870911 < x_2029X)) {
-          goto L59276;}
-        else {
-          if ((x_2029X < -536870912)) {
-            goto L59276;}
-          else {
-            arg0K0 = (PS_SHIFT_LEFT_INLINE(x_2029X, 2));
-            goto L59271;}}}
-      else {
-        PS_SHIFT_LEFT(value_2026X, count_2027X, x_2030X)
-        result_2031X = x_2030X;
-        PS_SHIFT_RIGHT(result_2031X, count_2027X, x_2032X)
-        if ((value_2026X == x_2032X)) {
-          if ((value_2026X < 0)) {
-            if ((result_2031X < 0)) {s48_make_availableAgc(16);
-              if ((536870911 < result_2031X)) {
-                goto L59298;}
-              else {
-                if ((result_2031X < -536870912)) {
-                  goto L59298;}
+      if ((0 < count_2027X)) {
+        PS_SHIFT_LEFT(value_2026X, count_2027X, x_2028X)
+        result_2029X = x_2028X;
+        if ((count_2027X < 30)) {
+          PS_SHIFT_RIGHT(result_2029X, count_2027X, x_2030X)
+          if ((value_2026X == x_2030X)) {
+            if ((value_2026X < 0)) {
+              if ((result_2029X < 0)) {s48_make_availableAgc(16);
+                if ((536870911 < result_2029X)) {
+                  goto L59310;}
                 else {
-                  arg0K0 = (PS_SHIFT_LEFT_INLINE(result_2031X, 2));
-                  goto L59293;}}}
+                  if ((result_2029X < -536870912)) {
+                    goto L59310;}
+                  else {
+                    arg0K0 = (PS_SHIFT_LEFT_INLINE(result_2029X, 2));
+                    goto L59305;}}}
+              else {
+                arg0K0 = arg2_1399X;
+                arg0K1 = y_1400X;
+                goto L59201;}}
             else {
-              arg0K0 = arg2_1399X;
-              arg0K1 = y_1400X;
-              goto L59169;}}
-          else {
-            if ((result_2031X < 0)) {
-              arg0K0 = arg2_1399X;
-              arg0K1 = y_1400X;
-              goto L59169;}
-            else {s48_make_availableAgc(16);
-              if ((536870911 < result_2031X)) {
-                goto L59320;}
-              else {
-                if ((result_2031X < -536870912)) {
-                  goto L59320;}
+              if ((result_2029X < 0)) {
+                arg0K0 = arg2_1399X;
+                arg0K1 = y_1400X;
+                goto L59201;}
+              else {s48_make_availableAgc(16);
+                if ((536870911 < result_2029X)) {
+                  goto L59332;}
                 else {
-                  arg0K0 = (PS_SHIFT_LEFT_INLINE(result_2031X, 2));
-                  goto L59315;}}}}}
+                  if ((result_2029X < -536870912)) {
+                    goto L59332;}
+                  else {
+                    arg0K0 = (PS_SHIFT_LEFT_INLINE(result_2029X, 2));
+                    goto L59327;}}}}}
+          else {
+            arg0K0 = arg2_1399X;
+            arg0K1 = y_1400X;
+            goto L59201;}}
         else {
           arg0K0 = arg2_1399X;
           arg0K1 = y_1400X;
-          goto L59169;}}}
+          goto L59201;}}
+      else {
+        PS_SHIFT_RIGHT(value_2026X, (0 - count_2027X), x_2031X)
+        x_2032X = x_2031X;s48_make_availableAgc(16);
+        if ((536870911 < x_2032X)) {
+          goto L59354;}
+        else {
+          if ((x_2032X < -536870912)) {
+            goto L59354;}
+          else {
+            arg0K0 = (PS_SHIFT_LEFT_INLINE(x_2032X, 2));
+            goto L59349;}}}}
     else {
       if ((3 == (3 & arg2_1399X))) {
         if ((19 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg2_1399X))))), 2))))) {
@@ -16256,34 +16261,34 @@ push_exception_setupB(7, 1);
           if ((0 == (3 & value_2035X))) {
             v_2036X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_2035X, 2)));
             arg3K0 = v_2036X;
-            goto L59351;}
+            goto L59385;}
           else {
             arg3K0 = (((char *) (-3 + value_2035X)));
-            goto L59351;}}
+            goto L59385;}}
         else {
-          goto L59178;}}
+          goto L59210;}}
       else {
-        goto L59178;}}}
+        goto L59210;}}}
   else {push_exception_setupB(5, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (arg2_1399X);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (y_1400X);
     arg0K0 = 2;
-    goto L33796;}}
- L67689: {
+    goto L33828;}}
+ L67723: {
   val_2037X = arg0K0;
   SvalS = val_2037X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L56173: {
+  goto L36269;}
+ L56205: {
   val_2038X = arg0K0;
   SvalS = val_2038X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L56144: {
+  goto L36269;}
+ L56176: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1404X);
@@ -16291,14 +16296,14 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2039X);
   arg0K0 = 2;
-  goto L33796;}
- L56081: {
+  goto L33828;}
+ L56113: {
   val_2040X = arg0K0;
   SvalS = val_2040X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L56052: {
+  goto L36269;}
+ L56084: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1406X);
@@ -16306,72 +16311,72 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2041X);
   arg0K0 = 2;
-  goto L33796;}
- L60405: {
+  goto L33828;}
+ L60439: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(x_1409X, 2)));
   arg0K0 = 1;
-  goto L33796;}
- L60411: {
+  goto L33828;}
+ L60445: {
   SvalS = (9 + (PS_SHIFT_LEFT_INLINE(x_1409X, 8)));
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L55979: {
+  goto L36269;}
+ L56011: {
   val_2042X = arg0K0;
   SvalS = val_2042X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L67722: {
+  goto L36269;}
+ L67756: {
   val_2043X = arg0K0;
   SvalS = val_2043X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L67736: {
+  goto L36269;}
+ L67770: {
   value_2044X = arg0K0;
   SvalS = value_2044X;
   Scode_pointerS = ((Scode_pointerS) + 2);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L39018: {
+  goto L36269;}
+ L39050: {
 push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (stob_1416X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(type_1417X, 2)));
   arg0K0 = 2;
-  goto L33796;}
- L39123: {
+  goto L33828;}
+ L39155: {
   SvalS = new_1422X;
   Scode_pointerS = ((Scode_pointerS) + 3);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L39107: {
+  goto L36269;}
+ L39139: {
   i_2045X = arg0K0;
   if ((i_2045X < 0)) {
-    goto L39123;}
+    goto L39155;}
   else {
     value_2046X = *((long *) (SstackS));
     SstackS = ((SstackS) + 4);
     *((long *) ((((char *) (-3 + new_1422X))) + (PS_SHIFT_LEFT_INLINE(i_2045X, 2)))) = (long) (value_2046X);
     arg0K0 = (-1 + i_2045X);
-    goto L39107;}}
- L39241: {
+    goto L39139;}}
+ L39273: {
   i_2047X = arg0K0;
   if ((i_2047X < 0)) {
     arg0K0 = stack_nargs_1430X;
     arg0K1 = rest_list_1431X;
-    goto L39383;}
+    goto L39415;}
   else {
     value_2048X = *((long *) (SstackS));
     SstackS = ((SstackS) + 4);
     *((long *) ((((char *) (-3 + new_1428X))) + (PS_SHIFT_LEFT_INLINE(i_2047X, 2)))) = (long) (value_2048X);
     arg0K0 = (-1 + i_2047X);
-    goto L39241;}}
- L39409: {
+    goto L39273;}}
+ L39441: {
 push_exception_setupB(5, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (stob_1432X);
@@ -16380,17 +16385,17 @@ push_exception_setupB(5, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(offset_1434X, 2)));
   arg0K0 = 3;
-  goto L33796;}
- L39551: {
+  goto L33828;}
+ L39583: {
   addr_2049X = (((char *) (-3 + arg2_1435X))) + (PS_SHIFT_LEFT_INLINE(offset_1438X, 2));S48_WRITE_BARRIER(arg2_1435X, addr_2049X, value_1436X);
   *((long *) addr_2049X) = (long) (value_1436X);
-  goto L39560;}
- L39560: {
+  goto L39592;}
+ L39592: {
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 4);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L39519: {
+  goto L36269;}
+ L39551: {
 push_exception_setupB(6, 4);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1435X);
@@ -16401,8 +16406,8 @@ push_exception_setupB(6, 4);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (value_1436X);
   arg0K0 = 4;
-  goto L33796;}
- L39576: {
+  goto L33828;}
+ L39608: {
 push_exception_setupB(5, 4);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1435X);
@@ -16413,8 +16418,8 @@ push_exception_setupB(5, 4);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (value_1436X);
   arg0K0 = 4;
-  goto L33796;}
- L39777: {
+  goto L33828;}
+ L39809: {
 push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(type_1442X, 2)));
@@ -16423,8 +16428,8 @@ push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (init_1441X);
   arg0K0 = 3;
-  goto L33796;}
- L39794: {
+  goto L33828;}
+ L39826: {
   x_2050X = arg0K0;
   value_2051X = Stemp0S;
   Stemp0S = 1;
@@ -16436,11 +16441,11 @@ push_exception_setupB(5, 2);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (value_2051X);
     arg0K0 = 3;
-    goto L33796;}
+    goto L33828;}
   else {
     arg0K0 = (-1 + len_1443X);
-    goto L39820;}}
- L40067: {
+    goto L39852;}}
+ L40099: {
 push_exception_setupB(8, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1446X);
@@ -16449,17 +16454,17 @@ push_exception_setupB(8, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (index_1447X);
   arg0K0 = 3;
-  goto L33796;}
- L40057: {
+  goto L33828;}
+ L40089: {
   arg0K0 = (*((long *) ((((char *) (-3 + arg2_1446X))) + (-4 & index_1447X))));
-  goto L40066;}
- L40066: {
+  goto L40098;}
+ L40098: {
   value_2052X = arg0K0;
   SvalS = value_2052X;
   Scode_pointerS = ((Scode_pointerS) + 3);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L40022: {
+  goto L36269;}
+ L40054: {
 push_exception_setupB(5, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1446X);
@@ -16468,8 +16473,8 @@ push_exception_setupB(5, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (index_1447X);
   arg0K0 = 3;
-  goto L33796;}
- L40360: {
+  goto L33828;}
+ L40392: {
 push_exception_setupB(8, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1454X);
@@ -16480,17 +16485,17 @@ push_exception_setupB(8, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (value_1455X);
   arg0K0 = 4;
-  goto L33796;}
- L40350: {
+  goto L33828;}
+ L40382: {
   addr_2053X = (((char *) (-3 + arg3_1454X))) + (-4 & arg2_1453X);S48_WRITE_BARRIER(arg3_1454X, addr_2053X, value_1455X);
   *((long *) addr_2053X) = (long) (value_1455X);
-  goto L40359;}
- L40359: {
+  goto L40391;}
+ L40391: {
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 3);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L40313: {
+  goto L36269;}
+ L40345: {
 push_exception_setupB(6, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1454X);
@@ -16501,8 +16506,8 @@ push_exception_setupB(6, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (value_1455X);
   arg0K0 = 4;
-  goto L33796;}
- L40297: {
+  goto L33828;}
+ L40329: {
 push_exception_setupB(5, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1454X);
@@ -16513,28 +16518,28 @@ push_exception_setupB(5, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (value_1455X);
   arg0K0 = 4;
-  goto L33796;}
- L67779: {
+  goto L33828;}
+ L67813: {
   new_2054X = arg0K0;
   if ((1 == new_2054X)) {push_exception_setupB(9, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (72);
     arg0K0 = 1;
-    goto L33796;}
+    goto L33828;}
   else {
     SvalS = new_2054X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}}
- L51553: {
+    goto L36269;}}
+ L51585: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(len_1462X, 2)));
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(init_1463X, 2)));
   arg0K0 = 2;
-  goto L33796;}
- L51578: {
+  goto L33828;}
+ L51610: {
   vector_2055X = arg0K0;
   if ((1 == vector_2055X)) {push_exception_setupB(9, 1);
     SstackS = ((SstackS) + -4);
@@ -16542,26 +16547,26 @@ push_exception_setupB(5, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(init_1463X, 2)));
     arg0K0 = 2;
-    goto L33796;}
+    goto L33828;}
   else {
     arg0K0 = (-1 + len_1462X);
-    goto L51600;}}
- L64829: {
+    goto L51632;}}
+ L64863: {
 push_exception_setupB(5, 1);
   x_2056X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2056X);
   arg0K0 = 1;
-  goto L33796;}
- L60548: {
+  goto L33828;}
+ L60582: {
 push_exception_setupB(8, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1467X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(index_1468X, 2)));
   arg0K0 = 2;
-  goto L33796;}
- L64235: {
+  goto L33828;}
+ L64269: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1467X);
@@ -16569,8 +16574,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2057X);
   arg0K0 = 2;
-  goto L33796;}
- L57752: {
+  goto L33828;}
+ L57784: {
 push_exception_setupB(8, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1471X);
@@ -16579,8 +16584,8 @@ push_exception_setupB(8, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(Kchar_1473X, 2)));
   arg0K0 = 3;
-  goto L33796;}
- L57731: {
+  goto L33828;}
+ L57763: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1471X);
@@ -16589,8 +16594,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(Kchar_1473X, 2)));
   arg0K0 = 3;
-  goto L33796;}
- L62895: {
+  goto L33828;}
+ L62929: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1471X);
@@ -16600,16 +16605,16 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2058X);
   arg0K0 = 3;
-  goto L33796;}
- L51764: {
+  goto L33828;}
+ L51796: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(len_1476X, 2)));
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(init_1477X, 2)));
   arg0K0 = 2;
-  goto L33796;}
- L51789: {
+  goto L33828;}
+ L51821: {
   vector_2059X = arg0K0;
   if ((1 == vector_2059X)) {push_exception_setupB(9, 1);
     SstackS = ((SstackS) + -4);
@@ -16617,19 +16622,19 @@ push_exception_setupB(5, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(init_1477X, 2)));
     arg0K0 = 2;
-    goto L33796;}
+    goto L33828;}
   else {
     arg0K0 = (-1 + len_1476X);
-    goto L51811;}}
- L51983: {
+    goto L51843;}}
+ L52015: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(len_1482X, 2)));
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((9 + (PS_SHIFT_LEFT_INLINE(init_1483X, 8))));
   arg0K0 = 2;
-  goto L33796;}
- L52008: {
+  goto L33828;}
+ L52040: {
   vector_2060X = arg0K0;
   if ((1 == vector_2060X)) {push_exception_setupB(9, 1);
     SstackS = ((SstackS) + -4);
@@ -16637,11 +16642,11 @@ push_exception_setupB(5, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) ((9 + (PS_SHIFT_LEFT_INLINE(init_1483X, 8))));
     arg0K0 = 2;
-    goto L33796;}
+    goto L33828;}
   else {
     arg0K0 = (-1 + len_1482X);
-    goto L52030;}}
- L60704: {
+    goto L52062;}}
+ L60738: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1481X);
@@ -16649,23 +16654,23 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2061X);
   arg0K0 = 2;
-  goto L33796;}
- L64879: {
+  goto L33828;}
+ L64913: {
 push_exception_setupB(5, 1);
   x_2062X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2062X);
   arg0K0 = 1;
-  goto L33796;}
- L60769: {
+  goto L33828;}
+ L60803: {
 push_exception_setupB(8, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1488X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(index_1489X, 2)));
   arg0K0 = 2;
-  goto L33796;}
- L60797: {
+  goto L33828;}
+ L60831: {
   bits_2063X = arg0K0;
   j_2064X = arg0K1;
   scalar_value_2065X = arg0K2;
@@ -16674,13 +16679,13 @@ push_exception_setupB(8, 1);
     arg0K0 = (8 + bits_2063X);
     arg0K1 = (1 + j_2064X);
     arg0K2 = (x_2066X + scalar_value_2065X);
-    goto L60797;}
+    goto L60831;}
   else {
     SvalS = (9 + (PS_SHIFT_LEFT_INLINE(scalar_value_2065X, 8)));
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}}
- L64353: {
+    goto L36269;}}
+ L64387: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1488X);
@@ -16688,8 +16693,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2067X);
   arg0K0 = 2;
-  goto L33796;}
- L57907: {
+  goto L33828;}
+ L57939: {
 push_exception_setupB(8, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1492X);
@@ -16698,8 +16703,8 @@ push_exception_setupB(8, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((9 + (PS_SHIFT_LEFT_INLINE(Kchar_1494X, 8))));
   arg0K0 = 3;
-  goto L33796;}
- L57971: {
+  goto L33828;}
+ L58003: {
   bits_2068X = arg0K0;
   j_2069X = arg0K1;
   shifted_2070X = arg0K2;
@@ -16708,13 +16713,13 @@ push_exception_setupB(8, 1);
     arg0K0 = (8 + bits_2068X);
     arg0K1 = (1 + j_2069X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_2070X, 8));
-    goto L57971;}
+    goto L58003;}
   else {
     SvalS = 13;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}}
- L57886: {
+    goto L36269;}}
+ L57918: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1492X);
@@ -16723,8 +16728,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((9 + (PS_SHIFT_LEFT_INLINE(Kchar_1494X, 8))));
   arg0K0 = 3;
-  goto L33796;}
- L63025: {
+  goto L33828;}
+ L63059: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1492X);
@@ -16734,8 +16739,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2071X);
   arg0K0 = 3;
-  goto L33796;}
- L40710: {
+  goto L33828;}
+ L40742: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg5_1499X);
@@ -16748,8 +16753,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(count_1502X, 2)));
   arg0K0 = 5;
-  goto L33796;}
- L46607: {
+  goto L33828;}
+ L46639: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg5_1499X);
@@ -16763,44 +16768,44 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2072X);
   arg0K0 = 5;
-  goto L33796;}
- L30760: {
+  goto L33828;}
+ L30792: {
   bucket_2073X = arg0K0;
   arg0K0 = bucket_2073X;
-  goto L30766;}
- L47811: {
+  goto L30798;}
+ L47843: {
 push_exception_setupB(5, 1);
   x_2074X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2074X);
   arg0K0 = 1;
-  goto L33796;}
- L62581: {
+  goto L33828;}
+ L62615: {
   val_2075X = arg0K0;
   SvalS = val_2075X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L62562: {
+  goto L36269;}
+ L62596: {
 push_exception_setupB(5, 1);
   x_2076X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2076X);
   arg0K0 = 1;
-  goto L33796;}
- L57509: {
+  goto L33828;}
+ L57541: {
   if ((1 == (SvalS))) {
     addr_2077X = (((char *) (-3 + arg2_1514X))) + 4;S48_WRITE_BARRIER(arg2_1514X, addr_2077X, 273);
     *((long *) addr_2077X) = (long) (273);
-    goto L57515;}
+    goto L57547;}
   else {
     if ((17 == (255 & (*((long *) ((((char *) (-3 + arg2_1514X))) + 4)))))) {
       addr_2078X = (((char *) (-3 + arg2_1514X))) + 4;S48_WRITE_BARRIER(arg2_1514X, addr_2078X, 529);
       *((long *) addr_2078X) = (long) (529);
-      goto L57515;}
+      goto L57547;}
     else {
-      goto L57515;}}}
- L57516: {
+      goto L57547;}}}
+ L57548: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1514X);
@@ -16808,19 +16813,19 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2079X);
   arg0K0 = 2;
-  goto L33796;}
- L67858: {
+  goto L33828;}
+ L67892: {
   val_2080X = arg0K0;
   SvalS = val_2080X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L67871: {
+  goto L36269;}
+ L67905: {
   SvalS = x_1517X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L52434: {
+  goto L36269;}
+ L52466: {
   if ((0 == (3 & arg4_1520X))) {
     if (((PS_SHIFT_RIGHT_INLINE(arg4_1520X, 2)) < 0)) {push_exception_setupB(5, 1);
       SstackS = ((SstackS) + -4);
@@ -16828,53 +16833,53 @@ push_exception_setupB(5, 1);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(mode_1521X, 2)));
       arg0K0 = 2;
-      goto L33796;}
+      goto L33828;}
     else {
       arg0K0 = (PS_SHIFT_RIGHT_INLINE(arg4_1520X, 2));
-      goto L52220;}}
+      goto L52252;}}
   else {
     if ((3 == (3 & arg4_1520X))) {
       if ((17 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg4_1520X))))), 2))))) {
         filename_2081X = ((char *)(((char *) (-3 + arg4_1520X))));
         if ((1 == mode_1521X)) {
-          goto L52282;}
+          goto L52314;}
         else {
           if ((3 == mode_1521X)) {
-            goto L52282;}
+            goto L52314;}
           else {
             v_2082X = ps_open_fd(filename_2081X, 0, &v_2083X);
             arg0K0 = v_2082X;
             arg0K1 = v_2083X;
-            goto L52291;}}}
+            goto L52323;}}}
       else {push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg4_1520X);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(mode_1521X, 2)));
         arg0K0 = 2;
-        goto L33796;}}
+        goto L33828;}}
     else {push_exception_setupB(5, 1);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (arg4_1520X);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(mode_1521X, 2)));
       arg0K0 = 2;
-      goto L33796;}}}
- L67888: {
+      goto L33828;}}}
+ L67922: {
 push_exception_setupB(5, 1);
   x_2084X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2084X);
   arg0K0 = 1;
-  goto L33796;}
- L61061: {
+  goto L33828;}
+ L61095: {
   if ((1 == (SvalS))) {
     arg4K0 = 0;
-    goto L61071;}
+    goto L61105;}
   else {
     arg4K0 = 1;
-    goto L61071;}}
- L61072: {
+    goto L61105;}}
+ L61106: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg5_1530X);
@@ -16888,8 +16893,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2085X);
   arg0K0 = 5;
-  goto L33796;}
- L53067: {
+  goto L33828;}
+ L53099: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg4_1534X);
@@ -16900,14 +16905,14 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(count_1536X, 2)));
   arg0K0 = 4;
-  goto L33796;}
- L53066: {
+  goto L33828;}
+ L53098: {
   val_2086X = arg0K0;
   SvalS = val_2086X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L61275: {
+  goto L36269;}
+ L61309: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg4_1534X);
@@ -16919,40 +16924,40 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2087X);
   arg0K0 = 4;
-  goto L33796;}
- L64050: {
+  goto L33828;}
+ L64084: {
   val_2088X = arg0K0;
   SvalS = val_2088X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L57062: {
+  goto L36269;}
+ L57094: {
   val_2089X = arg0K0;
   SvalS = val_2089X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L67921: {
+  goto L36269;}
+ L67955: {
 push_exception_setupB(5, 1);
   x_2090X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2090X);
   arg0K0 = 1;
-  goto L33796;}
- L61423: {
+  goto L33828;}
+ L61457: {
   val_2091X = arg0K0;
   SvalS = val_2091X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L17657: {
+  goto L36269;}
+ L17689: {
   x_2092X = Spending_channels_headS;
   if ((1 == x_2092X)) {
     Spending_interruptsS = (-17 & (Spending_interruptsS));
-    goto L17669;}
+    goto L17701;}
   else {
-    goto L17669;}}
- L17675: {
+    goto L17701;}}
+ L17707: {
   ch_2093X = arg0K0;
   prev_2094X = arg0K1;
   if ((1 == ch_2093X)) {
@@ -16960,34 +16965,34 @@ push_exception_setupB(5, 1);
     *((long *) addr_2095X) = (long) (1);
     n_2096X = ps_abort_fd_op((PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + channel_1553X))) + 8))), 2)));
     arg0K0 = (PS_SHIFT_LEFT_INLINE(n_2096X, 2));
-    goto L61423;}
+    goto L61457;}
   else {
     if ((ch_2093X == channel_1553X)) {
       y_2097X = Spending_channels_tailS;
       if ((ch_2093X == y_2097X)) {
         Spending_channels_tailS = prev_2094X;
-        goto L17699;}
+        goto L17731;}
       else {
-        goto L17699;}}
+        goto L17731;}}
     else {
       arg0K0 = (*((long *) ((((char *) (-3 + ch_2093X))) + 16)));
       arg0K1 = ch_2093X;
-      goto L17675;}}}
- L61406: {
+      goto L17707;}}}
+ L61440: {
 push_exception_setupB(5, 1);
   x_2098X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2098X);
   arg0K0 = 1;
-  goto L33796;}
- L24789: {
+  goto L33828;}
+ L24821: {
   i_2099X = arg0K0;
   res_2100X = arg0K1;
   if ((-1 == i_2099X)) {
     SvalS = res_2100X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     channel_2101X = *((Svm_channelsS) + i_2099X);
     if ((3 == (3 & channel_2101X))) {
@@ -16998,71 +17003,71 @@ push_exception_setupB(5, 1);
         *((long *) (((char *) (-3 + x_2103X)))) = (long) (channel_2101X);
         *((long *) ((((char *) (-3 + x_2103X))) + 4)) = (long) (res_2100X);
         arg0K0 = x_2103X;
-        goto L24803;}
+        goto L24835;}
       else {
         arg0K0 = res_2100X;
-        goto L24803;}}
+        goto L24835;}}
     else {
       arg0K0 = res_2100X;
-      goto L24803;}}}
- L53288: {
+      goto L24835;}}}
+ L53320: {
   old_2104X = *((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12));
   if ((1 == old_2104X)) {
-    goto L53304;}
+    goto L53336;}
   else {
     addr_2105X = ((char *) (-3 + old_2104X));S48_WRITE_BARRIER(old_2104X, addr_2105X, 1);
     *((long *) addr_2105X) = (long) (1);
-    goto L53304;}}
- L53319: {
+    goto L53336;}}
+ L53351: {
   if ((proposal_1562X == (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12))))) {
     SvalS = 13;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {push_exception_setupB(5, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (proposal_1562X);
     arg0K0 = 1;
-    goto L33796;}}
- L14777: {
+    goto L33828;}}
+ L14809: {
   i_2106X = arg0K0;
   stob_2107X = *((long *) ((((char *) (-3 + log_1564X))) + (PS_SHIFT_LEFT_INLINE(i_2106X, 2))));
   if ((1 == stob_2107X)) {
     log_2108X = *((long *) ((((char *) (-3 + proposal_1563X))) + 8));
     arg0K0 = 0;
-    goto L15015;}
+    goto L15047;}
   else {
     value_2109X = *((long *) ((((char *) (-3 + log_1564X))) + (8 + (PS_SHIFT_LEFT_INLINE(i_2106X, 2)))));
     verify_2110X = *((long *) ((((char *) (-3 + log_1564X))) + (12 + (PS_SHIFT_LEFT_INLINE(i_2106X, 2)))));
     if ((29 == verify_2110X)) {
       if ((3 == (3 & stob_2107X))) {
         if ((0 == (128 & (*((long *) (((char *) (-7 + stob_2107X)))))))) {
-          goto L14829;}
+          goto L14861;}
         else {
-          goto L53567;}}
+          goto L53599;}}
       else {
-        goto L53567;}}
+        goto L53599;}}
     else {
       if ((verify_2110X == (*((long *) ((((char *) (-3 + stob_2107X))) + (-4 & (*((long *) ((((char *) (-3 + log_1564X))) + (4 + (PS_SHIFT_LEFT_INLINE(i_2106X, 2)))))))))))) {
         if ((verify_2110X == value_2109X)) {
-          goto L14829;}
+          goto L14861;}
         else {
           if ((3 == (3 & stob_2107X))) {
             if ((0 == (128 & (*((long *) (((char *) (-7 + stob_2107X)))))))) {
-              goto L14829;}
+              goto L14861;}
             else {
-              goto L53567;}}
+              goto L53599;}}
           else {
-            goto L53567;}}}
+            goto L53599;}}}
       else {
-        goto L53567;}}}}
- L40994: {
+        goto L53599;}}}}
+ L41026: {
   value_2111X = arg0K0;
   SvalS = value_2111X;
   Scode_pointerS = ((Scode_pointerS) + 3);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L40995: {
+  goto L36269;}
+ L41027: {
 push_exception_setupB(5, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (stob_1565X);
@@ -17071,8 +17076,8 @@ push_exception_setupB(5, 3);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(offset_1567X, 2)));
   arg0K0 = 3;
-  goto L33796;}
- L41088: {
+  goto L33828;}
+ L41120: {
 push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg5_1573X);
@@ -17085,19 +17090,19 @@ push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(count_1576X, 2)));
   arg0K0 = 5;
-  goto L33796;}
- L41164: {
+  goto L33828;}
+ L41196: {
   memmove((void *)((((char *) (-3 + arg3_1571X))) + to_index_1575X), (void *)((((char *) (-3 + arg5_1573X))) + from_index_1574X),count_1576X);
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 2);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L41307: {
+  goto L36269;}
+ L41339: {
   left_2112X = arg0K0;
   copies_2113X = arg0K1;
   if ((1 == copies_2113X)) {
     if ((left_2112X < count_1576X)) {
-      goto L41088;}
+      goto L41120;}
     else {
       from_index_2114X = PS_SHIFT_LEFT_INLINE(from_index_1574X, 2);
       to_index_2115X = PS_SHIFT_LEFT_INLINE(to_index_1575X, 2);
@@ -17107,16 +17112,16 @@ push_exception_setupB(5, 2);
       addr_2117X = s48_allocate_tracedAgc(28);
       if ((addr_2117X == NULL)) {
         arg0K0 = 1;
-        goto L16469;}
+        goto L16501;}
       else {
         *((long *) addr_2117X) = (long) (6154);
         arg0K0 = (3 + (((long) (addr_2117X + 4))));
-        goto L16469;}}}
+        goto L16501;}}}
   else {
     arg0K0 = (left_2112X - (PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + copies_2113X))) + 16))), 2)));
     arg0K1 = (*((long *) ((((char *) (-3 + copies_2113X))) + 20)));
-    goto L41307;}}
- L41132: {
+    goto L41339;}}
+ L41164: {
 push_exception_setupB(6, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg5_1573X);
@@ -17129,8 +17134,8 @@ push_exception_setupB(6, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(count_1576X, 2)));
   arg0K0 = 5;
-  goto L33796;}
- L46873: {
+  goto L33828;}
+ L46905: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg5_1573X);
@@ -17144,38 +17149,38 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2118X);
   arg0K0 = 5;
-  goto L33796;}
- L41534: {
+  goto L33828;}
+ L41566: {
 push_exception_setupB(8, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1578X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(index_1579X, 2)));
   arg0K0 = 2;
-  goto L33796;}
- L41533: {
+  goto L33828;}
+ L41565: {
   value_2119X = arg0K0;
   SvalS = value_2119X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L24530: {
+  goto L36269;}
+ L24562: {
   i_2120X = arg0K0;
   next_stob_2121X = *((long *) ((((char *) (-3 + log_1583X))) + (PS_SHIFT_LEFT_INLINE(i_2120X, 2))));
   if ((1 == next_stob_2121X)) {
     v_2122X = add_log_entryAgc(2, i_2120X, arg2_1578X, index_1582X, (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((((char *) (-3 + arg2_1578X))) + (PS_SHIFT_RIGHT_INLINE(index_1582X, 2))))), 2)), 1);
     arg0K0 = v_2122X;
-    goto L41533;}
+    goto L41565;}
   else {
     if ((arg2_1578X == next_stob_2121X)) {
       if ((index_1582X == (*((long *) ((((char *) (-3 + log_1583X))) + (4 + (PS_SHIFT_LEFT_INLINE(i_2120X, 2)))))))) {
         arg0K0 = (*((long *) ((((char *) (-3 + log_1583X))) + (8 + (PS_SHIFT_LEFT_INLINE(i_2120X, 2))))));
-        goto L41533;}
+        goto L41565;}
       else {
-        goto L24552;}}
+        goto L24584;}}
     else {
-      goto L24552;}}}
- L47069: {
+      goto L24584;}}}
+ L47101: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1578X);
@@ -17183,8 +17188,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2123X);
   arg0K0 = 2;
-  goto L33796;}
- L41664: {
+  goto L33828;}
+ L41696: {
 push_exception_setupB(8, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1585X);
@@ -17193,28 +17198,28 @@ push_exception_setupB(8, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (byte_1587X);
   arg0K0 = 3;
-  goto L33796;}
- L41663: {
+  goto L33828;}
+ L41695: {
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L24706: {
+  goto L36269;}
+ L24738: {
   i_2124X = arg0K0;
   next_stob_2125X = *((long *) ((((char *) (-3 + log_1591X))) + (PS_SHIFT_LEFT_INLINE(i_2124X, 2))));
   if ((1 == next_stob_2125X)) {add_log_entryAgc(2, i_2124X, arg3_1585X, index_1590X, byte_1587X, 0);
-    goto L41663;}
+    goto L41695;}
   else {
     if ((arg3_1585X == next_stob_2125X)) {
       if ((index_1590X == (*((long *) ((((char *) (-3 + log_1591X))) + (4 + (PS_SHIFT_LEFT_INLINE(i_2124X, 2)))))))) {
         addr_2126X = (((char *) (-3 + log_1591X))) + (8 + (PS_SHIFT_LEFT_INLINE(i_2124X, 2)));S48_WRITE_BARRIER(log_1591X, addr_2126X, byte_1587X);
         *((long *) addr_2126X) = (long) (byte_1587X);
-        goto L41663;}
+        goto L41695;}
       else {
-        goto L24726;}}
+        goto L24758;}}
     else {
-      goto L24726;}}}
- L41613: {
+      goto L24758;}}}
+ L41645: {
 push_exception_setupB(6, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1585X);
@@ -17223,8 +17228,8 @@ push_exception_setupB(6, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (byte_1587X);
   arg0K0 = 3;
-  goto L33796;}
- L47174: {
+  goto L33828;}
+ L47206: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1585X);
@@ -17234,8 +17239,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2127X);
   arg0K0 = 3;
-  goto L33796;}
- L58140: {
+  goto L33828;}
+ L58172: {
   status_2128X = arg0K0;push_exception_setupB(25, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(status_2128X, 2)));
@@ -17246,8 +17251,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1593X);
   arg0K0 = 4;
-  goto L33796;}
- L63210: {
+  goto L33828;}
+ L63244: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg4_1595X);
@@ -17259,40 +17264,40 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2129X);
   arg0K0 = 4;
-  goto L33796;}
- L63918: {
+  goto L33828;}
+ L63952: {
 push_exception_setupB(5, 1);
   x_2130X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2130X);
   arg0K0 = 1;
-  goto L33796;}
- L58396: {
+  goto L33828;}
+ L58428: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1607X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (proc_1608X);
   arg0K0 = 2;
-  goto L33796;}
- L61542: {
+  goto L33828;}
+ L61576: {
   firstP_2131X = arg4K0;
   vector_2132X = s48_find_all(type_1622X);
   if ((1 == vector_2132X)) {
     if (firstP_2131X) {s48_collect(1);
       arg4K0 = 0;
-      goto L61542;}
+      goto L61576;}
     else {push_exception_setupB(9, 1);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(type_1622X, 2)));
       arg0K0 = 1;
-      goto L33796;}}
+      goto L33828;}}
   else {
     SvalS = vector_2132X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}}
- L68041: {
+    goto L36269;}}
+ L68075: {
   firstP_2133X = arg4K0;
   type_2134X = arg0K1;
   vector_2135X = s48_find_all_records(type_2134X);
@@ -17303,62 +17308,62 @@ push_exception_setupB(5, 1);
       Stemp0S = 1;
       arg4K0 = 0;
       arg0K1 = value_2136X;
-      goto L68041;}
+      goto L68075;}
     else {push_exception_setupB(9, 1);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (type_2134X);
       arg0K0 = 1;
-      goto L33796;}}
+      goto L33828;}}
   else {
     SvalS = vector_2135X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}}
- L37998: {
+    goto L36269;}}
+ L38030: {
 push_exception_setupB(5, 1);
   x_2137X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2137X);
   arg0K0 = 1;
-  goto L33796;}
- L36319: {
+  goto L33828;}
+ L36351: {
   Slast_code_calledS = code_1629X;
   Scode_pointerS = ((((char *) (-3 + code_1629X))) + (pc_1632X + (PS_SHIFT_RIGHT_INLINE(size_1631X, 2))));
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L34059: {
+  goto L36269;}
+ L34091: {
   ps_write_string("returning to nc ", (stderr));
   ps_write_integer((*((long *) (SstackS))), (stderr));
   arg0K0 = 0;
   arg0K1 = 25;
   arg0K2 = 0;
-  goto L33224;}
- L36888: {
+  goto L33256;}
+ L36920: {
 push_exception_setupB(5, 1);
   x_2138X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2138X);
   arg0K0 = 1;
-  goto L33796;}
- L68089: {
+  goto L33828;}
+ L68123: {
   SvalS = (PS_SHIFT_LEFT_INLINE(old_1641X, 2));
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L65044: {
+  goto L36269;}
+ L65078: {
   x_2139X = s48_schedule_alarm_interrupt((PS_SHIFT_RIGHT_INLINE(p_1653X, 2)));
   SvalS = (PS_SHIFT_LEFT_INLINE(x_2139X, 2));
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L62774: {
+  goto L36269;}
+ L62808: {
   if ((1 == (SvalS))) {
     arg4K0 = 0;
-    goto L62778;}
+    goto L62812;}
   else {
     arg4K0 = 1;
-    goto L62778;}}
- L62779: {
+    goto L62812;}}
+ L62813: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1655X);
@@ -17366,8 +17371,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2140X);
   arg0K0 = 2;
-  goto L33796;}
- L41875: {
+  goto L33828;}
+ L41907: {
   rest_list_2141X = arg0K0;
   if ((25 == rest_list_2141X)) {
     name_2142X = *((long *) ((SstackS) + (-8 + (PS_SHIFT_LEFT_INLINE(nargs_1658X, 2)))));
@@ -17383,29 +17388,29 @@ push_exception_setupB(5, 1);
               if ((Sexternal_exceptionPS)) {
                 Sexternal_exceptionPS = 0;
                 arg0K0 = (Sexternal_exception_nargsS);
-                goto L33796;}
+                goto L33828;}
               else {
                 SvalS = result_2145X;
                 Scode_pointerS = ((Scode_pointerS) + 1);
                 arg3K0 = (Scode_pointerS);
-                goto L36237;}}
+                goto L36269;}}
             else {
-              goto L42131;}}
+              goto L42163;}}
           else {
-            goto L42131;}}
+            goto L42163;}}
         else {
-          goto L42131;}}
+          goto L42163;}}
       else {
-        goto L42131;}}
+        goto L42163;}}
     else {
-      goto L42131;}}
+      goto L42163;}}
   else {
     x_2146X = *((long *) (((char *) (-3 + rest_list_2141X))));
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (x_2146X);
     arg0K0 = (*((long *) ((((char *) (-3 + rest_list_2141X))) + 4)));
-    goto L41875;}}
- L42176: {
+    goto L41907;}}
+ L42208: {
   rest_list_2147X = arg0K0;
   if ((25 == rest_list_2147X)) {
     name_2148X = *((long *) ((SstackS) + (-8 + (PS_SHIFT_LEFT_INLINE(nargs_1663X, 2)))));
@@ -17421,38 +17426,38 @@ push_exception_setupB(5, 1);
               if ((Sexternal_exceptionPS)) {
                 Sexternal_exceptionPS = 0;
                 arg0K0 = (Sexternal_exception_nargsS);
-                goto L33796;}
+                goto L33828;}
               else {
                 SvalS = result_2151X;
                 Scode_pointerS = ((Scode_pointerS) + 1);
                 arg3K0 = (Scode_pointerS);
-                goto L36237;}}
+                goto L36269;}}
             else {
-              goto L42432;}}
+              goto L42464;}}
           else {
-            goto L42432;}}
+            goto L42464;}}
         else {
-          goto L42432;}}
+          goto L42464;}}
       else {
-        goto L42432;}}
+        goto L42464;}}
     else {
-      goto L42432;}}
+      goto L42464;}}
   else {
     x_2152X = *((long *) (((char *) (-3 + rest_list_2147X))));
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (x_2152X);
     arg0K0 = (*((long *) ((((char *) (-3 + rest_list_2147X))) + 4)));
-    goto L42176;}}
- L61637: {
+    goto L42208;}}
+ L61671: {
   if ((1 == (SvalS))) {
     v_2153X = Hlookup853((Sexported_bindingsS), arg2_1667X, 0);
     arg0K0 = v_2153X;
-    goto L61678;}
+    goto L61712;}
   else {
     v_2154X = Hlookup834((Simported_bindingsS), arg2_1667X, 0);
     arg0K0 = v_2154X;
-    goto L61678;}}
- L61642: {
+    goto L61712;}}
+ L61676: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1667X);
@@ -17460,15 +17465,15 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2155X);
   arg0K0 = 2;
-  goto L33796;}
- L46020: {
+  goto L33828;}
+ L46052: {
   if ((1 == (SvalS))) {
     arg0K0 = (Sexported_bindingsS);
-    goto L46055;}
+    goto L46087;}
   else {
     arg0K0 = (Simported_bindingsS);
-    goto L46055;}}
- L46025: {
+    goto L46087;}}
+ L46057: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1669X);
@@ -17476,29 +17481,29 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2156X);
   arg0K0 = 2;
-  goto L33796;}
- L68151: {
+  goto L33828;}
+ L68185: {
   firstP_2157X = arg4K0;
   vector_2158X = s48_gather_objects(shared_binding_undefinedP, for_each_imported_binding);
   if ((1 == vector_2158X)) {
     if (firstP_2157X) {s48_collect(1);
       arg4K0 = 0;
-      goto L68151;}
+      goto L68185;}
     else {push_exception_setupB(9, 1);
       arg0K0 = 0;
-      goto L33796;}}
+      goto L33828;}}
   else {
     SvalS = vector_2158X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}}
- L65352: {
+    goto L36269;}}
+ L65386: {
   x_2159X = arg0K0;
   SvalS = (PS_SHIFT_LEFT_INLINE(x_2159X, 2));
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L65353: {
+  goto L36269;}
+ L65387: {
   if ((1 == arg_1671X)) {
 #ifdef USE_DIRECT_THREADING
     unused_event_type_uid_return_address = &&unused_event_type_uid_return_1;
@@ -17510,7 +17515,7 @@ push_exception_setupB(5, 1);
     uid_2160X = unused_event_type_uid0_return_value;
     if ((-1 == uid_2160X)) {
       arg0K0 = uid_2160X;
-      goto L65358;}
+      goto L65392;}
     else {
       merged_arg0K0 = uid_2160X;
 #ifdef USE_DIRECT_THREADING
@@ -17521,12 +17526,12 @@ push_exception_setupB(5, 1);
       goto use_event_type_uidB;
      use_event_type_uidB_return_3:
       arg0K0 = uid_2160X;
-      goto L65358;}}
+      goto L65392;}}
   else {push_exception_setupB(5, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (arg_1671X);
     arg0K0 = 1;
-    goto L33796;}}
+    goto L33828;}}
  L6577: {
   type_2161X = *((Sevent_typesS) + index_1682X);
   if ((type_2161X->usedP)) {
@@ -17536,29 +17541,29 @@ push_exception_setupB(5, 1);
         type_2162X->next = (Sunused_event_types_headS);
         type_2162X->usedP = 0;
         Sunused_event_types_headS = type_2162X;
-        goto L68179;}
+        goto L68213;}
       else {
         ps_write_string("trying to unregister external event that is still in use : ", (stderr));
         ps_write_integer(index_1682X, (stderr));
         { long ignoreXX;
         PS_WRITE_CHAR(10, (stderr), ignoreXX) }
         ps_error("assertion violation", 0);
-        goto L68179;}}
+        goto L68213;}}
     else {
       ps_write_string("trying to unregister external event that is still in use : ", (stderr));
       ps_write_integer(index_1682X, (stderr));
       { long ignoreXX;
       PS_WRITE_CHAR(10, (stderr), ignoreXX) }
       ps_error("assertion violation", 0);
-      goto L68179;}}
+      goto L68213;}}
   else {
     ps_write_string("trying to unregister invalid external event: ", (stderr));
     ps_write_integer(index_1682X, (stderr));
     { long ignoreXX;
     PS_WRITE_CHAR(10, (stderr), ignoreXX) }
     ps_error("assertion violation", 0);
-    goto L68179;}}
- L63852: {
+    goto L68213;}}
+ L63886: {
   option_2163X = arg0K0;
   seconds_2164X = arg0K1;
   mseconds_2165X = arg0K2;
@@ -17570,23 +17575,23 @@ push_exception_setupB(5, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(mseconds_2165X, 2)));
     arg0K0 = 3;
-    goto L33796;}
+    goto L33828;}
   else {
     SvalS = (PS_SHIFT_LEFT_INLINE(((1000 * seconds_2164X) + mseconds_2165X), 2));
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}}
- L68225: {
+    goto L36269;}}
+ L68259: {
   s48_Scallback_return_stack_blockS = arg2_1705X;
   arg0K0 = x_1706X;
-  goto L70968;}
- L55759: {
+  goto L71002;}
+ L55791: {
   val_2166X = arg0K0;
   SvalS = val_2166X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L55724: {
+  goto L36269;}
+ L55756: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1707X);
@@ -17594,26 +17599,26 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2167X);
   arg0K0 = 2;
-  goto L33796;}
- L54157: {
+  goto L33828;}
+ L54189: {
   len_2168X = PS_SHIFT_LEFT_INLINE(n_1712X, 2);
   addr_2169X = s48_allocate_small((4 + len_2168X));
   *((long *) addr_2169X) = (long) ((66 + (PS_SHIFT_LEFT_INLINE(len_2168X, 8))));
   obj_2170X = 3 + (((long) (addr_2169X + 4)));
   arg0K0 = arg2_1711X;
   arg0K1 = (-1 + n_1712X);
-  goto L54134;}
- L54109: {
+  goto L54166;}
+ L54141: {
   if ((25 == arg2_1711X)) {
-    goto L54157;}
+    goto L54189;}
   else {push_exception_setupB(5, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (arg2_1711X);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(n_1712X, 2)));
     arg0K0 = 2;
-    goto L33796;}}
- L57125: {
+    goto L33828;}}
+ L57157: {
   list_2171X = arg0K0;
   slow_2172X = arg0K1;
   move_slowP_2173X = arg4K2;
@@ -17621,7 +17626,7 @@ push_exception_setupB(5, 1);
     SvalS = 1;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     if ((3 == (3 & list_2171X))) {
       if ((0 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + list_2171X))))), 2))))) {
@@ -17632,7 +17637,7 @@ push_exception_setupB(5, 1);
               SvalS = head_2174X;
               Scode_pointerS = ((Scode_pointerS) + 1);
               arg3K0 = (Scode_pointerS);
-              goto L36237;}
+              goto L36269;}
             else {
               list_2175X = *((long *) ((((char *) (-3 + list_2171X))) + 4));
               if ((list_2175X == slow_2172X)) {push_exception_setupB(5, 1);
@@ -17641,47 +17646,47 @@ push_exception_setupB(5, 1);
                 SstackS = ((SstackS) + -4);
                 *((long *) (SstackS)) = (long) (list_1715X);
                 arg0K0 = 2;
-                goto L33796;}
+                goto L33828;}
               else {
                 if (move_slowP_2173X) {
                   arg0K0 = list_2175X;
                   arg0K1 = (*((long *) ((((char *) (-3 + slow_2172X))) + 4)));
                   arg4K2 = 0;
-                  goto L57125;}
+                  goto L57157;}
                 else {
                   arg0K0 = list_2175X;
                   arg0K1 = slow_2172X;
                   arg4K2 = 1;
-                  goto L57125;}}}}
+                  goto L57157;}}}}
           else {push_exception_setupB(5, 1);
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (arg2_1714X);
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (list_1715X);
             arg0K0 = 2;
-            goto L33796;}}
+            goto L33828;}}
         else {push_exception_setupB(5, 1);
           SstackS = ((SstackS) + -4);
           *((long *) (SstackS)) = (long) (arg2_1714X);
           SstackS = ((SstackS) + -4);
           *((long *) (SstackS)) = (long) (list_1715X);
           arg0K0 = 2;
-          goto L33796;}}
+          goto L33828;}}
       else {push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg2_1714X);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (list_1715X);
         arg0K0 = 2;
-        goto L33796;}}
+        goto L33828;}}
     else {push_exception_setupB(5, 1);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (arg2_1714X);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (list_1715X);
       arg0K0 = 2;
-      goto L33796;}}}
- L55570: {
+      goto L33828;}}}
+ L55602: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1716X);
@@ -17689,25 +17694,25 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2176X);
   arg0K0 = 2;
-  goto L33796;}
- L55611: {
+  goto L33828;}
+ L55643: {
   val_2177X = arg0K0;
   SvalS = val_2177X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L42527: {
+  goto L36269;}
+ L42559: {
   len_2178X = PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg3_1722X))))), 8))), 2);
   if ((index_1723X < 0)) {
-    goto L42506;}
+    goto L42538;}
   else {
     if ((index_1723X < len_2178X)) {
       v_2179X = *((unsigned char *) ((Scode_pointerS) + 1));
       if ((0 == v_2179X)) {
-        goto L42496;}
+        goto L42528;}
       else {
         if ((1 == (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12))))) {
-          goto L42496;}
+          goto L42528;}
         else {
           merged_arg0K0 = arg3_1722X;
           merged_arg0K1 = (PS_SHIFT_LEFT_INLINE(index_1723X, 2));
@@ -17720,10 +17725,10 @@ push_exception_setupB(5, 1);
          proposal_d_read_return_2:
           v_2180X = proposal_d_read0_return_value;
           arg0K0 = v_2180X;
-          goto L42505;}}}
+          goto L42537;}}}
     else {
-      goto L42506;}}}
- L42526: {
+      goto L42538;}}}
+ L42558: {
 push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1722X);
@@ -17732,21 +17737,21 @@ push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(index_1723X, 2)));
   arg0K0 = 3;
-  goto L33796;}
- L42817: {
+  goto L33828;}
+ L42849: {
   if ((3 == (3 & arg4_1729X))) {
     if ((0 == (128 & (*((long *) (((char *) (-7 + arg4_1729X)))))))) {
       len_2181X = PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg4_1729X))))), 8))), 2);
       if ((index_1730X < 0)) {
-        goto L42794;}
+        goto L42826;}
       else {
         if ((index_1730X < len_2181X)) {
           v_2182X = *((unsigned char *) ((Scode_pointerS) + 1));
           if ((0 == v_2182X)) {
-            goto L42784;}
+            goto L42816;}
           else {
             if ((1 == (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12))))) {
-              goto L42784;}
+              goto L42816;}
             else {
               merged_arg0K0 = arg4_1729X;
               merged_arg0K1 = (PS_SHIFT_LEFT_INLINE(index_1730X, 2));
@@ -17758,14 +17763,14 @@ push_exception_setupB(5, 2);
 #endif
               goto proposal_d_write;
              proposal_d_write_return_2:
-              goto L42793;}}}
+              goto L42825;}}}
         else {
-          goto L42794;}}}
+          goto L42826;}}}
     else {
-      goto L42749;}}
+      goto L42781;}}
   else {
-    goto L42749;}}
- L42816: {
+    goto L42781;}}
+ L42848: {
 push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg4_1729X);
@@ -17776,8 +17781,8 @@ push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (value_1731X);
   arg0K0 = 4;
-  goto L33796;}
- L34431: {
+  goto L33828;}
+ L34463: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(encoding_1739X, 2)));
@@ -17790,8 +17795,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(count_1742X, 2)));
   arg0K0 = 5;
-  goto L33796;}
- L34460: {
+  goto L33828;}
+ L34492: {
   encoding_okP_2183X = arg4K0;
   okP_2184X = arg4K1;
   out_of_spaceP_2185X = arg4K2;
@@ -17800,19 +17805,19 @@ push_exception_setupB(5, 1);
     if (okP_2184X) {
       if (out_of_spaceP_2185X) {
         arg0K0 = 1;
-        goto L34483;}
+        goto L34515;}
       else {
         arg0K0 = 5;
-        goto L34483;}}
+        goto L34515;}}
     else {
       arg0K0 = 1;
-      goto L34483;}}
+      goto L34515;}}
   else {push_exception_setupB(18, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(encoding_1739X, 2)));
     arg0K0 = 1;
-    goto L33796;}}
- L35283: {
+    goto L33828;}}
+ L35315: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg5_1738X);
@@ -17826,8 +17831,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2187X);
   arg0K0 = 5;
-  goto L33796;}
- L54312: {
+  goto L33828;}
+ L54344: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(encoding_1757X, 2)));
@@ -17840,13 +17845,13 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(count_1760X, 2)));
   arg0K0 = 5;
-  goto L33796;}
- L54348: {
+  goto L33828;}
+ L54380: {
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L62046: {
+  goto L36269;}
+ L62080: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg5_1756X);
@@ -17860,8 +17865,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2188X);
   arg0K0 = 5;
-  goto L33796;}
- L34780: {
+  goto L33828;}
+ L34812: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(encoding_1771X, 2)));
@@ -17872,8 +17877,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(count_1773X, 2)));
   arg0K0 = 4;
-  goto L33796;}
- L34806: {
+  goto L33828;}
+ L34838: {
   encoding_okP_2189X = arg4K0;
   okP_2190X = arg4K1;
   incompleteP_2191X = arg4K2;
@@ -17883,19 +17888,19 @@ push_exception_setupB(5, 1);
     if (okP_2190X) {
       if (incompleteP_2191X) {
         arg0K0 = 1;
-        goto L34846;}
+        goto L34878;}
       else {
         arg0K0 = (9 + (PS_SHIFT_LEFT_INLINE(value_2192X, 8)));
-        goto L34846;}}
+        goto L34878;}}
     else {
       arg0K0 = 1;
-      goto L34846;}}
+      goto L34878;}}
   else {push_exception_setupB(18, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(encoding_1771X, 2)));
     arg0K0 = 1;
-    goto L33796;}}
- L35479: {
+    goto L33828;}}
+ L35511: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg4_1770X);
@@ -17907,8 +17912,8 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2194X);
   arg0K0 = 4;
-  goto L33796;}
- L54766: {
+  goto L33828;}
+ L54798: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(encoding_1792X, 2)));
@@ -17919,13 +17924,13 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(count_1794X, 2)));
   arg0K0 = 4;
-  goto L33796;}
- L54919: {
+  goto L33828;}
+ L54951: {
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L62242: {
+  goto L36269;}
+ L62276: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg4_1791X);
@@ -17937,20 +17942,20 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2195X);
   arg0K0 = 4;
-  goto L33796;}
- L43098: {
+  goto L33828;}
+ L43130: {
   port_2196X = arg0K0;
   if ((3 == (3 & port_2196X))) {
     if ((7 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + port_2196X))))), 2))))) {
       if ((0 == (4 & (PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + port_2196X))) + 12))), 2))))) {
-        goto L43155;}
+        goto L43187;}
       else {
         b_2197X = *((long *) ((((char *) (-3 + port_2196X))) + 24));
         if ((1 == b_2197X)) {push_exception_setupB(14, 2);
           SstackS = ((SstackS) + -4);
           *((long *) (SstackS)) = (long) (port_2196X);
           arg0K0 = 1;
-          goto L33796;}
+          goto L33828;}
         else {
           p_2198X = *((long *) ((((char *) (-3 + port_2196X))) + 28));
           p_2199X = *((long *) ((((char *) (-3 + port_2196X))) + 32));
@@ -17959,7 +17964,7 @@ push_exception_setupB(5, 1);
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (port_2196X);
             arg0K0 = 1;
-            goto L33796;}
+            goto L33828;}
           else {
             val_2201X = 4 + (PS_SHIFT_LEFT_INLINE(i_2200X, 2));
             addr_2202X = (((char *) (-3 + port_2196X))) + 28;S48_WRITE_BARRIER(port_2196X, addr_2202X, val_2201X);
@@ -17967,24 +17972,24 @@ push_exception_setupB(5, 1);
             SvalS = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((((char *) (-3 + b_2197X))) + i_2200X))), 2));
             Scode_pointerS = ((Scode_pointerS) + 2);
             arg3K0 = (Scode_pointerS);
-            goto L36237;}}}}
+            goto L36269;}}}}
     else {
-      goto L43155;}}
+      goto L43187;}}
   else {
-    goto L43155;}}
- L43300: {
+    goto L43187;}}
+ L43332: {
   port_2203X = arg0K0;
   if ((3 == (3 & port_2203X))) {
     if ((7 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + port_2203X))))), 2))))) {
       if ((0 == (4 & (PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + port_2203X))) + 12))), 2))))) {
-        goto L43357;}
+        goto L43389;}
       else {
         b_2204X = *((long *) ((((char *) (-3 + port_2203X))) + 24));
         if ((1 == b_2204X)) {push_exception_setupB(14, 2);
           SstackS = ((SstackS) + -4);
           *((long *) (SstackS)) = (long) (port_2203X);
           arg0K0 = 1;
-          goto L33796;}
+          goto L33828;}
         else {
           p_2205X = *((long *) ((((char *) (-3 + port_2203X))) + 28));
           p_2206X = *((long *) ((((char *) (-3 + port_2203X))) + 32));
@@ -17993,24 +17998,24 @@ push_exception_setupB(5, 1);
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (port_2203X);
             arg0K0 = 1;
-            goto L33796;}
+            goto L33828;}
           else {
             SvalS = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((((char *) (-3 + b_2204X))) + i_2207X))), 2));
             Scode_pointerS = ((Scode_pointerS) + 2);
             arg3K0 = (Scode_pointerS);
-            goto L36237;}}}}
+            goto L36269;}}}}
     else {
-      goto L43357;}}
+      goto L43389;}}
   else {
-    goto L43357;}}
- L43495: {
+    goto L43389;}}
+ L43527: {
   byte_2208X = arg0K0;
   port_2209X = arg0K1;
   if ((0 == (3 & byte_2208X))) {
     if ((3 == (3 & port_2209X))) {
       if ((7 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + port_2209X))))), 2))))) {
         if ((0 == (8 & (PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + port_2209X))) + 12))), 2))))) {
-          goto L43572;}
+          goto L43604;}
         else {
           if ((1 == (*((long *) ((((char *) (-3 + port_2209X))) + 32))))) {push_exception_setupB(14, 2);
             SstackS = ((SstackS) + -4);
@@ -18018,7 +18023,7 @@ push_exception_setupB(5, 1);
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (port_2209X);
             arg0K0 = 2;
-            goto L33796;}
+            goto L33828;}
           else {
             p_2210X = *((long *) ((((char *) (-3 + port_2209X))) + 28));
             b_2211X = *((long *) ((((char *) (-3 + port_2209X))) + 24));
@@ -18029,7 +18034,7 @@ push_exception_setupB(5, 1);
               SstackS = ((SstackS) + -4);
               *((long *) (SstackS)) = (long) (port_2209X);
               arg0K0 = 2;
-              goto L33796;}
+              goto L33828;}
             else {
               val_2213X = 4 + (PS_SHIFT_LEFT_INLINE(i_2212X, 2));
               addr_2214X = (((char *) (-3 + port_2209X))) + 28;S48_WRITE_BARRIER(port_2209X, addr_2214X, val_2213X);
@@ -18038,61 +18043,61 @@ push_exception_setupB(5, 1);
               SvalS = 13;
               Scode_pointerS = ((Scode_pointerS) + 2);
               arg3K0 = (Scode_pointerS);
-              goto L36237;}}}}
+              goto L36269;}}}}
       else {
-        goto L43572;}}
+        goto L43604;}}
     else {
-      goto L43572;}}
+      goto L43604;}}
   else {
-    goto L43572;}}
- L43764: {
+    goto L43604;}}
+ L43796: {
   port_2215X = arg0K0;
   if ((3 == (3 & port_2215X))) {
     if ((7 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + port_2215X))))), 2))))) {
       if ((0 == (4 & (PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + port_2215X))) + 12))), 2))))) {
-        goto L43937;}
+        goto L43969;}
       else {
         b_2216X = *((long *) ((((char *) (-3 + port_2215X))) + 24));
         if ((1 == b_2216X)) {push_exception_setupB(14, 2);
           SstackS = ((SstackS) + -4);
           *((long *) (SstackS)) = (long) (port_2215X);
           arg0K0 = 1;
-          goto L33796;}
+          goto L33828;}
         else {
           arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + port_2215X))) + 28))), 2));
-          goto L43793;}}}
+          goto L43825;}}}
     else {
-      goto L43937;}}
+      goto L43969;}}
   else {
-    goto L43937;}}
- L44412: {
+    goto L43969;}}
+ L44444: {
   port_2217X = arg0K0;
   if ((3 == (3 & port_2217X))) {
     if ((7 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + port_2217X))))), 2))))) {
       if ((0 == (4 & (PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + port_2217X))) + 12))), 2))))) {
-        goto L44585;}
+        goto L44617;}
       else {
         b_2218X = *((long *) ((((char *) (-3 + port_2217X))) + 24));
         if ((1 == b_2218X)) {push_exception_setupB(14, 2);
           SstackS = ((SstackS) + -4);
           *((long *) (SstackS)) = (long) (port_2217X);
           arg0K0 = 1;
-          goto L33796;}
+          goto L33828;}
         else {
           arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + port_2217X))) + 28))), 2));
-          goto L44441;}}}
+          goto L44473;}}}
     else {
-      goto L44585;}}
+      goto L44617;}}
   else {
-    goto L44585;}}
- L44981: {
+    goto L44617;}}
+ L45013: {
   Kchar_2219X = arg0K0;
   port_2220X = arg0K1;
   if ((9 == (255 & Kchar_2219X))) {
     if ((3 == (3 & port_2220X))) {
       if ((7 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + port_2220X))))), 2))))) {
         if ((0 == (8 & (PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + port_2220X))) + 12))), 2))))) {
-          goto L45200;}
+          goto L45232;}
         else {
           if ((1 == (*((long *) ((((char *) (-3 + port_2220X))) + 32))))) {push_exception_setupB(14, 2);
             SstackS = ((SstackS) + -4);
@@ -18100,7 +18105,7 @@ push_exception_setupB(5, 1);
             SstackS = ((SstackS) + -4);
             *((long *) (SstackS)) = (long) (port_2220X);
             arg0K0 = 2;
-            goto L33796;}
+            goto L33828;}
           else {
             codec_2221X = *((long *) ((((char *) (-3 + port_2220X))) + 4));
             if ((0 == (3 & codec_2221X))) {
@@ -18113,11 +18118,11 @@ push_exception_setupB(5, 1);
                 SstackS = ((SstackS) + -4);
                 *((long *) (SstackS)) = (long) (port_2220X);
                 arg0K0 = 2;
-                goto L33796;}
+                goto L33828;}
               else {
                 x_2225X = *((long *) ((((char *) (-3 + port_2220X))) + 8));
                 if ((1 == x_2225X)) {
-                  goto L45146;}
+                  goto L45178;}
                 else {
                   if ((10 == (PS_SHIFT_RIGHT_INLINE(Kchar_2219X, 8)))) {
                     encoding_2226X = PS_SHIFT_RIGHT_INLINE(codec_2221X, 2);
@@ -18129,14 +18134,14 @@ push_exception_setupB(5, 1);
                         arg4K1 = 1;
                         arg4K2 = 1;
                         arg0K3 = 1;
-                        goto L45081;}
+                        goto L45113;}
                       else {
                         *((unsigned char *) buffer_2227X) = (unsigned char) (13);
                         arg4K0 = 1;
                         arg4K1 = 1;
                         arg4K2 = 0;
                         arg0K3 = 1;
-                        goto L45081;}}
+                        goto L45113;}}
                     else {
                       if ((1 == encoding_2226X)) {
                         if ((count_2228X < 1)) {
@@ -18144,14 +18149,14 @@ push_exception_setupB(5, 1);
                           arg4K1 = 1;
                           arg4K2 = 1;
                           arg0K3 = 1;
-                          goto L45081;}
+                          goto L45113;}
                         else {
                           *((unsigned char *) buffer_2227X) = (unsigned char) (13);
                           arg4K0 = 1;
                           arg4K1 = 1;
                           arg4K2 = 0;
                           arg0K3 = 1;
-                          goto L45081;}}
+                          goto L45113;}}
                       else {
                         if ((2 == encoding_2226X)) {
                           encoding_okP_2229X = encode_scalar_valueUutf_8(13, buffer_2227X, count_2228X, &out_of_spaceP_2230X, &count_2231X);
@@ -18159,7 +18164,7 @@ push_exception_setupB(5, 1);
                           arg4K1 = encoding_okP_2229X;
                           arg4K2 = out_of_spaceP_2230X;
                           arg0K3 = count_2231X;
-                          goto L45081;}
+                          goto L45113;}
                         else {
                           if ((3 == encoding_2226X)) {
                             encoding_okP_2232X = encode_scalar_valueUutf_16le(13, buffer_2227X, count_2228X, &out_of_spaceP_2233X, &count_2234X);
@@ -18167,7 +18172,7 @@ push_exception_setupB(5, 1);
                             arg4K1 = encoding_okP_2232X;
                             arg4K2 = out_of_spaceP_2233X;
                             arg0K3 = count_2234X;
-                            goto L45081;}
+                            goto L45113;}
                           else {
                             if ((4 == encoding_2226X)) {
                               encoding_okP_2235X = encode_scalar_valueUutf_16be(13, buffer_2227X, count_2228X, &out_of_spaceP_2236X, &count_2237X);
@@ -18175,7 +18180,7 @@ push_exception_setupB(5, 1);
                               arg4K1 = encoding_okP_2235X;
                               arg4K2 = out_of_spaceP_2236X;
                               arg0K3 = count_2237X;
-                              goto L45081;}
+                              goto L45113;}
                             else {
                               if ((5 == encoding_2226X)) {
                                 if ((count_2228X < 4)) {
@@ -18183,7 +18188,7 @@ push_exception_setupB(5, 1);
                                   arg4K1 = 1;
                                   arg4K2 = 1;
                                   arg0K3 = 4;
-                                  goto L45081;}
+                                  goto L45113;}
                                 else {
                                   *((unsigned char *) buffer_2227X) = (unsigned char) (13);
                                   *((unsigned char *) (buffer_2227X + 1)) = (unsigned char) (0);
@@ -18193,7 +18198,7 @@ push_exception_setupB(5, 1);
                                   arg4K1 = 1;
                                   arg4K2 = 0;
                                   arg0K3 = 4;
-                                  goto L45081;}}
+                                  goto L45113;}}
                               else {
                                 if ((6 == encoding_2226X)) {
                                   if ((count_2228X < 4)) {
@@ -18201,7 +18206,7 @@ push_exception_setupB(5, 1);
                                     arg4K1 = 1;
                                     arg4K2 = 1;
                                     arg0K3 = 4;
-                                    goto L45081;}
+                                    goto L45113;}
                                   else {
                                     *((unsigned char *) buffer_2227X) = (unsigned char) (218103808);
                                     *((unsigned char *) (buffer_2227X + 1)) = (unsigned char) (0);
@@ -18211,58 +18216,58 @@ push_exception_setupB(5, 1);
                                     arg4K1 = 1;
                                     arg4K2 = 0;
                                     arg0K3 = 4;
-                                    goto L45081;}}
+                                    goto L45113;}}
                                 else {
                                   arg4K0 = 0;
                                   arg4K1 = 0;
                                   arg4K2 = 0;
                                   arg0K3 = 0;
-                                  goto L45081;}}}}}}}}
+                                  goto L45113;}}}}}}}}
                   else {
-                    goto L45146;}}}}
+                    goto L45178;}}}}
             else {push_exception_setupB(14, 2);
               SstackS = ((SstackS) + -4);
               *((long *) (SstackS)) = (long) (Kchar_2219X);
               SstackS = ((SstackS) + -4);
               *((long *) (SstackS)) = (long) (port_2220X);
               arg0K0 = 2;
-              goto L33796;}}}}
+              goto L33828;}}}}
       else {
-        goto L45200;}}
+        goto L45232;}}
     else {
-      goto L45200;}}
+      goto L45232;}}
   else {
-    goto L45200;}}
- L55249: {
+    goto L45232;}}
+ L55281: {
   vector_2238X = arg0K0;
   if ((1 == vector_2238X)) {push_exception_setupB(9, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(len_1822X, 2)));
     arg0K0 = 1;
-    goto L33796;}
+    goto L33828;}
   else {
     arg0K0 = 0;
-    goto L55265;}}
- L57378: {
+    goto L55297;}}
+ L57410: {
   stuff_2239X = arg0K0;
   if ((3 == (3 & stuff_2239X))) {
     if ((0 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + stuff_2239X))))), 2))))) {message_element((*((long *) (((char *) (-3 + stuff_2239X))))), out_1826X);
       arg0K0 = (*((long *) ((((char *) (-3 + stuff_2239X))) + 4)));
-      goto L57378;}
+      goto L57410;}
     else {
-      goto L57369;}}
+      goto L57401;}}
   else {
-    goto L57369;}}
- L32828: {
+    goto L57401;}}
+ L32860: {
   arg_count_2240X = arg0K0;
   if ((3 == (3 & handlers_1829X))) {
     if ((2 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + handlers_1829X))))), 2))))) {
-      goto L32842;}
+      goto L32874;}
     else {
-      goto L32884;}}
+      goto L32916;}}
   else {
-    goto L32884;}}
- L17869: {
+    goto L32916;}}
+ L17901: {
   x_2241X = Sfinalize_theseS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2241X);
@@ -18272,42 +18277,42 @@ push_exception_setupB(5, 1);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(n_2242X, 2)));
   if ((Sgc_in_troublePS)) {
     arg0K0 = 5;
-    goto L17880;}
+    goto L17912;}
   else {
     arg0K0 = 1;
-    goto L17880;}}
- L17886: {
+    goto L17912;}}
+ L17918: {
   channel_2243X = arg0K0;
   x_2244X = 1 == (Spending_channels_headS);
   if (x_2244X) {
-    goto L17900;}
+    goto L17932;}
   else {
     Spending_interruptsS = (16 | (Spending_interruptsS));
     if ((0 == ((Spending_interruptsS) & (Senabled_interruptsS)))) {
       s48_Sstack_limitS = (Sreal_stack_limitS);
       if ((s48_Spending_eventsPS)) {
         s48_Sstack_limitS = (((char *) -1));
-        goto L17900;}
+        goto L17932;}
       else {
-        goto L17900;}}
+        goto L17932;}}
     else {
       s48_Sstack_limitS = (((char *) -1));
-      goto L17900;}}}
- L18107: {
+      goto L17932;}}}
+ L18139: {
   sig_2245X = *(Sos_signal_ringS + (Sos_signal_ring_startS));
   if ((31 == (Sos_signal_ring_startS))) {
     arg0K0 = 0;
-    goto L18111;}
+    goto L18143;}
   else {
     arg0K0 = (1 + (Sos_signal_ring_startS));
-    goto L18111;}}
- L17958: {
+    goto L18143;}}
+ L17990: {
   n_2246X = Senabled_interruptsS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(n_2246X, 2)));
   arg0K0 = 2;
-  goto L32828;}
- L14609: {
+  goto L32860;}
+ L14641: {
   count_2247X = arg0K0;
   i_2248X = arg0K1;
   offset_2249X = arg0K2;
@@ -18318,7 +18323,7 @@ push_exception_setupB(5, 1);
       goto L11499;}
     else {
       arg0K0 = offset_2249X;
-      goto L70985;}}
+      goto L71019;}}
   else {
     value_2250X = *((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + (1 + offset_2249X)))), 2))));
     addr_2251X = (((char *) (-3 + new_env_1863X))) + (PS_SHIFT_LEFT_INLINE(i_2248X, 2));S48_WRITE_BARRIER(new_env_1863X, addr_2251X, value_2250X);
@@ -18326,8 +18331,8 @@ push_exception_setupB(5, 1);
     arg0K0 = (-1 + count_2247X);
     arg0K1 = (1 + i_2248X);
     arg0K2 = (1 + offset_2249X);
-    goto L14609;}}
- L15404: {
+    goto L14641;}}
+ L15436: {
   count_2252X = arg0K0;
   i_2253X = arg0K1;
   offset_2254X = arg0K2;
@@ -18338,7 +18343,7 @@ push_exception_setupB(5, 1);
       goto L11849;}
     else {
       arg0K0 = offset_2254X;
-      goto L70976;}}
+      goto L71010;}}
   else {
     value_2255X = *((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + (1 + offset_2254X)))), 8)) + (*((unsigned char *) ((Scode_pointerS) + (2 + offset_2254X))))), 2))));
     addr_2256X = (((char *) (-3 + new_env_1874X))) + (PS_SHIFT_LEFT_INLINE(i_2253X, 2));S48_WRITE_BARRIER(new_env_1874X, addr_2256X, value_2255X);
@@ -18346,8 +18351,8 @@ push_exception_setupB(5, 1);
     arg0K0 = (-1 + count_2252X);
     arg0K1 = (1 + i_2253X);
     arg0K2 = (2 + offset_2254X);
-    goto L15404;}}
- L31426: {
+    goto L15436;}}
+ L31458: {
   loc_2257X = arg3K0;
   arg_2258X = arg3K1;
   if ((arg_2258X < top_1278X)) {
@@ -18355,13 +18360,13 @@ push_exception_setupB(5, 1);
     SvalS = cont_1896X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     *((long *) loc_2257X) = (long) ((*((long *) arg_2258X)));
     arg3K0 = (loc_2257X + -4);
     arg3K1 = (arg_2258X + -4);
-    goto L31426;}}
- L65913: {
+    goto L31458;}}
+ L65947: {
 
 #ifdef USE_DIRECT_THREADING
   pending_interruptP_return_address = &&pending_interruptP_return_5;
@@ -18373,21 +18378,21 @@ push_exception_setupB(5, 1);
   v_2259X = pending_interruptP0_return_value;
   if (v_2259X) {
     arg0K0 = 2;
-    goto L33084;}
+    goto L33116;}
   else {
-    goto L65920;}}
- L65920: {
+    goto L65954;}}
+ L65954: {
   v_2260X = s48_call_native_procedure((SvalS), 2);
   arg0K0 = v_2260X;
-  goto L65708;}
- L32708: {
+  goto L65742;}
+ L32740: {
   template_2261X = *((long *) (((char *) (-3 + (SvalS)))));
   arg0K0 = (*((long *) (((char *) (-3 + template_2261X)))));
   arg0K1 = skip_1910X;
   arg0K2 = (1 + skip_1910X);
   arg0K3 = template_2261X;
-  goto L32468;}
- L66055: {
+  goto L32500;}
+ L66089: {
 
 #ifdef USE_DIRECT_THREADING
   pop_continuationB_return_address = &&pop_continuationB_return_4;
@@ -18398,8 +18403,8 @@ push_exception_setupB(5, 1);
  pop_continuationB_return_4:
   Scode_pointerS = ((Scode_pointerS) + 2);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L65840: {
+  goto L36269;}
+ L65874: {
   protocol_skip_2262X = arg0K0;
   SstackS = (ScontS);
   cont_2263X = ScontS;
@@ -18407,22 +18412,22 @@ push_exception_setupB(5, 1);
   size_2265X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) pointer_2264X)), 8)) + (*((unsigned char *) (pointer_2264X + 1)));
   if ((65535 == size_2265X)) {
     arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) (cont_2263X + 4))), 2));
-    goto L65851;}
+    goto L65885;}
   else {
     arg0K0 = size_2265X;
-    goto L65851;}}
- L34158: {
+    goto L65885;}}
+ L34190: {
   cont_2266X = arg0K0;
   if ((1 == cont_2266X)) {
     if ((0 == (3 & (SvalS)))) {
       s48_Scallback_return_stack_blockS = 1;
       arg0K0 = (PS_SHIFT_RIGHT_INLINE((SvalS), 2));
-      goto L70968;}
+      goto L71002;}
     else {
-      goto L34173;}}
+      goto L34205;}}
   else {
-    goto L34173;}}
- L66199: {
+    goto L34205;}}
+ L66233: {
   v_2267X = arg0K0;
   ScontS = (cont_1935X + (4 + (PS_SHIFT_LEFT_INLINE(v_2267X, 2))));
   merged_arg0K0 = 0;
@@ -18433,8 +18438,8 @@ push_exception_setupB(5, 1);
 #endif
   goto move_args_above_contB;
  move_args_above_contB_return_9:
-  goto L66104;}
- L66104: {
+  goto L66138;}
+ L66138: {
   x_2268X = SvalS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2268X);
@@ -18442,8 +18447,8 @@ push_exception_setupB(5, 1);
   arg0K0 = 1;
   arg0K1 = 25;
   arg0K2 = 0;
-  goto L65449;}
- L33313: {
+  goto L65483;}
+ L33345: {
   v_2269X = arg0K0;
   SvalS = v_2269X;
 #ifdef USE_DIRECT_THREADING
@@ -18454,8 +18459,8 @@ push_exception_setupB(5, 1);
   goto pop_continuationB;
  pop_continuationB_return_5:
   arg0K0 = 1;
-  goto L36671;}
- L34241: {
+  goto L36703;}
+ L34273: {
   stack_nargs_2270X = arg0K0;
   list_args_2271X = arg0K1;
   merged_arg0K0 = list_args_2271X;
@@ -18473,32 +18478,32 @@ push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (args_2272X);
   arg0K0 = 2;
-  goto L33796;}
- L36671: {
+  goto L33828;}
+ L36703: {
   bytes_used_2273X = arg0K0;
   Scode_pointerS = ((Scode_pointerS) + (1 + bytes_used_2273X));
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L66384: {
+  goto L36269;}
+ L66418: {
   v_2274X = arg0K0;
   SvalS = v_2274X;
   arg0K0 = 2;
-  goto L65840;}
- L33259: {
+  goto L65874;}
+ L33291: {
   if ((1 == (stack_nargs_1947X + list_arg_count_1949X))) {
     if ((1 == stack_nargs_1947X)) {
       v_2275X = *((long *) (SstackS));
       SstackS = ((SstackS) + 4);
       arg0K0 = v_2275X;
-      goto L33337;}
+      goto L33369;}
     else {
       arg0K0 = (*((long *) (((char *) (-3 + list_args_1948X)))));
-      goto L33337;}}
+      goto L33369;}}
   else {
     arg0K0 = stack_nargs_1947X;
     arg0K1 = list_args_1948X;
-    goto L34241;}}
- L33376: {
+    goto L34273;}}
+ L33408: {
   v_2276X = arg0K0;
   ScontS = (cont_1958X + (4 + (PS_SHIFT_LEFT_INLINE(v_2276X, 2))));
   merged_arg0K0 = stack_nargs_1947X;
@@ -18512,8 +18517,8 @@ push_exception_setupB(5, 1);
   arg0K0 = stack_nargs_1947X;
   arg0K1 = list_args_1948X;
   arg0K2 = list_arg_count_1949X;
-  goto L65449;}
- L37728: {
+  goto L65483;}
+ L37760: {
   loc_2277X = arg3K0;
   arg_2278X = arg3K1;
   if ((arg_2278X < arg_top_1963X)) {
@@ -18530,17 +18535,17 @@ push_exception_setupB(5, 1);
      pop_args_GlistSAgc_return_10:
       v_2279X = pop_args_GlistSAgc0_return_value;
       arg0K0 = v_2279X;
-      goto L37707;}
+      goto L37739;}
     else {
       arg0K0 = stack_nargs_1947X;
       arg0K1 = list_args_1948X;
-      goto L37689;}}
+      goto L37721;}}
   else {
     *((long *) loc_2277X) = (long) ((*((long *) arg_2278X)));
     arg3K0 = (loc_2277X + -4);
     arg3K1 = (arg_2278X + -4);
-    goto L37728;}}
- L37580: {
+    goto L37760;}}
+ L37612: {
   count_2280X = arg0K0;
   bytes_used_2281X = arg0K1;
   stack_nargs_2282X = arg0K2;
@@ -18557,7 +18562,7 @@ push_exception_setupB(5, 1);
    pop_continuationB_return_6:
     arg3K0 = ((SstackS) + -4);
     arg3K1 = (arg_top_2285X + (-4 + (PS_SHIFT_LEFT_INLINE(stack_nargs_2282X, 2))));
-    goto L37612;}
+    goto L37644;}
   else {
     merged_arg0K0 = list_args_2283X;
     merged_arg0K1 = stack_nargs_2282X;
@@ -18574,85 +18579,85 @@ push_exception_setupB(5, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (args_2286X);
     arg0K0 = 2;
-    goto L33796;}}
- L37902: {
+    goto L33828;}}
+ L37934: {
 push_exception_setupB(5, 8);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (template_1308X);
   arg0K0 = 1;
-  goto L33796;}
- L21065: {
+  goto L33828;}
+ L21097: {
   if ((3 == (3 & x_1329X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + x_1329X))))), 2))))) {
       arg0K0 = 5;
-      goto L67430;}
+      goto L67464;}
     else {
-      goto L21071;}}
+      goto L21103;}}
   else {
-    goto L21071;}}
- L56386: {
+    goto L21103;}}
+ L56418: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (n_1330X);
   arg0K0 = 1;
-  goto L33796;}
- L56381: {
+  goto L33828;}
+ L56413: {
   if ((3 == (3 & n_1330X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1330X))))), 2))))) {
-      goto L56386;}
+      goto L56418;}
     else {
-      goto L56387;}}
+      goto L56419;}}
   else {
-    goto L56387;}}
- L56530: {
+    goto L56419;}}
+ L56562: {
   if ((3 == (3 & n_1331X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1331X))))), 2))))) {
       x_2287X = *((double *) (((char *) (-3 + n_1331X))));
       if ((x_2287X == x_2287X)) {
         if ((PS_POS_INF == x_2287X)) {
           arg0K0 = 1;
-          goto L56575;}
+          goto L56607;}
         else {
           if ((PS_NEG_INF == x_2287X)) {
             arg0K0 = 1;
-            goto L56575;}
+            goto L56607;}
           else {
             arg0K0 = 5;
-            goto L56575;}}}
+            goto L56607;}}}
       else {
         arg0K0 = 1;
-        goto L56575;}}
+        goto L56607;}}
     else {
-      goto L56536;}}
+      goto L56568;}}
   else {
-    goto L56536;}}
- L56765: {
+    goto L56568;}}
+ L56797: {
   SvalS = 5;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L56748: {
+  goto L36269;}
+ L56780: {
   if ((3 == (3 & n_1971X))) {
     if ((8 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1971X))))), 2))))) {
-      goto L56765;}
+      goto L56797;}
     else {
-      goto L56756;}}
+      goto L56788;}}
   else {
-    goto L56756;}}
- L47953: {
+    goto L56788;}}
+ L47985: {
   val_2288X = integer_add(arg2_1335X, y_1336X);
   SvalS = val_2288X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L47970: {
+  goto L36269;}
+ L48002: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1335X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1336X);
   arg0K0 = 2;
-  goto L33796;}
+  goto L33828;}
  L12472: {
   b_2289X = arg0K0;
   lo_a_2290X = 65535 & a_1981X;
@@ -18670,39 +18675,39 @@ push_exception_setupB(5, 1);
       SvalS = val_2299X;
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
     else {
       goto L12514;}}
   else {
     goto L12514;}}
- L58522: {
+ L58554: {
   val_2300X = integer_multiply(arg2_1338X, y_1339X);
   SvalS = val_2300X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L58539: {
+  goto L36269;}
+ L58571: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1338X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1339X);
   arg0K0 = 2;
-  goto L33796;}
- L48242: {
+  goto L33828;}
+ L48274: {
   val_2301X = integer_subtract(arg2_1342X, y_1343X);
   SvalS = val_2301X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L48259: {
+  goto L36269;}
+ L48291: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1342X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1343X);
   arg0K0 = 2;
-  goto L33796;}
+  goto L33828;}
  L12730: {
   b_2302X = arg0K0;
   c_2303X = a_1997X / b_2302X;
@@ -18711,13 +18716,13 @@ push_exception_setupB(5, 1);
     if ((a_1347X < 0)) {
       if ((b_1348X < 0)) {s48_make_availableAgc(16);
         if ((536870911 < c_2303X)) {
-          goto L69100;}
+          goto L69134;}
         else {
           if ((c_2303X < -536870912)) {
-            goto L69100;}
+            goto L69134;}
           else {
             arg0K0 = (PS_SHIFT_LEFT_INLINE(c_2303X, 2));
-            goto L69095;}}}
+            goto L69129;}}}
       else {
         goto L12776;}}
     else {
@@ -18725,261 +18730,261 @@ push_exception_setupB(5, 1);
         goto L12776;}
       else {s48_make_availableAgc(16);
         if ((536870911 < c_2303X)) {
-          goto L69122;}
+          goto L69156;}
         else {
           if ((c_2303X < -536870912)) {
-            goto L69122;}
+            goto L69156;}
           else {
             arg0K0 = (PS_SHIFT_LEFT_INLINE(c_2303X, 2));
-            goto L69117;}}}}}
+            goto L69151;}}}}}
   else {push_exception_setupB(5, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (arg2_1345X);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (y_1346X);
     arg0K0 = 2;
-    goto L33796;}}
- L58775: {
+    goto L33828;}}
+ L58807: {
   div_by_zeroP_2305X = integer_divide(arg2_1345X, y_1346X, &quot_2306X, &rem_2307X, &x_2308X, &y_2309X);
   if (div_by_zeroP_2305X) {
-    goto L58805;}
+    goto L58837;}
   else {
     if ((0 == (3 & rem_2307X))) {
       if ((0 == rem_2307X)) {
         SvalS = quot_2306X;
         Scode_pointerS = ((Scode_pointerS) + 1);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}
+        goto L36269;}
       else {
-        goto L58805;}}
+        goto L58837;}}
     else {
-      goto L58805;}}}
- L58820: {
+      goto L58837;}}}
+ L58852: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1345X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1346X);
   arg0K0 = 2;
-  goto L33796;}
- L48527: {
+  goto L33828;}
+ L48559: {
   b_2310X = integerE(arg2_1349X, y_1350X);
   if (b_2310X) {
     arg0K0 = 5;
-    goto L48531;}
+    goto L48563;}
   else {
     arg0K0 = 1;
-    goto L48531;}}
- L48547: {
+    goto L48563;}}
+ L48579: {
   val_2311X = arg0K0;
   SvalS = val_2311X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L48548: {
+  goto L36269;}
+ L48580: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1349X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1350X);
   arg0K0 = 2;
-  goto L33796;}
- L48787: {
+  goto L33828;}
+ L48819: {
   if ((0 == (3 & arg2_1351X))) {
     if ((0 == (3 & y_1352X))) {
       if ((arg2_1351X < y_1352X)) {
         arg0K0 = 5;
-        goto L48791;}
+        goto L48823;}
       else {
         arg0K0 = 1;
-        goto L48791;}}
+        goto L48823;}}
     else {
       v_2312X = s48_bignum_test((((char *) (-3 + y_1352X))));
       if ((1 == v_2312X)) {
         arg0K0 = 5;
-        goto L48791;}
+        goto L48823;}
       else {
         arg0K0 = 1;
-        goto L48791;}}}
+        goto L48823;}}}
   else {
     if ((0 == (3 & y_1352X))) {
       v_2313X = s48_bignum_test((((char *) (-3 + arg2_1351X))));
       if ((1 == v_2313X)) {
         arg0K0 = 1;
-        goto L48791;}
+        goto L48823;}
       else {
         arg0K0 = 5;
-        goto L48791;}}
+        goto L48823;}}
     else {
       v_2314X = s48_bignum_compare((((char *) (-3 + arg2_1351X))), (((char *) (-3 + y_1352X))));
       if ((-1 == v_2314X)) {
         arg0K0 = 5;
-        goto L48791;}
+        goto L48823;}
       else {
         arg0K0 = 1;
-        goto L48791;}}}}
- L48807: {
+        goto L48823;}}}}
+ L48839: {
   val_2315X = arg0K0;
   SvalS = val_2315X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L48808: {
+  goto L36269;}
+ L48840: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1351X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1352X);
   arg0K0 = 2;
-  goto L33796;}
- L49110: {
+  goto L33828;}
+ L49142: {
   if ((0 == (3 & y_1354X))) {
     if ((0 == (3 & arg2_1353X))) {
       if ((y_1354X < arg2_1353X)) {
         arg0K0 = 5;
-        goto L49114;}
+        goto L49146;}
       else {
         arg0K0 = 1;
-        goto L49114;}}
+        goto L49146;}}
     else {
       v_2316X = s48_bignum_test((((char *) (-3 + arg2_1353X))));
       if ((1 == v_2316X)) {
         arg0K0 = 5;
-        goto L49114;}
+        goto L49146;}
       else {
         arg0K0 = 1;
-        goto L49114;}}}
+        goto L49146;}}}
   else {
     if ((0 == (3 & arg2_1353X))) {
       v_2317X = s48_bignum_test((((char *) (-3 + y_1354X))));
       if ((1 == v_2317X)) {
         arg0K0 = 1;
-        goto L49114;}
+        goto L49146;}
       else {
         arg0K0 = 5;
-        goto L49114;}}
+        goto L49146;}}
     else {
       v_2318X = s48_bignum_compare((((char *) (-3 + y_1354X))), (((char *) (-3 + arg2_1353X))));
       if ((-1 == v_2318X)) {
         arg0K0 = 5;
-        goto L49114;}
+        goto L49146;}
       else {
         arg0K0 = 1;
-        goto L49114;}}}}
- L49130: {
+        goto L49146;}}}}
+ L49162: {
   val_2319X = arg0K0;
   SvalS = val_2319X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L49131: {
+  goto L36269;}
+ L49163: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1353X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1354X);
   arg0K0 = 2;
-  goto L33796;}
- L49433: {
+  goto L33828;}
+ L49465: {
   b_2320X = integerLE(arg2_1355X, y_1356X);
   if (b_2320X) {
     arg0K0 = 5;
-    goto L49437;}
+    goto L49469;}
   else {
     arg0K0 = 1;
-    goto L49437;}}
- L49453: {
+    goto L49469;}}
+ L49485: {
   val_2321X = arg0K0;
   SvalS = val_2321X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L49454: {
+  goto L36269;}
+ L49486: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1355X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1356X);
   arg0K0 = 2;
-  goto L33796;}
- L49727: {
+  goto L33828;}
+ L49759: {
   b_2322X = integerGE(arg2_1357X, y_1358X);
   if (b_2322X) {
     arg0K0 = 5;
-    goto L49731;}
+    goto L49763;}
   else {
     arg0K0 = 1;
-    goto L49731;}}
- L49747: {
+    goto L49763;}}
+ L49779: {
   val_2323X = arg0K0;
   SvalS = val_2323X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L49748: {
+  goto L36269;}
+ L49780: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1357X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1358X);
   arg0K0 = 2;
-  goto L33796;}
- L13145: {
+  goto L33828;}
+ L13177: {
   b_2324X = arg0K0;
   c_2325X = a_2012X / b_2324X;
   if ((a_1362X < 0)) {
     if ((b_1363X < 0)) {
-      goto L13191;}
+      goto L13223;}
     else {
-      goto L13190;}}
+      goto L13222;}}
   else {
     if ((b_1363X < 0)) {
-      goto L13190;}
+      goto L13222;}
     else {
-      goto L13191;}}}
- L50027: {
+      goto L13223;}}}
+ L50059: {
   val_2326X = Hinteger_op8731(arg2_1359X, y_1360X);
   SvalS = val_2326X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L50237: {
+  goto L36269;}
+ L50269: {
   b_2327X = arg0K0;
   c_2328X = a_2013X % b_2327X;
   if ((a_1367X < 0)) {
     arg0K0 = (0 - c_2328X);
-    goto L50241;}
+    goto L50273;}
   else {
     arg0K0 = c_2328X;
-    goto L50241;}}
- L50203: {
+    goto L50273;}}
+ L50235: {
   val_2329X = Hinteger_op8662(arg2_1364X, y_1365X);
   SvalS = val_2329X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L60125: {
+  goto L36269;}
+ L60159: {
   SvalS = 0;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L60119: {
+  goto L36269;}
+ L60153: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2015X);
   arg0K0 = 1;
-  goto L33796;}
- L59106: {
+  goto L33828;}
+ L59138: {
   x_2330X = arg0K0;s48_make_availableAgc(16);
   if ((536870911 < x_2330X)) {
-    goto L59132;}
+    goto L59164;}
   else {
     if ((x_2330X < -536870912)) {
-      goto L59132;}
+      goto L59164;}
     else {
       arg0K0 = (PS_SHIFT_LEFT_INLINE(x_2330X, 2));
-      goto L59127;}}}
- L26713: {
+      goto L59159;}}}
+ L26745: {
   length_2331X = arg0K0;
   extra_2332X = arg0K1;
   Stemp0S = x_2018X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((length_2331X + extra_2332X), 2)));
@@ -18988,68 +18993,57 @@ push_exception_setupB(5, 1);
   if ((0 == (3 & value_2333X))) {
     v_2334X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_2333X, 2)));
     arg3K0 = v_2334X;
-    goto L26705;}
+    goto L26737;}
   else {
     arg3K0 = (((char *) (-3 + value_2333X)));
-    goto L26705;}}
- L50852: {
+    goto L26737;}}
+ L50884: {
   x_2335X = arg0K0;
   count_2336X = arg0K1;
   if ((0 == x_2335X)) {
     SvalS = (PS_SHIFT_LEFT_INLINE(count_2336X, 2));
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     arg0K0 = (PS_SHIFT_RIGHT_INLINE(x_2335X, 1));
     arg0K1 = (count_2336X + (1 & x_2335X));
-    goto L50852;}}
- L50937: {
+    goto L50884;}}
+ L50969: {
   val_2337X = integer_bitwise_and(arg2_1393X, y_1394X);
   SvalS = val_2337X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L51100: {
+  goto L36269;}
+ L51132: {
   val_2338X = integer_bitwise_ior(arg2_1395X, y_1396X);
   SvalS = val_2338X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L51263: {
+  goto L36269;}
+ L51295: {
   val_2339X = integer_bitwise_xor(arg2_1397X, y_1398X);
   SvalS = val_2339X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L59276: {
-  v_2340X = (char *) s48_long_to_bignum(x_2029X);
+  goto L36269;}
+ L59310: {
+  v_2340X = (char *) s48_long_to_bignum(result_2029X);
   v_2341X = enter_bignum(v_2340X);
   arg0K0 = v_2341X;
-  goto L59271;}
- L59271: {
+  goto L59305;}
+ L59305: {
   val_2342X = arg0K0;
   SvalS = val_2342X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L59298: {
-  v_2343X = (char *) s48_long_to_bignum(result_2031X);
-  v_2344X = enter_bignum(v_2343X);
-  arg0K0 = v_2344X;
-  goto L59293;}
- L59293: {
-  val_2345X = arg0K0;
-  SvalS = val_2345X;
-  Scode_pointerS = ((Scode_pointerS) + 1);
-  arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L59169: {
-  x_2346X = arg0K0;
-  y_2347X = arg0K1;
-  y_2348X = PS_SHIFT_RIGHT_INLINE(y_2347X, 2);
-  merged_arg0K0 = x_2346X;
-  merged_arg0K1 = y_2348X;
+  goto L36269;}
+ L59201: {
+  x_2343X = arg0K0;
+  y_2344X = arg0K1;
+  y_2345X = PS_SHIFT_RIGHT_INLINE(y_2344X, 2);
+  merged_arg0K0 = x_2343X;
+  merged_arg0K1 = y_2345X;
 #ifdef USE_DIRECT_THREADING
   shift_space_return_address = &&shift_space_return_1;
 #else
@@ -19057,156 +19051,167 @@ push_exception_setupB(5, 1);
 #endif
   goto shift_space;
  shift_space_return_1:
-  needed_2349X = shift_space0_return_value;
-  Stemp0S = x_2346X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE(needed_2349X, 2)));
-  value_2350X = Stemp0S;
+  needed_2346X = shift_space0_return_value;
+  Stemp0S = x_2343X;s48_make_availableAgc((PS_SHIFT_LEFT_INLINE(needed_2346X, 2)));
+  value_2347X = Stemp0S;
   Stemp0S = 1;
-  if ((0 == (3 & value_2350X))) {
-    v_2351X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_2350X, 2)));
-    arg3K0 = v_2351X;
-    goto L59243;}
+  if ((0 == (3 & value_2347X))) {
+    v_2348X = (char *) s48_long_to_bignum((PS_SHIFT_RIGHT_INLINE(value_2347X, 2)));
+    arg3K0 = v_2348X;
+    goto L59277;}
   else {
-    arg3K0 = (((char *) (-3 + value_2350X)));
-    goto L59243;}}
- L59320: {
-  v_2352X = (char *) s48_long_to_bignum(result_2031X);
+    arg3K0 = (((char *) (-3 + value_2347X)));
+    goto L59277;}}
+ L59332: {
+  v_2349X = (char *) s48_long_to_bignum(result_2029X);
+  v_2350X = enter_bignum(v_2349X);
+  arg0K0 = v_2350X;
+  goto L59327;}
+ L59327: {
+  val_2351X = arg0K0;
+  SvalS = val_2351X;
+  Scode_pointerS = ((Scode_pointerS) + 1);
+  arg3K0 = (Scode_pointerS);
+  goto L36269;}
+ L59354: {
+  v_2352X = (char *) s48_long_to_bignum(x_2032X);
   v_2353X = enter_bignum(v_2352X);
   arg0K0 = v_2353X;
-  goto L59315;}
- L59315: {
+  goto L59349;}
+ L59349: {
   val_2354X = arg0K0;
   SvalS = val_2354X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L59351: {
+  goto L36269;}
+ L59385: {
   x_2355X = arg3K0;
   external_bignum_2356X = (char *) s48_bignum_arithmetic_shift(x_2355X, y_2033X);
   v_2357X = s48_bignum_fits_in_word_p(external_bignum_2356X, 30, 1);
   if (v_2357X) {
     n_2358X = s48_bignum_to_long(external_bignum_2356X);
     arg0K0 = (PS_SHIFT_LEFT_INLINE(n_2358X, 2));
-    goto L59177;}
+    goto L59209;}
   else {
     v_2359X = enter_bignum(external_bignum_2356X);
     arg0K0 = v_2359X;
-    goto L59177;}}
- L59178: {
+    goto L59209;}}
+ L59210: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg2_1399X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_1400X);
   arg0K0 = 2;
-  goto L33796;}
- L39383: {
+  goto L33828;}
+ L39415: {
   i_2360X = arg0K0;
   rest_list_2361X = arg0K1;
   if ((25 == rest_list_2361X)) {
     SvalS = new_1428X;
     Scode_pointerS = ((Scode_pointerS) + 2);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     *((long *) ((((char *) (-3 + new_1428X))) + (PS_SHIFT_LEFT_INLINE(i_2360X, 2)))) = (long) ((*((long *) (((char *) (-3 + rest_list_2361X))))));
     arg0K0 = (1 + i_2360X);
     arg0K1 = (*((long *) ((((char *) (-3 + rest_list_2361X))) + 4)));
-    goto L39383;}}
- L39820: {
+    goto L39415;}}
+ L39852: {
   i_2362X = arg0K0;
   if ((i_2362X < 0)) {
     SvalS = x_2050X;
     Scode_pointerS = ((Scode_pointerS) + 2);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     addr_2363X = (((char *) (-3 + x_2050X))) + (PS_SHIFT_LEFT_INLINE(i_2362X, 2));S48_WRITE_BARRIER(x_2050X, addr_2363X, value_2051X);
     *((long *) addr_2363X) = (long) (value_2051X);
     arg0K0 = (-1 + i_2362X);
-    goto L39820;}}
- L51600: {
+    goto L39852;}}
+ L51632: {
   i_2364X = arg0K0;
   if ((i_2364X < 0)) {
     SvalS = vector_2055X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     *((unsigned char *) ((((char *) (-3 + vector_2055X))) + i_2364X)) = (unsigned char) (init_1463X);
     arg0K0 = (-1 + i_2364X);
-    goto L51600;}}
- L51811: {
+    goto L51632;}}
+ L51843: {
   i_2365X = arg0K0;
   if ((i_2365X < 0)) {
     SvalS = vector_2059X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     *((unsigned char *) ((((char *) (-3 + vector_2059X))) + i_2365X)) = (unsigned char) (init_1477X);
     arg0K0 = (-1 + i_2365X);
-    goto L51811;}}
- L52030: {
+    goto L51843;}}
+ L52062: {
   i_2366X = arg0K0;
   if ((i_2366X < 0)) {
     SvalS = vector_2060X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = init_1483X;
-    goto L52104;}}
- L30766: {
+    goto L52136;}}
+ L30798: {
   foo_2367X = arg0K0;
   if ((1 == foo_2367X)) {
     if ((3 == (3 & bucket_2073X))) {
       arg0K0 = (-4 & bucket_2073X);
-      goto L30771;}
+      goto L30803;}
     else {
       arg0K0 = bucket_2073X;
-      goto L30771;}}
+      goto L30803;}}
   else {
     s2_2368X = *((long *) (((char *) (-3 + foo_2367X))));
     len_2369X = PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + string_1507X))))), 8);
     if ((len_2369X == (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + s2_2368X))))), 8)))) {
       if (((!memcmp((void *)(((char *) (-3 + s2_2368X))), (void *)(((char *) (-3 + string_1507X))),len_2369X)))) {
         arg0K0 = foo_2367X;
-        goto L47834;}
+        goto L47866;}
       else {
-        goto L30786;}}
+        goto L30818;}}
     else {
-      goto L30786;}}}
- L57515: {
+      goto L30818;}}}
+ L57547: {
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L52220: {
+  goto L36269;}
+ L52252: {
   index_2370X = arg0K0;
   temp_2371X = index_2370X < (Snumber_of_channelsS);
   if (temp_2371X) {
-    goto L52335;}
+    goto L52367;}
   else {
     x_2372X = add_more_channels(index_2370X);
     if (x_2372X) {
-      goto L52335;}
+      goto L52367;}
     else {
       arg0K0 = 1;
       arg0K1 = 10;
-      goto L52224;}}}
- L52282: {
+      goto L52256;}}}
+ L52314: {
   v_2373X = ps_open_fd(filename_2081X, 1, &v_2374X);
   arg0K0 = v_2373X;
   arg0K1 = v_2374X;
-  goto L52291;}
- L52291: {
+  goto L52323;}
+ L52323: {
   channel_2375X = arg0K0;
   status_2376X = arg0K1;
   if ((status_2376X == NO_ERRORS)) {
     arg0K0 = channel_2375X;
-    goto L52220;}
+    goto L52252;}
   else {push_exception_setupB(25, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (arg4_1520X);
@@ -19215,8 +19220,8 @@ push_exception_setupB(5, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(status_2376X, 2)));
     arg0K0 = 3;
-    goto L33796;}}
- L61071: {
+    goto L33828;}}
+ L61105: {
   waitP_2377X = arg4K0;
   start_2378X = PS_SHIFT_RIGHT_INLINE(arg3_1528X, 2);
   count_2379X = PS_SHIFT_RIGHT_INLINE(arg2_1527X, 2);
@@ -19227,7 +19232,7 @@ push_exception_setupB(5, 1);
         if ((3 == (3 & arg4_1529X))) {
           if ((0 == (128 & (*((long *) (((char *) (-7 + arg4_1529X)))))))) {
             if (((PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg4_1529X))))), 8)) < (start_2378X + count_2379X))) {
-              goto L52745;}
+              goto L52777;}
             else {
               got_2381X = ps_read_fd((PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + arg5_1530X))) + 8))), 2)), ((((char *) (-3 + arg4_1529X))) + start_2378X), count_2379X, waitP_2377X, &eofP_2382X, &pendingP_2383X, &status_2384X);
               if ((status_2384X == NO_ERRORS)) {
@@ -19236,95 +19241,95 @@ push_exception_setupB(5, 1);
                     addr_2385X = (((char *) (-3 + arg5_1530X))) + 20;S48_WRITE_BARRIER(arg5_1530X, addr_2385X, 5);
                     *((long *) addr_2385X) = (long) (5);
                     arg0K0 = 21;
-                    goto L52744;}
+                    goto L52776;}
                   else {
                     arg0K0 = 21;
-                    goto L52744;}}
+                    goto L52776;}}
                 else {
                   if (pendingP_2383X) {
                     addr_2386X = (((char *) (-3 + arg5_1530X))) + 20;S48_WRITE_BARRIER(arg5_1530X, addr_2386X, 5);
                     *((long *) addr_2386X) = (long) (5);
                     arg0K0 = 1;
-                    goto L52744;}
+                    goto L52776;}
                   else {
                     arg0K0 = (PS_SHIFT_LEFT_INLINE(got_2381X, 2));
-                    goto L52744;}}}
+                    goto L52776;}}}
               else {
                 addr_2387X = s48_allocate_small(8);
                 *((long *) addr_2387X) = (long) (1046);
                 x_2388X = 3 + (((long) (addr_2387X + 4)));
                 *((long *) (((char *) (-3 + x_2388X)))) = (long) ((PS_SHIFT_LEFT_INLINE(status_2384X, 2)));
                 arg0K0 = x_2388X;
-                goto L52744;}}}
+                goto L52776;}}}
           else {
-            goto L52745;}}
+            goto L52777;}}
         else {
-          goto L52745;}}
+          goto L52777;}}
       else {
-        goto L52745;}}
+        goto L52777;}}
     else {
-      goto L52745;}}
+      goto L52777;}}
   else {
-    goto L52745;}}
- L17669: {
+    goto L52777;}}
+ L17701: {
   arg0K0 = (*((long *) ((((char *) (-3 + channel_1553X))) + 20)));
-  goto L61423;}
- L17699: {
+  goto L61457;}
+ L17731: {
   val_2389X = *((long *) ((((char *) (-3 + ch_2093X))) + 16));
   addr_2390X = (((char *) (-3 + prev_2094X))) + 16;S48_WRITE_BARRIER(prev_2094X, addr_2390X, val_2389X);
   *((long *) addr_2390X) = (long) (val_2389X);
   addr_2391X = (((char *) (-3 + ch_2093X))) + 16;S48_WRITE_BARRIER(ch_2093X, addr_2391X, 1);
   *((long *) addr_2391X) = (long) (1);
   arg0K0 = (*((long *) ((((char *) (-3 + ch_2093X))) + 20)));
-  goto L61423;}
- L24803: {
+  goto L61457;}
+ L24835: {
   v_2392X = arg0K0;
   arg0K0 = (-1 + i_2099X);
   arg0K1 = v_2392X;
-  goto L24789;}
- L53304: {
+  goto L24821;}
+ L53336: {
   if ((1 == proposal_1562X)) {
-    goto L53316;}
+    goto L53348;}
   else {
     addr_2393X = ((char *) (-3 + proposal_1562X));S48_WRITE_BARRIER(proposal_1562X, addr_2393X, 5);
     *((long *) addr_2393X) = (long) (5);
-    goto L53316;}}
- L15015: {
+    goto L53348;}}
+ L15047: {
   i_2394X = arg0K0;
   stob_2395X = *((long *) ((((char *) (-3 + log_2108X))) + (PS_SHIFT_LEFT_INLINE(i_2394X, 2))));
   if ((1 == stob_2395X)) {
     copies_2396X = *((long *) ((((char *) (-3 + proposal_1563X))) + 12));
     arg0K0 = copies_2396X;
-    goto L53667;}
+    goto L53699;}
   else {
     value_2397X = *((long *) ((((char *) (-3 + log_2108X))) + (8 + (PS_SHIFT_LEFT_INLINE(i_2394X, 2)))));
     verify_2398X = *((long *) ((((char *) (-3 + log_2108X))) + (12 + (PS_SHIFT_LEFT_INLINE(i_2394X, 2)))));
     if ((29 == verify_2398X)) {
       if ((3 == (3 & stob_2395X))) {
         if ((0 == (128 & (*((long *) (((char *) (-7 + stob_2395X)))))))) {
-          goto L15067;}
+          goto L15099;}
         else {
-          goto L53567;}}
+          goto L53599;}}
       else {
-        goto L53567;}}
+        goto L53599;}}
     else {
       if ((verify_2398X == (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((((char *) (-3 + stob_2395X))) + (PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + log_2108X))) + (4 + (PS_SHIFT_LEFT_INLINE(i_2394X, 2)))))), 2))))), 2)))) {
         if ((verify_2398X == value_2397X)) {
-          goto L15067;}
+          goto L15099;}
         else {
           if ((3 == (3 & stob_2395X))) {
             if ((0 == (128 & (*((long *) (((char *) (-7 + stob_2395X)))))))) {
-              goto L15067;}
+              goto L15099;}
             else {
-              goto L53567;}}
+              goto L53599;}}
           else {
-            goto L53567;}}}
+            goto L53599;}}}
       else {
-        goto L53567;}}}}
- L14829: {
+        goto L53599;}}}}
+ L14861: {
   arg0K0 = (4 + i_2106X);
-  goto L14777;}
- L53567: {
+  goto L14809;}
+ L53599: {
 RELEASE_PROPOSAL_LOCK();
   x_2399X = Scurrent_threadS;
   addr_2400X = (((char *) (-3 + x_2399X))) + 12;S48_WRITE_BARRIER(x_2399X, addr_2400X, 1);
@@ -19332,23 +19337,23 @@ RELEASE_PROPOSAL_LOCK();
   SvalS = 1;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L16469: {
+  goto L36269;}
+ L16501: {
   vector_2401X = arg0K0;
   if ((1 == vector_2401X)) {
     ps_error("Out of space, unable to allocate", 0);
     arg0K0 = vector_2401X;
-    goto L16432;}
+    goto L16464;}
   else {
     arg0K0 = vector_2401X;
-    goto L16432;}}
- L24552: {
+    goto L16464;}}
+ L24584: {
   arg0K0 = (4 + i_2120X);
-  goto L24530;}
- L24726: {
+  goto L24562;}
+ L24758: {
   arg0K0 = (4 + i_2124X);
-  goto L24706;}
- L62778: {
+  goto L24738;}
+ L62812: {
   minutesP_2402X = arg4K0;
 #ifdef USE_DIRECT_THREADING
   pending_interruptP_return_address = &&pending_interruptP_return_6;
@@ -19359,71 +19364,71 @@ RELEASE_PROPOSAL_LOCK();
  pending_interruptP_return_6:
   x_2403X = pending_interruptP0_return_value;
   if (x_2403X) {
-    goto L62808;}
+    goto L62842;}
   else {
     if ((0 == (Spending_interruptsS))) {s48_wait_for_event((PS_SHIFT_RIGHT_INLINE(arg2_1655X, 2)), minutesP_2402X);
-      goto L62808;}
+      goto L62842;}
     else {
-      goto L62808;}}}
- L42131: {
+      goto L62842;}}}
+ L42163: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (proc_2143X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (name_2142X);
   arg0K0 = 2;
-  goto L33796;}
- L42432: {
+  goto L33828;}
+ L42464: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (proc_2149X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (name_2148X);
   arg0K0 = 2;
-  goto L33796;}
- L61678: {
+  goto L33828;}
+ L61712: {
   val_2404X = arg0K0;
   SvalS = val_2404X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L46055: {
+  goto L36269;}
+ L46087: {
   table_2405X = arg0K0;
   v_2406X = Haction5350(arg2_1669X);
   index_2407X = 1023 & v_2406X;
   link_2408X = *((long *) ((((char *) (-3 + table_2405X))) + (PS_SHIFT_LEFT_INLINE(index_2407X, 2))));
   if ((0 == (3 & link_2408X))) {
     arg0K0 = (3 + (-4 & link_2408X));
-    goto L30264;}
+    goto L30296;}
   else {
     arg0K0 = link_2408X;
-    goto L30264;}}
- L65358: {
+    goto L30296;}}
+ L65392: {
   x_2409X = arg0K0;
   SvalS = (PS_SHIFT_LEFT_INLINE(x_2409X, 2));
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L68179: {
+  goto L36269;}
+ L68213: {
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L54134: {
+  goto L36269;}
+ L54166: {
   l_2410X = arg0K0;
   i_2411X = arg0K1;
   if ((i_2411X < 0)) {
     SvalS = obj_2170X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     d_2412X = *((long *) (((char *) (-3 + l_2410X))));
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = (PS_SHIFT_RIGHT_INLINE(d_2412X, 8));
-    goto L54205;}}
- L42506: {
+    goto L54237;}}
+ L42538: {
 push_exception_setupB(8, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg3_1722X);
@@ -19432,17 +19437,17 @@ push_exception_setupB(8, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(index_1723X, 2)));
   arg0K0 = 3;
-  goto L33796;}
- L42496: {
+  goto L33828;}
+ L42528: {
   arg0K0 = (*((long *) ((((char *) (-3 + arg3_1722X))) + (PS_SHIFT_LEFT_INLINE(index_1723X, 2)))));
-  goto L42505;}
- L42505: {
+  goto L42537;}
+ L42537: {
   value_2413X = arg0K0;
   SvalS = value_2413X;
   Scode_pointerS = ((Scode_pointerS) + 2);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L42794: {
+  goto L36269;}
+ L42826: {
 push_exception_setupB(8, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg4_1729X);
@@ -19453,17 +19458,17 @@ push_exception_setupB(8, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (value_1731X);
   arg0K0 = 4;
-  goto L33796;}
- L42784: {
+  goto L33828;}
+ L42816: {
   addr_2414X = (((char *) (-3 + arg4_1729X))) + (PS_SHIFT_LEFT_INLINE(index_1730X, 2));S48_WRITE_BARRIER(arg4_1729X, addr_2414X, value_1731X);
   *((long *) addr_2414X) = (long) (value_1731X);
-  goto L42793;}
- L42793: {
+  goto L42825;}
+ L42825: {
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 2);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L42749: {
+  goto L36269;}
+ L42781: {
 push_exception_setupB(6, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg4_1729X);
@@ -19474,54 +19479,54 @@ push_exception_setupB(6, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (value_1731X);
   arg0K0 = 4;
-  goto L33796;}
- L34483: {
+  goto L33828;}
+ L34515: {
   x_2415X = arg0K0;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2415X);
   if (okP_2184X) {
     arg0K0 = (PS_SHIFT_LEFT_INLINE(count_2186X, 2));
-    goto L34493;}
+    goto L34525;}
   else {
     arg0K0 = 1;
-    goto L34493;}}
- L34846: {
+    goto L34525;}}
+ L34878: {
   x_2416X = arg0K0;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2416X);
   if (okP_2190X) {
     arg0K0 = (PS_SHIFT_LEFT_INLINE(count_2193X, 2));
-    goto L34856;}
+    goto L34888;}
   else {
     arg0K0 = 1;
-    goto L34856;}}
- L43155: {
+    goto L34888;}}
+ L43187: {
 push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (port_2196X);
   arg0K0 = 1;
-  goto L33796;}
- L43357: {
+  goto L33828;}
+ L43389: {
 push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (port_2203X);
   arg0K0 = 1;
-  goto L33796;}
- L43572: {
+  goto L33828;}
+ L43604: {
 push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (byte_2208X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (port_2209X);
   arg0K0 = 2;
-  goto L33796;}
- L43937: {
+  goto L33828;}
+ L43969: {
 push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (port_2215X);
   arg0K0 = 1;
-  goto L33796;}
- L43793: {
+  goto L33828;}
+ L43825: {
   i_2417X = arg0K0;
   p_2418X = *((long *) ((((char *) (-3 + port_2215X))) + 32));
   codec_2419X = *((long *) ((((char *) (-3 + port_2215X))) + 4));
@@ -19533,7 +19538,7 @@ push_exception_setupB(5, 2);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (port_2215X);
     arg0K0 = 1;
-    goto L33796;}
+    goto L33828;}
   else {
     if ((0 == (3 & codec_2419X))) {
       encoding_2423X = PS_SHIFT_RIGHT_INLINE(codec_2419X, 2);
@@ -19545,7 +19550,7 @@ push_exception_setupB(5, 2);
         arg4K2 = 0;
         arg0K3 = (*((unsigned char *) buffer_2424X));
         arg0K4 = 1;
-        goto L43838;}
+        goto L43870;}
       else {
         if ((1 == encoding_2423X)) {
           arg4K0 = 1;
@@ -19553,7 +19558,7 @@ push_exception_setupB(5, 2);
           arg4K2 = 0;
           arg0K3 = (*((unsigned char *) buffer_2424X));
           arg0K4 = 1;
-          goto L43838;}
+          goto L43870;}
         else {
           if ((2 == encoding_2423X)) {
             okP_2426X = decode_scalar_valueUutf_8(buffer_2424X, count_2425X, &incompleteP_2427X, &value_2428X, &count_2429X);
@@ -19562,7 +19567,7 @@ push_exception_setupB(5, 2);
             arg4K2 = incompleteP_2427X;
             arg0K3 = value_2428X;
             arg0K4 = count_2429X;
-            goto L43838;}
+            goto L43870;}
           else {
             if ((3 == encoding_2423X)) {
               okP_2430X = decode_scalar_valueUutf_16le(buffer_2424X, count_2425X, &incompleteP_2431X, &value_2432X, &count_2433X);
@@ -19571,7 +19576,7 @@ push_exception_setupB(5, 2);
               arg4K2 = incompleteP_2431X;
               arg0K3 = value_2432X;
               arg0K4 = count_2433X;
-              goto L43838;}
+              goto L43870;}
             else {
               if ((4 == encoding_2423X)) {
                 okP_2434X = decode_scalar_valueUutf_16be(buffer_2424X, count_2425X, &incompleteP_2435X, &value_2436X, &count_2437X);
@@ -19580,7 +19585,7 @@ push_exception_setupB(5, 2);
                 arg4K2 = incompleteP_2435X;
                 arg0K3 = value_2436X;
                 arg0K4 = count_2437X;
-                goto L43838;}
+                goto L43870;}
               else {
                 if ((5 == encoding_2423X)) {
                   if ((count_2425X < 4)) {
@@ -19589,7 +19594,7 @@ push_exception_setupB(5, 2);
                     arg4K2 = 1;
                     arg0K3 = 0;
                     arg0K4 = 4;
-                    goto L43838;}
+                    goto L43870;}
                   else {
                     code_point_2438X = (((*((unsigned char *) buffer_2424X)) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_2424X + 1))), 8))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_2424X + 2))), 16))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_2424X + 3))), 24));
                     if ((code_point_2438X < 0)) {
@@ -19598,7 +19603,7 @@ push_exception_setupB(5, 2);
                       arg4K2 = 0;
                       arg0K3 = 0;
                       arg0K4 = 0;
-                      goto L43838;}
+                      goto L43870;}
                     else {
                       if ((55295 < code_point_2438X)) {
                         if ((code_point_2438X < 57344)) {
@@ -19607,7 +19612,7 @@ push_exception_setupB(5, 2);
                           arg4K2 = 0;
                           arg0K3 = 0;
                           arg0K4 = 0;
-                          goto L43838;}
+                          goto L43870;}
                         else {
                           if ((1114111 < code_point_2438X)) {
                             arg4K0 = 1;
@@ -19615,21 +19620,21 @@ push_exception_setupB(5, 2);
                             arg4K2 = 0;
                             arg0K3 = 0;
                             arg0K4 = 0;
-                            goto L43838;}
+                            goto L43870;}
                           else {
                             arg4K0 = 1;
                             arg4K1 = 1;
                             arg4K2 = 0;
                             arg0K3 = code_point_2438X;
                             arg0K4 = 4;
-                            goto L43838;}}}
+                            goto L43870;}}}
                       else {
                         arg4K0 = 1;
                         arg4K1 = 1;
                         arg4K2 = 0;
                         arg0K3 = code_point_2438X;
                         arg0K4 = 4;
-                        goto L43838;}}}}
+                        goto L43870;}}}}
                 else {
                   if ((6 == encoding_2423X)) {
                     if ((count_2425X < 4)) {
@@ -19638,7 +19643,7 @@ push_exception_setupB(5, 2);
                       arg4K2 = 1;
                       arg0K3 = 0;
                       arg0K4 = 4;
-                      goto L43838;}
+                      goto L43870;}
                     else {
                       code_point_2439X = (((PS_SHIFT_LEFT_INLINE((*((unsigned char *) buffer_2424X)), 24)) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_2424X + 1))), 16))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_2424X + 2))), 8))) + (*((unsigned char *) (buffer_2424X + 3)));
                       if ((code_point_2439X < 0)) {
@@ -19647,7 +19652,7 @@ push_exception_setupB(5, 2);
                         arg4K2 = 0;
                         arg0K3 = 0;
                         arg0K4 = 0;
-                        goto L43838;}
+                        goto L43870;}
                       else {
                         if ((55295 < code_point_2439X)) {
                           if ((code_point_2439X < 57344)) {
@@ -19656,7 +19661,7 @@ push_exception_setupB(5, 2);
                             arg4K2 = 0;
                             arg0K3 = 0;
                             arg0K4 = 0;
-                            goto L43838;}
+                            goto L43870;}
                           else {
                             if ((1114111 < code_point_2439X)) {
                               arg4K0 = 1;
@@ -19664,28 +19669,28 @@ push_exception_setupB(5, 2);
                               arg4K2 = 0;
                               arg0K3 = 0;
                               arg0K4 = 0;
-                              goto L43838;}
+                              goto L43870;}
                             else {
                               arg4K0 = 1;
                               arg4K1 = 1;
                               arg4K2 = 0;
                               arg0K3 = code_point_2439X;
                               arg0K4 = 4;
-                              goto L43838;}}}
+                              goto L43870;}}}
                         else {
                           arg4K0 = 1;
                           arg4K1 = 1;
                           arg4K2 = 0;
                           arg0K3 = code_point_2439X;
                           arg0K4 = 4;
-                          goto L43838;}}}}
+                          goto L43870;}}}}
                   else {
                     arg4K0 = 0;
                     arg4K1 = 0;
                     arg4K2 = 0;
                     arg0K3 = 0;
                     arg0K4 = 0;
-                    goto L43838;}}}}}}}}
+                    goto L43870;}}}}}}}}
     else {
       val_2440X = PS_SHIFT_LEFT_INLINE(i_2417X, 2);
       addr_2441X = (((char *) (-3 + port_2215X))) + 28;S48_WRITE_BARRIER(port_2215X, addr_2441X, val_2440X);
@@ -19693,14 +19698,14 @@ push_exception_setupB(5, 2);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (port_2215X);
       arg0K0 = 1;
-      goto L33796;}}}
- L44585: {
+      goto L33828;}}}
+ L44617: {
 push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (port_2217X);
   arg0K0 = 1;
-  goto L33796;}
- L44441: {
+  goto L33828;}
+ L44473: {
   i_2442X = arg0K0;
   p_2443X = *((long *) ((((char *) (-3 + port_2217X))) + 32));
   codec_2444X = *((long *) ((((char *) (-3 + port_2217X))) + 4));
@@ -19709,7 +19714,7 @@ push_exception_setupB(5, 2);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (port_2217X);
     arg0K0 = 1;
-    goto L33796;}
+    goto L33828;}
   else {
     if ((0 == (3 & codec_2444X))) {
       encoding_2446X = PS_SHIFT_RIGHT_INLINE(codec_2444X, 2);
@@ -19721,7 +19726,7 @@ push_exception_setupB(5, 2);
         arg4K2 = 0;
         arg0K3 = (*((unsigned char *) buffer_2447X));
         arg0K4 = 1;
-        goto L44486;}
+        goto L44518;}
       else {
         if ((1 == encoding_2446X)) {
           arg4K0 = 1;
@@ -19729,7 +19734,7 @@ push_exception_setupB(5, 2);
           arg4K2 = 0;
           arg0K3 = (*((unsigned char *) buffer_2447X));
           arg0K4 = 1;
-          goto L44486;}
+          goto L44518;}
         else {
           if ((2 == encoding_2446X)) {
             okP_2449X = decode_scalar_valueUutf_8(buffer_2447X, count_2448X, &incompleteP_2450X, &value_2451X, &count_2452X);
@@ -19738,7 +19743,7 @@ push_exception_setupB(5, 2);
             arg4K2 = incompleteP_2450X;
             arg0K3 = value_2451X;
             arg0K4 = count_2452X;
-            goto L44486;}
+            goto L44518;}
           else {
             if ((3 == encoding_2446X)) {
               okP_2453X = decode_scalar_valueUutf_16le(buffer_2447X, count_2448X, &incompleteP_2454X, &value_2455X, &count_2456X);
@@ -19747,7 +19752,7 @@ push_exception_setupB(5, 2);
               arg4K2 = incompleteP_2454X;
               arg0K3 = value_2455X;
               arg0K4 = count_2456X;
-              goto L44486;}
+              goto L44518;}
             else {
               if ((4 == encoding_2446X)) {
                 okP_2457X = decode_scalar_valueUutf_16be(buffer_2447X, count_2448X, &incompleteP_2458X, &value_2459X, &count_2460X);
@@ -19756,7 +19761,7 @@ push_exception_setupB(5, 2);
                 arg4K2 = incompleteP_2458X;
                 arg0K3 = value_2459X;
                 arg0K4 = count_2460X;
-                goto L44486;}
+                goto L44518;}
               else {
                 if ((5 == encoding_2446X)) {
                   if ((count_2448X < 4)) {
@@ -19765,7 +19770,7 @@ push_exception_setupB(5, 2);
                     arg4K2 = 1;
                     arg0K3 = 0;
                     arg0K4 = 4;
-                    goto L44486;}
+                    goto L44518;}
                   else {
                     code_point_2461X = (((*((unsigned char *) buffer_2447X)) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_2447X + 1))), 8))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_2447X + 2))), 16))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_2447X + 3))), 24));
                     if ((code_point_2461X < 0)) {
@@ -19774,7 +19779,7 @@ push_exception_setupB(5, 2);
                       arg4K2 = 0;
                       arg0K3 = 0;
                       arg0K4 = 0;
-                      goto L44486;}
+                      goto L44518;}
                     else {
                       if ((55295 < code_point_2461X)) {
                         if ((code_point_2461X < 57344)) {
@@ -19783,7 +19788,7 @@ push_exception_setupB(5, 2);
                           arg4K2 = 0;
                           arg0K3 = 0;
                           arg0K4 = 0;
-                          goto L44486;}
+                          goto L44518;}
                         else {
                           if ((1114111 < code_point_2461X)) {
                             arg4K0 = 1;
@@ -19791,21 +19796,21 @@ push_exception_setupB(5, 2);
                             arg4K2 = 0;
                             arg0K3 = 0;
                             arg0K4 = 0;
-                            goto L44486;}
+                            goto L44518;}
                           else {
                             arg4K0 = 1;
                             arg4K1 = 1;
                             arg4K2 = 0;
                             arg0K3 = code_point_2461X;
                             arg0K4 = 4;
-                            goto L44486;}}}
+                            goto L44518;}}}
                       else {
                         arg4K0 = 1;
                         arg4K1 = 1;
                         arg4K2 = 0;
                         arg0K3 = code_point_2461X;
                         arg0K4 = 4;
-                        goto L44486;}}}}
+                        goto L44518;}}}}
                 else {
                   if ((6 == encoding_2446X)) {
                     if ((count_2448X < 4)) {
@@ -19814,7 +19819,7 @@ push_exception_setupB(5, 2);
                       arg4K2 = 1;
                       arg0K3 = 0;
                       arg0K4 = 4;
-                      goto L44486;}
+                      goto L44518;}
                     else {
                       code_point_2462X = (((PS_SHIFT_LEFT_INLINE((*((unsigned char *) buffer_2447X)), 24)) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_2447X + 1))), 16))) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) (buffer_2447X + 2))), 8))) + (*((unsigned char *) (buffer_2447X + 3)));
                       if ((code_point_2462X < 0)) {
@@ -19823,7 +19828,7 @@ push_exception_setupB(5, 2);
                         arg4K2 = 0;
                         arg0K3 = 0;
                         arg0K4 = 0;
-                        goto L44486;}
+                        goto L44518;}
                       else {
                         if ((55295 < code_point_2462X)) {
                           if ((code_point_2462X < 57344)) {
@@ -19832,7 +19837,7 @@ push_exception_setupB(5, 2);
                             arg4K2 = 0;
                             arg0K3 = 0;
                             arg0K4 = 0;
-                            goto L44486;}
+                            goto L44518;}
                           else {
                             if ((1114111 < code_point_2462X)) {
                               arg4K0 = 1;
@@ -19840,42 +19845,42 @@ push_exception_setupB(5, 2);
                               arg4K2 = 0;
                               arg0K3 = 0;
                               arg0K4 = 0;
-                              goto L44486;}
+                              goto L44518;}
                             else {
                               arg4K0 = 1;
                               arg4K1 = 1;
                               arg4K2 = 0;
                               arg0K3 = code_point_2462X;
                               arg0K4 = 4;
-                              goto L44486;}}}
+                              goto L44518;}}}
                         else {
                           arg4K0 = 1;
                           arg4K1 = 1;
                           arg4K2 = 0;
                           arg0K3 = code_point_2462X;
                           arg0K4 = 4;
-                          goto L44486;}}}}
+                          goto L44518;}}}}
                   else {
                     arg4K0 = 0;
                     arg4K1 = 0;
                     arg4K2 = 0;
                     arg0K3 = 0;
                     arg0K4 = 0;
-                    goto L44486;}}}}}}}}
+                    goto L44518;}}}}}}}}
     else {push_exception_setupB(14, 2);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (port_2217X);
       arg0K0 = 1;
-      goto L33796;}}}
- L45200: {
+      goto L33828;}}}
+ L45232: {
 push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (Kchar_2219X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (port_2220X);
   arg0K0 = 2;
-  goto L33796;}
- L45146: {
+  goto L33828;}
+ L45178: {
   encoding_2463X = PS_SHIFT_RIGHT_INLINE(codec_2221X, 2);
   value_2464X = PS_SHIFT_RIGHT_INLINE(Kchar_2219X, 8);
   buffer_2465X = (((char *) (-3 + b_2222X))) + i_2223X;
@@ -19886,7 +19891,7 @@ push_exception_setupB(5, 2);
       arg4K1 = 1;
       arg4K2 = 1;
       arg0K3 = 1;
-      goto L45158;}
+      goto L45190;}
     else {
       if ((value_2464X < 128)) {
         *((unsigned char *) buffer_2465X) = (unsigned char) (value_2464X);
@@ -19894,13 +19899,13 @@ push_exception_setupB(5, 2);
         arg4K1 = 1;
         arg4K2 = 0;
         arg0K3 = 1;
-        goto L45158;}
+        goto L45190;}
       else {
         arg4K0 = 1;
         arg4K1 = 0;
         arg4K2 = 0;
         arg0K3 = 0;
-        goto L45158;}}}
+        goto L45190;}}}
   else {
     if ((1 == encoding_2463X)) {
       if ((count_2466X < 1)) {
@@ -19908,7 +19913,7 @@ push_exception_setupB(5, 2);
         arg4K1 = 1;
         arg4K2 = 1;
         arg0K3 = 1;
-        goto L45158;}
+        goto L45190;}
       else {
         if ((value_2464X < 256)) {
           *((unsigned char *) buffer_2465X) = (unsigned char) (value_2464X);
@@ -19916,13 +19921,13 @@ push_exception_setupB(5, 2);
           arg4K1 = 1;
           arg4K2 = 0;
           arg0K3 = 1;
-          goto L45158;}
+          goto L45190;}
         else {
           arg4K0 = 1;
           arg4K1 = 0;
           arg4K2 = 0;
           arg0K3 = 0;
-          goto L45158;}}}
+          goto L45190;}}}
     else {
       if ((2 == encoding_2463X)) {
         encoding_okP_2467X = encode_scalar_valueUutf_8(value_2464X, buffer_2465X, count_2466X, &out_of_spaceP_2468X, &count_2469X);
@@ -19930,7 +19935,7 @@ push_exception_setupB(5, 2);
         arg4K1 = encoding_okP_2467X;
         arg4K2 = out_of_spaceP_2468X;
         arg0K3 = count_2469X;
-        goto L45158;}
+        goto L45190;}
       else {
         if ((3 == encoding_2463X)) {
           encoding_okP_2470X = encode_scalar_valueUutf_16le(value_2464X, buffer_2465X, count_2466X, &out_of_spaceP_2471X, &count_2472X);
@@ -19938,7 +19943,7 @@ push_exception_setupB(5, 2);
           arg4K1 = encoding_okP_2470X;
           arg4K2 = out_of_spaceP_2471X;
           arg0K3 = count_2472X;
-          goto L45158;}
+          goto L45190;}
         else {
           if ((4 == encoding_2463X)) {
             encoding_okP_2473X = encode_scalar_valueUutf_16be(value_2464X, buffer_2465X, count_2466X, &out_of_spaceP_2474X, &count_2475X);
@@ -19946,7 +19951,7 @@ push_exception_setupB(5, 2);
             arg4K1 = encoding_okP_2473X;
             arg4K2 = out_of_spaceP_2474X;
             arg0K3 = count_2475X;
-            goto L45158;}
+            goto L45190;}
           else {
             if ((5 == encoding_2463X)) {
               if ((count_2466X < 4)) {
@@ -19954,7 +19959,7 @@ push_exception_setupB(5, 2);
                 arg4K1 = 1;
                 arg4K2 = 1;
                 arg0K3 = 4;
-                goto L45158;}
+                goto L45190;}
               else {
                 *((unsigned char *) buffer_2465X) = (unsigned char) ((255 & value_2464X));
                 *((unsigned char *) (buffer_2465X + 1)) = (unsigned char) ((PS_SHIFT_RIGHT_LOGICAL_INLINE((65280 & value_2464X), 8)));
@@ -19964,7 +19969,7 @@ push_exception_setupB(5, 2);
                 arg4K1 = 1;
                 arg4K2 = 0;
                 arg0K3 = 4;
-                goto L45158;}}
+                goto L45190;}}
             else {
               if ((6 == encoding_2463X)) {
                 if ((count_2466X < 4)) {
@@ -19972,7 +19977,7 @@ push_exception_setupB(5, 2);
                   arg4K1 = 1;
                   arg4K2 = 1;
                   arg0K3 = 4;
-                  goto L45158;}
+                  goto L45190;}
                 else {
                   *((unsigned char *) buffer_2465X) = (unsigned char) ((PS_SHIFT_RIGHT_LOGICAL_INLINE(value_2464X, 24)));
                   *((unsigned char *) (buffer_2465X + 1)) = (unsigned char) ((PS_SHIFT_RIGHT_LOGICAL_INLINE((16711680 & value_2464X), 16)));
@@ -19982,14 +19987,14 @@ push_exception_setupB(5, 2);
                   arg4K1 = 1;
                   arg4K2 = 0;
                   arg0K3 = 4;
-                  goto L45158;}}
+                  goto L45190;}}
               else {
                 arg4K0 = 0;
                 arg4K1 = 0;
                 arg4K2 = 0;
                 arg0K3 = 0;
-                goto L45158;}}}}}}}}
- L45081: {
+                goto L45190;}}}}}}}}
+ L45113: {
   codec_okP_2476X = arg4K0;
   encoding_okP_2477X = arg4K1;
   out_of_spaceP_2478X = arg4K2;
@@ -20002,7 +20007,7 @@ push_exception_setupB(5, 2);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (port_2220X);
         arg0K0 = 2;
-        goto L33796;}
+        goto L33828;}
       else {
         i_2480X = i_2223X + count_2479X;
         if ((i_2480X == l_2224X)) {push_exception_setupB(14, 2);
@@ -20011,7 +20016,7 @@ push_exception_setupB(5, 2);
           SstackS = ((SstackS) + -4);
           *((long *) (SstackS)) = (long) (port_2220X);
           arg0K0 = 2;
-          goto L33796;}
+          goto L33828;}
         else {
           encoding_2481X = PS_SHIFT_RIGHT_INLINE(codec_2221X, 2);
           buffer_2482X = (((char *) (-3 + b_2222X))) + i_2480X;
@@ -20021,54 +20026,54 @@ push_exception_setupB(5, 2);
               arg4K0 = 1;
               arg4K1 = 1;
               arg0K2 = 1;
-              goto L45123;}
+              goto L45155;}
             else {
               *((unsigned char *) buffer_2482X) = (unsigned char) (10);
               arg4K0 = 1;
               arg4K1 = 0;
               arg0K2 = 1;
-              goto L45123;}}
+              goto L45155;}}
           else {
             if ((1 == encoding_2481X)) {
               if ((count_2483X < 1)) {
                 arg4K0 = 1;
                 arg4K1 = 1;
                 arg0K2 = 1;
-                goto L45123;}
+                goto L45155;}
               else {
                 *((unsigned char *) buffer_2482X) = (unsigned char) (10);
                 arg4K0 = 1;
                 arg4K1 = 0;
                 arg0K2 = 1;
-                goto L45123;}}
+                goto L45155;}}
             else {
               if ((2 == encoding_2481X)) {
                 encoding_okP_2484X = encode_scalar_valueUutf_8(10, buffer_2482X, count_2483X, &out_of_spaceP_2485X, &count_2486X);
                 arg4K0 = encoding_okP_2484X;
                 arg4K1 = out_of_spaceP_2485X;
                 arg0K2 = count_2486X;
-                goto L45123;}
+                goto L45155;}
               else {
                 if ((3 == encoding_2481X)) {
                   encoding_okP_2487X = encode_scalar_valueUutf_16le(10, buffer_2482X, count_2483X, &out_of_spaceP_2488X, &count_2489X);
                   arg4K0 = encoding_okP_2487X;
                   arg4K1 = out_of_spaceP_2488X;
                   arg0K2 = count_2489X;
-                  goto L45123;}
+                  goto L45155;}
                 else {
                   if ((4 == encoding_2481X)) {
                     encoding_okP_2490X = encode_scalar_valueUutf_16be(10, buffer_2482X, count_2483X, &out_of_spaceP_2491X, &count_2492X);
                     arg4K0 = encoding_okP_2490X;
                     arg4K1 = out_of_spaceP_2491X;
                     arg0K2 = count_2492X;
-                    goto L45123;}
+                    goto L45155;}
                   else {
                     if ((5 == encoding_2481X)) {
                       if ((count_2483X < 4)) {
                         arg4K0 = 1;
                         arg4K1 = 1;
                         arg0K2 = 4;
-                        goto L45123;}
+                        goto L45155;}
                       else {
                         *((unsigned char *) buffer_2482X) = (unsigned char) (10);
                         *((unsigned char *) (buffer_2482X + 1)) = (unsigned char) (0);
@@ -20077,14 +20082,14 @@ push_exception_setupB(5, 2);
                         arg4K0 = 1;
                         arg4K1 = 0;
                         arg0K2 = 4;
-                        goto L45123;}}
+                        goto L45155;}}
                     else {
                       if ((6 == encoding_2481X)) {
                         if ((count_2483X < 4)) {
                           arg4K0 = 1;
                           arg4K1 = 1;
                           arg0K2 = 4;
-                          goto L45123;}
+                          goto L45155;}
                         else {
                           *((unsigned char *) buffer_2482X) = (unsigned char) (167772160);
                           *((unsigned char *) (buffer_2482X + 1)) = (unsigned char) (0);
@@ -20093,64 +20098,64 @@ push_exception_setupB(5, 2);
                           arg4K0 = 1;
                           arg4K1 = 0;
                           arg0K2 = 4;
-                          goto L45123;}}
+                          goto L45155;}}
                       else {
                         arg4K0 = 0;
                         arg4K1 = 0;
                         arg0K2 = 0;
-                        goto L45123;}}}}}}}}}}
+                        goto L45155;}}}}}}}}}}
     else {push_exception_setupB(14, 2);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (Kchar_2219X);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (port_2220X);
       arg0K0 = 2;
-      goto L33796;}}
+      goto L33828;}}
   else {push_exception_setupB(5, 2);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (Kchar_2219X);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (port_2220X);
     arg0K0 = 2;
-    goto L33796;}}
- L55265: {
+    goto L33828;}}
+ L55297: {
   i_2493X = arg0K0;
   if ((i_2493X < len_1822X)) {
     *((unsigned char *) ((((char *) (-3 + vector_2238X))) + i_2493X)) = (unsigned char) ((((unsigned char) (*(raw_1821X + i_2493X)))));
     arg0K0 = (1 + i_2493X);
-    goto L55265;}
+    goto L55297;}
   else {
     SvalS = vector_2238X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}}
- L57369: {
+    goto L36269;}}
+ L57401: {
   { long ignoreXX;
   PS_WRITE_CHAR(10, out_1826X, ignoreXX) }
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L32842: {
+  goto L36269;}
+ L32874: {
   SvalS = (*((long *) ((((char *) (-3 + handlers_1829X))) + (PS_SHIFT_LEFT_INLINE(i_1827X, 2)))));
   obj_2494X = SvalS;
   if ((3 == (3 & obj_2494X))) {
     if ((3 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + obj_2494X))))), 2))))) {
-      goto L32859;}
+      goto L32891;}
     else {
-      goto L32898;}}
+      goto L32930;}}
   else {
-    goto L32898;}}
- L32884: {
+    goto L32930;}}
+ L32916: {
   ps_error("interrupt handler is not a vector", 0);
-  goto L32842;}
- L17880: {
+  goto L32874;}
+ L17912: {
   x_2495X = arg0K0;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2495X);
   arg0K0 = 3;
-  goto L32828;}
- L17900: {
+  goto L32860;}
+ L17932: {
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (channel_2243X);
   x_2496X = *((long *) ((((char *) (-3 + channel_2243X))) + 24));
@@ -20163,32 +20168,32 @@ push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(n_2498X, 2)));
   arg0K0 = 4;
-  goto L32828;}
- L18111: {
+  goto L32860;}
+ L18143: {
   v_2499X = arg0K0;
   Sos_signal_ring_startS = v_2499X;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(sig_2245X, 2)));
   if (((Sos_signal_ring_readyS) == (Sos_signal_ring_startS))) {
-    goto L17932;}
+    goto L17964;}
   else {
     Spending_interruptsS = (32 | (Spending_interruptsS));
     if ((0 == ((Spending_interruptsS) & (Senabled_interruptsS)))) {
       s48_Sstack_limitS = (Sreal_stack_limitS);
       if ((s48_Spending_eventsPS)) {
         s48_Sstack_limitS = (((char *) -1));
-        goto L17932;}
+        goto L17964;}
       else {
-        goto L17932;}}
+        goto L17964;}}
     else {
       s48_Sstack_limitS = (((char *) -1));
-      goto L17932;}}}
+      goto L17964;}}}
  L11499: {
   i_2500X = arg0K0;
   offset_2501X = arg0K1;
   if ((i_2500X == total_count_1866X)) {
     arg0K0 = offset_2501X;
-    goto L70985;}
+    goto L71019;}
   else {
     env_2502X = *((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + (1 + offset_2501X)))), 2))));
     count_2503X = *((unsigned char *) ((Scode_pointerS) + (2 + offset_2501X)));
@@ -20196,18 +20201,18 @@ push_exception_setupB(5, 2);
     arg0K1 = i_2500X;
     arg0K2 = (2 + offset_2501X);
     goto L11516;}}
- L70985: {
+ L71019: {
   bytes_used_2504X = arg0K0;
   SvalS = new_env_1248X;
   Scode_pointerS = ((Scode_pointerS) + (1 + bytes_used_2504X));
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
+  goto L36269;}
  L11849: {
   i_2505X = arg0K0;
   offset_2506X = arg0K1;
   if ((i_2505X == total_count_1877X)) {
     arg0K0 = offset_2506X;
-    goto L70976;}
+    goto L71010;}
   else {
     env_2507X = *((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE(((PS_SHIFT_LEFT_INLINE((*((unsigned char *) ((Scode_pointerS) + (1 + offset_2506X)))), 8)) + (*((unsigned char *) ((Scode_pointerS) + (2 + offset_2506X))))), 2))));
     index_2508X = 2 + offset_2506X;
@@ -20216,21 +20221,21 @@ push_exception_setupB(5, 2);
     arg0K1 = i_2505X;
     arg0K2 = (4 + offset_2506X);
     goto L11866;}}
- L70976: {
+ L71010: {
   bytes_used_2510X = arg0K0;
   SvalS = new_env_1254X;
   Scode_pointerS = ((Scode_pointerS) + (1 + bytes_used_2510X));
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L65851: {
+  goto L36269;}
+ L65885: {
   v_2511X = arg0K0;
   ScontS = (cont_2263X + (4 + (PS_SHIFT_LEFT_INLINE(v_2511X, 2))));
   v_2512X = *((long *) (SstackS));
   SstackS = ((SstackS) + 4);
   v_2513X = s48_invoke_native_continuation((((long) (((char *) v_2512X)))), protocol_skip_2262X);
   arg0K0 = v_2513X;
-  goto L65708;}
- L34173: {
+  goto L65742;}
+ L34205: {
   SstackS = (Sbottom_of_stackS);
   Sheap_continuationS = 1;
   ScontS = (Sbottom_of_stackS);push_exception_setupB(5, 0);
@@ -20240,39 +20245,39 @@ push_exception_setupB(5, 2);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (cont_2266X);
   arg0K0 = 2;
-  goto L33796;}
- L33337: {
+  goto L33828;}
+ L33369: {
   v_2515X = arg0K0;
   SvalS = v_2515X;
   arg0K0 = cont_1956X;
-  goto L34158;}
- L37707: {
+  goto L34190;}
+ L37739: {
   x_2516X = arg0K0;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2516X);
   Scode_pointerS = ((Scode_pointerS) + 4);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L37689: {
+  goto L36269;}
+ L37721: {
   stack_nargs_2517X = arg0K0;
   l_2518X = arg0K1;
   if ((count_1961X == stack_nargs_2517X)) {
     arg0K0 = l_2518X;
-    goto L37707;}
+    goto L37739;}
   else {
     x_2519X = *((long *) (((char *) (-3 + l_2518X))));
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (x_2519X);
     arg0K0 = (1 + stack_nargs_2517X);
     arg0K1 = (*((long *) ((((char *) (-3 + l_2518X))) + 4)));
-    goto L37689;}}
- L37612: {
+    goto L37721;}}
+ L37644: {
   loc_2520X = arg3K0;
   arg_2521X = arg3K1;
   if ((arg_2521X < arg_top_2285X)) {
     SstackS = ((SstackS) + (0 - (PS_SHIFT_LEFT_INLINE(stack_nargs_2282X, 2))));
     if ((0 == list_arg_count_2284X)) {
-      goto L37599;}
+      goto L37631;}
     else {
       merged_arg0K0 = list_args_2283X;
       merged_arg0K1 = list_arg_count_2284X;
@@ -20283,85 +20288,85 @@ push_exception_setupB(5, 2);
 #endif
       goto push_list;
      push_list_return_3:
-      goto L37599;}}
+      goto L37631;}}
   else {
     *((long *) loc_2520X) = (long) ((*((long *) arg_2521X)));
     arg3K0 = (loc_2520X + -4);
     arg3K1 = (arg_2521X + -4);
-    goto L37612;}}
- L21071: {
+    goto L37644;}}
+ L21103: {
   if ((3 == (3 & x_1329X))) {
     if ((11 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + x_1329X))))), 2))))) {
       arg0K0 = 5;
-      goto L67430;}
+      goto L67464;}
     else {
       arg0K0 = 1;
-      goto L67430;}}
+      goto L67464;}}
   else {
     arg0K0 = 1;
-    goto L67430;}}
- L56387: {
+    goto L67464;}}
+ L56419: {
   SvalS = 1;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L56575: {
+  goto L36269;}
+ L56607: {
   val_2522X = arg0K0;
   SvalS = val_2522X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L56536: {
+  goto L36269;}
+ L56568: {
   if ((3 == (3 & n_1331X))) {
     if ((11 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1331X))))), 2))))) {push_exception_setupB(5, 1);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (n_1331X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
     else {
-      goto L56540;}}
+      goto L56572;}}
   else {
-    goto L56540;}}
- L56756: {
+    goto L56572;}}
+ L56788: {
   if ((3 == (3 & n_1971X))) {
     if ((18 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1971X))))), 2))))) {
-      goto L56765;}
+      goto L56797;}
     else {
-      goto L56766;}}
+      goto L56798;}}
   else {
-    goto L56766;}}
+    goto L56798;}}
  L12514: {
   if ((536870911 < lo_c_2294X)) {
     val_2523X = integer_multiply(arg2_1338X, y_1339X);
     SvalS = val_2523X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     if ((lo_c_2294X < 0)) {
       val_2524X = integer_multiply(arg2_1338X, y_1339X);
       SvalS = val_2524X;
       Scode_pointerS = ((Scode_pointerS) + 1);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}
+      goto L36269;}
     else {
       if ((8192 < mid_c_2297X)) {
         val_2525X = integer_multiply(arg2_1338X, y_1339X);
         SvalS = val_2525X;
         Scode_pointerS = ((Scode_pointerS) + 1);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}
+        goto L36269;}
       else {
         if ((a_1340X < 0)) {
           if ((b_1341X < 0)) {s48_make_availableAgc(16);
             if ((536870911 < c_2298X)) {
-              goto L68997;}
+              goto L69031;}
             else {
               if ((c_2298X < -536870912)) {
-                goto L68997;}
+                goto L69031;}
               else {
                 arg0K0 = (PS_SHIFT_LEFT_INLINE(c_2298X, 2));
-                goto L68992;}}}
+                goto L69026;}}}
           else {
             goto L12542;}}
         else {
@@ -20369,146 +20374,146 @@ push_exception_setupB(5, 2);
             goto L12542;}
           else {s48_make_availableAgc(16);
             if ((536870911 < c_2298X)) {
-              goto L69019;}
+              goto L69053;}
             else {
               if ((c_2298X < -536870912)) {
-                goto L69019;}
+                goto L69053;}
               else {
                 arg0K0 = (PS_SHIFT_LEFT_INLINE(c_2298X, 2));
-                goto L69014;}}}}}}}}
- L69100: {
+                goto L69048;}}}}}}}}
+ L69134: {
   v_2526X = (char *) s48_long_to_bignum(c_2303X);
   v_2527X = enter_bignum(v_2526X);
   arg0K0 = v_2527X;
-  goto L69095;}
- L69095: {
+  goto L69129;}
+ L69129: {
   val_2528X = arg0K0;
   SvalS = val_2528X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
+  goto L36269;}
  L12776: {
   x_2529X = 0 - c_2303X;s48_make_availableAgc(16);
   if ((536870911 < x_2529X)) {
-    goto L69078;}
+    goto L69112;}
   else {
     if ((x_2529X < -536870912)) {
-      goto L69078;}
+      goto L69112;}
     else {
       arg0K0 = (PS_SHIFT_LEFT_INLINE(x_2529X, 2));
-      goto L69073;}}}
- L69122: {
+      goto L69107;}}}
+ L69156: {
   v_2530X = (char *) s48_long_to_bignum(c_2303X);
   v_2531X = enter_bignum(v_2530X);
   arg0K0 = v_2531X;
-  goto L69117;}
- L69117: {
+  goto L69151;}
+ L69151: {
   val_2532X = arg0K0;
   SvalS = val_2532X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L58805: {
+  goto L36269;}
+ L58837: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2308X);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (y_2309X);
   arg0K0 = 2;
-  goto L33796;}
- L48531: {
+  goto L33828;}
+ L48563: {
   val_2533X = arg0K0;
   SvalS = val_2533X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L48791: {
+  goto L36269;}
+ L48823: {
   val_2534X = arg0K0;
   SvalS = val_2534X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L49114: {
+  goto L36269;}
+ L49146: {
   val_2535X = arg0K0;
   SvalS = val_2535X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L49437: {
+  goto L36269;}
+ L49469: {
   val_2536X = arg0K0;
   SvalS = val_2536X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L49731: {
+  goto L36269;}
+ L49763: {
   val_2537X = arg0K0;
   SvalS = val_2537X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L13191: {
+  goto L36269;}
+ L13223: {
   if ((536870911 < c_2325X)) {
     val_2538X = Hinteger_op8731(arg2_1359X, y_1360X);
     SvalS = val_2538X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     SvalS = (PS_SHIFT_LEFT_INLINE(c_2325X, 2));
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}}
- L13190: {
+    goto L36269;}}
+ L13222: {
   SvalS = (PS_SHIFT_LEFT_INLINE((0 - c_2325X), 2));
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L50241: {
+  goto L36269;}
+ L50273: {
   n_2539X = arg0K0;
   SvalS = (PS_SHIFT_LEFT_INLINE(n_2539X, 2));
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L59132: {
+  goto L36269;}
+ L59164: {
   v_2540X = (char *) s48_long_to_bignum(x_2330X);
   v_2541X = enter_bignum(v_2540X);
   arg0K0 = v_2541X;
-  goto L59127;}
- L59127: {
+  goto L59159;}
+ L59159: {
   val_2542X = arg0K0;
   SvalS = val_2542X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L26705: {
+  goto L36269;}
+ L26737: {
   x_2543X = arg3K0;
   v_2544X = s48_bignum_test(x_2543X);
   if ((-1 == v_2544X)) {
     v_2545X = (char *) s48_bignum_negate(x_2543X);
     arg3K0 = v_2545X;
-    goto L26707;}
+    goto L26739;}
   else {
     arg3K0 = x_2543X;
-    goto L26707;}}
- L59243: {
+    goto L26739;}}
+ L59277: {
   x_2546X = arg3K0;
-  external_bignum_2547X = (char *) s48_bignum_arithmetic_shift(x_2546X, y_2348X);
+  external_bignum_2547X = (char *) s48_bignum_arithmetic_shift(x_2546X, y_2345X);
   v_2548X = s48_bignum_fits_in_word_p(external_bignum_2547X, 30, 1);
   if (v_2548X) {
     n_2549X = s48_bignum_to_long(external_bignum_2547X);
     arg0K0 = (PS_SHIFT_LEFT_INLINE(n_2549X, 2));
-    goto L59171;}
+    goto L59203;}
   else {
     v_2550X = enter_bignum(external_bignum_2547X);
     arg0K0 = v_2550X;
-    goto L59171;}}
- L59177: {
+    goto L59203;}}
+ L59209: {
   val_2551X = arg0K0;
   SvalS = val_2551X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L52104: {
+  goto L36269;}
+ L52136: {
   bits_2552X = arg0K0;
   j_2553X = arg0K1;
   shifted_2554X = arg0K2;
@@ -20517,11 +20522,11 @@ push_exception_setupB(5, 1);
     arg0K0 = (8 + bits_2552X);
     arg0K1 = (1 + j_2553X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_2554X, 8));
-    goto L52104;}
+    goto L52136;}
   else {
     arg0K0 = (-1 + i_2366X);
-    goto L52030;}}
- L30771: {
+    goto L52062;}}
+ L30803: {
   b_2555X = arg0K0;
   addr_2556X = s48_allocate_small(12);
   *((long *) addr_2556X) = (long) (2054);
@@ -20530,70 +20535,70 @@ push_exception_setupB(5, 1);
   *((long *) ((((char *) (-3 + x_2557X))) + 4)) = (long) (b_2555X);
   if ((3 == (3 & x_2557X))) {
     arg0K0 = (-4 & x_2557X);
-    goto L30777;}
+    goto L30809;}
   else {
     arg0K0 = x_2557X;
-    goto L30777;}}
- L47834: {
+    goto L30809;}}
+ L47866: {
   val_2558X = arg0K0;
   SvalS = val_2558X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L30786: {
+  goto L36269;}
+ L30818: {
   link_2559X = *((long *) ((((char *) (-3 + foo_2367X))) + 4));
   if ((0 == (3 & link_2559X))) {
     arg0K0 = (3 + (-4 & link_2559X));
-    goto L30766;}
+    goto L30798;}
   else {
     arg0K0 = link_2559X;
-    goto L30766;}}
- L52335: {
+    goto L30798;}}
+ L52367: {
   if ((1 == (*((Svm_channelsS) + index_2370X)))) {
     channel_2560X = make_channel((PS_SHIFT_LEFT_INLINE(mode_1521X, 2)), arg3_1519X, (PS_SHIFT_LEFT_INLINE(index_2370X, 2)), close_silentlyP_1522X, 1, 1, 1, 0);
     *((Svm_channelsS) + index_2370X) = channel_2560X;
     arg0K0 = channel_2560X;
     arg0K1 = 10;
-    goto L52224;}
+    goto L52256;}
   else {
     arg0K0 = 1;
     arg0K1 = 12;
-    goto L52224;}}
- L52224: {
+    goto L52256;}}
+ L52256: {
   channel_2561X = arg0K0;
   reason_2562X = arg0K1;
   if ((1 == channel_2561X)) {
     if ((3 == (3 & arg4_1520X))) {
       if ((17 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + arg4_1520X))))), 2))))) {
         if ((1 == mode_1521X)) {
-          goto L52369;}
+          goto L52401;}
         else {
           if ((3 == mode_1521X)) {
-            goto L52369;}
+            goto L52401;}
           else {
             v_2563X = ps_close_fd(index_2370X);
             arg0K0 = v_2563X;
-            goto L52364;}}}
+            goto L52396;}}}
       else {push_exception_setupB(reason_2562X, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (arg4_1520X);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(mode_1521X, 2)));
         arg0K0 = 2;
-        goto L33796;}}
+        goto L33828;}}
     else {push_exception_setupB(reason_2562X, 1);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (arg4_1520X);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(mode_1521X, 2)));
       arg0K0 = 2;
-      goto L33796;}}
+      goto L33828;}}
   else {
     SvalS = channel_2561X;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}}
- L52745: {
+    goto L36269;}}
+ L52777: {
 push_exception_setupB(5, 1);
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (arg5_1530X);
@@ -20605,44 +20610,44 @@ push_exception_setupB(5, 1);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(count_2379X, 2)));
   if (waitP_2377X) {
     arg0K0 = 5;
-    goto L52761;}
+    goto L52793;}
   else {
     arg0K0 = 1;
-    goto L52761;}}
- L52744: {
+    goto L52793;}}
+ L52776: {
   val_2564X = arg0K0;
   SvalS = val_2564X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L53316: {
+  goto L36269;}
+ L53348: {
   x_2565X = Scurrent_threadS;
   addr_2566X = (((char *) (-3 + x_2565X))) + 12;S48_WRITE_BARRIER(x_2565X, addr_2566X, proposal_1562X);
   *((long *) addr_2566X) = (long) (proposal_1562X);
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L53667: {
+  goto L36269;}
+ L53699: {
   copies_2567X = arg0K0;
   if ((1 == copies_2567X)) {
     log_2568X = *((long *) ((((char *) (-3 + proposal_1563X))) + 4));
     arg0K0 = 0;
-    goto L14476;}
+    goto L14508;}
   else {
     thing_2569X = *((long *) ((((char *) (-3 + copies_2567X))) + 8));
     if ((3 == (3 & thing_2569X))) {
       if ((0 == (128 & (*((long *) (((char *) (-7 + thing_2569X)))))))) {
         arg0K0 = (*((long *) ((((char *) (-3 + copies_2567X))) + 20)));
-        goto L53667;}
+        goto L53699;}
       else {
-        goto L53567;}}
+        goto L53599;}}
     else {
-      goto L53567;}}}
- L15067: {
+      goto L53599;}}}
+ L15099: {
   arg0K0 = (4 + i_2394X);
-  goto L15015;}
- L16432: {
+  goto L15047;}
+ L16464: {
   entry_2570X = arg0K0;
   proposal_2571X = *((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12));
   value_2572X = Stemp0S;
@@ -20667,18 +20672,18 @@ push_exception_setupB(5, 1);
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 2);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L62808: {
+  goto L36269;}
+ L62842: {
   SvalS = 13;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L30264: {
+  goto L36269;}
+ L30296: {
   bucket_2582X = arg0K0;
   arg0K0 = 1;
   arg0K1 = bucket_2582X;
-  goto L30271;}
- L54205: {
+  goto L30303;}
+ L54237: {
   bits_2583X = arg0K0;
   j_2584X = arg0K1;
   shifted_2585X = arg0K2;
@@ -20687,28 +20692,28 @@ push_exception_setupB(5, 1);
     arg0K0 = (8 + bits_2583X);
     arg0K1 = (1 + j_2584X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_2585X, 8));
-    goto L54205;}
+    goto L54237;}
   else {
     arg0K0 = (*((long *) ((((char *) (-3 + l_2410X))) + 4)));
     arg0K1 = (-1 + i_2411X);
-    goto L54134;}}
- L34493: {
+    goto L54166;}}
+ L34525: {
   x_2586X = arg0K0;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2586X);
   arg0K0 = 2;
   arg0K1 = 25;
   arg0K2 = 0;
-  goto L33224;}
- L34856: {
+  goto L33256;}
+ L34888: {
   x_2587X = arg0K0;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2587X);
   arg0K0 = 2;
   arg0K1 = 25;
   arg0K2 = 0;
-  goto L33224;}
- L43838: {
+  goto L33256;}
+ L43870: {
   encoding_okP_2588X = arg4K0;
   okP_2589X = arg4K1;
   incompleteP_2590X = arg4K2;
@@ -20723,10 +20728,10 @@ push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (port_2215X);
         arg0K0 = 1;
-        goto L33796;}
+        goto L33828;}
       else {
         if ((1 == (*((long *) ((((char *) (-3 + port_2215X))) + 8))))) {
-          goto L43847;}
+          goto L43879;}
         else {
           if ((13 == value_2591X)) {
             addr_2595X = (((char *) (-3 + port_2215X))) + 36;S48_WRITE_BARRIER(port_2215X, addr_2595X, 5);
@@ -20737,18 +20742,18 @@ push_exception_setupB(5, 1);
             SvalS = 2569;
             Scode_pointerS = ((Scode_pointerS) + 2);
             arg3K0 = (Scode_pointerS);
-            goto L36237;}
+            goto L36269;}
           else {
             if ((10 == value_2591X)) {
               if ((1 == (*((long *) ((((char *) (-3 + port_2215X))) + 36))))) {
-                goto L43847;}
+                goto L43879;}
               else {
                 addr_2598X = (((char *) (-3 + port_2215X))) + 36;S48_WRITE_BARRIER(port_2215X, addr_2598X, 1);
                 *((long *) addr_2598X) = (long) (1);
                 arg0K0 = (i_2417X + count_2592X);
-                goto L43793;}}
+                goto L43825;}}
             else {
-              goto L43847;}}}}}
+              goto L43879;}}}}}
     else {
       val_2599X = PS_SHIFT_LEFT_INLINE(i_2417X, 2);
       addr_2600X = (((char *) (-3 + port_2215X))) + 28;S48_WRITE_BARRIER(port_2215X, addr_2600X, val_2599X);
@@ -20756,13 +20761,13 @@ push_exception_setupB(5, 1);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (port_2215X);
       arg0K0 = 1;
-      goto L33796;}}
+      goto L33828;}}
   else {push_exception_setupB(5, 2);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (port_2215X);
     arg0K0 = 1;
-    goto L33796;}}
- L44486: {
+    goto L33828;}}
+ L44518: {
   encoding_okP_2601X = arg4K0;
   okP_2602X = arg4K1;
   incompleteP_2603X = arg4K2;
@@ -20774,45 +20779,45 @@ push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (port_2217X);
         arg0K0 = 1;
-        goto L33796;}
+        goto L33828;}
       else {
         if ((1 == (*((long *) ((((char *) (-3 + port_2217X))) + 8))))) {
           SvalS = (9 + (PS_SHIFT_LEFT_INLINE(value_2604X, 8)));
           Scode_pointerS = ((Scode_pointerS) + 2);
           arg3K0 = (Scode_pointerS);
-          goto L36237;}
+          goto L36269;}
         else {
           if ((13 == value_2604X)) {
             SvalS = 2569;
             Scode_pointerS = ((Scode_pointerS) + 2);
             arg3K0 = (Scode_pointerS);
-            goto L36237;}
+            goto L36269;}
           else {
             if ((10 == value_2604X)) {
               if ((1 == (*((long *) ((((char *) (-3 + port_2217X))) + 36))))) {
                 SvalS = (9 + (PS_SHIFT_LEFT_INLINE(value_2604X, 8)));
                 Scode_pointerS = ((Scode_pointerS) + 2);
                 arg3K0 = (Scode_pointerS);
-                goto L36237;}
+                goto L36269;}
               else {
                 arg0K0 = (i_2442X + count_2605X);
-                goto L44441;}}
+                goto L44473;}}
             else {
               SvalS = (9 + (PS_SHIFT_LEFT_INLINE(value_2604X, 8)));
               Scode_pointerS = ((Scode_pointerS) + 2);
               arg3K0 = (Scode_pointerS);
-              goto L36237;}}}}}
+              goto L36269;}}}}}
     else {push_exception_setupB(14, 2);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (port_2217X);
       arg0K0 = 1;
-      goto L33796;}}
+      goto L33828;}}
   else {push_exception_setupB(5, 2);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (port_2217X);
     arg0K0 = 1;
-    goto L33796;}}
- L45158: {
+    goto L33828;}}
+ L45190: {
   codec_okP_2606X = arg4K0;
   encoding_okP_2607X = arg4K1;
   out_of_spaceP_2608X = arg4K2;
@@ -20825,7 +20830,7 @@ push_exception_setupB(5, 1);
         SstackS = ((SstackS) + -4);
         *((long *) (SstackS)) = (long) (port_2220X);
         arg0K0 = 2;
-        goto L33796;}
+        goto L33828;}
       else {
         val_2610X = PS_SHIFT_LEFT_INLINE((i_2223X + count_2609X), 2);
         addr_2611X = (((char *) (-3 + port_2220X))) + 28;S48_WRITE_BARRIER(port_2220X, addr_2611X, val_2610X);
@@ -20833,22 +20838,22 @@ push_exception_setupB(5, 1);
         SvalS = 13;
         Scode_pointerS = ((Scode_pointerS) + 2);
         arg3K0 = (Scode_pointerS);
-        goto L36237;}}
+        goto L36269;}}
     else {push_exception_setupB(14, 2);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (Kchar_2219X);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (port_2220X);
       arg0K0 = 2;
-      goto L33796;}}
+      goto L33828;}}
   else {push_exception_setupB(5, 2);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (Kchar_2219X);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (port_2220X);
     arg0K0 = 2;
-    goto L33796;}}
- L45123: {
+    goto L33828;}}
+ L45155: {
   encoding_okP_2612X = arg4K0;
   out_of_spaceP_2613X = arg4K1;
   count_2614X = arg0K2;
@@ -20859,7 +20864,7 @@ push_exception_setupB(5, 1);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (port_2220X);
       arg0K0 = 2;
-      goto L33796;}
+      goto L33828;}
     else {
       val_2615X = PS_SHIFT_LEFT_INLINE((i_2480X + count_2614X), 2);
       addr_2616X = (((char *) (-3 + port_2220X))) + 28;S48_WRITE_BARRIER(port_2220X, addr_2616X, val_2615X);
@@ -20867,35 +20872,35 @@ push_exception_setupB(5, 1);
       SvalS = 13;
       Scode_pointerS = ((Scode_pointerS) + 2);
       arg3K0 = (Scode_pointerS);
-      goto L36237;}}
+      goto L36269;}}
   else {push_exception_setupB(14, 2);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (Kchar_2219X);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (port_2220X);
     arg0K0 = 2;
-    goto L33796;}}
- L32859: {
+    goto L33828;}}
+ L32891: {
   Senabled_interruptsS = 0;
   if ((0 == ((Spending_interruptsS) & (Senabled_interruptsS)))) {
     s48_Sstack_limitS = (Sreal_stack_limitS);
     if ((s48_Spending_eventsPS)) {
       s48_Sstack_limitS = (((char *) -1));
-      goto L32861;}
+      goto L32893;}
     else {
-      goto L32861;}}
+      goto L32893;}}
   else {
     s48_Sstack_limitS = (((char *) -1));
-    goto L32861;}}
- L32898: {
+    goto L32893;}}
+ L32930: {
   ps_error("interrupt handler is not a closure", 1, i_1827X);
-  goto L32859;}
- L17932: {
+  goto L32891;}
+ L17964: {
   n_2617X = Senabled_interruptsS;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(n_2617X, 2)));
   arg0K0 = 2;
-  goto L32828;}
+  goto L32860;}
  L11516: {
   count_2618X = arg0K0;
   i_2619X = arg0K1;
@@ -20928,97 +20933,97 @@ push_exception_setupB(5, 1);
     arg0K1 = (1 + i_2624X);
     arg0K2 = (2 + offset_2625X);
     goto L11866;}}
- L37599: {
+ L37631: {
   Scode_pointerS = ((Scode_pointerS) + (1 + bytes_used_2281X));
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L56540: {
+  goto L36269;}
+ L56572: {
   SvalS = 1;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L56766: {
+  goto L36269;}
+ L56798: {
   if ((3 == (3 & n_1971X))) {
     if ((11 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + n_1971X))))), 2))))) {push_exception_setupB(5, 1);
       SstackS = ((SstackS) + -4);
       *((long *) (SstackS)) = (long) (n_1971X);
       arg0K0 = 1;
-      goto L33796;}
+      goto L33828;}
     else {
-      goto L56770;}}
+      goto L56802;}}
   else {
-    goto L56770;}}
- L68997: {
+    goto L56802;}}
+ L69031: {
   v_2628X = (char *) s48_long_to_bignum(c_2298X);
   v_2629X = enter_bignum(v_2628X);
   arg0K0 = v_2629X;
-  goto L68992;}
- L68992: {
+  goto L69026;}
+ L69026: {
   val_2630X = arg0K0;
   SvalS = val_2630X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
+  goto L36269;}
  L12542: {
   x_2631X = 0 - c_2298X;s48_make_availableAgc(16);
   if ((536870911 < x_2631X)) {
-    goto L68975;}
+    goto L69009;}
   else {
     if ((x_2631X < -536870912)) {
-      goto L68975;}
+      goto L69009;}
     else {
       arg0K0 = (PS_SHIFT_LEFT_INLINE(x_2631X, 2));
-      goto L68970;}}}
- L69019: {
+      goto L69004;}}}
+ L69053: {
   v_2632X = (char *) s48_long_to_bignum(c_2298X);
   v_2633X = enter_bignum(v_2632X);
   arg0K0 = v_2633X;
-  goto L69014;}
- L69014: {
+  goto L69048;}
+ L69048: {
   val_2634X = arg0K0;
   SvalS = val_2634X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L69078: {
+  goto L36269;}
+ L69112: {
   v_2635X = (char *) s48_long_to_bignum(x_2529X);
   v_2636X = enter_bignum(v_2635X);
   arg0K0 = v_2636X;
-  goto L69073;}
- L69073: {
+  goto L69107;}
+ L69107: {
   val_2637X = arg0K0;
   SvalS = val_2637X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L26707: {
+  goto L36269;}
+ L26739: {
   external_bignum_2638X = arg3K0;
   v_2639X = s48_bignum_fits_in_word_p(external_bignum_2638X, 30, 1);
   if (v_2639X) {
     n_2640X = s48_bignum_to_long(external_bignum_2638X);
     arg0K0 = (PS_SHIFT_LEFT_INLINE(n_2640X, 2));
-    goto L59109;}
+    goto L59141;}
   else {
     val_2641X = enter_bignum(external_bignum_2638X);
     arg0K0 = val_2641X;
-    goto L59109;}}
- L59171: {
+    goto L59141;}}
+ L59203: {
   val_2642X = arg0K0;
   SvalS = val_2642X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L30777: {
+  goto L36269;}
+ L30809: {
   value_2643X = arg0K0;
   addr_2644X = (((char *) (-3 + table_1506X))) + (PS_SHIFT_LEFT_INLINE(index_1509X, 2));S48_WRITE_BARRIER(table_1506X, addr_2644X, value_2643X);
   *((long *) addr_2644X) = (long) (value_2643X);
   arg0K0 = x_2557X;
-  goto L47834;}
- L52369: {
+  goto L47866;}
+ L52401: {
   v_2645X = ps_close_fd(index_2370X);
   arg0K0 = v_2645X;
-  goto L52364;}
- L52364: {
+  goto L52396;}
+ L52396: {
   status_2646X = arg0K0;
   if ((status_2646X == NO_ERRORS)) {push_exception_setupB(reason_2562X, 1);
     SstackS = ((SstackS) + -4);
@@ -21026,41 +21031,41 @@ push_exception_setupB(5, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(mode_1521X, 2)));
     arg0K0 = 2;
-    goto L33796;}
+    goto L33828;}
   else {channel_close_error(status_2646X, index_2370X, arg4_1520X);push_exception_setupB(reason_2562X, 1);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) (arg4_1520X);
     SstackS = ((SstackS) + -4);
     *((long *) (SstackS)) = (long) ((PS_SHIFT_LEFT_INLINE(mode_1521X, 2)));
     arg0K0 = 2;
-    goto L33796;}}
- L52761: {
+    goto L33828;}}
+ L52793: {
   x_2647X = arg0K0;
   SstackS = ((SstackS) + -4);
   *((long *) (SstackS)) = (long) (x_2647X);
   arg0K0 = 5;
-  goto L33796;}
- L14476: {
+  goto L33828;}
+ L14508: {
   i_2648X = arg0K0;
   stob_2649X = *((long *) ((((char *) (-3 + log_2568X))) + (PS_SHIFT_LEFT_INLINE(i_2648X, 2))));
   if ((1 == stob_2649X)) {
     log_2650X = *((long *) ((((char *) (-3 + proposal_1563X))) + 8));
     arg0K0 = 0;
-    goto L16053;}
+    goto L16085;}
   else {
     value_2651X = *((long *) ((((char *) (-3 + log_2568X))) + (8 + (PS_SHIFT_LEFT_INLINE(i_2648X, 2)))));
     verify_2652X = *((long *) ((((char *) (-3 + log_2568X))) + (12 + (PS_SHIFT_LEFT_INLINE(i_2648X, 2)))));
     if ((verify_2652X == value_2651X)) {
-      goto L14508;}
+      goto L14540;}
     else {
       addr_2653X = (((char *) (-3 + stob_2649X))) + (-4 & (*((long *) ((((char *) (-3 + log_2568X))) + (4 + (PS_SHIFT_LEFT_INLINE(i_2648X, 2)))))));S48_WRITE_BARRIER(stob_2649X, addr_2653X, value_2651X);
       *((long *) addr_2653X) = (long) (value_2651X);
-      goto L14508;}}}
- L30271: {
+      goto L14540;}}}
+ L30303: {
   previous_foo_2654X = arg0K0;
   foo_2655X = arg0K1;
   if ((1 == foo_2655X)) {
-    goto L46057;}
+    goto L46089;}
   else {
     s2_2656X = *((long *) (((char *) (-3 + foo_2655X))));
     len_2657X = PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + arg2_1669X))))), 8);
@@ -21070,17 +21075,17 @@ push_exception_setupB(5, 1);
           value_2658X = *((long *) ((((char *) (-3 + foo_2655X))) + 12));
           addr_2659X = (((char *) (-3 + table_2405X))) + (PS_SHIFT_LEFT_INLINE(index_2407X, 2));S48_WRITE_BARRIER(table_2405X, addr_2659X, value_2658X);
           *((long *) addr_2659X) = (long) (value_2658X);
-          goto L46057;}
+          goto L46089;}
         else {
           val_2660X = *((long *) ((((char *) (-3 + foo_2655X))) + 12));
           addr_2661X = (((char *) (-3 + previous_foo_2654X))) + 12;S48_WRITE_BARRIER(previous_foo_2654X, addr_2661X, val_2660X);
           *((long *) addr_2661X) = (long) (val_2660X);
-          goto L46057;}}
+          goto L46089;}}
       else {
-        goto L30330;}}
+        goto L30362;}}
     else {
-      goto L30330;}}}
- L43847: {
+      goto L30362;}}}
+ L43879: {
   addr_2662X = (((char *) (-3 + port_2215X))) + 36;S48_WRITE_BARRIER(port_2215X, addr_2662X, 1);
   *((long *) addr_2662X) = (long) (1);
   val_2663X = PS_SHIFT_LEFT_INLINE((i_2417X + count_2592X), 2);
@@ -21089,68 +21094,68 @@ push_exception_setupB(5, 1);
   SvalS = (9 + (PS_SHIFT_LEFT_INLINE(value_2591X, 8)));
   Scode_pointerS = ((Scode_pointerS) + 2);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L32861: {
+  goto L36269;}
+ L32893: {
   arg0K0 = arg_count_2240X;
   arg0K1 = 25;
   arg0K2 = 0;
   arg0K3 = (-2 - i_1827X);
-  goto L66500;}
- L56770: {
+  goto L66534;}
+ L56802: {
   SvalS = 1;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L68975: {
+  goto L36269;}
+ L69009: {
   v_2665X = (char *) s48_long_to_bignum(x_2631X);
   v_2666X = enter_bignum(v_2665X);
   arg0K0 = v_2666X;
-  goto L68970;}
- L68970: {
+  goto L69004;}
+ L69004: {
   val_2667X = arg0K0;
   SvalS = val_2667X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L59109: {
+  goto L36269;}
+ L59141: {
   val_2668X = arg0K0;
   SvalS = val_2668X;
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L16053: {
+  goto L36269;}
+ L16085: {
   i_2669X = arg0K0;
   stob_2670X = *((long *) ((((char *) (-3 + log_2650X))) + (PS_SHIFT_LEFT_INLINE(i_2669X, 2))));
   if ((1 == stob_2670X)) {
     copies_2671X = *((long *) ((((char *) (-3 + proposal_1563X))) + 12));
     arg0K0 = copies_2671X;
-    goto L15968;}
+    goto L16000;}
   else {
     value_2672X = *((long *) ((((char *) (-3 + log_2650X))) + (8 + (PS_SHIFT_LEFT_INLINE(i_2669X, 2)))));
     verify_2673X = *((long *) ((((char *) (-3 + log_2650X))) + (12 + (PS_SHIFT_LEFT_INLINE(i_2669X, 2)))));
     if ((verify_2673X == value_2672X)) {
-      goto L16085;}
+      goto L16117;}
     else {
       *((unsigned char *) ((((char *) (-3 + stob_2670X))) + (PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + log_2650X))) + (4 + (PS_SHIFT_LEFT_INLINE(i_2669X, 2)))))), 2)))) = (unsigned char) ((PS_SHIFT_RIGHT_INLINE(value_2672X, 2)));
-      goto L16085;}}}
- L14508: {
+      goto L16117;}}}
+ L14540: {
   arg0K0 = (4 + i_2648X);
-  goto L14476;}
- L46057: {
+  goto L14508;}
+ L46089: {
   Scode_pointerS = ((Scode_pointerS) + 1);
   arg3K0 = (Scode_pointerS);
-  goto L36237;}
- L30330: {
+  goto L36269;}
+ L30362: {
   link_2674X = *((long *) ((((char *) (-3 + foo_2655X))) + 12));
   if ((0 == (3 & link_2674X))) {
     arg0K0 = foo_2655X;
     arg0K1 = (3 + (-4 & link_2674X));
-    goto L30271;}
+    goto L30303;}
   else {
     arg0K0 = foo_2655X;
     arg0K1 = link_2674X;
-    goto L30271;}}
- L15968: {
+    goto L30303;}}
+ L16000: {
   copies_2675X = arg0K0;
   if ((1 == copies_2675X)) {
     value_2676X = Sempty_logS;
@@ -21167,7 +21172,7 @@ push_exception_setupB(5, 1);
     SvalS = 5;
     Scode_pointerS = ((Scode_pointerS) + 1);
     arg3K0 = (Scode_pointerS);
-    goto L36237;}
+    goto L36269;}
   else {
     stob_2683X = *((long *) ((((char *) (-3 + copies_2675X))) + 8));
     v_2684X = PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + copies_2675X))) + 12))), 2);
@@ -21176,10 +21181,10 @@ push_exception_setupB(5, 1);
     v_2687X = PS_SHIFT_RIGHT_INLINE((*((long *) ((((char *) (-3 + copies_2675X))) + 16))), 2);
     memmove((void *)((((char *) (-3 + stob_2683X))) + v_2684X), (void *)((((char *) (-3 + stob_2685X))) + v_2686X),v_2687X);
     arg0K0 = (*((long *) ((((char *) (-3 + copies_2675X))) + 20)));
-    goto L15968;}}
- L16085: {
+    goto L16000;}}
+ L16117: {
   arg0K0 = (4 + i_2669X);
-  goto L16053;}
+  goto L16085;}
  use_event_type_uidB: {
   id_1132X = merged_arg0K0;{
   type_2688X = *((Sevent_typesS) + id_1132X);
@@ -21291,13 +21296,13 @@ push_exception_setupB(5, 1);
     s48_Sstack_limitS = (Sreal_stack_limitS);
     if ((s48_Spending_eventsPS)) {
       s48_Sstack_limitS = (((char *) -1));
-      goto L13719;}
+      goto L13751;}
     else {
-      goto L13719;}}
+      goto L13751;}}
   else {
     s48_Sstack_limitS = (((char *) -1));
-    goto L13719;}}
- L13719: {
+    goto L13751;}}
+ L13751: {
   proposal_2696X = *((long *) (SstackS));
   SstackS = ((SstackS) + 4);
   x_2697X = Scurrent_threadS;
@@ -21326,16 +21331,16 @@ push_exception_setupB(5, 1);
   new_cont_2700X = (Sbottom_of_stackS) + (0 - (PS_SHIFT_LEFT_INLINE(stack_size_2699X, 2)));
   if ((0 == stack_arg_count_1130X)) {
     SstackS = new_cont_2700X;
-    goto L19678;}
+    goto L19710;}
   else {
     new_stack_2701X = new_cont_2700X + (0 - (PS_SHIFT_LEFT_INLINE(stack_arg_count_1130X, 2)));
     if ((new_stack_2701X < (SstackS))) {
       memmove((void *)new_stack_2701X, (void *)(SstackS),(PS_SHIFT_LEFT_INLINE(stack_arg_count_1130X, 2)));
       SstackS = new_stack_2701X;
-      goto L19678;}
+      goto L19710;}
     else {
-      goto L19678;}}}
- L19678: {
+      goto L19710;}}}
+ L19710: {
   ScontS = new_cont_2700X;
   memmove((void *)(new_cont_2700X + 4), (void *)((((char *) (-3 + cont_1129X))) + 12),(-4 + (PS_SHIFT_LEFT_INLINE(stack_size_2699X, 2))));
   *((long *) new_cont_2700X) = (long) ((((long) ((((char *) (-3 + (*((long *) ((((char *) (-3 + cont_1129X))) + 4)))))) + (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-3 + cont_1129X))))), 2))))));
@@ -21363,8 +21368,8 @@ push_exception_setupB(5, 1);
   arg0K1 = 0;
   arg0K2 = list_1128X;
   arg4K3 = 0;
-  goto L19849;}
- L19849: {
+  goto L19881;}
+ L19881: {
   fast_2702X = arg0K0;
   len_2703X = arg0K1;
   slow_2704X = arg0K2;
@@ -21396,13 +21401,13 @@ push_exception_setupB(5, 1);
             arg0K1 = (1 + len_2703X);
             arg0K2 = (*((long *) ((((char *) (-3 + slow_2704X))) + 4)));
             arg4K3 = 0;
-            goto L19849;}}
+            goto L19881;}}
         else {
           arg0K0 = (*((long *) ((((char *) (-3 + fast_2702X))) + 4)));
           arg0K1 = (1 + len_2703X);
           arg0K2 = slow_2704X;
           arg4K3 = 1;
-          goto L19849;}}
+          goto L19881;}}
       else {
         okay_argument_list0_return_value = 0;
         okay_argument_list1_return_value = 0;
@@ -21438,14 +21443,14 @@ push_exception_setupB(5, 1);
     if ((9 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + thread_2706X))))), 2))))) {
       if ((1 < (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + thread_2706X))))), 8))), 2)))) {
         arg0K0 = (*((long *) ((((char *) (-3 + thread_2706X))) + 4)));
-        goto L20095;}
+        goto L20127;}
       else {
-        goto L20145;}}
+        goto L20177;}}
     else {
-      goto L20145;}}
+      goto L20177;}}
   else {
-    goto L20145;}}
- L20095: {
+    goto L20177;}}
+ L20127: {
   env_2707X = arg0K0;
   if ((3 == (3 & env_2707X))) {
     if ((0 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + env_2707X))))), 2))))) {
@@ -21462,16 +21467,16 @@ push_exception_setupB(5, 1);
 }
           else {
             arg0K0 = (*((long *) ((((char *) (-3 + env_2707X))) + 4)));
-            goto L20095;}}
+            goto L20127;}}
         else {
-          goto L20167;}}
+          goto L20199;}}
       else {
-        goto L20167;}}
+        goto L20199;}}
     else {
-      goto L20167;}}
+      goto L20199;}}
   else {
-    goto L20167;}}
- L20145: {
+    goto L20199;}}
+ L20177: {
   ps_error("current thread is not a record", 0);
   get_current_port0_return_value = v_2709X;
 #ifdef USE_DIRECT_THREADING
@@ -21480,14 +21485,14 @@ push_exception_setupB(5, 1);
   goto get_current_port_return;
 #endif
 }
- L20167: {
+ L20199: {
   if ((25 == env_2707X)) {
     if (((PS_SHIFT_RIGHT_INLINE(marker_1127X, 2)) == 1)) {
       arg5K0 = "dynamic environment doesn't have current-output-port";
-      goto L20121;}
+      goto L20153;}
     else {
       arg5K0 = "dynamic environment doesn't have current-input-port";
-      goto L20121;}}
+      goto L20153;}}
   else {
     ps_error("dynamic environment is not a proper list", 0);
 #ifdef USE_DIRECT_THREADING
@@ -21496,7 +21501,7 @@ push_exception_setupB(5, 1);
     goto get_current_port_return;
 #endif
 }}
- L20121: {
+ L20153: {
   v_2710X = arg5K0;
   ps_error(v_2710X, 0);
 #ifdef USE_DIRECT_THREADING
@@ -21524,30 +21529,30 @@ push_exception_setupB(5, 1);
   if ((0 == (3 & x_1125X))) {
     arg0K0 = 1;
     arg0K1 = 3;
-    goto L23037;}
+    goto L23069;}
   else {
     arg0K0 = (-1 + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_RIGHT_LOGICAL_INLINE((*((long *) (((char *) (-7 + x_1125X))))), 8))), 2)));
     arg0K1 = 0;
-    goto L23037;}}
- L23037: {
+    goto L23069;}}
+ L23069: {
   x_size_2711X = arg0K0;
   extra_2712X = arg0K1;
   if ((n_1126X < 0)) {
     if ((x_size_2711X < 1)) {
       arg0K0 = 1;
-      goto L23079;}
+      goto L23111;}
     else {
       arg0K0 = x_size_2711X;
-      goto L23079;}}
+      goto L23111;}}
   else {
     n_2713X = n_1126X / 30;
     arg0K0 = (3 + ((PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_LEFT_INLINE(x_size_2711X, 2))), 2)) + (PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_LEFT_INLINE(n_2713X, 2))), 2))));
-    goto L23057;}}
- L23079: {
+    goto L23089;}}
+ L23111: {
   v_2714X = arg0K0;
   arg0K0 = (4 + ((-2 & (PS_SHIFT_RIGHT_INLINE((11 + (PS_SHIFT_LEFT_INLINE(v_2714X, 2))), 1))) + (PS_SHIFT_RIGHT_INLINE((7 + (PS_SHIFT_LEFT_INLINE(x_size_2711X, 2))), 2))));
-  goto L23057;}
- L23057: {
+  goto L23089;}
+ L23089: {
   v_2715X = arg0K0;
   shift_space0_return_value = (extra_2712X + v_2715X);
 #ifdef USE_DIRECT_THREADING
@@ -21572,11 +21577,11 @@ push_exception_setupB(5, 1);
   size_2718X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) pointer_2717X)), 8)) + (*((unsigned char *) (pointer_2717X + 1)));
   if ((65535 == size_2718X)) {
     arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) (cont_2716X + 4))), 2));
-    goto L24352;}
+    goto L24384;}
   else {
     arg0K0 = size_2718X;
-    goto L24352;}}
- L24352: {
+    goto L24384;}}
+ L24384: {
   v_2719X = arg0K0;
   ScontS = (cont_2716X + (4 + (PS_SHIFT_LEFT_INLINE(v_2719X, 2))));
   v_2720X = *((long *) (SstackS));
@@ -21608,8 +21613,8 @@ push_exception_setupB(5, 1);
   index_1124X = merged_arg0K1;{
   log_2721X = *((long *) ((((char *) (-3 + (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12)))))) + 4));
   arg0K0 = 0;
-  goto L24442;}
- L24442: {
+  goto L24474;}
+ L24474: {
   i_2722X = arg0K0;
   next_stob_2723X = *((long *) ((((char *) (-3 + log_2721X))) + (PS_SHIFT_LEFT_INLINE(i_2722X, 2))));
   if ((1 == next_stob_2723X)) {
@@ -21632,12 +21637,12 @@ push_exception_setupB(5, 1);
 #endif
 }
       else {
-        goto L24464;}}
+        goto L24496;}}
     else {
-      goto L24464;}}}
- L24464: {
+      goto L24496;}}}
+ L24496: {
   arg0K0 = (4 + i_2722X);
-  goto L24442;}
+  goto L24474;}
 #ifndef USE_DIRECT_THREADING
  proposal_d_read_return:
   switch (proposal_d_read_return_tag) {
@@ -21654,8 +21659,8 @@ push_exception_setupB(5, 1);
   value_1122X = merged_arg0K2;{
   log_2725X = *((long *) ((((char *) (-3 + (*((long *) ((((char *) (-3 + (Scurrent_threadS)))) + 12)))))) + 4));
   arg0K0 = 0;
-  goto L24619;}
- L24619: {
+  goto L24651;}
+ L24651: {
   i_2726X = arg0K0;
   next_stob_2727X = *((long *) ((((char *) (-3 + log_2725X))) + (PS_SHIFT_LEFT_INLINE(i_2726X, 2))));
   if ((1 == next_stob_2727X)) {add_log_entryAgc(1, i_2726X, stob_1120X, index_1121X, value_1122X, 0);
@@ -21677,12 +21682,12 @@ push_exception_setupB(5, 1);
 #endif
 }
       else {
-        goto L24639;}}
+        goto L24671;}}
     else {
-      goto L24639;}}}
- L24639: {
+      goto L24671;}}}
+ L24671: {
   arg0K0 = (4 + i_2726X);
-  goto L24619;}
+  goto L24651;}
 #ifndef USE_DIRECT_THREADING
  proposal_d_write_return:
   switch (proposal_d_write_return_tag) {
@@ -21696,38 +21701,38 @@ push_exception_setupB(5, 1);
  pending_interruptP: {
 { if ((s48_Spending_eventsPS)) {
     s48_Spending_eventsPS = 0;
-    goto L25753;}
+    goto L25785;}
   else {
-    goto L25739;}}
- L25753: {
+    goto L25771;}}
+ L25785: {
   type_2729X = s48_get_next_event(&channel_2730X, &status_2731X);
   if ((type_2729X == ALARM_EVENT)) {
     arg0K0 = 1;
-    goto L25759;}
+    goto L25791;}
   else {
     if ((type_2729X == KEYBOARD_INTERRUPT_EVENT)) {
       arg0K0 = 2;
-      goto L25759;}
+      goto L25791;}
     else {
       if ((type_2729X == IO_COMPLETION_EVENT)) {enqueue_channelB(channel_2730X, status_2731X, 1);
         arg0K0 = 16;
-        goto L25759;}
+        goto L25791;}
       else {
         if ((type_2729X == IO_ERROR_EVENT)) {enqueue_channelB(channel_2730X, status_2731X, 5);
           arg0K0 = 16;
-          goto L25759;}
+          goto L25791;}
         else {
           if ((type_2729X == OS_SIGNAL_EVENT)) {
             arg0K0 = 32;
-            goto L25759;}
+            goto L25791;}
           else {
             if ((type_2729X == EXTERNAL_EVENT)) {
               arg0K0 = 64;
-              goto L25759;}
+              goto L25791;}
             else {
               if ((type_2729X == NO_EVENT)) {
                 arg0K0 = 0;
-                goto L25759;}
+                goto L25791;}
               else {
                 if ((type_2729X == ERROR_EVENT)) {
                   ps_write_string("OS error while getting event", (stderr));
@@ -21737,14 +21742,14 @@ push_exception_setupB(5, 1);
                   { long ignoreXX;
                   PS_WRITE_CHAR(10, (stderr), ignoreXX) }
                   arg0K0 = 0;
-                  goto L25759;}
+                  goto L25791;}
                 else {
                   ps_write_string("unknown type of event", (stderr));
                   { long ignoreXX;
                   PS_WRITE_CHAR(10, (stderr), ignoreXX) }
                   arg0K0 = 0;
-                  goto L25759;}}}}}}}}}
- L25739: {
+                  goto L25791;}}}}}}}}}
+ L25771: {
   if ((0 == ((Spending_interruptsS) & (Senabled_interruptsS)))) {
     s48_Sstack_limitS = (Sreal_stack_limitS);
     if ((s48_Spending_eventsPS)) {
@@ -21772,13 +21777,13 @@ push_exception_setupB(5, 1);
     goto pending_interruptP_return;
 #endif
 }}
- L25759: {
+ L25791: {
   interrupt_bit_2732X = arg0K0;
   Spending_interruptsS = ((Spending_interruptsS) | interrupt_bit_2732X);
   if ((type_2729X == NO_EVENT)) {
-    goto L25739;}
+    goto L25771;}
   else {
-    goto L25753;}}
+    goto L25785;}}
 #ifndef USE_DIRECT_THREADING
  pending_interruptP_return:
   switch (pending_interruptP_return_tag) {
@@ -21909,8 +21914,8 @@ push_exception_setupB(5, 1);
     *((long *) ((((char *) (-3 + x_2742X))) + 4)) = (long) (25);
     arg0K0 = (*((long *) ((((char *) (-3 + value_2739X))) + 4)));
     arg0K1 = x_2742X;
-    goto L24880;}}
- L24880: {
+    goto L24912;}}
+ L24912: {
   l_2743X = arg0K0;
   last_2744X = arg0K1;
   if ((25 == l_2743X)) {
@@ -21932,7 +21937,7 @@ push_exception_setupB(5, 1);
     *((long *) addr_2748X) = (long) (x_2747X);
     arg0K0 = (*((long *) ((((char *) (-3 + l_2743X))) + 4)));
     arg0K1 = x_2747X;
-    goto L24880;}}
+    goto L24912;}}
 #ifndef USE_DIRECT_THREADING
  copy_listSAgc_return:
   switch (copy_listSAgc_return_tag) {
@@ -21952,8 +21957,8 @@ push_exception_setupB(5, 1);
   Stemp0S = 1;
   arg0K0 = value_2749X;
   arg0K1 = count_1113X;
-  goto L24992;}
- L24992: {
+  goto L25024;}
+ L25024: {
   args_2750X = arg0K0;
   count_2751X = arg0K1;
   if ((0 == count_2751X)) {
@@ -21974,7 +21979,7 @@ push_exception_setupB(5, 1);
     *((long *) ((((char *) (-3 + x_2754X))) + 4)) = (long) (args_2750X);
     arg0K0 = x_2754X;
     arg0K1 = (-1 + count_2751X);
-    goto L24992;}}
+    goto L25024;}}
 #ifndef USE_DIRECT_THREADING
  pop_args_GlistSAgc_return:
   switch (pop_args_GlistSAgc_return_tag) {
@@ -22011,16 +22016,16 @@ push_exception_setupB(5, 1);
   v_2755X = ensure_stack_spaceB0_return_value;
   if (v_2755X) {
     s48_Sstack_limitS = (((char *) -1));
-    goto L32135;}
+    goto L32167;}
   else {
-    goto L32135;}}
- L32135: {
+    goto L32167;}}
+ L32167: {
   list_2756X = *((long *) (SstackS));
   SstackS = ((SstackS) + 4);
   arg0K0 = count_1111X;
   arg0K1 = list_2756X;
-  goto L32144;}
- L32144: {
+  goto L32176;}
+ L32176: {
   i_2757X = arg0K0;
   l_2758X = arg0K1;
   if ((0 < i_2757X)) {
@@ -22029,7 +22034,7 @@ push_exception_setupB(5, 1);
     *((long *) (SstackS)) = (long) (x_2759X);
     arg0K0 = (-1 + i_2757X);
     arg0K1 = (*((long *) ((((char *) (-3 + l_2758X))) + 4)));
-    goto L32144;}
+    goto L32176;}
   else {
     push_list0_return_value = l_2758X;
 #ifdef USE_DIRECT_THREADING
@@ -22100,12 +22105,12 @@ push_exception_setupB(5, 1);
 }
 
  unused_event_type_uid: {
-{ goto L70993;}
- L70993: {
+{ goto L71027;}
+ L71027: {
   if ((NULL == (Sunused_event_types_headS))) {
     v_2761X = add_external_event_types((PS_SHIFT_LEFT_INLINE((Snumber_of_event_typesS), 1)));
     if (v_2761X) {
-      goto L70993;}
+      goto L71027;}
     else {
       unused_event_type_uid0_return_value = -1;
 #ifdef USE_DIRECT_THREADING
@@ -22160,15 +22165,15 @@ push_exception_setupB(5, 1);
   not_firstP_2765X = maybe_write_template0_return_value;
   arg3K0 = (ScontS);
   arg4K1 = not_firstP_2765X;
-  goto L30216;}
- L30216: {
+  goto L30248;}
+ L30248: {
   cont_2766X = arg3K0;
   not_firstP_2767X = arg4K1;
   if ((cont_2766X == (Sbottom_of_stackS))) {
     cont_2768X = Sheap_continuationS;
     arg0K0 = cont_2768X;
     arg4K1 = not_firstP_2767X;
-    goto L29448;}
+    goto L29480;}
   else {
     code_pointer_2769X = ((char *) (*((long *) cont_2766X)));
     pointer_2770X = code_pointer_2769X + -5;
@@ -22177,11 +22182,11 @@ push_exception_setupB(5, 1);
     size_2773X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) pointer_2772X)), 8)) + (*((unsigned char *) (pointer_2772X + 1)));
     if ((65535 == size_2773X)) {
       arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) (cont_2766X + 4))), 2));
-      goto L23821;}
+      goto L23853;}
     else {
       arg0K0 = size_2773X;
-      goto L23821;}}}
- L29448: {
+      goto L23853;}}}
+ L29480: {
   cont_2774X = arg0K0;
   not_firstP_2775X = arg4K1;
   if ((3 == (3 & cont_2774X))) {
@@ -22210,12 +22215,12 @@ push_exception_setupB(5, 1);
       v_2777X = maybe_write_template0_return_value;
       arg0K0 = (*((long *) ((((char *) (-3 + cont_2774X))) + 8)));
       arg4K1 = v_2777X;
-      goto L29448;}
+      goto L29480;}
     else {
-      goto L33894;}}
+      goto L33926;}}
   else {
-    goto L33894;}}
- L23821: {
+    goto L33926;}}
+ L23853: {
   v_2778X = arg0K0;
   merged_arg3K0 = (cont_2766X + 4);
   merged_arg0K1 = v_2778X;
@@ -22243,11 +22248,11 @@ push_exception_setupB(5, 1);
   size_2782X = (PS_SHIFT_LEFT_INLINE((*((unsigned char *) pointer_2781X)), 8)) + (*((unsigned char *) (pointer_2781X + 1)));
   if ((65535 == size_2782X)) {
     arg0K0 = (PS_SHIFT_RIGHT_INLINE((*((long *) (cont_2766X + 4))), 2));
-    goto L30234;}
+    goto L30266;}
   else {
     arg0K0 = size_2782X;
-    goto L30234;}}
- L33894: {
+    goto L30266;}}
+ L33926: {
   { long ignoreXX;
   PS_WRITE_CHAR(10, (stderr), ignoreXX) }
   why_2783X = PS_SHIFT_RIGHT_INLINE((*((long *) ((SstackS) + (PS_SHIFT_LEFT_INLINE(nargs_1169X, 2))))), 2);
@@ -22261,15 +22266,15 @@ push_exception_setupB(5, 1);
 #endif
 }
     else {
-      goto L33841;}}
+      goto L33873;}}
   else {
-    goto L33841;}}
- L30234: {
+    goto L33873;}}
+ L30266: {
   v_2784X = arg0K0;
   arg3K0 = (cont_2766X + (4 + (PS_SHIFT_LEFT_INLINE(v_2784X, 2))));
   arg4K1 = v_2780X;
-  goto L30216;}
- L33841: {
+  goto L30248;}
+ L33873: {
   ps_error(message_1108X, 2, opcode_1170X, why_2783X);
 #ifdef USE_DIRECT_THREADING
   goto *loseD0_return_address;
@@ -22291,8 +22296,8 @@ push_exception_setupB(5, 1);
   count_1106X = merged_arg0K1;
   code_vector_1107X = merged_arg0K2;{
   arg0K0 = 0;
-  goto L20550;}
- L20550: {
+  goto L20582;}
+ L20582: {
   i_2785X = arg0K0;
   if ((i_2785X == count_1106X)) {
     find_template0_return_value = 1;
@@ -22315,14 +22320,14 @@ push_exception_setupB(5, 1);
 #endif
 }
         else {
-          goto L20572;}}
+          goto L20604;}}
       else {
-        goto L20572;}}
+        goto L20604;}}
     else {
-      goto L20572;}}}
- L20572: {
+      goto L20604;}}}
+ L20604: {
   arg0K0 = (1 + i_2785X);
-  goto L20550;}
+  goto L20582;}
 #ifndef USE_DIRECT_THREADING
  find_template_return:
   switch (find_template_return_tag) {
@@ -22339,10 +22344,10 @@ push_exception_setupB(5, 1);
   out_1104X = merged_arg6K2;{
   if (not_firstP_1103X) {
     ps_write_string(" <- ", out_1104X);
-    goto L25912;}
+    goto L25944;}
   else {
-    goto L25912;}}
- L25912: {
+    goto L25944;}}
+ L25944: {
   if ((3 == (3 & template_1102X))) {
     if ((12 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + template_1102X))))), 2))))) {
       name_2787X = *((long *) ((((char *) (-3 + template_1102X))) + 8));
@@ -22369,18 +22374,18 @@ push_exception_setupB(5, 1);
 #endif
 }
               else {
-                goto L25947;}}
+                goto L25979;}}
             else {
-              goto L25947;}}
+              goto L25979;}}
           else {
-            goto L25947;}}
+            goto L25979;}}
         else {
-          goto L25947;}}}
+          goto L25979;}}}
     else {
-      goto L25970;}}
+      goto L26002;}}
   else {
-    goto L25970;}}
- L25947: {
+    goto L26002;}}
+ L25979: {
   if ((3 == (3 & name_2787X))) {
     if ((9 == (31 & (PS_SHIFT_RIGHT_INLINE((*((long *) (((char *) (-7 + name_2787X))))), 2))))) {
       obj_2789X = *((long *) ((((char *) (-3 + name_2787X))) + 8));
@@ -22394,14 +22399,14 @@ push_exception_setupB(5, 1);
 #endif
 }
         else {
-          goto L25967;}}
+          goto L25999;}}
       else {
-        goto L25967;}}
+        goto L25999;}}
     else {
-      goto L25967;}}
+      goto L25999;}}
   else {
-    goto L25967;}}
- L25970: {
+    goto L25999;}}
+ L26002: {
   ps_write_string(" ?? ", out_1104X);
   maybe_write_template0_return_value = 1;
 #ifdef USE_DIRECT_THREADING
@@ -22410,7 +22415,7 @@ push_exception_setupB(5, 1);
   goto maybe_write_template_return;
 #endif
 }
- L25967: {
+ L25999: {
   ps_write_string("?", out_1104X);
   maybe_write_template0_return_value = 1;
 #ifdef USE_DIRECT_THREADING
@@ -22528,8 +22533,8 @@ long s48_call_startup_procedure(char **startup_vector_2790X, long startup_vector
   s48_Snc_templateS = 1;
   arg0K0 = 0;
   arg0K1 = 0;
-  goto L22070;}
- L22070: {
+  goto L22102;}
+ L22102: {
   i_2796X = arg0K0;
   count_2797X = arg0K1;
   if ((i_2796X == startup_vector_length_2791X)) {s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((((1 + startup_vector_length_2791X) + startup_vector_length_2791X) + (PS_SHIFT_RIGHT_INLINE((3 + count_2797X), 2))), 2)));
@@ -22538,12 +22543,12 @@ long s48_call_startup_procedure(char **startup_vector_2790X, long startup_vector
     *((long *) addr_2799X) = (long) ((10 + (PS_SHIFT_LEFT_INLINE(len_2798X, 8))));
     vector_2800X = 3 + (((long) (addr_2799X + 4)));
     arg0K0 = 0;
-    goto L22187;}
+    goto L22219;}
   else {
     arg0K0 = (1 + i_2796X);
     arg0K1 = (1 + (count_2797X + (strlen((char *) (*(startup_vector_2790X + i_2796X))))));
-    goto L22070;}}
- L22187: {
+    goto L22102;}}
+ L22219: {
   i_2801X = arg0K0;
   if ((i_2801X == startup_vector_length_2791X)) {
     SstackS = ((SstackS) + -4);
@@ -22552,10 +22557,10 @@ long s48_call_startup_procedure(char **startup_vector_2790X, long startup_vector
     y_2803X = STDERR_FD();
     if ((x_2802X < y_2803X)) {
       arg0K0 = y_2803X;
-      goto L29148;}
+      goto L29180;}
     else {
       arg0K0 = x_2802X;
-      goto L29148;}}
+      goto L29180;}}
   else {
     s_2804X = *(startup_vector_2790X + i_2801X);
     len_2805X = strlen((char *) s_2804X);
@@ -22564,38 +22569,38 @@ long s48_call_startup_procedure(char **startup_vector_2790X, long startup_vector
     *((long *) addr_2807X) = (long) ((70 + (PS_SHIFT_LEFT_INLINE(length_2806X, 8))));
     vec_2808X = 3 + (((long) (addr_2807X + 4)));
     arg0K0 = 0;
-    goto L22207;}}
- L29148: {
+    goto L22239;}}
+ L29180: {
   y_2809X = arg0K0;
   x_2810X = STDIN_FD();
   if ((x_2810X < y_2809X)) {
     arg0K0 = y_2809X;
-    goto L29150;}
+    goto L29182;}
   else {
     arg0K0 = x_2810X;
-    goto L29150;}}
- L22207: {
+    goto L29182;}}
+ L22239: {
   i_2811X = arg0K0;
   if ((len_2805X < i_2811X)) {
     addr_2812X = (((char *) (-3 + vector_2800X))) + (PS_SHIFT_LEFT_INLINE(i_2801X, 2));S48_WRITE_BARRIER(vector_2800X, addr_2812X, vec_2808X);
     *((long *) addr_2812X) = (long) (vec_2808X);
     arg0K0 = (1 + i_2801X);
-    goto L22187;}
+    goto L22219;}
   else {
     *((unsigned char *) ((((char *) (-3 + vec_2808X))) + i_2811X)) = (unsigned char) ((((unsigned char) (*(s_2804X + i_2811X)))));
     arg0K0 = (1 + i_2811X);
-    goto L22207;}}
- L29150: {
+    goto L22239;}}
+ L29182: {
   v_2813X = arg0K0;
   x_2814X = Snumber_of_channelsS;
   y_2815X = 1 + v_2813X;
   if ((x_2814X < y_2815X)) {
     arg0K0 = y_2815X;
-    goto L29152;}
+    goto L29184;}
   else {
     arg0K0 = x_2814X;
-    goto L29152;}}
- L29152: {
+    goto L29184;}}
+ L29184: {
   v_2816X = arg0K0;
   Snumber_of_channelsS = v_2816X;
   v_2817X = STDIN_FD();
@@ -22604,20 +22609,20 @@ long s48_call_startup_procedure(char **startup_vector_2790X, long startup_vector
   Spending_channels_tailS = 1;
   if ((NULL == (Svm_channelsS))) {
     ps_error("out of memory, unable to continue", 0);
-    goto L29174;}
+    goto L29206;}
   else {
-    goto L29174;}}
- L29174: {
+    goto L29206;}}
+ L29206: {
   v_2818X = Svm_channelsS;
   length_2819X = Snumber_of_channelsS;
   arg0K0 = 0;
-  goto L29274;}
- L29274: {
+  goto L29306;}
+ L29306: {
   i_2820X = arg0K0;
   if ((i_2820X < length_2819X)) {
     *(v_2818X + i_2820X) = 1;
     arg0K0 = (1 + i_2820X);
-    goto L29274;}
+    goto L29306;}
   else {
     v_2821X = STDOUT_FD();
     output_encoding_2822X = ps_console_encoding(v_2821X);
@@ -22626,19 +22631,19 @@ long s48_call_startup_procedure(char **startup_vector_2790X, long startup_vector
     v_2825X = STDERR_FD();
     error_encoding_2826X = ps_console_encoding(v_2825X);
     if ((NULL == input_encoding_2824X)) {
-      goto L29211;}
+      goto L29243;}
     else {
       if ((NULL == output_encoding_2822X)) {
-        goto L29211;}
+        goto L29243;}
       else {
         if ((NULL == error_encoding_2826X)) {
-          goto L29211;}
+          goto L29243;}
         else {
-          goto L29216;}}}}}
- L29211: {
+          goto L29248;}}}}}
+ L29243: {
   ps_error("out of memory, unable to continue", 0);
-  goto L29216;}
- L29216: {
+  goto L29248;}
+ L29248: {
 s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((3 * (12 + ((((PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_LEFT_INLINE((strlen((char *) "standard output")), 2))), 2)) + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_LEFT_INLINE((strlen((char *) input_encoding_2824X)), 2))), 2))) + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_LEFT_INLINE((strlen((char *) output_encoding_2822X)), 2))), 2))) + (PS_SHIFT_RIGHT_INLINE((3 + (PS_SHIFT_LEFT_INLINE((strlen((char *) error_encoding_2826X)), 2))), 2))))), 2)));
   channel_2827X = STDERR_FD();
   merged_arg5K0 = "standard error";
@@ -22734,15 +22739,15 @@ s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((3 * (12 + ((((PS_SHIFT_RIGHT_INLINE
   *((long *) addr_2843X) = (long) ((66 + (PS_SHIFT_LEFT_INLINE(len_2842X, 8))));
   s_2844X = 3 + (((long) (addr_2843X + 4)));
   arg0K0 = 0;
-  goto L22308;}
- L22308: {
+  goto L22340;}
+ L22340: {
   i_2845X = arg0K0;
   if ((i_2845X < len_2841X)) {
     c_2846X = ((unsigned char) (*(string_2792X + i_2845X)));
     arg0K0 = 0;
     arg0K1 = 0;
     arg0K2 = c_2846X;
-    goto L22319;}
+    goto L22351;}
   else {
     enter_string0_return_value = s_2844X;
 #ifdef USE_DIRECT_THREADING
@@ -22751,7 +22756,7 @@ s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((3 * (12 + ((((PS_SHIFT_RIGHT_INLINE
     goto enter_string_return;
 #endif
 }}
- L22319: {
+ L22351: {
   bits_2847X = arg0K0;
   j_2848X = arg0K1;
   shifted_2849X = arg0K2;
@@ -22760,10 +22765,10 @@ s48_make_availableAgc((PS_SHIFT_LEFT_INLINE((3 * (12 + ((((PS_SHIFT_RIGHT_INLINE
     arg0K0 = (8 + bits_2847X);
     arg0K1 = (1 + j_2848X);
     arg0K2 = (PS_SHIFT_RIGHT_LOGICAL_INLINE(shifted_2849X, 8));
-    goto L22319;}
+    goto L22351;}
   else {
     arg0K0 = (1 + i_2845X);
-    goto L22308;}}
+    goto L22340;}}
 #ifndef USE_DIRECT_THREADING
  enter_string_return:
   switch (enter_string_return_tag) {
