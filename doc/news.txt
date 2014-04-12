@@ -2,6 +2,10 @@
 
 Recent changes to Scheme 48.
 
+* 2014-04-12 (version 1.9.2)
+** Bug fixes
+- Some regressions with respect to integer shifts were fixed.
+- Some compiler warnings were fixed.
 * 2014-02-22 (version 1.9.1)
 ** Bug fixes
 - A bug fix from SRFI 13 was imported (in `string-trim-right').
