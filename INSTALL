@@ -8,8 +8,8 @@ file to your /tmp directory, and then issue the following shell
 commands:
 
   cd /usr/local/src
-  gunzip </tmp/scheme48-1.9.1.tgz | tar xf -
-  cd scheme48-1.9.1
+  gunzip </tmp/scheme48-1.9.2.tgz | tar xf -
+  cd scheme48-1.9.2
   ./configure
   make install
 
