@@ -2,6 +2,9 @@
 
 Recent changes to Scheme 48.
 
+* 2024-11-15 (version 1.9.3)
+** Bug fixes
+- Minor changes to configure to unbreak build on current setups.
 * 2014-04-12 (version 1.9.2)
 ** Bug fixes
 - Some regressions with respect to integer shifts were fixed.
