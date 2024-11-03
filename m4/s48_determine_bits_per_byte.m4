@@ -8,7 +8,7 @@ AC_MSG_CHECKING(bits per byte)
 AC_CACHE_VAL(ac_cv_bits_per_byte,
 	[AC_TRY_RUN([#include <stdio.h>
 		#include <stdlib.h>
-		main()
+		int main()
 		{
 		  unsigned char c = 1;
 		  int i = 0;

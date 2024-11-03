@@ -8,20 +8,21 @@ dnl Process this file with autoconf >= 2.60 to produce a configure script.
 dnl To do this, run:
 dnl   env ACLOCAL="aclocal -I m4" autoreconf -v -i
 dnl
-AC_PREREQ([2.60])dnl
+AC_PREREQ([2.72])dnl
 dnl
-dnl We might want AC_WORDS_BIGENDIAN in the future.
-dnl We might want AC_CHAR_UNSIGNED in the future.
-dnl
-dnl
+dnl We might want AC_C_BIGENDIAN in the future.
+dnl We might want AC_C_CHAR_UNSIGNED in the future.
 dnl
 dnl
-AC_INIT(c/prescheme.h)
-     AC_CONFIG_HEADER(c/sysdep.h)
-     AC_CONFIG_HEADER(c/scheme48arch.h)
+dnl
+dnl
+AC_INIT
+AC_CONFIG_SRCDIR([c/prescheme.h])
+     AC_CONFIG_HEADERS([c/sysdep.h])
+     AC_CONFIG_HEADERS([c/scheme48arch.h])
      AC_CANONICAL_HOST
      dnl set the cross-compile flag before we try anything.
-     AC_TRY_RUN([int main() { return 0;}], [], [], [true])
+     AC_RUN_IFELSE([AC_LANG_SOURCE([[int main() { return 0;}]])],[],[],[true])
      S48_CC
      S48_PICK_GC
      S48_ENABLE_FORCE_32BIT
@@ -33,7 +34,7 @@ AC_INIT(c/prescheme.h)
      S48_PIC_OPTION_NAME
      S48_CREATE_BUILD_DIRS
      S48_LDFLAGS
-     AC_ISC_POSIX
+     AC_SEARCH_LIBS([strerror],[cposix])
      AC_SYS_LARGEFILE
      S48_INLINE
      AC_PROG_INSTALL
@@ -46,14 +47,12 @@ AC_INIT(c/prescheme.h)
      AC_CHECK_LIB(sun, getpwnam)
      S48_POSIX_LIBC
      S48_TM_GMTOFF
-     AC_CONST
+     AC_C_CONST
      AC_MSG_CHECKING(for socklen_t)
-     AC_TRY_COMPILE([#include <sys/types.h>
+     AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[#include <sys/types.h>
                      #include <sys/socket.h>
                      socklen_t x;
-                    ],[],
-		    [AC_MSG_RESULT(yes)],
-		    [AC_TRY_COMPILE([#include <sys/types.h>
+                    ]], [[]])],[AC_MSG_RESULT(yes)],[AC_TRY_COMPILE([#include <sys/types.h>
                                      #include <sys/socket.h>
                                      int accept (int,
 				                 struct sockaddr *,
@@ -63,7 +62,19 @@ AC_INIT(c/prescheme.h)
                                      AC_DEFINE(socklen_t,size_t)],
 				    [AC_MSG_RESULT(int)
                                      AC_DEFINE(socklen_t,int)])])
-     AC_RETSIGTYPE
+     m4_warn([obsolete],
+[your code may safely assume C89 semantics that RETSIGTYPE is void.
+Remove this warning and the 'AC_CACHE_CHECK' when you adjust the code.])dnl
+AC_CACHE_CHECK([return type of signal handlers],[ac_cv_type_signal],[AC_COMPILE_IFELSE(
+[AC_LANG_PROGRAM([#include <sys/types.h>
+#include <signal.h>
+],
+		 [return *(signal (0, 0)) (0) == 1;])],
+		   [ac_cv_type_signal=int],
+		   [ac_cv_type_signal=void])])
+AC_DEFINE_UNQUOTED([RETSIGTYPE],[$ac_cv_type_signal],[Define as the return type of signal handlers
+		    ('int' or 'void').])
+
      AC_TYPE_UINTPTR_T
      AC_TYPE_UINT16_T
      AC_CHECK_HEADERS(libgen.h sys/timeb.h posix/time.h)
@@ -85,17 +96,14 @@ AC_INIT(c/prescheme.h)
 dnl Some idiot renamed `environ' as `__environ' in some versions of Linux.
 dnl POSIX says it's `environ'.
      AC_MSG_CHECKING([environ])
-     AC_TRY_LINK([],
-		 [extern char **environ;
+     AC_LINK_IFELSE([AC_LANG_PROGRAM([[]], [[extern char **environ;
 		  if (environ)
 		     return 0;
 		  else
-		     return 1;],
-               dnl Have `environ'
-		 [AC_DEFINE(ENVIRON_NAME,environ)
-		  AC_MSG_RESULT([using environ])],
-               dnl Do not have `environ'
-	         [AC_TRY_LINK([],
+		     return 1;]])],[dnl Have `environ'
+		 AC_DEFINE(ENVIRON_NAME,environ)
+		  AC_MSG_RESULT([using environ])],[dnl Do not have `environ'
+	         AC_TRY_LINK([],
 		              [extern char **__environ;
 			       if (__environ)
 			         return 0;   
@@ -138,4 +146,5 @@ dnl POSIX says it's `environ'.
 #include "fake/environ.h"
 #include "fake/sysexits.h"
 #include "fake/langinfo.h"])
-AC_OUTPUT(Makefile)
+AC_CONFIG_FILES([Makefile])
+AC_OUTPUT
