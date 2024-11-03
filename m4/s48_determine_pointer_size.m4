@@ -9,7 +9,7 @@ AC_MSG_CHECKING(size of void *)
 AC_CACHE_VAL(ac_cv_sizeof_void_p,
 	[AC_TRY_RUN([#include <stdio.h>
 		#include <stdlib.h>
-		main()
+		int main()
 		{
 		  FILE *f=fopen("conftestval", "w");
 		  if (!f) exit(1);
