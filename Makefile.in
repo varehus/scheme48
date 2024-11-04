@@ -672,7 +672,7 @@ DISTFILES = README COPYING.rtf COPYING INSTALL WINDOWS.txt		\
 		build/scheme48-config.in				\
 		c/*.[ch] c/*/*.[ch] c/*/*.ci c/*.exp c/*.def		\
 		c/scheme48.h.in						\
-		c/scheme48write-barrier.h c/scheme48arch.h.in		\
+		c/scheme48arch.h.in					\
 		c/sysdep.h.in						\
 		emacs/*.el gdbinit					\
 		scheme/*.scm scheme/*/*.scm scheme/vm/*/*.scm		\
